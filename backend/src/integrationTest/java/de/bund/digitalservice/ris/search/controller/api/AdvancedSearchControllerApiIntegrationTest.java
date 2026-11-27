@@ -191,9 +191,11 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
     arguments.addAll(
         forAliases("rechtsfrageGesamtTest", 1, "rechtsfrage_gesamt", "TXTRECHTSFRAGE"));
 
-    arguments.addAll(forAliases("previousDecisionsTest", 1, "previous_decisions", "VORGEHEND"));
+    arguments.addAll(
+        forAliases("vorgehendeEntscheidungenTest", 1, "previous_decisions", "VORGEHEND"));
 
-    arguments.addAll(forAliases("ensuingDecisionsTest", 1, "ensuing_decisions", "NACHGEHEND"));
+    arguments.addAll(
+        forAliases("nachgehendeEntscheidungenTest", 1, "ensuing_decisions", "NACHGEHEND"));
 
     arguments.addAll(
         forAliases(

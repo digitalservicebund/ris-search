@@ -55,7 +55,7 @@ public record CaseLawDocumentationUnit(
     @Field(name = Fields.DOCUMENT_NUMBER_KEYWORD) String documentNumberKeyword,
     @Field(name = Fields.DOCUMENT_TYPE) String documentType,
     @Field(name = Fields.ECLI) String ecli,
-    @Field(name = Fields.ENSUING_DECISIONS) List<String> ensuingDecisions,
+    @Field(name = Fields.NACHGEHENDE_ENTSCHEIDUNGEN) List<String> nachgehendeEntscheidungen,
     @Field(name = Fields.ERLEDIGUNG) String erledigung,
     @Field(name = Fields.ERLEDIGUNGSVERMERK) String erledigungsvermerk,
     @Field(name = Fields.ERSTVEROEFFENTLICHUNG, type = FieldType.Date, format = DateFormat.date)
@@ -99,7 +99,7 @@ public record CaseLawDocumentationUnit(
     @Field(name = Fields.PASSIVZITIERUNG_VERWALTUNGSVORSCHRIFTEN)
         List<String> passivzitierungVerwaltungsvorschriften,
     @JsonIgnore @Field(name = Fields.PENDING_DECISIONS) List<String> pendingDecisions,
-    @Field(name = Fields.PREVIOUS_DECISIONS) List<String> previousDecisions,
+    @Field(name = Fields.VORGEHENDE_ENTSCHEIDUNGEN) List<String> vorgehendeEntscheidungen,
     @Field(name = Fields.RECHTSFRAGE) String rechtsfrage,
     @Field(name = Fields.RECHTSFRAGE_GESAMT) String rechtsfrageGesamt,
     @Field(name = Fields.RECHTSMITTELFUEHRER) String rechtsmittelfuehrer,
@@ -162,7 +162,7 @@ public record CaseLawDocumentationUnit(
     public static final String DOCUMENT_TYPE = "document_type";
     public static final String ECLI = "ecli";
     public static final String ECLI_KEYWORD = "ecli.keyword";
-    public static final String ENSUING_DECISIONS = "ensuing_decisions";
+    public static final String NACHGEHENDE_ENTSCHEIDUNGEN = "ensuing_decisions";
     public static final String ERLEDIGUNG = "erledigung";
     public static final String ERLEDIGUNGSVERMERK = "erledigungsvermerk";
     public static final String ERSTVEROEFFENTLICHUNG = "erstveroeffentlichung";
@@ -203,7 +203,7 @@ public record CaseLawDocumentationUnit(
     public static final String PASSIVZITIERUNG_VERWALTUNGSVORSCHRIFTEN =
         "passivzitierung_verwaltungsvorschriften";
     public static final String PENDING_DECISIONS = "pending_decisions";
-    public static final String PREVIOUS_DECISIONS = "previous_decisions";
+    public static final String VORGEHENDE_ENTSCHEIDUNGEN = "previous_decisions";
     public static final String RECHTSFRAGE = "rechtsfrage";
     public static final String RECHTSFRAGE_GESAMT = "rechtsfrage_gesamt";
     public static final String RECHTSMITTELFUEHRER = "rechtsmittelfuehrer";

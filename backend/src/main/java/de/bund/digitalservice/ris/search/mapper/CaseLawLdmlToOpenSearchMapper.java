@@ -20,9 +20,9 @@ import de.bund.digitalservice.ris.search.models.ldml.caselaw.Meta;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.OtherAnalysis;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.OtherReferences;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.RisMeta;
-import de.bund.digitalservice.ris.search.models.ldml.caselaw.VerknuepfteEntscheidung;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawUnindexed;
+import de.bund.digitalservice.ris.search.models.opensearch.common.SearchTextConvertible;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.Richtung;
 import de.bund.digitalservice.ris.search.utils.DateUtils;
 import de.bund.digitalservice.ris.search.utils.MappingUtils;
@@ -37,8 +37,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.Function;
 import javax.xml.transform.stream.StreamSource;
+import org.apache.commons.lang3.StringUtils;
 import org.eclipse.persistence.exceptions.DescriptorException;
 import org.springframework.stereotype.Service;
 
@@ -140,14 +140,8 @@ public class CaseLawLdmlToOpenSearchMapper {
                 ? null
                 : DateUtils.nullSafeParseyyyyMMdd(manifestation.getErstveroeffentlichungValue()))
         .mitteilungsdatum(DateUtils.nullSafeParseyyyyMMdd(work.getMitteilungsdatumValue()))
-        .previousDecisions(
-            getLinkedJudgements(
-                meta,
-                refs -> refs.getReferencesByType(ImplicitReference::getVorgehendeEntscheidung)))
-        .ensuingDecisions(
-            getLinkedJudgements(
-                meta,
-                refs -> refs.getReferencesByType(ImplicitReference::getNachgehendeEntscheidung)))
+        .vorgehendeEntscheidungen(searchTexts(unindexed.vorgehendeEntscheidungen()))
+        .nachgehendeEntscheidungen(searchTexts(unindexed.nachgehendeEntscheidungen()))
         .aktivzitierungLiteraturUnselbstaendig(
             ZitierungenMapper.searchTexts(
                 unindexed.zitierungenLiteraturUnselbststaendig(), Richtung.AKTIV))
@@ -305,15 +299,10 @@ public class CaseLawLdmlToOpenSearchMapper {
         .orElse(null);
   }
 
-  private static List<String> getLinkedJudgements(
-      Meta meta, Function<OtherReferences, List<? extends VerknuepfteEntscheidung>> extractor) {
-    return Optional.ofNullable(meta.getAnalysis())
-        .map(Analysis::getOtherReferences)
-        .map(extractor)
-        .stream()
-        .flatMap(Collection::stream)
-        .filter(Objects::nonNull)
-        .map(VerknuepfteEntscheidung::getFormatted)
+  private static List<String> searchTexts(List<? extends SearchTextConvertible> entries) {
+    return entries.stream()
+        .map(SearchTextConvertible::toSearchText)
+        .filter(StringUtils::isNotBlank)
         .toList();
   }
 

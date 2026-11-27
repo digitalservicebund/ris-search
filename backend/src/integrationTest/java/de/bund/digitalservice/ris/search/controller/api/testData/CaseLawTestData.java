@@ -100,8 +100,8 @@ public class CaseLawTestData {
             .erledigungsvermerk("erledigungsvermerkTest")
             .rechtsfrage("rechtsfrageTest")
             .rechtsfrageGesamt("rechtsfrageGesamtTest")
-            .previousDecisions(List.of("previousDecisionsTest"))
-            .ensuingDecisions(List.of("ensuingDecisionsTest"))
+            .vorgehendeEntscheidungen(List.of("vorgehendeEntscheidungenTest"))
+            .nachgehendeEntscheidungen(List.of("nachgehendeEntscheidungenTest"))
             .aktivzitierungRechtsprechung(List.of("aktivzitierungRechtsprechungTest"))
             .passivzitierungRechtsprechung(List.of("passivzitierungRechtsprechungTest"))
             .aktivzitierungVerwaltungsvorschriften(

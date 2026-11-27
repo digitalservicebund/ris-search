@@ -1,6 +1,9 @@
 package de.bund.digitalservice.ris.search.models.opensearch;
 
 import de.bund.digitalservice.ris.search.models.opensearch.common.Gericht;
+import de.bund.digitalservice.ris.search.models.opensearch.common.SearchTextConvertible;
+import de.bund.digitalservice.ris.search.utils.DateUtils;
+import de.bund.digitalservice.ris.search.utils.MappingUtils;
 import java.time.LocalDate;
 import lombok.Builder;
 import org.springframework.data.elasticsearch.annotations.DateFormat;
@@ -20,4 +23,19 @@ public record NachgehendeEntscheidung(
     @Field(name = "dokumentnummer") String dokumentnummer,
     @Field(name = "aktenzeichen") String aktenzeichen,
     @Field(name = "gericht") Gericht gericht,
-    @Field(name = "vermerk") String vermerk) {}
+    @Field(name = "vermerk") String vermerk)
+    implements SearchTextConvertible {
+
+  @Override
+  public String toSearchText() {
+    return MappingUtils.joinNonBlank(
+        art,
+        dokumentnummer,
+        MappingUtils.nullSafeGet(gericht, Gericht::toSearchText),
+        DateUtils.toGermanDateString(entscheidungsdatum),
+        DateUtils.toGermanDateString(mitteilungsdatum),
+        dokumenttyp,
+        aktenzeichen,
+        vermerk);
+  }
+}
