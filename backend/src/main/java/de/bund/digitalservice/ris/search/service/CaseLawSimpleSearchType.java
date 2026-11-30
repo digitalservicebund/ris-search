@@ -37,7 +37,9 @@ public class CaseLawSimpleSearchType implements SimpleSearchType {
           Map.entry(CaseLawDocumentationUnit.Fields.DOCUMENT_NUMBER, 1.0f),
           Map.entry(CaseLawDocumentationUnit.Fields.DOCUMENT_TYPE, 1.0f),
           Map.entry(CaseLawDocumentationUnit.Fields.ECLI, 1.0f),
-          Map.entry(CaseLawDocumentationUnit.Fields.ENSUING_DECISIONS, convertOrderingToBoost(9)),
+          Map.entry(
+              CaseLawDocumentationUnit.Fields.NACHGEHENDE_ENTSCHEIDUNGEN,
+              convertOrderingToBoost(9)),
           Map.entry(CaseLawDocumentationUnit.Fields.ERLEDIGUNGSVERMERK, 1.0f),
           Map.entry(CaseLawDocumentationUnit.Fields.FILE_NUMBERS, 1.0f),
           Map.entry(CaseLawDocumentationUnit.Fields.GERICHTSBARKEIT, 1.0f),
@@ -55,7 +57,8 @@ public class CaseLawSimpleSearchType implements SimpleSearchType {
           Map.entry(CaseLawDocumentationUnit.Fields.OTHER_HEADNOTE, convertOrderingToBoost(3)),
           Map.entry(CaseLawDocumentationUnit.Fields.OTHER_LONG_TEXT, convertOrderingToBoost(6)),
           Map.entry(CaseLawDocumentationUnit.Fields.OUTLINE, 1.0f),
-          Map.entry(CaseLawDocumentationUnit.Fields.PREVIOUS_DECISIONS, convertOrderingToBoost(8)),
+          Map.entry(
+              CaseLawDocumentationUnit.Fields.VORGEHENDE_ENTSCHEIDUNGEN, convertOrderingToBoost(8)),
           Map.entry(CaseLawDocumentationUnit.Fields.RECHTSFRAGE, convertOrderingToBoost(6)),
           Map.entry(CaseLawDocumentationUnit.Fields.RECHTSFRAGE_GESAMT, convertOrderingToBoost(6)),
           Map.entry(CaseLawDocumentationUnit.Fields.RECHTSMITTELFUEHRER, convertOrderingToBoost(6)),

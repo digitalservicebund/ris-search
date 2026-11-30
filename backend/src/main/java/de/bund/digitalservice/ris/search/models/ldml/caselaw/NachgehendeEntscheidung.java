@@ -12,7 +12,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class NachgehendeEntscheidung implements VerknuepfteEntscheidung {
+public class NachgehendeEntscheidung {
 
   /** Either "nachgehend" (concluded) or "anhängig" (pending proceeding). */
   @XmlAttribute(name = "art")
@@ -41,9 +41,4 @@ public class NachgehendeEntscheidung implements VerknuepfteEntscheidung {
 
   @XmlElement(name = "vermerk", namespace = CaseLawLdmlNamespaces.RIS_NS)
   private String vermerk;
-
-  @Override
-  public boolean isAnhaengig() {
-    return "anhängig".equalsIgnoreCase(art);
-  }
 }

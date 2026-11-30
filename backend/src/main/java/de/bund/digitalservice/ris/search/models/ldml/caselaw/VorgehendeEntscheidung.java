@@ -11,7 +11,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class VorgehendeEntscheidung implements VerknuepfteEntscheidung {
+public class VorgehendeEntscheidung {
 
   @XmlElement(name = "referenzURI", namespace = CaseLawLdmlNamespaces.RIS_NS)
   private String referenzUri;

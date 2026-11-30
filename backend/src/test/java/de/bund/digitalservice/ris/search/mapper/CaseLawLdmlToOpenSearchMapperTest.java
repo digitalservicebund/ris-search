@@ -132,18 +132,21 @@ class CaseLawLdmlToOpenSearchMapperTest {
   void shouldMapCaseLawReferenceCollectionsCorrectly() {
     CaseLawDocumentationUnit caseLaw = mapper.fromString(testCaseLawLdml);
 
-    assertThat(caseLaw.previousDecisions())
-        .containsExactlyInAnyOrder(
-            "previous decision court type previous decision court location, previous decision"
-                + " document type vom 1. Januar 2020 - previous decision file number",
-            "previous decision court type previous decision court location, previous decision"
-                + " document type vom 1. Januar 2020 - previous decision file number");
-    assertThat(caseLaw.ensuingDecisions())
-        .containsExactlyInAnyOrder(
-            "ensuing decision court type, ensuing decision document type vom 1. Oktober 2022 -"
-                + " ensuing decision file number (anhängig)",
-            "ensuing decision court type, ensuing decision document type vom 1. Oktober 2022 -"
-                + " ensuing decision file number (anhängig)");
+    assertThat(caseLaw.vorgehendeEntscheidungen())
+        .containsExactly(
+            "previous decision document number 1 previous decision court type previous decision"
+                + " court location 01.01.2020 previous decision document type previous decision"
+                + " file number",
+            "previous decision document number 2 previous decision court type previous decision"
+                + " court location 01.01.2020 previous decision document type previous decision"
+                + " file number");
+    assertThat(caseLaw.nachgehendeEntscheidungen())
+        .containsExactly(
+            "anhängig ensuing decision document number 1 ensuing decision court type 01.10.2022"
+                + " 15.11.2022 ensuing decision document type ensuing decision file number",
+            "anhängig ensuing decision document number 2 ensuing decision court type 01.10.2022"
+                + " ensuing decision document type ensuing decision file number ensuing decision"
+                + " note");
     assertThat(caseLaw.aktivzitierungLiteraturUnselbstaendig())
         .containsExactly(
             "STLU991393280 Schmidt-Liebig Information StW Die Information über Steuer und"
