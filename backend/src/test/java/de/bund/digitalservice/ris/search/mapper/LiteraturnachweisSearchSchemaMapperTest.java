@@ -1,6 +1,6 @@
 package de.bund.digitalservice.ris.search.mapper;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -15,15 +15,15 @@ import java.time.Duration;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
-import java.util.function.IntFunction;
 import java.util.stream.IntStream;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.elasticsearch.core.SearchHit;
 import org.springframework.data.elasticsearch.core.SearchHitSupport;
-import org.springframework.data.elasticsearch.core.SearchHits;
 import org.springframework.data.elasticsearch.core.SearchHitsImpl;
 import org.springframework.data.elasticsearch.core.SearchPage;
 import org.springframework.data.elasticsearch.core.TotalHitsRelation;
@@ -33,100 +33,41 @@ class LiteraturnachweisSearchSchemaMapperTest {
   @Test
   @DisplayName("correctly maps a single Page")
   void fromDomainPage() {
-    var literature =
-        Literature.builder().id("XXLU000000001").documentNumber("XXLU000000001").build();
-
-    SearchHit<Literature> searchHit =
-        new SearchHit<>("1", "1", "routing", 1, null, null, null, null, null, null, literature);
-    SearchHits<Literature> searchHits =
-        new SearchHitsImpl<>(
-            1,
-            TotalHitsRelation.EQUAL_TO,
-            1,
-            Duration.of(3, ChronoUnit.SECONDS),
-            null,
-            "",
-            List.of(searchHit),
-            null,
-            null,
-            null);
-    SearchPage<Literature> source =
-        SearchHitSupport.searchPageFor(searchHits, PageRequest.of(0, 1));
-
     CollectionSchema<SearchMemberSchema<LiteraturnachweisSearchSchema>> destination =
-        LiteraturnachweisSearchSchemaMapper.fromSearchPage(source, "jsonLdContext");
+        LiteraturnachweisSearchSchemaMapper.fromSearchPage(
+            createSearchPage(List.of(literatureHit("XXLU000000001")), 0, 1, 1), "jsonLdContext");
     LiteraturnachweisSearchSchema expectedItem = destination.member().getFirst().item();
-    assertEquals(literature.documentNumber(), expectedItem.dokumentnummer());
+    assertEquals("XXLU000000001", expectedItem.dokumentnummer());
     assertEquals(1, destination.totalItems());
     assertEquals(destination.member().size(), destination.totalItems());
     assertTrue(destination.id().startsWith(ApiConfig.Paths.LITERATURE));
     assertThat(destination.context()).isEqualTo("jsonLdContext");
   }
 
-  @Test
-  @DisplayName("has correct links to other pages if the result set has more than one page")
-  void fromDomainPageMultiple() {
+  @ParameterizedTest(name = "page {0}")
+  @ValueSource(ints = {0, 1, 2})
+  @DisplayName("correctly maps each page of a result set with more than one page")
+  void fromDomainPageWithMultiplePages(int pageIndex) {
     int pageSize = 5;
-    int lastPageSize = 3;
+    int total = 13;
+    int from = pageIndex * pageSize;
+    int to = Math.min(from + pageSize, total);
 
-    IntFunction<SearchHit<AbstractSearchEntity>> buildItem =
-        index ->
-            new SearchHit<>(
-                String.valueOf(index),
-                String.valueOf(index),
-                "routing",
-                1,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                (AbstractSearchEntity)
-                    Literature.builder().documentNumber("XXLU-" + index).build());
+    var hits = IntStream.range(from, to).mapToObj(i -> literatureHit("XXLU-" + i)).toList();
 
-    var firstPageContents = IntStream.range(0, pageSize).mapToObj(buildItem).toList();
-    var middlePageContents = IntStream.range(pageSize, pageSize * 2).mapToObj(buildItem).toList();
-    var lastPageContents =
-        IntStream.range(pageSize * 2, pageSize * 2 + lastPageSize).mapToObj(buildItem).toList();
+    var page =
+        LiteraturnachweisSearchSchemaMapper.fromSearchPage(
+            createSearchPage(hits, pageIndex, pageSize, total), "jsonLdContext");
 
-    int total = firstPageContents.size() + middlePageContents.size() + lastPageContents.size();
-
-    var firstPageImpl = createSearchPage(firstPageContents, 0, pageSize, total);
-    CollectionSchema<SearchMemberSchema<LiteraturnachweisSearchSchema>> firstPage =
-        LiteraturnachweisSearchSchemaMapper.fromSearchPage(firstPageImpl, "jsonLdContext");
-
-    var middlePageImpl = createSearchPage(middlePageContents, 1, pageSize, total);
-    CollectionSchema<SearchMemberSchema<LiteraturnachweisSearchSchema>> middlePage =
-        LiteraturnachweisSearchSchemaMapper.fromSearchPage(middlePageImpl, "jsonLdContext");
-
-    var lastPageImpl = createSearchPage(lastPageContents, 2, pageSize, total);
-    CollectionSchema<SearchMemberSchema<LiteraturnachweisSearchSchema>> lastPage =
-        LiteraturnachweisSearchSchemaMapper.fromSearchPage(lastPageImpl, "jsonLdContext");
-
-    String prefix = ApiConfig.Paths.LITERATURE + "/XXLU-";
-
-    assertEquals(prefix + "0", getItemId(firstPage, 0));
-    assertEquals(prefix + "4", getItemId(firstPage, firstPage.member().size() - 1));
-
-    assertEquals(prefix + "5", getItemId(middlePage, 0));
-    assertEquals(prefix + "9", getItemId(middlePage, middlePage.member().size() - 1));
-
-    assertEquals(prefix + "10", getItemId(lastPage, 0));
-    assertEquals(prefix + "12", getItemId(lastPage, lastPage.member().size() - 1));
-
-    assertEquals(firstPageContents.size(), firstPage.member().size());
-    assertEquals(middlePageContents.size(), middlePage.member().size());
-    assertEquals(lastPageContents.size(), lastPage.member().size());
-
-    assertEquals(total, firstPage.totalItems());
-    assertEquals(total, middlePage.totalItems());
-    assertEquals(total, lastPage.totalItems());
-
-    // all IDs should point to literature resources
-    assertTrue(firstPage.id().startsWith(ApiConfig.Paths.LITERATURE));
-    assertTrue(middlePage.id().startsWith(ApiConfig.Paths.LITERATURE));
-    assertTrue(lastPage.id().startsWith(ApiConfig.Paths.LITERATURE));
+    assertThat(page.id())
+        .isEqualTo(ApiConfig.Paths.LITERATURE + "?pageIndex=" + pageIndex + "&size=" + pageSize);
+    assertThat(page.totalItems()).isEqualTo(total);
+    assertThat(page.member())
+        .extracting(member -> member.item().id())
+        .containsExactlyElementsOf(
+            IntStream.range(from, to)
+                .mapToObj(i -> ApiConfig.Paths.LITERATURE + "/XXLU-" + i)
+                .toList());
   }
 
   @Test
@@ -149,6 +90,21 @@ class LiteraturnachweisSearchSchemaMapperTest {
     assertThat(list.getFirst().name()).isEqualTo("snakeCase");
   }
 
+  private static SearchHit<AbstractSearchEntity> literatureHit(String documentNumber) {
+    return new SearchHit<>(
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        Literature.builder().documentNumber(documentNumber).build());
+  }
+
   private SearchPage<AbstractSearchEntity> createSearchPage(
       List<SearchHit<AbstractSearchEntity>> searchHits, int pageNumber, int pageSize, int total) {
     return SearchHitSupport.searchPageFor(
@@ -164,11 +120,6 @@ class LiteraturnachweisSearchSchemaMapperTest {
             null,
             null),
         PageRequest.of(pageNumber, pageSize));
-  }
-
-  private String getItemId(
-      CollectionSchema<SearchMemberSchema<LiteraturnachweisSearchSchema>> page, int index) {
-    return (page.member().get(index).item()).id();
   }
 
   @Test

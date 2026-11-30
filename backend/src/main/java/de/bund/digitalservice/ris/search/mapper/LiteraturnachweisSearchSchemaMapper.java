@@ -94,15 +94,15 @@ public class LiteraturnachweisSearchSchemaMapper {
 
   /**
    * Converts a {@link de.bund.digitalservice.ris.search.models.opensearch.Literature} domain object
-   * into a {@link de.bund.digitalservice.ris.search.schema.LiteratureSearchSchema} representation.
-   * This method maps the properties of the given domain object to equivalent properties in the
-   * literature search schema for use in document search contexts.
+   * into a {@link de.bund.digitalservice.ris.search.schema.LiteraturnachweisSearchSchema}
+   * representation. This method maps the properties of the given domain object to equivalent
+   * properties in the literature search schema for use in document search contexts.
    *
    * @param doc The {@link de.bund.digitalservice.ris.search.models.opensearch.Literature} object
    *     containing the domain-level representation of a literature document, including metadata and
    *     detailed information such as publication details, titles, authorship, and references.
-   * @return A {@link de.bund.digitalservice.ris.search.schema.LiteratureSearchSchema} instance
-   *     populated with the mapped data from the given domain object.
+   * @return A {@link de.bund.digitalservice.ris.search.schema.LiteraturnachweisSearchSchema}
+   *     instance populated with the mapped data from the given domain object.
    */
   public static LiteraturnachweisSearchSchema fromDomain(Literature doc) {
     String entityURI = ApiConfig.Paths.LITERATURE + "/" + doc.documentNumber();
@@ -126,9 +126,9 @@ public class LiteraturnachweisSearchSchemaMapper {
    * Maps a {@link org.springframework.data.elasticsearch.core.SearchPage} object into a {@link
    * de.bund.digitalservice.ris.search.schema.CollectionSchema} containing {@link
    * de.bund.digitalservice.ris.search.schema.SearchMemberSchema} instances of {@link
-   * de.bund.digitalservice.ris.search.schema.LiteratureSearchSchema}. This method processes search
-   * results by transforming them into a structured collection schema, including metadata such as
-   * pagination details and total items.
+   * de.bund.digitalservice.ris.search.schema.LiteraturnachweisSearchSchema}. This method processes
+   * search results by transforming them into a structured collection schema, including metadata
+   * such as pagination details and total items.
    *
    * @param <T> The type of content contained in the given {@link
    *     org.springframework.data.elasticsearch.core.SearchPage}.
