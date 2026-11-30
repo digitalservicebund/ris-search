@@ -1,4 +1,4 @@
-import { mockNuxtImport, renderSuspended } from "@nuxt/test-utils/runtime";
+import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { screen } from "@testing-library/vue";
 import { describe } from "vitest";
 import AdministrativeDirectiveSearchResult from "~/components/search/AdministrativeDirectiveSearchResult.vue";
@@ -7,14 +7,6 @@ import type {
   SearchResult,
 } from "~/types/api";
 import type { SearchResultHeadingLevel } from "~/utils/search/searchResults";
-
-const { useRouteMock } = vi.hoisted(() => ({
-  useRouteMock: vi.fn(() => ({
-    fullPath: "/suche?query=test&documentKind=VS",
-  })),
-}));
-
-mockNuxtImport("useRoute", () => useRouteMock);
 
 const searchResult: SearchResult<AdministrativeDirectiveSearchSchema> = {
   item: {
@@ -35,8 +27,10 @@ async function renderComponent({
   item = searchResult.item,
   textMatches = searchResult.textMatches,
   headingLevel,
+  route,
 }: Partial<SearchResult<AdministrativeDirectiveSearchSchema>> & {
   headingLevel?: SearchResultHeadingLevel;
+  route?: string;
 } = {}) {
   const result: SearchResult<AdministrativeDirectiveSearchSchema> = {
     item,
@@ -45,15 +39,7 @@ async function renderComponent({
 
   return await renderSuspended(AdministrativeDirectiveSearchResult, {
     props: { searchResult: result, headingLevel },
-    global: {
-      stubs: {
-        NuxtLink: {
-          template:
-            '<a :href="to.path ?? to" :data-from="to.query?.from"><slot /></a>',
-          props: ["to"],
-        },
-      },
-    },
+    route,
   });
 }
 
@@ -220,27 +206,22 @@ describe("AdministrativeDirectiveSearchResult", () => {
   });
 
   it("includes the current search URL as query param in the detail page link", async () => {
-    useRouteMock.mockReturnValue({
-      fullPath: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
+    await renderComponent({
+      route: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
     });
-
-    await renderComponent();
 
     const link = screen.getByRole("link", {
       name: "Verwaltungsvorschrift Überschrift",
     });
-    expect(link).toHaveAttribute(
-      "data-from",
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
     );
   });
 
   it("includes the current search URL as query param in preview section links", async () => {
-    useRouteMock.mockReturnValue({
-      fullPath: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
-    });
-
     await renderComponent({
+      route: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
       textMatches: [
         {
           "@type": "SearchResultMatch",
@@ -252,8 +233,8 @@ describe("AdministrativeDirectiveSearchResult", () => {
     });
 
     const sectionLink = screen.getByRole("link", { name: "Kurzreferat:" });
-    expect(sectionLink).toHaveAttribute(
-      "data-from",
+    const href = new URL(sectionLink.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
     );
   });

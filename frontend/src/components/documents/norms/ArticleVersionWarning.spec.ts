@@ -1,14 +1,8 @@
-import { mockNuxtImport, renderSuspended } from "@nuxt/test-utils/runtime";
+import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { screen } from "@testing-library/vue";
 import type { FetchHook } from "ofetch";
 import type { Article, ArtikelFassung } from "~/types/api";
 import ArticleVersionWarning from "./ArticleVersionWarning.vue";
-
-const { useRouteMock } = vi.hoisted(() => ({
-  useRouteMock: vi.fn(() => ({ query: {} as Record<string, string> })),
-}));
-
-mockNuxtImport("useRoute", () => useRouteMock);
 
 const workEli = "eli/bund/bgbl-1/2020/s1234";
 const expression = (pointInTime: string) => `${workEli}/${pointInTime}/1/deu`;
@@ -80,18 +74,10 @@ const allFassungen = [
 const articleFor = (fassung: ArtikelFassung) =>
   ({ temporalCoverage: fassung.temporalCoverage }) as Article;
 
-const linkStub = {
-  NuxtLink: {
-    template: '<a :href="to.path" :data-from="to.query?.from"><slot /></a>',
-    props: ["to"],
-  },
-};
-
 describe("ArticleVersionWarning", () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2025-06-01T12:00:00Z"));
-    useRouteMock.mockReturnValue({ query: {} });
     mockFetch.mockReset();
     mockFetch.mockImplementation(respondWithGesamtausgaben);
     // useAsyncData caches results per key across renders
@@ -109,7 +95,6 @@ describe("ArticleVersionWarning", () => {
         fassungen: allFassungen,
         inForceExpressionEli: expression("2022-01-01"),
       },
-      global: { stubs: linkStub },
     });
 
     const link = screen.getByRole("link", {
@@ -128,7 +113,6 @@ describe("ArticleVersionWarning", () => {
         currentArticle: articleFor(historicFassung),
         fassungen: allFassungen,
       },
-      global: { stubs: linkStub },
     });
 
     expect(
@@ -155,7 +139,6 @@ describe("ArticleVersionWarning", () => {
         currentArticle: articleFor(historicFassung),
         fassungen: allFassungen,
       },
-      global: { stubs: linkStub },
     });
 
     expect(
@@ -185,7 +168,6 @@ describe("ArticleVersionWarning", () => {
         fassungen: allFassungen,
         inForceExpressionEli: expression("2022-01-01"),
       },
-      global: { stubs: linkStub },
     });
 
     const link = screen.getByRole("link", {
@@ -231,7 +213,6 @@ describe("ArticleVersionWarning", () => {
         fassungen: allFassungen,
         inForceExpressionEli: expression("2022-01-01"),
       },
-      global: { stubs: linkStub },
     });
 
     const link = screen.getByRole("link", {
@@ -259,19 +240,19 @@ describe("ArticleVersionWarning", () => {
   });
 
   it("keeps the from query parameter in links", async () => {
-    useRouteMock.mockReturnValue({ query: { from: "/suche?q=test" } });
-
     await renderSuspended(ArticleVersionWarning, {
       props: {
         currentArticle: articleFor(historicFassung),
         fassungen: allFassungen,
         inForceExpressionEli: expression("2022-01-01"),
       },
-      global: { stubs: linkStub },
+      route: `/?from=${encodeURIComponent("/suche?q=test")}`,
     });
 
-    expect(
-      screen.getByRole("link", { name: "Zur aktuell gültigen Fassung" }),
-    ).toHaveAttribute("data-from", "/suche?q=test");
+    const link = screen.getByRole("link", {
+      name: "Zur aktuell gültigen Fassung",
+    });
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe("/suche?q=test");
   });
 });

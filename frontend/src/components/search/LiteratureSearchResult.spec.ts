@@ -57,15 +57,6 @@ function renderComponent({
 
   return render(LiteratureSearchResult, {
     props: { searchResult: result, headingLevel },
-    global: {
-      stubs: {
-        NuxtLink: {
-          template:
-            '<a :href="to.path ?? to" :data-from="to.query?.from" :aria-describedby="ariaDescribedby"><slot /></a>',
-          props: ["to", "ariaDescribedby"],
-        },
-      },
-    },
   });
 }
 
@@ -266,8 +257,8 @@ describe("LiteratureSearchResult", () => {
     const link = screen.getByRole("link", {
       name: "Eine Untersuchung der juristischen Methoden im 21. Jahrhundert",
     });
-    expect(link).toHaveAttribute(
-      "data-from",
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=Recht&documentKind=L&pageIndex=3",
     );
   });
@@ -289,8 +280,8 @@ describe("LiteratureSearchResult", () => {
     });
 
     const sectionLink = screen.getByRole("link", { name: "Kurzreferat:" });
-    expect(sectionLink).toHaveAttribute(
-      "data-from",
+    const href = new URL(sectionLink.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=Recht&documentKind=L&pageIndex=3",
     );
   });

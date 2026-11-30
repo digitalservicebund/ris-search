@@ -44,15 +44,6 @@ function renderComponent({
 
   return render(CaselawRecord, {
     props: { searchResult: result, headingLevel },
-    global: {
-      stubs: {
-        NuxtLink: {
-          template:
-            '<a :href="to.path ?? to" :data-from="to.query?.from"><slot /></a>',
-          props: ["to"],
-        },
-      },
-    },
   });
 }
 
@@ -452,8 +443,8 @@ describe("CaselawSearchResult", () => {
     renderComponent({});
 
     const link = screen.getByRole("link", { name: "Test Headline" });
-    expect(link).toHaveAttribute(
-      "data-from",
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=BGB&documentKind=R&pageIndex=2",
     );
   });
@@ -475,8 +466,8 @@ describe("CaselawSearchResult", () => {
     });
 
     const sectionLink = screen.getByRole("link", { name: "Leitsatz:" });
-    expect(sectionLink).toHaveAttribute(
-      "data-from",
+    const href = new URL(sectionLink.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=BGB&documentKind=R&pageIndex=2",
     );
   });
