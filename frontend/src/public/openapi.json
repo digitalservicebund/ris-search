@@ -566,7 +566,7 @@
             "content" : {
               "application/json" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/CollectionSchemaSearchMemberSchemaLiteratureSearchSchema"
+                  "$ref" : "#/components/schemas/CollectionSchemaSearchMemberSchemaLiteraturnachweisSearchSchema"
                 }
               }
             }
@@ -3723,7 +3723,7 @@
         },
         "required" : [ "@context", "allChanged", "changed", "deleted" ]
       },
-      "CollectionSchemaSearchMemberSchemaLiteratureSearchSchema" : {
+      "CollectionSchemaSearchMemberSchemaLiteraturnachweisSearchSchema" : {
         "type" : "object",
         "properties" : {
           "@type" : {
@@ -3745,7 +3745,7 @@
           "member" : {
             "type" : "array",
             "items" : {
-              "$ref" : "#/components/schemas/SearchMemberSchemaLiteratureSearchSchema"
+              "$ref" : "#/components/schemas/SearchMemberSchemaLiteraturnachweisSearchSchema"
             }
           },
           "view" : {
@@ -3754,109 +3754,105 @@
         },
         "required" : [ "@context", "@id", "member", "totalItems", "view" ]
       },
-      "LiteratureSearchSchema" : {
-        "allOf" : [ {
-          "$ref" : "#/components/schemas/AbstractDocumentSchema"
-        }, {
-          "type" : "object",
-          "properties" : {
-            "@type" : {
+      "LiteraturnachweisSearchSchema" : {
+        "type" : "object",
+        "properties" : {
+          "@type" : {
+            "type" : "string",
+            "example" : "Literaturnachweis"
+          },
+          "@id" : {
+            "type" : "string",
+            "example" : "KALU000000000"
+          },
+          "dokumentnummer" : {
+            "type" : "string",
+            "description" : "Dokumentnummer",
+            "example" : "KALU000000000"
+          },
+          "veroeffentlichungsJahre" : {
+            "type" : "array",
+            "description" : "Jahre der Veröffentlichung",
+            "example" : [ "2014", "2024-09" ],
+            "items" : {
               "type" : "string",
-              "example" : "Literature"
-            },
-            "@id" : {
+              "description" : "Jahre der Veröffentlichung",
+              "example" : [ "2014", "2024-09" ]
+            }
+          },
+          "dokumenttypen" : {
+            "type" : "array",
+            "description" : "Dokumenttypen",
+            "example" : [ "Auf" ],
+            "items" : {
               "type" : "string",
-              "example" : "KALU000000000"
-            },
-            "inLanguage" : {
-              "type" : "string",
-              "example" : "de"
-            },
-            "documentNumber" : {
-              "type" : "string",
-              "description" : "Dokumentnummer",
-              "example" : "KALU000000000"
-            },
-            "yearsOfPublication" : {
-              "type" : "array",
-              "description" : "Veröffentlichungsjahre",
-              "example" : "[2014, 2024-09]",
-              "items" : {
-                "type" : "string"
-              }
-            },
-            "documentTypes" : {
-              "type" : "array",
               "description" : "Dokumenttypen",
-              "example" : "['Auf']",
-              "items" : {
-                "type" : "string"
-              }
-            },
-            "dependentReferences" : {
-              "type" : "array",
-              "description" : "Unselbstständige Fundstellen",
-              "example" : "['BUV, 1982, 123-123']",
-              "items" : {
-                "type" : "string"
-              }
-            },
-            "independentReferences" : {
-              "type" : "array",
-              "description" : "Selbstständige Fundstellen",
-              "example" : "['50 Jahre Betriebs-Berater, 1987, 123-456']",
-              "items" : {
-                "type" : "string"
-              }
-            },
-            "headline" : {
+              "example" : [ "Auf" ]
+            }
+          },
+          "fundstellenUnselbstaendig" : {
+            "type" : "array",
+            "description" : "Fundstelle",
+            "example" : [ "BUV, 1982, 123-123" ],
+            "items" : {
               "type" : "string",
-              "description" : "Haupttitel"
-            },
-            "alternativeHeadline" : {
+              "description" : "Fundstelle",
+              "example" : [ "BUV, 1982, 123-123" ]
+            }
+          },
+          "fundstellenSelbstaendig" : {
+            "type" : "array",
+            "description" : "Fundstelle in selbstständiger Literatur",
+            "example" : [ "50 Jahre Betriebs-Berater, 1987, 123-456" ],
+            "items" : {
               "type" : "string",
-              "description" : "Dokumentarischer Titel"
-            },
-            "authors" : {
-              "type" : "array",
-              "description" : "Autoren",
-              "example" : "['Musterfrau, Sabine']",
-              "items" : {
-                "type" : "string"
-              }
-            },
-            "collaborators" : {
-              "type" : "array",
-              "description" : "Mitarbeiter",
-              "example" : "['Mustermann, Max']",
-              "items" : {
-                "type" : "string"
-              }
-            },
-            "shortReport" : {
+              "description" : "Fundstelle in selbstständiger Literatur",
+              "example" : [ "50 Jahre Betriebs-Berater, 1987, 123-456" ]
+            }
+          },
+          "haupttitel" : {
+            "type" : "string",
+            "description" : "Haupttitel"
+          },
+          "dokumentarischerTitel" : {
+            "type" : "string",
+            "description" : "Dokumentarischer Titel"
+          },
+          "verfasser" : {
+            "type" : "array",
+            "description" : "Liste der Verfasser",
+            "example" : [ "Musterfrau, Sabine" ],
+            "items" : {
               "type" : "string",
-              "description" : "Kurzreferat"
-            },
-            "outline" : {
+              "description" : "Liste der Verfasser",
+              "example" : [ "Musterfrau, Sabine" ]
+            }
+          },
+          "mitarbeiter" : {
+            "type" : "array",
+            "description" : "Liste der Mitarbeiter",
+            "example" : [ "Mustermann, Max" ],
+            "items" : {
               "type" : "string",
-              "description" : "Gliederung"
-            },
-            "literatureType" : {
-              "type" : "string",
-              "description" : "Literaturtyp",
-              "example" : "['sli', 'uli']"
-            },
-            "encoding" : {
-              "type" : "array",
-              "items" : {
-                "$ref" : "#/components/schemas/DocumentEncodingSchema"
-              }
+              "description" : "Liste der Mitarbeiter",
+              "example" : [ "Mustermann, Max" ]
+            }
+          },
+          "literaturtyp" : {
+            "type" : "string",
+            "description" : "Literaturtyp",
+            "example" : "uli"
+          },
+          "encoding" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DocumentEncodingSchema"
             }
           }
-        } ],
-        "required" : [ "@id", "authors", "collaborators", "dependentReferences", "documentNumber", "documentTypes", "encoding", "inLanguage", "independentReferences", "literatureType", "yearsOfPublication" ]
+        },
+        "required" : [ "@id", "dokumentnummer", "dokumenttypen", "encoding", "fundstellenSelbstaendig", "fundstellenUnselbstaendig", "literaturtyp", "mitarbeiter", "verfasser", "veroeffentlichungsJahre" ]
       },
-      "SearchMemberSchemaLiteratureSearchSchema" : {
+      "SearchMemberSchemaLiteraturnachweisSearchSchema" : {
         "type" : "object",
         "properties" : {
           "@type" : {
@@ -3864,7 +3860,7 @@
             "example" : "SearchResult"
           },
           "item" : {
-            "$ref" : "#/components/schemas/LiteratureSearchSchema"
+            "$ref" : "#/components/schemas/LiteraturnachweisSearchSchema"
           },
           "textMatches" : {
             "type" : "array",
@@ -4076,6 +4072,158 @@
           }
         },
         "required" : [ "@context", "@id", "bearbeiter", "begruender", "bestellnummern", "dokumentnummer", "dokumenttypen", "encoding", "fundstellenSelbstaendig", "fundstellenUnselbstaendig", "herausgeberInstitutionen", "herausgeberPersonen", "hochschulschriftenvermerke", "kongressvermerke", "literaturtyp", "mitarbeiter", "referenzenNorm", "teilbaende", "urheber", "verfasser", "verlagsangaben", "veroeffentlichungsJahre" ]
+      },
+      "CollectionSchemaSearchMemberSchemaLiteratureSearchSchema" : {
+        "type" : "object",
+        "properties" : {
+          "@type" : {
+            "type" : "string",
+            "example" : "hydra:Collection"
+          },
+          "@context" : {
+            "type" : "string"
+          },
+          "@id" : {
+            "type" : "string",
+            "example" : "/v1/document?pageIndex=0&size=5"
+          },
+          "totalItems" : {
+            "type" : "integer",
+            "format" : "int64",
+            "example" : 1
+          },
+          "member" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SearchMemberSchemaLiteratureSearchSchema"
+            }
+          },
+          "view" : {
+            "$ref" : "#/components/schemas/PartialCollectionViewSchema"
+          }
+        },
+        "required" : [ "@context", "@id", "member", "totalItems", "view" ]
+      },
+      "LiteratureSearchSchema" : {
+        "allOf" : [ {
+          "$ref" : "#/components/schemas/AbstractDocumentSchema"
+        }, {
+          "type" : "object",
+          "properties" : {
+            "@type" : {
+              "type" : "string",
+              "example" : "Literature"
+            },
+            "@id" : {
+              "type" : "string",
+              "example" : "KALU000000000"
+            },
+            "inLanguage" : {
+              "type" : "string",
+              "example" : "de"
+            },
+            "documentNumber" : {
+              "type" : "string",
+              "description" : "Dokumentnummer",
+              "example" : "KALU000000000"
+            },
+            "yearsOfPublication" : {
+              "type" : "array",
+              "description" : "Veröffentlichungsjahre",
+              "example" : "[2014, 2024-09]",
+              "items" : {
+                "type" : "string"
+              }
+            },
+            "documentTypes" : {
+              "type" : "array",
+              "description" : "Dokumenttypen",
+              "example" : "['Auf']",
+              "items" : {
+                "type" : "string"
+              }
+            },
+            "dependentReferences" : {
+              "type" : "array",
+              "description" : "Unselbstständige Fundstellen",
+              "example" : "['BUV, 1982, 123-123']",
+              "items" : {
+                "type" : "string"
+              }
+            },
+            "independentReferences" : {
+              "type" : "array",
+              "description" : "Selbstständige Fundstellen",
+              "example" : "['50 Jahre Betriebs-Berater, 1987, 123-456']",
+              "items" : {
+                "type" : "string"
+              }
+            },
+            "headline" : {
+              "type" : "string",
+              "description" : "Haupttitel"
+            },
+            "alternativeHeadline" : {
+              "type" : "string",
+              "description" : "Dokumentarischer Titel"
+            },
+            "authors" : {
+              "type" : "array",
+              "description" : "Autoren",
+              "example" : "['Musterfrau, Sabine']",
+              "items" : {
+                "type" : "string"
+              }
+            },
+            "collaborators" : {
+              "type" : "array",
+              "description" : "Mitarbeiter",
+              "example" : "['Mustermann, Max']",
+              "items" : {
+                "type" : "string"
+              }
+            },
+            "shortReport" : {
+              "type" : "string",
+              "description" : "Kurzreferat"
+            },
+            "outline" : {
+              "type" : "string",
+              "description" : "Gliederung"
+            },
+            "literatureType" : {
+              "type" : "string",
+              "description" : "Literaturtyp",
+              "example" : "['sli', 'uli']"
+            },
+            "encoding" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/components/schemas/DocumentEncodingSchema"
+              }
+            }
+          }
+        } ],
+        "required" : [ "@id", "authors", "collaborators", "dependentReferences", "documentNumber", "documentTypes", "encoding", "inLanguage", "independentReferences", "literatureType", "yearsOfPublication" ]
+      },
+      "SearchMemberSchemaLiteratureSearchSchema" : {
+        "type" : "object",
+        "properties" : {
+          "@type" : {
+            "type" : "string",
+            "example" : "SearchResult"
+          },
+          "item" : {
+            "$ref" : "#/components/schemas/LiteratureSearchSchema"
+          },
+          "textMatches" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TextMatchSchema"
+            }
+          }
+        },
+        "required" : [ "item", "textMatches" ]
       },
       "LiteratureSchema" : {
         "type" : "object",

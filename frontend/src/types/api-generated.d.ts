@@ -1655,7 +1655,7 @@ export interface components {
             /** @description flag to communicate that the whole storage got rebuilt */
             allChanged: boolean;
         };
-        CollectionSchemaSearchMemberSchemaLiteratureSearchSchema: {
+        CollectionSchemaSearchMemberSchemaLiteraturnachweisSearchSchema: {
             /** @example hydra:Collection */
             "@type"?: string;
             "@context": string;
@@ -1666,76 +1666,77 @@ export interface components {
              * @example 1
              */
             totalItems: number;
-            member: components["schemas"]["SearchMemberSchemaLiteratureSearchSchema"][];
+            member: components["schemas"]["SearchMemberSchemaLiteraturnachweisSearchSchema"][];
             view: components["schemas"]["PartialCollectionViewSchema"];
         };
-        LiteratureSearchSchema: Omit<components["schemas"]["AbstractDocumentSchema"], "@type"> & {
-            /** @example Literature */
+        LiteraturnachweisSearchSchema: {
+            /** @example Literaturnachweis */
             "@type"?: string;
             /** @example KALU000000000 */
             "@id": string;
-            /** @example de */
-            inLanguage: string;
             /**
              * @description Dokumentnummer
              * @example KALU000000000
              */
-            documentNumber: string;
+            dokumentnummer: string;
             /**
-             * @description Veröffentlichungsjahre
-             * @example [2014, 2024-09]
+             * @description Jahre der Veröffentlichung
+             * @example [
+             *       "2014",
+             *       "2024-09"
+             *     ]
              */
-            yearsOfPublication: string[];
+            veroeffentlichungsJahre: string[];
             /**
              * @description Dokumenttypen
-             * @example ['Auf']
+             * @example [
+             *       "Auf"
+             *     ]
              */
-            documentTypes: string[];
+            dokumenttypen: string[];
             /**
-             * @description Unselbstständige Fundstellen
-             * @example ['BUV, 1982, 123-123']
+             * @description Fundstelle
+             * @example [
+             *       "BUV, 1982, 123-123"
+             *     ]
              */
-            dependentReferences: string[];
+            fundstellenUnselbstaendig: string[];
             /**
-             * @description Selbstständige Fundstellen
-             * @example ['50 Jahre Betriebs-Berater, 1987, 123-456']
+             * @description Fundstelle in selbstständiger Literatur
+             * @example [
+             *       "50 Jahre Betriebs-Berater, 1987, 123-456"
+             *     ]
              */
-            independentReferences: string[];
+            fundstellenSelbstaendig: string[];
             /** @description Haupttitel */
-            headline?: string;
+            haupttitel?: string;
             /** @description Dokumentarischer Titel */
-            alternativeHeadline?: string;
+            dokumentarischerTitel?: string;
             /**
-             * @description Autoren
-             * @example ['Musterfrau, Sabine']
+             * @description Liste der Verfasser
+             * @example [
+             *       "Musterfrau, Sabine"
+             *     ]
              */
-            authors: string[];
+            verfasser: string[];
             /**
-             * @description Mitarbeiter
-             * @example ['Mustermann, Max']
+             * @description Liste der Mitarbeiter
+             * @example [
+             *       "Mustermann, Max"
+             *     ]
              */
-            collaborators: string[];
-            /** @description Kurzreferat */
-            shortReport?: string;
-            /** @description Gliederung */
-            outline?: string;
+            mitarbeiter: string[];
             /**
              * @description Literaturtyp
-             * @example ['sli', 'uli']
+             * @example uli
              */
-            literatureType: string;
+            literaturtyp: string;
             encoding: components["schemas"]["DocumentEncodingSchema"][];
-        } & {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            "@type": "Literature";
         };
-        SearchMemberSchemaLiteratureSearchSchema: {
+        SearchMemberSchemaLiteraturnachweisSearchSchema: {
             /** @example SearchResult */
             "@type"?: string;
-            item: components["schemas"]["LiteratureSearchSchema"];
+            item: components["schemas"]["LiteraturnachweisSearchSchema"];
             textMatches: components["schemas"]["TextMatchSchema"][];
         };
         LiteraturnachweisSchema: {
@@ -1843,6 +1844,89 @@ export interface components {
              */
             literaturtyp: string;
             encoding: components["schemas"]["DocumentEncodingSchema"][];
+        };
+        CollectionSchemaSearchMemberSchemaLiteratureSearchSchema: {
+            /** @example hydra:Collection */
+            "@type"?: string;
+            "@context": string;
+            /** @example /v1/document?pageIndex=0&size=5 */
+            "@id": string;
+            /**
+             * Format: int64
+             * @example 1
+             */
+            totalItems: number;
+            member: components["schemas"]["SearchMemberSchemaLiteratureSearchSchema"][];
+            view: components["schemas"]["PartialCollectionViewSchema"];
+        };
+        LiteratureSearchSchema: Omit<components["schemas"]["AbstractDocumentSchema"], "@type"> & {
+            /** @example Literature */
+            "@type"?: string;
+            /** @example KALU000000000 */
+            "@id": string;
+            /** @example de */
+            inLanguage: string;
+            /**
+             * @description Dokumentnummer
+             * @example KALU000000000
+             */
+            documentNumber: string;
+            /**
+             * @description Veröffentlichungsjahre
+             * @example [2014, 2024-09]
+             */
+            yearsOfPublication: string[];
+            /**
+             * @description Dokumenttypen
+             * @example ['Auf']
+             */
+            documentTypes: string[];
+            /**
+             * @description Unselbstständige Fundstellen
+             * @example ['BUV, 1982, 123-123']
+             */
+            dependentReferences: string[];
+            /**
+             * @description Selbstständige Fundstellen
+             * @example ['50 Jahre Betriebs-Berater, 1987, 123-456']
+             */
+            independentReferences: string[];
+            /** @description Haupttitel */
+            headline?: string;
+            /** @description Dokumentarischer Titel */
+            alternativeHeadline?: string;
+            /**
+             * @description Autoren
+             * @example ['Musterfrau, Sabine']
+             */
+            authors: string[];
+            /**
+             * @description Mitarbeiter
+             * @example ['Mustermann, Max']
+             */
+            collaborators: string[];
+            /** @description Kurzreferat */
+            shortReport?: string;
+            /** @description Gliederung */
+            outline?: string;
+            /**
+             * @description Literaturtyp
+             * @example ['sli', 'uli']
+             */
+            literatureType: string;
+            encoding: components["schemas"]["DocumentEncodingSchema"][];
+        } & {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            "@type": "Literature";
+        };
+        SearchMemberSchemaLiteratureSearchSchema: {
+            /** @example SearchResult */
+            "@type"?: string;
+            item: components["schemas"]["LiteratureSearchSchema"];
+            textMatches: components["schemas"]["TextMatchSchema"][];
         };
         LiteratureSchema: {
             /** @example Literature */
@@ -2715,7 +2799,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaLiteratureSearchSchema"];
+                    "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaLiteraturnachweisSearchSchema"];
                 };
             };
             /** @description Internal Server Error */
