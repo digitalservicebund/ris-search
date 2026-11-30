@@ -182,7 +182,8 @@ class CaseLawLdmlToOpenSearchMapperTest {
         .containsExactly("vereinbar mit höherrangigem Recht, Bremen");
     assertThat(caseLaw.normenkette())
         .containsExactly(
-            "normReference test singleNorm test 05.02.2021 2020 singleNorm 2 test 06.03.2022 2022",
+            "normReference test singleNorm test 05.02.2021 2020",
+            "normReference test singleNorm 2 test 06.03.2022 2022",
             "normReference without SingleNorms officialLongTitle");
   }
 

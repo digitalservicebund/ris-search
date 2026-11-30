@@ -22,7 +22,6 @@ import de.bund.digitalservice.ris.search.models.ldml.caselaw.OtherReferences;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.RisMeta;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawUnindexed;
-import de.bund.digitalservice.ris.search.models.opensearch.ReferenzNorm;
 import de.bund.digitalservice.ris.search.models.opensearch.common.SearchTextConvertible;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.Richtung;
 import de.bund.digitalservice.ris.search.utils.DateUtils;
@@ -343,7 +342,7 @@ public class CaseLawLdmlToOpenSearchMapper {
         .map(ImplicitReference::getReferenzNorm)
         .filter(Objects::nonNull)
         .map(ReferenzNormMapper::map)
-        .map(ReferenzNorm::toSearchText)
+        .flatMap(referenzNorm -> referenzNorm.toSearchTexts().stream())
         .filter(StringUtils::isNotBlank)
         .toList();
   }

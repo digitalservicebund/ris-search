@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class ReferenzNormTest {
 
   @Test
-  void toSearchTextJoinsAllPropertiesIncludingEinzelnormen() {
+  void toSearchTextsReturnsOneEntryPerEinzelnormWithAbkuerzungBeforeBezeichnung() {
     ReferenzNorm referenzNorm =
         ReferenzNorm.builder()
             .abkuerzung("BGB")
@@ -24,14 +24,17 @@ class ReferenzNormTest {
                     ReferenzNorm.Einzelnorm.builder().bezeichnung("§ 826").build()))
             .build();
 
-    assertThat(referenzNorm.toSearchText())
-        .isEqualTo("BGB Bürgerliches Gesetzbuch § 823 02.01.2002 2002 § 826");
+    assertThat(referenzNorm.toSearchTexts())
+        .containsExactly(
+            "BGB § 823 02.01.2002 2002 Bürgerliches Gesetzbuch",
+            "BGB § 826 Bürgerliches Gesetzbuch");
   }
 
   @Test
-  void toSearchTextWorksWithoutEinzelnormen() {
-    ReferenzNorm referenzNorm = ReferenzNorm.builder().abkuerzung("BGB").build();
+  void toSearchTextsWorksWithoutEinzelnormen() {
+    ReferenzNorm referenzNorm =
+        ReferenzNorm.builder().abkuerzung("BGB").titel("Bürgerliches Gesetzbuch").build();
 
-    assertThat(referenzNorm.toSearchText()).isEqualTo("BGB");
+    assertThat(referenzNorm.toSearchTexts()).containsExactly("BGB Bürgerliches Gesetzbuch");
   }
 }
