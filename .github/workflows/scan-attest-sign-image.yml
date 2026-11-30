@@ -112,7 +112,7 @@ jobs:
 
       - name: Install Cosign
         if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532  # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
 
       - name: Attest vulnerability scan
         if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
