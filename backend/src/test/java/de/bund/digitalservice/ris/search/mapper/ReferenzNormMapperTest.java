@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.bund.digitalservice.ris.search.models.ldml.Einzelnorm;
 import de.bund.digitalservice.ris.search.models.opensearch.ReferenzNorm;
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -31,7 +32,7 @@ class ReferenzNormMapperTest {
                     List.of(
                         ReferenzNorm.Einzelnorm.builder()
                             .bezeichnung("§ 823")
-                            .fassungsdatum(LocalDate.of(2002, 1, 2))
+                            .fassungsdatum(LocalDate.of(2002, Month.JANUARY, 2))
                             .jahr("2002")
                             .build()))
                 .build());

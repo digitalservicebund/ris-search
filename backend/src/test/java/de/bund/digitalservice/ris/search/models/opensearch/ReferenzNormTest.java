@@ -3,6 +3,7 @@ package de.bund.digitalservice.ris.search.models.opensearch;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +19,7 @@ class ReferenzNormTest {
                 List.of(
                     ReferenzNorm.Einzelnorm.builder()
                         .bezeichnung("§ 823")
-                        .fassungsdatum(LocalDate.of(2002, 1, 2))
+                        .fassungsdatum(LocalDate.of(2002, Month.JANUARY, 2))
                         .jahr("2002")
                         .build(),
                     ReferenzNorm.Einzelnorm.builder().bezeichnung("§ 826").build()))
