@@ -11,6 +11,7 @@ import de.bund.digitalservice.ris.search.schema.CaseLawSearchSchema;
 import de.bund.digitalservice.ris.search.schema.CollectionSchema;
 import de.bund.digitalservice.ris.search.schema.LegislationExpressionSearchSchema;
 import de.bund.digitalservice.ris.search.schema.LiteratureSearchSchema;
+import de.bund.digitalservice.ris.search.schema.LiteraturnachweisSearchSchema;
 import de.bund.digitalservice.ris.search.schema.SearchMemberSchema;
 import java.util.List;
 import java.util.Objects;
@@ -58,6 +59,8 @@ public class TestJsonUtils {
           Objects.requireNonNull(n.temporalCoverage().substring(0, 10));
       case AdministrativeDirectiveSearchSchema n ->
           Objects.requireNonNull(n.entryIntoForceDate()).toString();
+      case LiteraturnachweisSearchSchema literaturnachweis ->
+          literaturnachweis.veroeffentlichungsJahre().getFirst();
     };
   }
 }

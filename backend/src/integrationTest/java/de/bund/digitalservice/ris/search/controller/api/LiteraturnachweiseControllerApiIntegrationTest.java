@@ -191,38 +191,33 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
         .andExpect(status().isOk())
         .andExpect(isJsonLdCompliant())
         .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0]['item'].documentNumber", Matchers.is("KALU000000001")))
+        .andExpect(jsonPath("$.member[0]['item'].dokumentnummer", Matchers.is("KALU000000001")))
         .andExpect(
             jsonPath(
-                "$.member[0]['item'].yearsOfPublication",
+                "$.member[0]['item'].veroeffentlichungsJahre",
                 Matchers.containsInAnyOrder("2014", "2024")))
-        .andExpect(jsonPath("$.member[0]['item'].documentTypes", Matchers.contains("Auf")))
+        .andExpect(jsonPath("$.member[0]['item'].dokumenttypen", Matchers.contains("Auf")))
         .andExpect(
             jsonPath(
-                "$.member[0]['item'].dependentReferences", Matchers.contains("BUV, 1982, 123-123")))
+                "$.member[0]['item'].fundstellenUnselbstaendig",
+                Matchers.contains("BUV, 1982, 123-123")))
         .andExpect(
             jsonPath(
-                "$.member[0]['item'].independentReferences",
+                "$.member[0]['item'].fundstellenSelbstaendig",
                 Matchers.contains("50 Jahre Betriebs-Berater, 1987, 123-456")))
         .andExpect(
             jsonPath(
-                "$.member[0]['item'].headline",
+                "$.member[0]['item'].haupttitel",
                 Matchers.is("Literatur. Einführung in das Handelsrecht")))
         .andExpect(
             jsonPath(
-                "$.member[0]['item'].alternativeHeadline",
+                "$.member[0]['item'].dokumentarischerTitel",
                 Matchers.is("Dokumentation Handelsrecht")))
-        .andExpect(jsonPath("$.member[0]['item'].authors", Matchers.contains("Musterfrau, Sabine")))
         .andExpect(
-            jsonPath("$.member[0]['item'].collaborators", Matchers.contains("Mustermann, Max")))
+            jsonPath("$.member[0]['item'].verfasser", Matchers.contains("Musterfrau, Sabine")))
         .andExpect(
-            jsonPath(
-                "$.member[0]['item'].shortReport",
-                Matchers.is("Kurzer Bericht über die Entwicklung des Handelsrechts")))
-        .andExpect(
-            jsonPath(
-                "$.member[0]['item'].outline",
-                Matchers.nullValue())) // excluded from search results
+            jsonPath("$.member[0]['item'].mitarbeiter", Matchers.contains("Mustermann, Max")))
+        .andExpect(jsonPath("$.member[0]['item'].literaturtyp", Matchers.is("uli")))
         .andExpect(jsonPath("$.member[0]['textMatches'][*]['name']", Matchers.hasItem("mainTitle")))
         .andExpect(
             jsonPath(
@@ -242,7 +237,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is(documentNumber)));
+        .andExpect(jsonPath("$.member[0].item.dokumentnummer", Matchers.is(documentNumber)));
   }
 
   @Test
@@ -256,7 +251,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is("KALU000000003")));
+        .andExpect(jsonPath("$.member[0].item.dokumentnummer", Matchers.is("KALU000000003")));
   }
 
   @Test
@@ -270,7 +265,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is("KALU000000003")));
+        .andExpect(jsonPath("$.member[0].item.dokumentnummer", Matchers.is("KALU000000003")));
   }
 
   @Test
@@ -284,7 +279,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is("KALU000000003")));
+        .andExpect(jsonPath("$.member[0].item.dokumentnummer", Matchers.is("KALU000000003")));
   }
 
   @Test
@@ -298,7 +293,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is("KALU000000001")));
+        .andExpect(jsonPath("$.member[0].item.dokumentnummer", Matchers.is("KALU000000001")));
   }
 
   @Test
@@ -314,7 +309,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
         .andExpect(jsonPath("$.member", hasSize(2)))
         .andExpect(
             jsonPath(
-                "$.member[*].item.documentNumber",
+                "$.member[*].item.dokumentnummer",
                 Matchers.containsInAnyOrder("KALU000000001", "KALU000000003")));
   }
 
@@ -331,7 +326,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
         .andExpect(jsonPath("$.member", hasSize(2)))
         .andExpect(
             jsonPath(
-                "$.member[*].item.documentNumber",
+                "$.member[*].item.dokumentnummer",
                 Matchers.containsInAnyOrder("KALU000000002", "KALU000000003")));
   }
 
@@ -344,7 +339,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is("KALU000000003")));
+        .andExpect(jsonPath("$.member[0].item.dokumentnummer", Matchers.is("KALU000000003")));
   }
 
   @Test
@@ -357,7 +352,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is("KALU000000001")));
+        .andExpect(jsonPath("$.member[0].item.dokumentnummer", Matchers.is("KALU000000001")));
   }
 
   @Test
@@ -372,7 +367,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
         .andExpect(jsonPath("$.member", hasSize(1)))
         .andExpect(
             jsonPath(
-                "$.member[*].item.documentNumber", Matchers.containsInAnyOrder("KALU000000002")));
+                "$.member[*].item.dokumentnummer", Matchers.containsInAnyOrder("KALU000000002")));
   }
 
   @Test
@@ -382,9 +377,9 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
         .perform(get(ApiConfig.Paths.LITERATURNACHWEISE).contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(3)))
-        .andExpect(jsonPath("$.member[0]['item'].documentNumber", Matchers.is("KALU000000003")))
-        .andExpect(jsonPath("$.member[1]['item'].documentNumber", Matchers.is("KALU000000001")))
-        .andExpect(jsonPath("$.member[2]['item'].documentNumber", Matchers.is("KALU000000002")));
+        .andExpect(jsonPath("$.member[0]['item'].dokumentnummer", Matchers.is("KALU000000003")))
+        .andExpect(jsonPath("$.member[1]['item'].dokumentnummer", Matchers.is("KALU000000001")))
+        .andExpect(jsonPath("$.member[2]['item'].dokumentnummer", Matchers.is("KALU000000002")));
   }
 
   @Test
@@ -397,9 +392,9 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(3)))
-        .andExpect(jsonPath("$.member[0]['item'].documentNumber", Matchers.is("KALU000000002")))
-        .andExpect(jsonPath("$.member[1]['item'].documentNumber", Matchers.is("KALU000000001")))
-        .andExpect(jsonPath("$.member[2]['item'].documentNumber", Matchers.is("KALU000000003")));
+        .andExpect(jsonPath("$.member[0]['item'].dokumentnummer", Matchers.is("KALU000000002")))
+        .andExpect(jsonPath("$.member[1]['item'].dokumentnummer", Matchers.is("KALU000000001")))
+        .andExpect(jsonPath("$.member[2]['item'].dokumentnummer", Matchers.is("KALU000000003")));
   }
 
   @Test
@@ -412,9 +407,9 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.member", hasSize(3)))
-        .andExpect(jsonPath("$.member[0]['item'].documentNumber", Matchers.is("KALU000000003")))
-        .andExpect(jsonPath("$.member[1]['item'].documentNumber", Matchers.is("KALU000000001")))
-        .andExpect(jsonPath("$.member[2]['item'].documentNumber", Matchers.is("KALU000000002")));
+        .andExpect(jsonPath("$.member[0]['item'].dokumentnummer", Matchers.is("KALU000000003")))
+        .andExpect(jsonPath("$.member[1]['item'].dokumentnummer", Matchers.is("KALU000000001")))
+        .andExpect(jsonPath("$.member[2]['item'].dokumentnummer", Matchers.is("KALU000000002")));
   }
 
   @Test
