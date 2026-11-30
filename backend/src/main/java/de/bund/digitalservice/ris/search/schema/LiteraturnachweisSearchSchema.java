@@ -27,7 +27,7 @@ public record LiteraturnachweisSearchSchema(
         List<String> veroeffentlichungsJahre,
     @RISSchema(
             name = "ris:dokumenttypen",
-            example = "[\"Auf\"]",
+            example = "[\"Aufsatz\"]",
             requiredMode = Schema.RequiredMode.REQUIRED)
         List<String> dokumenttypen,
     @RISSchema(

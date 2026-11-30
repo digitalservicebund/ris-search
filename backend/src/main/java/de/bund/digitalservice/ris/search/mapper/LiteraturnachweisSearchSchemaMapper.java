@@ -22,11 +22,10 @@ public class LiteraturnachweisSearchSchemaMapper {
   private LiteraturnachweisSearchSchemaMapper() {}
 
   /**
-   * Converts a {@link org.springframework.data.elasticsearch.core.SearchHit} object into a {@link
-   * de.bund.digitalservice.ris.search.schema.LiteraturnachweisSearchSchema} containing a {@link
-   * de.bund.digitalservice.ris.search.schema.LiteraturnachweisSearchSchema} representation. This
-   * method transforms the domain-level representation of a document within the search hit into a
-   * structured search schema and extracts text match highlights.
+   * Converts a {@link SearchHit} object into a {@link SearchMemberSchema} containing a {@link
+   * LiteraturnachweisSearchSchema} representation. This method transforms the domain-level
+   * representation of a document within the search hit into a structured search schema and extracts
+   * text match highlights.
    *
    * @param <T> The type of content contained in the given {@link
    *     org.springframework.data.elasticsearch.core.SearchHit}.
@@ -105,7 +104,7 @@ public class LiteraturnachweisSearchSchemaMapper {
    *     instance populated with the mapped data from the given domain object.
    */
   public static LiteraturnachweisSearchSchema fromDomain(Literature doc) {
-    String entityURI = ApiConfig.Paths.LITERATURE + "/" + doc.documentNumber();
+    String entityURI = ApiConfig.Paths.LITERATURNACHWEISE + "/" + doc.documentNumber();
     return LiteraturnachweisSearchSchema.builder()
         .id(entityURI)
         .dokumentnummer(doc.documentNumber())
@@ -143,7 +142,7 @@ public class LiteraturnachweisSearchSchemaMapper {
   public static <T>
       CollectionSchema<SearchMemberSchema<LiteraturnachweisSearchSchema>> fromSearchPage(
           final SearchPage<T> page, String remoteJsonContext) {
-    String collectionBasePath = ApiConfig.Paths.LITERATURE;
+    String collectionBasePath = ApiConfig.Paths.LITERATURNACHWEISE;
     PartialCollectionViewSchema view =
         PartialCollectionViewMapper.fromPage(collectionBasePath, page);
 
