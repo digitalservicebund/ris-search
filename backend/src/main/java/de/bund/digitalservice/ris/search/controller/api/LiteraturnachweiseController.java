@@ -15,7 +15,7 @@ import de.bund.digitalservice.ris.search.mapper.SortParamsConverter;
 import de.bund.digitalservice.ris.search.models.DocumentKind;
 import de.bund.digitalservice.ris.search.models.api.parameters.ChangelogParams;
 import de.bund.digitalservice.ris.search.models.api.parameters.LiteratureSearchParams;
-import de.bund.digitalservice.ris.search.models.api.parameters.LiteratureSortParam;
+import de.bund.digitalservice.ris.search.models.api.parameters.LiteraturnachweisSortParam;
 import de.bund.digitalservice.ris.search.models.api.parameters.PaginationParams;
 import de.bund.digitalservice.ris.search.models.api.parameters.UniversalSearchParams;
 import de.bund.digitalservice.ris.search.models.ldml.literature.LiteratureType;
@@ -192,7 +192,7 @@ public class LiteraturnachweiseController {
           @ParameterObject LiteratureSearchParams literatureSearchParams,
           @ParameterObject UniversalSearchParams universalSearchParams,
           @ParameterObject @Valid PaginationParams paginationParams,
-          @ParameterObject @Valid LiteratureSortParam sortParams)
+          @ParameterObject @Valid LiteraturnachweisSortParam sortParams)
           throws CustomValidationException {
     var pageRequest =
         PageRequest.of(paginationParams.getPageIndex(), paginationParams.getSize())

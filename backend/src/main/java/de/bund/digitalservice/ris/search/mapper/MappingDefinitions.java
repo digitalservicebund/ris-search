@@ -46,16 +46,14 @@ public class MappingDefinitions {
   static {
     literatureOpenSearchToSchemaMap =
         Map.ofEntries(
-            Map.entry(Literature.Fields.DOCUMENT_NUMBER_KEYWORD, "documentNumber"),
-            Map.entry(Literature.Fields.YEARS_OF_PUBLICATION, "yearsOfPublication"),
-            Map.entry(Literature.Fields.FUNDSTELLEN_UNSELBSTSTAENDIG, "dependentReferences"),
-            Map.entry(Literature.Fields.FUNDSTELLEN_SELBSTSTAENDIG, "independentReferences"),
-            Map.entry(Literature.Fields.MAIN_TITLE, "mainTitle"),
-            Map.entry(Literature.Fields.DOCUMENTARY_TITLE, "documentaryTitle"),
-            Map.entry(Literature.Fields.AUTHORS, "authors"),
-            Map.entry(Literature.Fields.COLLABORATORS, "collaborators"),
-            Map.entry(Literature.Fields.SHORT_REPORT, "shortReport"),
-            Map.entry(Literature.Fields.OUTLINE, "outline"),
+            Map.entry(Literature.Fields.DOCUMENT_NUMBER_KEYWORD, "dokumentnummer"),
+            Map.entry(Literature.Fields.YEARS_OF_PUBLICATION, "veroeffentlichungsJahre"),
+            Map.entry(Literature.Fields.FUNDSTELLEN_UNSELBSTSTAENDIG, "fundstellenUnselbstaendig"),
+            Map.entry(Literature.Fields.FUNDSTELLEN_SELBSTSTAENDIG, "fundstellenSelbstaendig"),
+            Map.entry(Literature.Fields.MAIN_TITLE, "haupttitel"),
+            Map.entry(Literature.Fields.DOCUMENTARY_TITLE, "dokumentarischerTitel"),
+            Map.entry(Literature.Fields.AUTHORS, "verfasser"),
+            Map.entry(Literature.Fields.COLLABORATORS, "mitarbeiter"),
             Map.entry(Literature.Fields.INDEXED_AT, "indexedAt"),
             Map.entry(DATUM_FIELD, "date") // alias shared with caseLaw/norms
             );

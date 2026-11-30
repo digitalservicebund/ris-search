@@ -40,7 +40,7 @@ class LiteraturnachweisSearchSchemaMapperTest {
     assertEquals("XXLU000000001", expectedItem.dokumentnummer());
     assertEquals(1, destination.totalItems());
     assertEquals(destination.member().size(), destination.totalItems());
-    assertTrue(destination.id().startsWith(ApiConfig.Paths.LITERATURE));
+    assertTrue(destination.id().startsWith(ApiConfig.Paths.LITERATURNACHWEISE));
     assertThat(destination.context()).isEqualTo("jsonLdContext");
   }
 
@@ -60,13 +60,14 @@ class LiteraturnachweisSearchSchemaMapperTest {
             createSearchPage(hits, pageIndex, pageSize, total), "jsonLdContext");
 
     assertThat(page.id())
-        .isEqualTo(ApiConfig.Paths.LITERATURE + "?pageIndex=" + pageIndex + "&size=" + pageSize);
+        .isEqualTo(
+            ApiConfig.Paths.LITERATURNACHWEISE + "?pageIndex=" + pageIndex + "&size=" + pageSize);
     assertThat(page.totalItems()).isEqualTo(total);
     assertThat(page.member())
         .extracting(member -> member.item().id())
         .containsExactlyElementsOf(
             IntStream.range(from, to)
-                .mapToObj(i -> ApiConfig.Paths.LITERATURE + "/XXLU-" + i)
+                .mapToObj(i -> ApiConfig.Paths.LITERATURNACHWEISE + "/XXLU-" + i)
                 .toList());
   }
 
@@ -157,7 +158,7 @@ class LiteraturnachweisSearchSchemaMapperTest {
 
     LiteraturnachweisSearchSchema expected =
         LiteraturnachweisSearchSchema.builder()
-            .id("/v1/literature/XXLU000000001")
+            .id(ApiConfig.Paths.LITERATURNACHWEISE + "/XXLU000000001")
             .dokumentnummer("XXLU000000001")
             .veroeffentlichungsJahre(List.of("1979", "2004-09"))
             .dokumenttypen(List.of("Auf"))
@@ -168,7 +169,9 @@ class LiteraturnachweisSearchSchemaMapperTest {
             .verfasser(List.of("Musterfrau, Sabine"))
             .mitarbeiter(List.of("Mustermann, Max"))
             .literaturtyp("uli")
-            .encoding(EncodingSchemaFactory.documentEncodingSchemas("/v1/literature/XXLU000000001"))
+            .encoding(
+                EncodingSchemaFactory.documentEncodingSchemas(
+                    ApiConfig.Paths.LITERATURNACHWEISE + "/XXLU000000001"))
             .build();
 
     LiteraturnachweisSearchSchema actual =
