@@ -5,7 +5,7 @@ import type { TabView } from "~/components/documents/TabsLayout.vue";
 import DocumentLayout from "./document.vue";
 
 const { useRouteMock } = vi.hoisted(() => ({
-  useRouteMock: vi.fn(() => ({ query: {} })),
+  useRouteMock: vi.fn(() => ({ query: {}, matched: [] })),
 }));
 
 mockNuxtImport("useRoute", () => useRouteMock);
@@ -152,7 +152,7 @@ describe("document", () => {
   });
 
   it("selects first view by default when no view query param", async () => {
-    useRouteMock.mockReturnValue({ query: {} });
+    useRouteMock.mockReturnValue({ query: {}, matched: [] });
 
     await renderSuspended(DocumentLayout, {
       props: {
@@ -178,7 +178,10 @@ describe("document", () => {
   });
 
   it("selects view based on URL query param", async () => {
-    useRouteMock.mockReturnValue({ query: { view: "details" } });
+    useRouteMock.mockReturnValue({
+      query: { view: "details" },
+      matched: [],
+    });
 
     await renderSuspended(DocumentLayout, {
       props: {

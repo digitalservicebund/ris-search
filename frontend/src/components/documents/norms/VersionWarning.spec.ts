@@ -159,20 +159,12 @@ describe("VersionWarning", () => {
         versions: testVersions,
         currentVersion: testVersions[0] as LegislationExpression,
       },
-      global: {
-        stubs: {
-          RouterLink: {
-            props: ["to"],
-            template:
-              '<a :href="to.path" :data-from="to.query?.from"><slot/></a>',
-          },
-        },
-      },
     });
 
     const link = await screen.findByRole("link", {
       name: "Zur aktuell gültigen Gesamtausgabe",
     });
-    expect(link).toHaveAttribute("data-from", "/suche?q=test");
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe("/suche?q=test");
   });
 });

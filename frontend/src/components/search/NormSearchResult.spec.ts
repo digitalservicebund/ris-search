@@ -83,15 +83,6 @@ function renderComponent(
 ) {
   return render(NormSearchResult, {
     props: { searchResult, headingLevel },
-    global: {
-      stubs: {
-        NuxtLink: {
-          template:
-            '<a :href="to.path ?? to" :data-from="to.query?.from"><slot /></a>',
-          props: ["to"],
-        },
-      },
-    },
   });
 }
 
@@ -222,8 +213,8 @@ describe("NormSearchResult", () => {
     renderComponent();
 
     const link = screen.getByRole("link", { name: /Test Title/i });
-    expect(link).toHaveAttribute(
-      "href",
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.pathname).toBe(
       `/gesetze/${mockSearchResult.item.legislationIdentifier}`,
     );
   });
@@ -394,8 +385,8 @@ describe("NormSearchResult", () => {
     renderComponent();
 
     const link = screen.getByRole("link", { name: /Test Title/i });
-    expect(link).toHaveAttribute(
-      "data-from",
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=BGB&documentKind=N&pageIndex=1",
     );
   });
@@ -408,8 +399,8 @@ describe("NormSearchResult", () => {
     renderComponent();
 
     const link = screen.getByRole("link", { name: /Article 2/i });
-    expect(link).toHaveAttribute(
-      "data-from",
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=BGB&documentKind=N&pageIndex=1",
     );
   });

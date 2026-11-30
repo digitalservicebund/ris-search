@@ -11,6 +11,7 @@ import type { SearchResultHeadingLevel } from "~/utils/search/searchResults";
 const { useRouteMock } = vi.hoisted(() => ({
   useRouteMock: vi.fn(() => ({
     fullPath: "/suche?query=test&documentKind=VS",
+    matched: [],
   })),
 }));
 
@@ -45,15 +46,6 @@ async function renderComponent({
 
   return await renderSuspended(AdministrativeDirectiveSearchResult, {
     props: { searchResult: result, headingLevel },
-    global: {
-      stubs: {
-        NuxtLink: {
-          template:
-            '<a :href="to.path ?? to" :data-from="to.query?.from"><slot /></a>',
-          props: ["to"],
-        },
-      },
-    },
   });
 }
 
@@ -222,6 +214,7 @@ describe("AdministrativeDirectiveSearchResult", () => {
   it("includes the current search URL as query param in the detail page link", async () => {
     useRouteMock.mockReturnValue({
       fullPath: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
+      matched: [],
     });
 
     await renderComponent();
@@ -229,8 +222,8 @@ describe("AdministrativeDirectiveSearchResult", () => {
     const link = screen.getByRole("link", {
       name: "Verwaltungsvorschrift Überschrift",
     });
-    expect(link).toHaveAttribute(
-      "data-from",
+    const href = new URL(link.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
     );
   });
@@ -238,6 +231,7 @@ describe("AdministrativeDirectiveSearchResult", () => {
   it("includes the current search URL as query param in preview section links", async () => {
     useRouteMock.mockReturnValue({
       fullPath: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
+      matched: [],
     });
 
     await renderComponent({
@@ -252,8 +246,8 @@ describe("AdministrativeDirectiveSearchResult", () => {
     });
 
     const sectionLink = screen.getByRole("link", { name: "Kurzreferat:" });
-    expect(sectionLink).toHaveAttribute(
-      "data-from",
+    const href = new URL(sectionLink.getAttribute("href")!, "http://localhost");
+    expect(href.searchParams.get("from")).toBe(
       "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
     );
   });
