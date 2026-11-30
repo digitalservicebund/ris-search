@@ -1,4 +1,4 @@
-import { mockNuxtImport, renderSuspended } from "@nuxt/test-utils/runtime";
+import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { screen } from "@testing-library/vue";
 import { describe } from "vitest";
 import AdministrativeDirectiveSearchResult from "~/components/search/AdministrativeDirectiveSearchResult.vue";
@@ -7,15 +7,6 @@ import type {
   SearchResult,
 } from "~/types/api";
 import type { SearchResultHeadingLevel } from "~/utils/search/searchResults";
-
-const { useRouteMock } = vi.hoisted(() => ({
-  useRouteMock: vi.fn(() => ({
-    fullPath: "/suche?query=test&documentKind=VS",
-    matched: [],
-  })),
-}));
-
-mockNuxtImport("useRoute", () => useRouteMock);
 
 const searchResult: SearchResult<AdministrativeDirectiveSearchSchema> = {
   item: {
@@ -36,8 +27,10 @@ async function renderComponent({
   item = searchResult.item,
   textMatches = searchResult.textMatches,
   headingLevel,
+  route,
 }: Partial<SearchResult<AdministrativeDirectiveSearchSchema>> & {
   headingLevel?: SearchResultHeadingLevel;
+  route?: string;
 } = {}) {
   const result: SearchResult<AdministrativeDirectiveSearchSchema> = {
     item,
@@ -46,6 +39,7 @@ async function renderComponent({
 
   return await renderSuspended(AdministrativeDirectiveSearchResult, {
     props: { searchResult: result, headingLevel },
+    route,
   });
 }
 
@@ -212,12 +206,9 @@ describe("AdministrativeDirectiveSearchResult", () => {
   });
 
   it("includes the current search URL as query param in the detail page link", async () => {
-    useRouteMock.mockReturnValue({
-      fullPath: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
-      matched: [],
+    await renderComponent({
+      route: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
     });
-
-    await renderComponent();
 
     const link = screen.getByRole("link", {
       name: "Verwaltungsvorschrift Überschrift",
@@ -229,12 +220,8 @@ describe("AdministrativeDirectiveSearchResult", () => {
   });
 
   it("includes the current search URL as query param in preview section links", async () => {
-    useRouteMock.mockReturnValue({
-      fullPath: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
-      matched: [],
-    });
-
     await renderComponent({
+      route: "/suche?query=Vorschrift&documentKind=VS&pageIndex=0",
       textMatches: [
         {
           "@type": "SearchResultMatch",

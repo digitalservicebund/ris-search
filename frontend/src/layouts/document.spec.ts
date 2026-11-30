@@ -1,14 +1,8 @@
-import { mockNuxtImport, renderSuspended } from "@nuxt/test-utils/runtime";
+import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { screen } from "@testing-library/vue";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { TabView } from "~/components/documents/TabsLayout.vue";
 import DocumentLayout from "./document.vue";
-
-const { useRouteMock } = vi.hoisted(() => ({
-  useRouteMock: vi.fn(() => ({ query: {}, matched: [] })),
-}));
-
-mockNuxtImport("useRoute", () => useRouteMock);
 
 const defaultViews: OneOrMore<TabView> = [
   { label: "Text", path: "text" },
@@ -152,8 +146,6 @@ describe("document", () => {
   });
 
   it("selects first view by default when no view query param", async () => {
-    useRouteMock.mockReturnValue({ query: {}, matched: [] });
-
     await renderSuspended(DocumentLayout, {
       props: {
         title: "Title",
@@ -178,17 +170,13 @@ describe("document", () => {
   });
 
   it("selects view based on URL query param", async () => {
-    useRouteMock.mockReturnValue({
-      query: { view: "details" },
-      matched: [],
-    });
-
     await renderSuspended(DocumentLayout, {
       props: {
         title: "Title",
         titlePlaceholder: "Title Placeholder",
         views: defaultViews,
       },
+      route: "/?view=details",
       slots: {
         text: () => "Text Content",
         details: () => "Details Content",

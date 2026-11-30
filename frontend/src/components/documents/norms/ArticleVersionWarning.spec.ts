@@ -1,17 +1,8 @@
-import { mockNuxtImport, renderSuspended } from "@nuxt/test-utils/runtime";
+import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { screen } from "@testing-library/vue";
 import type { FetchHook } from "ofetch";
 import type { Article, ArtikelFassung } from "~/types/api";
 import ArticleVersionWarning from "./ArticleVersionWarning.vue";
-
-const { useRouteMock } = vi.hoisted(() => ({
-  useRouteMock: vi.fn(() => ({
-    query: {} as Record<string, string>,
-    matched: [],
-  })),
-}));
-
-mockNuxtImport("useRoute", () => useRouteMock);
 
 const workEli = "eli/bund/bgbl-1/2020/s1234";
 const expression = (pointInTime: string) => `${workEli}/${pointInTime}/1/deu`;
@@ -87,7 +78,6 @@ describe("ArticleVersionWarning", () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2025-06-01T12:00:00Z"));
-    useRouteMock.mockReturnValue({ query: {}, matched: [] });
     mockFetch.mockReset();
     mockFetch.mockImplementation(respondWithGesamtausgaben);
     // useAsyncData caches results per key across renders
@@ -250,17 +240,13 @@ describe("ArticleVersionWarning", () => {
   });
 
   it("keeps the from query parameter in links", async () => {
-    useRouteMock.mockReturnValue({
-      query: { from: "/suche?q=test" },
-      matched: [],
-    });
-
     await renderSuspended(ArticleVersionWarning, {
       props: {
         currentArticle: articleFor(historicFassung),
         fassungen: allFassungen,
         inForceExpressionEli: expression("2022-01-01"),
       },
+      route: `/?from=${encodeURIComponent("/suche?q=test")}`,
     });
 
     const link = screen.getByRole("link", {
