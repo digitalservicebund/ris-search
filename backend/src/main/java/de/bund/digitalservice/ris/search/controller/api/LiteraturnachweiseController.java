@@ -9,8 +9,8 @@ import de.bund.digitalservice.ris.search.config.ServerConfig;
 import de.bund.digitalservice.ris.search.exception.CustomValidationException;
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
 import de.bund.digitalservice.ris.search.mapper.ChangelogResponseMapper;
-import de.bund.digitalservice.ris.search.mapper.LiteratureSearchSchemaMapper;
 import de.bund.digitalservice.ris.search.mapper.LiteraturnachweisSchemaMapper;
+import de.bund.digitalservice.ris.search.mapper.LiteraturnachweisSearchSchemaMapper;
 import de.bund.digitalservice.ris.search.mapper.SortParamsConverter;
 import de.bund.digitalservice.ris.search.models.DocumentKind;
 import de.bund.digitalservice.ris.search.models.api.parameters.ChangelogParams;
@@ -23,8 +23,8 @@ import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import de.bund.digitalservice.ris.search.repository.objectstorage.LiteratureBucket;
 import de.bund.digitalservice.ris.search.schema.ChangelogResponse;
 import de.bund.digitalservice.ris.search.schema.CollectionSchema;
-import de.bund.digitalservice.ris.search.schema.LiteratureSearchSchema;
 import de.bund.digitalservice.ris.search.schema.LiteraturnachweisSchema;
+import de.bund.digitalservice.ris.search.schema.LiteraturnachweisSearchSchema;
 import de.bund.digitalservice.ris.search.schema.SearchMemberSchema;
 import de.bund.digitalservice.ris.search.service.ChangelogService;
 import de.bund.digitalservice.ris.search.service.LiteratureService;
@@ -187,7 +187,7 @@ public class LiteraturnachweiseController {
           "The endpoint returns a list of Literaturnachweise from our database. The list is paginated and can be filtered and sorted.")
   @ApiResponse(responseCode = "200", description = "Success")
   @ApiResponse(responseCode = "500", description = "Internal Server Error", content = @Content)
-  public ResponseEntity<CollectionSchema<SearchMemberSchema<LiteratureSearchSchema>>>
+  public ResponseEntity<CollectionSchema<SearchMemberSchema<LiteraturnachweisSearchSchema>>>
       searchAndFilter(
           @ParameterObject LiteratureSearchParams literatureSearchParams,
           @ParameterObject UniversalSearchParams universalSearchParams,
@@ -204,7 +204,7 @@ public class LiteraturnachweiseController {
               universalSearchParams, literatureSearchParams, pageRequest);
       return ResponseEntity.ok()
           .contentType(MediaType.APPLICATION_JSON)
-          .body(LiteratureSearchSchemaMapper.fromSearchPage(page, jsonldContextPath));
+          .body(LiteraturnachweisSearchSchemaMapper.fromSearchPage(page, jsonldContextPath));
     } catch (UncategorizedElasticsearchException e) {
       LuceneQueryTools.checkForInvalidQuery(e);
       throw e;
