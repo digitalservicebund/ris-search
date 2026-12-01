@@ -1,4 +1,3 @@
-import type { AsyncData, NuxtError } from "#app";
 import type {
   JSONLDList,
   LegislationExpression,
@@ -60,9 +59,7 @@ export async function fetchTranslationListWithIdFilter(id: string) {
   return { translations: data };
 }
 
-export function fetchTranslationAndHTML(
-  id: string,
-): AsyncData<TranslationData, NuxtError | undefined> {
+export function fetchTranslationAndHTML(id: string) {
   const { $risBackend } = useNuxtApp();
 
   return useAsyncData(
@@ -72,12 +69,12 @@ export function fetchTranslationAndHTML(
         translationDetailURL(id),
       );
 
-      if (!translationsList || translationsList.length === 0) {
+      const firstTranslationsListElement = translationsList?.[0];
+      if (!firstTranslationsListElement) {
         throw notFoundError("Translation not found");
       }
 
-      const firstTranslationsListElement = translationsList[0];
-      const htmlFilename = firstTranslationsListElement?.["ris:filename"];
+      const htmlFilename = firstTranslationsListElement["ris:filename"];
       if (htmlFilename === undefined) {
         throw notFoundError("Translation filename not found");
       }

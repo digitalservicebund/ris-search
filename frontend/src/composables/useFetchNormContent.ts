@@ -1,4 +1,3 @@
-import type { AsyncData, NuxtError } from "#app";
 import type { LegislationExpression } from "~/types/api";
 import { getText, takeElements } from "~/utils/html/extract";
 import type { ProcessHtmlResult } from "~/utils/html/processHtml";
@@ -57,10 +56,7 @@ const INHALTSUEBERSICHT =
 export function useFetchNormContent(
   expressionEli: string,
   options?: UseFetchNormContentOptions,
-): AsyncData<
-  NormContent,
-  NuxtError<NormContent> | NuxtError<null> | undefined
-> {
+) {
   const { $risBackend } = useNuxtApp();
 
   return useAsyncData(

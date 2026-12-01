@@ -73,21 +73,21 @@ describe("useFetchNormContent", () => {
     );
 
     const { data } = await useFetchNormContent(expressionEli);
-    expect(data.value.legislation).toEqual(mockMetadata);
-    expect(data.value.html.parts).toEqual({
+    expect(data.value?.legislation).toEqual(mockMetadata);
+    expect(data.value?.html.parts).toEqual({
       inhaltsuebersicht: undefined,
       titel: `<div class="titel">Title</div>`,
       amtlicheFussnoten: `<div class="fussnoten">Footnote content</div>`,
       nichtamtlicheFussnoten: `<ul class="nichtamtliche-fussnoten"><li>Notes</li></ul>`,
       besondererHinweis: `<div class="akn-container"><p>Besonderer Hinweis</p></div>`,
     });
-    expect(data.value.html.text).toEqual({
+    expect(data.value?.html.text).toEqual({
       amtlicheFussnotenLength: 16,
     });
-    expect(data.value.html.body.trim()).toBe(
+    expect(data.value?.html.body.trim()).toBe(
       `<div class="akn-body">Test HTML content</div>`,
     );
-    expect(data.value.html.isEmpty).toBe(false);
+    expect(data.value?.html.isEmpty).toBe(false);
 
     expect(mockFetch).toHaveBeenCalledTimes(2);
     expect(mockFetch).toHaveBeenCalledWith("/v1/legislation/eli/test-eli");
@@ -103,14 +103,14 @@ describe("useFetchNormContent", () => {
 
     const { data } = await useFetchNormContent(expressionEli);
 
-    expect(data.value.html.parts).toEqual({
+    expect(data.value?.html.parts).toEqual({
       titel: undefined,
       amtlicheFussnoten: undefined,
       nichtamtlicheFussnoten: undefined,
       inhaltsuebersicht: undefined,
       besondererHinweis: undefined,
     });
-    expect(data.value.html.text.amtlicheFussnotenLength).toBe(0);
+    expect(data.value?.html.text.amtlicheFussnotenLength).toBe(0);
   });
 
   it("gets the preface from the document header", async () => {
@@ -127,7 +127,7 @@ describe("useFetchNormContent", () => {
 
     const { data } = await useFetchNormContent(expressionEli);
 
-    expect(data.value.html.parts.besondererHinweis).toBe(container);
+    expect(data.value?.html.parts.besondererHinweis).toBe(container);
   });
 
   it("only uses footnotes from the document header for the heading", async () => {
@@ -140,9 +140,9 @@ describe("useFetchNormContent", () => {
 
     const { data } = await useFetchNormContent(expressionEli);
 
-    expect(data.value.html.parts.amtlicheFussnoten).toBeUndefined();
-    expect(data.value.html.text.amtlicheFussnotenLength).toBe(0);
-    expect(data.value.html.parts.nichtamtlicheFussnoten).toBeUndefined();
+    expect(data.value?.html.parts.amtlicheFussnoten).toBeUndefined();
+    expect(data.value?.html.text.amtlicheFussnotenLength).toBe(0);
+    expect(data.value?.html.parts.nichtamtlicheFussnoten).toBeUndefined();
   });
 
   it("passes every link to the link rewriter", async () => {
@@ -179,7 +179,7 @@ describe("useFetchNormContent", () => {
       rewriteLink: (href) => (href ? `/rewritten${href}` : null),
     });
 
-    expect(data.value.html.parts.nichtamtlicheFussnoten).toContain(
+    expect(data.value?.html.parts.nichtamtlicheFussnoten).toContain(
       'href="/rewritten/in/header"',
     );
   });
@@ -191,7 +191,7 @@ describe("useFetchNormContent", () => {
       rewriteLink: () => null,
     });
 
-    expect(data.value.html.body).toContain("<a>link</a>");
+    expect(data.value?.html.body).toContain("<a>link</a>");
   });
 
   describe("article", () => {
@@ -340,7 +340,9 @@ describe("useFetchNormContent", () => {
       );
 
       const { data } = await useFetchNormContent(expressionEli);
-      expect(data.value.html.text.amtlicheFussnotenLength).toBe(expectedLength);
+      expect(data.value?.html.text.amtlicheFussnotenLength).toBe(
+        expectedLength,
+      );
     },
   );
 
@@ -351,7 +353,7 @@ describe("useFetchNormContent", () => {
     );
 
     const { data } = await useFetchNormContent(expressionEli);
-    expect(data.value.html.parts.nichtamtlicheFussnoten).toContain(
+    expect(data.value?.html.parts.nichtamtlicheFussnoten).toContain(
       "(+++ Textnachweis ab: 1.1.2000 +++)<br>(+++ Zur Anwendung vgl. § 5 +++)",
     );
   });
@@ -366,7 +368,7 @@ describe("useFetchNormContent", () => {
       rewriteLink: (href) => (href ? `/rewritten${href}` : null),
     });
 
-    expect(data.value.html.body).toContain(`href="/rewritten/original/path"`);
+    expect(data.value?.html.body).toContain(`href="/rewritten/original/path"`);
   });
 
   const preambleWithTocHtml = `
@@ -400,7 +402,7 @@ describe("useFetchNormContent", () => {
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(
-      data.value.html.parts.inhaltsuebersicht!,
+      data.value?.html.parts.inhaltsuebersicht ?? "",
       "text/html",
     );
 
@@ -417,11 +419,11 @@ describe("useFetchNormContent", () => {
 
     const { data } = await useFetchNormContent(expressionEli);
 
-    expect(data.value.html.parts.inhaltsuebersicht).not.toContain(
+    expect(data.value?.html.parts.inhaltsuebersicht).not.toContain(
       "Eingangsformel: Eingangsformel Fußnote",
     );
 
-    expect(data.value.html.body).toContain(
+    expect(data.value?.html.body).toContain(
       "Eingangsformel: Eingangsformel Fußnote",
     );
   });
@@ -441,11 +443,11 @@ describe("useFetchNormContent", () => {
 
     const { data } = await useFetchNormContent(expressionEli);
 
-    expect(data.value.html.parts.titel).toBe('<h1 class="titel">Title</h1>');
-    expect(data.value.html.body).not.toContain("dokumentenkopf");
-    expect(data.value.html.body).not.toContain("Short title");
-    expect(data.value.html.body).not.toContain("27.05.2000");
-    expect(data.value.html.body).toContain("Content");
+    expect(data.value?.html.parts.titel).toBe('<h1 class="titel">Title</h1>');
+    expect(data.value?.html.body).not.toContain("dokumentenkopf");
+    expect(data.value?.html.body).not.toContain("Short title");
+    expect(data.value?.html.body).not.toContain("27.05.2000");
+    expect(data.value?.html.body).toContain("Content");
   });
 
   it("removes the proprietary metadata from the body", async () => {
@@ -457,8 +459,8 @@ describe("useFetchNormContent", () => {
 
     const { data } = await useFetchNormContent(expressionEli);
 
-    expect(data.value.html.body).not.toContain("akn-proprietary");
-    expect(data.value.html.body).toContain("Content");
+    expect(data.value?.html.body).not.toContain("akn-proprietary");
+    expect(data.value?.html.body).toContain("Content");
   });
 
   it("removes the official table of contents and its heading from the body", async () => {
@@ -466,9 +468,9 @@ describe("useFetchNormContent", () => {
 
     const { data } = await useFetchNormContent(expressionEli);
 
-    expect(data.value.html.body).not.toContain("inhaltsuebersicht");
-    expect(data.value.html.body).not.toContain("Inhaltsübersicht");
-    expect(data.value.html.body).toContain("Der Bundestag hat …");
+    expect(data.value?.html.body).not.toContain("inhaltsuebersicht");
+    expect(data.value?.html.body).not.toContain("Inhaltsübersicht");
+    expect(data.value?.html.body).toContain("Der Bundestag hat …");
   });
 
   it("keeps the header of an attachment in the body", async () => {
@@ -488,10 +490,10 @@ describe("useFetchNormContent", () => {
 
     const { data } = await useFetchNormContent(expressionEli);
 
-    expect(data.value.html.parts.titel).toBe('<h1 class="titel">Title</h1>');
-    expect(data.value.html.parts.nichtamtlicheFussnoten).toBeUndefined();
-    expect(data.value.html.body).toContain("Anlage 1");
-    expect(data.value.html.body).toContain("(+++ A +++) (+++ B +++)");
+    expect(data.value?.html.parts.titel).toBe('<h1 class="titel">Title</h1>');
+    expect(data.value?.html.parts.nichtamtlicheFussnoten).toBeUndefined();
+    expect(data.value?.html.body).toContain("Anlage 1");
+    expect(data.value?.html.body).toContain("(+++ A +++) (+++ B +++)");
   });
 
   it("is not empty if akn-body has content", async () => {
@@ -501,7 +503,7 @@ describe("useFetchNormContent", () => {
     );
 
     const { data } = await useFetchNormContent(expressionEli);
-    expect(data.value.html.isEmpty).toBe(false);
+    expect(data.value?.html.isEmpty).toBe(false);
   });
 
   it("is empty if akn-body div is empty", async () => {
@@ -511,6 +513,6 @@ describe("useFetchNormContent", () => {
     );
 
     const { data } = await useFetchNormContent(expressionEli);
-    expect(data.value.html.isEmpty).toBe(true);
+    expect(data.value?.html.isEmpty).toBe(true);
   });
 });
