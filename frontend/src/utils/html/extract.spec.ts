@@ -80,7 +80,7 @@ describe("takeElements", () => {
     });
   });
 
-  const officialTocSelector =
+  const inhaltsuebersichtSelector =
     ".official-toc, .eingangsformel .inhaltsuebersicht .nichtamtliche-fussnoten";
 
   const preambleWithTocHtml = `
@@ -109,7 +109,7 @@ describe("takeElements", () => {
   it("adds the footnotes of the table of contents to the table of contents", () => {
     const document = parse(preambleWithTocHtml);
 
-    const toc = parse(takeElements(document, officialTocSelector)!);
+    const toc = parse(takeElements(document, inhaltsuebersichtSelector)!);
 
     expect(toc.querySelector(".official-toc")).not.toBeNull();
     expect(toc.querySelector(".fussnote")).not.toBeNull();
@@ -121,7 +121,7 @@ describe("takeElements", () => {
   it("keeps footnotes of the preamble in the body, out of the table of contents", () => {
     const document = parse(preambleWithTocHtml);
 
-    const toc = takeElements(document, officialTocSelector);
+    const toc = takeElements(document, inhaltsuebersichtSelector);
 
     expect(toc).not.toContain("Eingangsformel: Eingangsformel Fußnote");
     expect(document.body.innerHTML).toContain(
@@ -132,7 +132,7 @@ describe("takeElements", () => {
   it("returns undefined for a document without a table of contents", () => {
     const document = parse("<p>No toc</p>");
 
-    expect(takeElements(document, officialTocSelector)).toBeUndefined();
+    expect(takeElements(document, inhaltsuebersichtSelector)).toBeUndefined();
   });
 });
 

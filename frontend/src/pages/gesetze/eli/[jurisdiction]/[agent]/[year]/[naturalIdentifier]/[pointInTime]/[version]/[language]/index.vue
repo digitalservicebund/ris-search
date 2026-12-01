@@ -104,13 +104,13 @@ const detailItems = computed<DetailsListItem[]>(() => [
   {
     type: "html",
     label: "Besonderer Hinweis:",
-    html: html.value.parts.prefaceContainer,
+    html: html.value.parts.besondererHinweis,
   },
   {
     type: "html",
     label: "Fußnoten:",
-    html: html.value.parts.headingNotes,
-    htmlClass: "footnotes",
+    html: html.value.parts.nichtamtlicheFussnoten,
+    htmlClass: "nichtamtliche-fussnoten",
   },
   {
     type: "link",
@@ -238,7 +238,7 @@ const gesamtausgabenDateFilterInputId = useId();
     <div
       class="content-wrapper mb-24 space-y-24 sm:mb-32 sm:space-y-32 md:mb-40 md:space-y-40"
     >
-      <DocumentsNormsHeadingGroup :metadata="metadata" :html="html" />
+      <DocumentsNormsDokumentenkopf :metadata="metadata" :html="html" />
 
       <DocumentsNormsVersionWarning
         :versions="sortedGesamtausgaben"
@@ -255,7 +255,7 @@ const gesamtausgabenDateFilterInputId = useId();
             <h2 :id="textTabPanelTitleId" class="sr-only">Text</h2>
             <DocumentsIncompleteDataMessage />
             <DocumentsNormsLegislationContent
-              :official-toc="html.parts.officialToc"
+              :inhaltsuebersicht="html.parts.inhaltsuebersicht"
             >
               <div v-html="html.body" />
             </DocumentsNormsLegislationContent>
@@ -381,19 +381,21 @@ const gesamtausgabenDateFilterInputId = useId();
   }
 }
 
-:deep(.footnotes .nichtamtliche-fussnoten) {
+:deep(.nichtamtliche-fussnoten .nichtamtliche-fussnoten) {
   @apply list-none p-0;
 }
 
-:deep(.footnotes .nichtamtliche-fussnoten .fussnote) {
+:deep(.nichtamtliche-fussnoten .nichtamtliche-fussnoten .fussnote) {
   @apply mt-8 first:mt-0;
 }
 
-:deep(.footnotes .nichtamtliche-fussnoten .fussnote pre) {
+:deep(.nichtamtliche-fussnoten .nichtamtliche-fussnoten .fussnote pre) {
   @apply typo-mono overflow-auto border border-gray-400 p-8;
 }
 
-:deep(.footnotes .nichtamtliche-fussnoten .fussnote:first-child pre) {
+:deep(
+  .nichtamtliche-fussnoten .nichtamtliche-fussnoten .fussnote:first-child pre
+) {
   @apply md:-mt-8;
 }
 </style>

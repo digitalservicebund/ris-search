@@ -6,7 +6,7 @@
 defineProps<{
   /** When true, applies single-article view styling (hides section headings) */
   singleArticle?: boolean;
-  officialToc?: string;
+  inhaltsuebersicht?: string;
 }>();
 
 const contentElement = useTemplateRef("contentElement");
@@ -16,12 +16,12 @@ useClientSideLinks(contentElement);
 
 <template>
   <UiAccordion
-    v-if="officialToc"
+    v-if="inhaltsuebersicht"
     class="mt-24"
     header-expanded="Amtliches Inhaltsverzeichnis ausblenden"
     header-collapsed="Amtliches Inhaltsverzeichnis einblenden"
   >
-    <div v-html="officialToc" />
+    <div v-html="inhaltsuebersicht" />
   </UiAccordion>
   <div
     ref="contentElement"
