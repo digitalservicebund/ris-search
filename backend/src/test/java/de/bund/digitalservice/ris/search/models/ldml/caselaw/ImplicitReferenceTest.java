@@ -83,44 +83,4 @@ class ImplicitReferenceTest {
   void getGesetzeskraftFormattedListIsEmptyWhenThereIsNoReferenzNorm() {
     assertThat(new ImplicitReference().getGesetzeskraftFormattedList()).isEmpty();
   }
-
-  @Test
-  void getNormenketteFormattedListCombinesAbbreviationWithEachProvision() {
-    ReferenzNorm referenzNorm = new ReferenzNorm();
-    referenzNorm.setAbkuerzung("BGB");
-    Einzelnorm first = new Einzelnorm();
-    first.setBezeichnung("§ 823");
-    Einzelnorm second = new Einzelnorm();
-    second.setBezeichnung("§ 826");
-    referenzNorm.setEinzelnorm(List.of(first, second));
-
-    ImplicitReference reference = new ImplicitReference();
-    reference.setReferenzNorm(referenzNorm);
-
-    assertThat(reference.getNormenketteFormattedList()).containsExactly("BGB § 823", "BGB § 826");
-  }
-
-  @Test
-  void getNormenketteFormattedListReturnsTheAbbreviationAloneWhenNoProvisionsAreCited() {
-    ReferenzNorm referenzNorm = new ReferenzNorm();
-    referenzNorm.setAbkuerzung("BGB");
-
-    ImplicitReference reference = new ImplicitReference();
-    reference.setReferenzNorm(referenzNorm);
-
-    assertThat(reference.getNormenketteFormattedList()).containsExactly("BGB");
-  }
-
-  @Test
-  void getNormenketteFormattedListIsEmptyWhenThereIsNeitherAnAbbreviationNorProvisions() {
-    ImplicitReference reference = new ImplicitReference();
-    reference.setReferenzNorm(new ReferenzNorm());
-
-    assertThat(reference.getNormenketteFormattedList()).isEmpty();
-  }
-
-  @Test
-  void getNormenketteFormattedListIsEmptyWhenThereIsNoReferenzNorm() {
-    assertThat(new ImplicitReference().getNormenketteFormattedList()).isEmpty();
-  }
 }

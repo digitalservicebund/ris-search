@@ -96,38 +96,4 @@ public class ImplicitReference {
         .filter(Objects::nonNull)
         .toList();
   }
-
-  /**
-   * Returns the formatted Normenkette entries for this norm reference, i.e. the law's abbreviation
-   * combined with each cited provision's designation (e.g. "BGB § 823"). If no provisions are
-   * cited, the abbreviation alone is returned as a single entry.
-   *
-   * @return the formatted Normenkette entries, or an empty list if no norm reference is present
-   */
-  public List<String> getNormenketteFormattedList() {
-    if (referenzNorm == null) {
-      return List.of();
-    }
-    String abkuerzung = referenzNorm.getAbkuerzung();
-    List<Einzelnorm> einzelnormen = referenzNorm.getEinzelnorm();
-    if (einzelnormen == null || einzelnormen.isEmpty()) {
-      return abkuerzung == null || abkuerzung.isBlank() ? List.of() : List.of(abkuerzung.trim());
-    }
-    return einzelnormen.stream()
-        .map(einzelnorm -> formatNormenketteEntry(abkuerzung, einzelnorm.getBezeichnung()))
-        .filter(Objects::nonNull)
-        .toList();
-  }
-
-  private static String formatNormenketteEntry(String abkuerzung, String bezeichnung) {
-    String trimmedAbkuerzung = abkuerzung != null ? abkuerzung.trim() : null;
-    String trimmedBezeichnung = bezeichnung != null ? bezeichnung.trim() : null;
-    if (trimmedAbkuerzung == null || trimmedAbkuerzung.isEmpty()) {
-      return trimmedBezeichnung;
-    }
-    if (trimmedBezeichnung == null || trimmedBezeichnung.isEmpty()) {
-      return trimmedAbkuerzung;
-    }
-    return trimmedAbkuerzung + " " + trimmedBezeichnung;
-  }
 }

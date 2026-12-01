@@ -339,7 +339,11 @@ public class CaseLawLdmlToOpenSearchMapper {
         .stream()
         .flatMap(Collection::stream)
         .filter(Objects::nonNull)
-        .flatMap(ref -> ref.getNormenketteFormattedList().stream())
+        .map(ImplicitReference::getReferenzNorm)
+        .filter(Objects::nonNull)
+        .map(ReferenzNormMapper::map)
+        .flatMap(referenzNorm -> referenzNorm.toSearchTexts().stream())
+        .filter(StringUtils::isNotBlank)
         .toList();
   }
 

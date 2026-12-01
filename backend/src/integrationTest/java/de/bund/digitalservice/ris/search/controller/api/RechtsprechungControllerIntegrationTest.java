@@ -191,9 +191,12 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
             jsonPath("$.amtlicheFundstellen[0]").value("BGHSt 67, 273-284"),
             jsonPath("$.nichtamtlicheFundstellen[0]").value("DStR 2023, 1430-1435"),
             jsonPath("$.gesetzeskraft[0]").value("vereinbar mit höherrangigem Recht, Bremen"),
-            jsonPath("$.normenkette[0]").value("normReference test singleNorm test"),
-            jsonPath("$.normenkette[1]").value("normReference test singleNorm 2 test"),
-            jsonPath("$.normenkette[2]").value("normReference without SingleNorms"),
+            jsonPath("$.normenkette[0]")
+                .value("normReference test singleNorm test 05.02.2021 2020"),
+            jsonPath("$.normenkette[1]")
+                .value("normReference test singleNorm 2 test 06.03.2022 2022"),
+            jsonPath("$.normenkette[2]")
+                .value("normReference without SingleNorms officialLongTitle"),
             jsonPath("$.sachgebiete[0]").value("fieldOfLaw test"),
             jsonPath("$.streitjahre[0]").value("2024"),
             jsonPath("$.fehlerhafteGerichte[0]").value("deviating court 1"),
