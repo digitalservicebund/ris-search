@@ -135,7 +135,7 @@ const relevantHighlights = computed(() =>
       :aria-describedby="resultTypeId"
       :class="headlineStyle.class"
     >
-      <component :is="headlineStyle.tag" v-html="headline" />
+      <component :is="headlineStyle.tag"><span v-html="headline" /></component>
     </NuxtLink>
 
     <div
