@@ -114,8 +114,6 @@ describe("useFetchNormContent", () => {
   });
 
   it("gets the preface from the document header", async () => {
-    // Output of the backend XSLT for a preface container, see
-    // backend/src/test/resources/data/XsltTransformerServiceTest/container.html
     const container = `<div class="akn-container" id="einleitung-1_dokcontainer-1">
       <p id="einleitung-1_dokcontainer-1_text-1">Diese Verordnung dient der Umsetzung der Richtlinie 01/01/EG</p>
     </div>`;
@@ -155,8 +153,6 @@ describe("useFetchNormContent", () => {
         <a>no href</a>
         <a href="regelungstext-1/art-z1.html">article</a>
       </div>`);
-    // useAsyncData keeps the handler of the first call for a key, so tests
-    // with their own link rewriter use their own ELI
     const rewriteLink = vi.fn((href: string | null) => href);
 
     await useFetchNormContent("every-link-eli", { rewriteLink });

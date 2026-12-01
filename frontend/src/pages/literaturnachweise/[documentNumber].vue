@@ -64,7 +64,7 @@ const isEmptyDocument = computed(() => html.value?.isEmpty ?? true);
 const tocEntries = computed<TreeItem[]>(() => {
   return (html.value?.text.sections ?? []).map((entry) => ({
     key: entry.id,
-    subtitle: entry.title, // Subtitle for more subtle appearance
+    subtitle: entry.title,
     to: { hash: `#${entry.id}`, query: { from: route.query.from } },
   }));
 });

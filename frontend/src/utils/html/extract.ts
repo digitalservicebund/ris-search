@@ -8,10 +8,6 @@
  * concatenated in document order.
  *
  * Mutates the input document.
- *
- * @param options.innerHtml Return only what is inside the elements, without the
- *   elements themselves
- * @returns The HTML of the removed elements, or undefined if nothing matched.
  */
 export function takeElements(
   document: Document,
@@ -39,9 +35,6 @@ export function takeElements(
 /**
  * Reads the text content of all elements matching the selector, in document
  * order. The text is trimmed, elements without text are skipped.
- *
- * @param root The document, or an element to search in
- * @returns One string per matching element, empty if nothing matched.
  */
 export function getText(root: ParentNode, selector: string): string[] {
   return [...root.querySelectorAll(selector)]
@@ -54,8 +47,6 @@ export type Section = { id: string; title: string };
 /**
  * Lists the sections of a document, e.g. for a table of contents. The title of
  * a section is the text of its first `<h2>` that has text.
- *
- * @param elementName The tag name of the sections (e.g., "section").
  */
 export function getSections(
   document: Document,

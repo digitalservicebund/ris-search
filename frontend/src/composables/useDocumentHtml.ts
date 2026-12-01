@@ -11,11 +11,6 @@ export type DocumentHtml = ProcessHtmlResult<
   { sections: Section[]; firstParagraph: string | undefined }
 >;
 
-/**
- * Fetches the HTML of a document.
- *
- * @param url The URL of the HTML version of the document
- */
 export function useDocumentHtml(url: string) {
   const { $risBackend } = useNuxtApp();
 
@@ -33,7 +28,7 @@ export function useDocumentHtml(url: string) {
 
 function processDocumentHtml(html: string): DocumentHtml {
   return processHtml(html ?? "", {
-    // TODO RISDEV-11107: replace with an allowlist
+    // TODO: replace with an allowlist (RISDEV-11107)
     allowlist: DANGEROUSLY_SKIP_SANITIZATION,
     extract: extractDocumentParts,
   });

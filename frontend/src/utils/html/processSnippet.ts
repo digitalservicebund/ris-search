@@ -11,10 +11,7 @@ export const HIGHLIGHT_ONLY_ALLOWLIST: sanitizeHtml.IOptions = {
   allowedAttributes: {},
 };
 
-/**
- * Sanitizes a short HTML snippet, such as a highlighted search result, so it
- * can be shown with `HtmlContent`.
- */
+/** Sanitizes a short HTML snippet, such as a highlighted search result. */
 export function processSnippet(
   html: string,
   allowlist: sanitizeHtml.IOptions,

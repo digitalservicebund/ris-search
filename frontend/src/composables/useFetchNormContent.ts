@@ -33,26 +33,11 @@ export type UseFetchNormContentOptions = {
   rewriteLink: (link: string | null) => string | null;
 };
 
-/**
- * The header of the norm. Attachments have their own header, which is shown as
- * part of the text, so it doesn't count.
- */
 const DOKUMENTENKOPF = ".dokumentenkopf:not(.akn-attachments *)";
 
 const INHALTSUEBERSICHT =
   ".official-toc, .eingangsformel .inhaltsuebersicht .nichtamtliche-fussnoten";
 
-/**
- * Fetches the metadata of a norm exluding its articles content as an async
- * operation. This has the advantage of only needing to be processed once,
- * either during client-side or server-side rendering. It will also extract the
- * title and table of contents HTML parts, to be displayed in separately from
- * the main content.
- *
- * @param expressionEli The ELI for the expression to display. The concrete
- *   manifestation ELI of the HTML version will be derived from metadata (from
- *   first API call).
- */
 export function useFetchNormContent(
   expressionEli: string,
   options?: UseFetchNormContentOptions,
@@ -91,7 +76,7 @@ function processNormHtml(
   ];
 
   return processHtml(html, {
-    // TODO RISDEV-11107: replace with an allowlist
+    // TODO: replace with an allowlist (RISDEV-11107)
     allowlist: DANGEROUSLY_SKIP_SANITIZATION,
     transforms,
     isEmpty: isNormBodyEmpty,
@@ -124,8 +109,6 @@ function extractNormParts(document: Document) {
     inhaltsuebersicht: takeElements(document, INHALTSUEBERSICHT),
   };
 
-  // The rest of these elements is shown elsewhere on the page or not at all,
-  // e.g. the short title or the heading of the official table of contents
   takeElements(document, DOKUMENTENKOPF);
   takeElements(document, ".akn-proprietary");
   takeElements(document, ".eingangsformel .inhaltsuebersicht");
@@ -141,19 +124,6 @@ export type NormArticleContent = {
   >;
 };
 
-/**
- * Fetches the metadata and actual content for a single norm article as an async
- * operation. This has the advantage of only needing to be processed once,
- * either during client-side or server-side rendering. It will also extract the
- * article title, to be displayed separately from the main content.
- *
- * @param expressionEli The ELI for the expression to display. The concrete
- *   manifestation ELI of the HTML version will be derived from metadata (from
- *   first API call).
- * @param articleEId The eId of the single article belonging to the norm
- *   indicated by the expressionEli. It will be appended to the manifestation
- *   ELI URL when requesting HTML.
- */
 export function useFetchNormArticleContent(
   expressionEli: string,
   articleEId: string,
@@ -184,7 +154,7 @@ export function useFetchNormArticleContent(
 
 function processArticleHtml(html: string): NormArticleContent["html"] {
   return processHtml(html, {
-    // TODO RISDEV-11107: replace with an allowlist
+    // TODO: replace with an allowlist (RISDEV-11107)
     allowlist: DANGEROUSLY_SKIP_SANITIZATION,
     extract: extractArticleParts,
   });
@@ -194,8 +164,6 @@ function extractArticleParts(document: Document) {
   const headline = getText(document, "h2.einzelvorschrift")[0];
   const firstParagraph = getText(document, "p")[0];
 
-  // The page shows the heading inside its own title element, so only the
-  // content of the heading is needed, not the element itself
   const ueberschrift = takeElements(document, "h2.einzelvorschrift", {
     innerHtml: true,
   });
@@ -203,11 +171,6 @@ function extractArticleParts(document: Document) {
   return { html: { ueberschrift }, text: { headline, firstParagraph } };
 }
 
-/**
- * Extracts the HTML URL from a Legislation metadata structure.
- *
- * @throws Error If the metadata doesn't include an HTML version.
- */
 function getContentUrl(metadata: LegislationExpression) {
   const encoding = metadata?.encoding?.find(
     (e) => e.encodingFormat === "text/html",

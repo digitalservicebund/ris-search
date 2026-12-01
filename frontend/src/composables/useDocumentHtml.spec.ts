@@ -20,7 +20,6 @@ function page(body: string) {
 describe("useDocumentHtml", () => {
   beforeEach(() => {
     mockFetch.mockReset();
-    // Needed because useAsyncData caches its result for the same keys
     clearNuxtData();
   });
 

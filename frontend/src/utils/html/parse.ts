@@ -6,7 +6,6 @@ const JSDOM: typeof JSDOMType | undefined = import.meta.server
 
 export function parseDocument(html: string): Document {
   if (import.meta.client) {
-    // Client-side: use DOMParser
     const parser = new DOMParser();
     return parser.parseFromString(html, "text/html");
   }
@@ -22,8 +21,6 @@ export function parseDocument(html: string): Document {
  * Determines if the given html document is empty. A document is considered
  * empty if the html `<body>` is empty or contains only a single headline
  * (`<h1>`).
- *
- * @param document
  */
 export function isDocumentEmpty(document?: Document): boolean {
   if (!document) {

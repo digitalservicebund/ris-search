@@ -21,9 +21,8 @@ export type ProcessedHtml = string & { readonly [processedHtmlBrand]: true };
 export type HtmlParts = Record<string, string | undefined>;
 
 /**
- * Plain text and data extracted from a document, e.g. with `getText` or
- * `getSections`. This is not sanitized, because it's not meant to be HTML. Use
- * `HtmlParts` for anything that contains markup.
+ * Plain text and data extracted from a document. This is not sanitized; don't
+ * use it for HTML.
  */
 export type TextParts = Record<
   string,
@@ -33,7 +32,7 @@ export type TextParts = Record<
 /**
  * Changes the document in place, e.g. by rewriting links. The context is
  * whatever the caller passes as `context` to `processHtml`, for information the
- * transform needs but can't get from the document, like the current route.
+ * transform needs but can't get from the document itself.
  */
 export type HtmlTransform<TContext = undefined> = (
   document: Document,
@@ -84,7 +83,6 @@ export type ProcessHtmlResult<
   THtml extends HtmlParts = HtmlParts,
   TText extends TextParts = TextParts,
 > = {
-  /** What remains of the document after extracting, as HTML. */
   body: ProcessedHtml;
   parts: { [K in keyof THtml]: ProcessedHtml | Extract<THtml[K], undefined> };
   text: TText;

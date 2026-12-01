@@ -90,7 +90,7 @@ export function fetchTranslationAndHTML(id: string) {
 
       return {
         content: firstTranslationsListElement,
-        // TODO RISDEV-11107: replace with an allowlist
+        // TODO: replace with an allowlist (RISDEV-11107)
         html: processHtml(htmlData, {
           allowlist: DANGEROUSLY_SKIP_SANITIZATION,
         }),
@@ -100,17 +100,6 @@ export function fetchTranslationAndHTML(id: string) {
   );
 }
 
-/**
- * Looks up the German original of a translation.
- *
- * Deliberately does not throw: a translation without a matching German norm is
- * a normal state, and so is a failed lookup — the link to the original is a
- * supplement to the page, not part of it. Both cases return null, and the
- * caller simply doesn't render the link.
- *
- * @param id - Abbreviation of the translated norm, e.g. "BGB"
- * @returns The matching German original, or null if there isn't one
- */
 export async function getGermanOriginal(id: string) {
   const { data } = await useRisBackend<
     JSONLDList<SearchResult<LegislationExpression>>

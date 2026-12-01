@@ -87,7 +87,7 @@ export function useArtikelFassungen() {
 
 function processFassungHtml(html: string) {
   return processHtml(html, {
-    // TODO RISDEV-11107: replace with an allowlist
+    // TODO: replace with an allowlist (RISDEV-11107)
     allowlist: DANGEROUSLY_SKIP_SANITIZATION,
   });
 }

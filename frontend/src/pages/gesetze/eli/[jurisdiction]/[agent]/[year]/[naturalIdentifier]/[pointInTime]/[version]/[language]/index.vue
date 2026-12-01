@@ -46,16 +46,9 @@ if (error.value || !data.value) {
   throw createError({ status: error.value?.status ?? 500 });
 }
 
-// The data is loaded once per page and never refreshed, so it doesn't need to
-// stay reactive
 const { legislation: metadata, html } = data.value;
 const abbreviation = metadata.abbreviation;
 
-/**
- * Resolves the link to the English translation of this norm, if one exists.
- * Returns the finished URL rather than the request state, since it can no
- * longer change once the page has loaded.
- */
 async function fetchTranslationUrl() {
   const { translations } = await fetchTranslationListWithIdFilter(abbreviation);
   return translations.value?.length ? `/translations/${abbreviation}` : "";
