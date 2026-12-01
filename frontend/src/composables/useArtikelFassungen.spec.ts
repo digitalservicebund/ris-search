@@ -60,6 +60,19 @@ describe("useArtikelFassungen", () => {
     });
   });
 
+  it("keeps the article heading in the HTML body", async () => {
+    mockBackend({
+      html: '<html><body><h2 class="einzelvorschrift">§ 1 Test</h2><p>Text</p></body></html>',
+    });
+
+    const { fassungenCache, updateCache } = useArtikelFassungen();
+    await updateCache({ key: "row-1", contentUrl, revision });
+
+    expect(fassungenCache.value.get("row-1")?.html).toBe(
+      '<h2 class="einzelvorschrift">§ 1 Test</h2><p>Text</p>',
+    );
+  });
+
   it("stores an empty Gesamtausgaben list when the response has no members", async () => {
     mockBackend({ gesamtausgaben: {} });
 

@@ -1,5 +1,8 @@
 import type { JSONLDList, LegislationExpression } from "~/types/api.ts";
-import { parseDocument } from "~/utils/htmlParser.ts";
+import {
+  DANGEROUSLY_SKIP_SANITIZATION,
+  processHtml,
+} from "~/utils/html/processHtml";
 
 interface ArtikelFassungCacheEntry {
   html?: string;
@@ -21,8 +24,7 @@ export function useArtikelFassungen() {
         },
       });
 
-      const document = parseDocument(html);
-      return document.body.innerHTML;
+      return processFassungHtml(html).body;
     } catch {
       return undefined;
     }
@@ -80,4 +82,11 @@ export function useArtikelFassungen() {
     fassungenCache,
     updateCache,
   };
+}
+
+function processFassungHtml(html: string) {
+  return processHtml(html, {
+    // TODO RISDEV-11107: replace with an allowlist
+    allowlist: DANGEROUSLY_SKIP_SANITIZATION,
+  });
 }
