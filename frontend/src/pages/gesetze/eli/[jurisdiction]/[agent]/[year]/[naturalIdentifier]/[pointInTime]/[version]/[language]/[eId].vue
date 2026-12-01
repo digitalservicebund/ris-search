@@ -41,7 +41,7 @@ const eId = computed(() => {
     ? route.params.eId[0]
     : route.params.eId;
   if (!eIdParam) {
-    throw createError({ status: 404 });
+    throw createPageError({ status: 404 });
   }
 
   return eIdParam.endsWith(".html") ? eIdParam.slice(0, -5) : eIdParam;
@@ -52,7 +52,7 @@ const { data, error } = await useFetchNormArticleContent(
   eId.value,
 );
 
-if (error.value) throw createError(error.value);
+if (error.value) throw createPageError(error.value);
 
 const norm = computed(() => data.value?.legislation);
 
@@ -90,11 +90,11 @@ const [fassungenResult, validVersions, { data: fassungGesamtausgaben }] =
   ]);
 
 if (fassungenResult?.error.value) {
-  throw createError(fassungenResult.error.value);
+  throw createPageError(fassungenResult.error.value);
 }
 
 if (validVersions?.error.value) {
-  throw createError(validVersions.error.value);
+  throw createPageError(validVersions.error.value);
 }
 
 const fassungen = computed(() => fassungenResult?.data.value?.member ?? []);

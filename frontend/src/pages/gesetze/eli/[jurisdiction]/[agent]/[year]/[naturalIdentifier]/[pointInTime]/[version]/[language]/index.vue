@@ -35,7 +35,8 @@ const { data, error, status } = await useFetchNormContent(expressionEli, {
 // Leaving the page while the norm is still loading cancels the request. Nuxt
 // then resolves with neither data nor error and sets the status to "idle".
 // Nobody sees this page anymore, so stop here with an abort error, which
-// is not sent to Sentry.
+// is not sent to Sentry. It must not be fatal, or the error page would show
+// up on the page the user went to instead.
 if (status.value === "idle") {
   throw createError({
     cause: new DOMException("Left the page while it was loading", "AbortError"),
@@ -43,7 +44,7 @@ if (status.value === "idle") {
 }
 
 if (error.value || !data.value) {
-  throw createError({ status: error.value?.status ?? 500 });
+  throw createPageError({ status: error.value?.status ?? 500 });
 }
 
 const { legislation: metadata, html } = data.value;
@@ -61,7 +62,7 @@ const [translationUrl, { sortedGesamtausgaben, error: gesamtausgabenError }] =
   ]);
 
 if (gesamtausgabenError.value) {
-  throw createError(gesamtausgabenError.value);
+  throw createPageError(gesamtausgabenError.value);
 }
 
 const zipUrl = computed(() => getManifestationUrl(metadata, "application/zip"));

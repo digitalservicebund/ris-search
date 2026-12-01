@@ -21,11 +21,11 @@ if (matchedExpressionEli.value) {
 }
 
 if (loadError?.value) {
-  throw createError(loadError.value);
+  throw createPageError(loadError.value);
 }
 
 if (data.value?.member?.length === 0) {
-  throw createError({
+  throw createPageError({
     statusCode: 404,
     statusMessage: "no norms found matching work ELI",
   });
