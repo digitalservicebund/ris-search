@@ -95,7 +95,7 @@ function extractNormParts(document: Document) {
       .length,
   };
 
-  const html = {
+  const parts = {
     titel: takeElements(document, `${DOKUMENTENKOPF} .titel`),
     amtlicheFussnoten: takeElements(document, `${DOKUMENTENKOPF} .fussnoten`),
     nichtamtlicheFussnoten: takeElements(
@@ -113,7 +113,7 @@ function extractNormParts(document: Document) {
   takeElements(document, ".akn-proprietary");
   takeElements(document, ".eingangsformel .inhaltsuebersicht");
 
-  return { html, text };
+  return { parts, text };
 }
 
 export type NormArticleContent = {
@@ -168,7 +168,7 @@ function extractArticleParts(document: Document) {
     innerHtml: true,
   });
 
-  return { html: { ueberschrift }, text: { headline, firstParagraph } };
+  return { parts: { ueberschrift }, text: { headline, firstParagraph } };
 }
 
 function getContentUrl(metadata: LegislationExpression) {

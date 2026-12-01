@@ -43,7 +43,7 @@ export type HtmlExtraction<
   THtml extends HtmlParts = HtmlParts,
   TText extends TextParts = TextParts,
 > = {
-  html: THtml;
+  parts: THtml;
   text: TText;
 };
 
@@ -116,7 +116,7 @@ export function processHtml<
   const isEmpty = (options.isEmpty ?? isDocumentEmpty)(document);
 
   const extraction = options.extract?.(document) ?? {
-    html: {} as THtml,
+    parts: {} as THtml,
     text: {} as TText,
   };
 
@@ -129,7 +129,7 @@ export function processHtml<
       : sanitizeHtml(part, allowlist)) as ProcessedHtml;
 
   const parts = Object.fromEntries(
-    Object.entries(extraction.html).map(([name, part]) => [
+    Object.entries(extraction.parts).map(([name, part]) => [
       name,
       part === undefined ? undefined : sanitize(part),
     ]),
