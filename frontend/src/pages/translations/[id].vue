@@ -32,7 +32,7 @@ const [{ data, error }, germanOriginal] = await Promise.all([
 ]);
 
 if (error.value || !data.value) {
-  throw createError({ statusCode: error.value?.status ?? 500 });
+  throw createPageError({ statusCode: error.value?.status ?? 500 });
 }
 
 const currentTranslation = data.value.content;

@@ -16,7 +16,7 @@ definePageMeta({
 const route = useRoute();
 
 const documentNumber = route.params.documentNumber?.toString();
-if (!documentNumber) throw createError({ status: 404 });
+if (!documentNumber) throw createPageError({ status: 404 });
 
 const documentMetadataUrl = `/v1/literature/${documentNumber}`;
 
@@ -28,8 +28,8 @@ const [
   useDocumentHtml(`${documentMetadataUrl}.html`),
 ]);
 
-if (metadataError?.value) throw createError(metadataError.value);
-if (contentError?.value) throw createError(contentError.value);
+if (metadataError?.value) throw createPageError(metadataError.value);
+if (contentError?.value) throw createPageError(contentError.value);
 
 useLiteratureSeo({
   documentTypes: literature.value?.documentTypes ?? [],
