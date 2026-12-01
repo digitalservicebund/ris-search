@@ -82,9 +82,6 @@ apicatalog-titanium-json = { module="com.apicatalog:titanium-json-ld", version.r
 glassfish-jakarta-json = { module = "org.glassfish:jakarta.json", version.ref = "jakarta-json"}
 commons-io = { module = "commons-io:commons-io", version.ref = "commons-io" }
 
-# CVE-2026-5588
-bouncycastle-bom = { module = "org.bouncycastle:bc-jdk18on-bom", version = "1.87" }
-
 reflections = { module = "org.reflections:reflections", version.ref = "reflections" }
 
 # CVE-2026-102554
