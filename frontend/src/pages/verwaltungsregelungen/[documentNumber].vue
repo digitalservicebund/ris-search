@@ -108,7 +108,7 @@ const detailItems = computed(() =>
         <section role="tabpanel" :aria-labelledby="textSectionId">
           <h2 :id="textSectionId" class="sr-only">Text</h2>
           <DocumentsIncompleteDataMessage class="my-24" />
-          <div class="administrative-directive" v-html="html?.body"></div>
+          <UiHtmlContent class="administrative-directive" :html="html?.body" />
         </section>
 
         <template #sidebar>

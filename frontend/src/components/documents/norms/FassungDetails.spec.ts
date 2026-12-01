@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { screen, within } from "@testing-library/vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LegislationExpression } from "~/types/api";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import FassungDetails from "./FassungDetails.vue";
 
 // deliberately unsorted, so the tests can check that the newest come first
@@ -72,7 +73,11 @@ describe("FassungDetails", () => {
         currentLegislationIdentifier: "eli/bund/2031",
         current: true,
         fassungEId: "art-1",
-        detailsContent: { gesamtausgaben, html: "", error: false },
+        detailsContent: {
+          gesamtausgaben,
+          html: "" as ProcessedHtml,
+          error: false,
+        },
       },
     });
 
@@ -90,7 +95,7 @@ describe("FassungDetails", () => {
         fassungEId: "art-1",
         detailsContent: {
           gesamtausgaben,
-          html: "<p>Norm content</p>",
+          html: "<p>Norm content</p>" as ProcessedHtml,
           error: false,
         },
       },
@@ -118,7 +123,7 @@ describe("FassungDetails", () => {
                 temporalCoverage,
               } as LegislationExpression,
             ],
-            html: "<p>Norm content</p>",
+            html: "<p>Norm content</p>" as ProcessedHtml,
             error: false,
           },
         },
@@ -146,7 +151,7 @@ describe("FassungDetails", () => {
               temporalCoverage: "../..",
             } as LegislationExpression,
           ],
-          html: "<p>Norm content</p>",
+          html: "<p>Norm content</p>" as ProcessedHtml,
           error: false,
         },
       },

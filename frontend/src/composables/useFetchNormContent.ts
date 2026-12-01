@@ -1,7 +1,7 @@
 import type { AsyncData, NuxtError } from "#app";
 import type { LegislationExpression } from "~/types/api";
 import { getText, takeElements } from "~/utils/html/extract";
-import type { ProcessedHtml } from "~/utils/html/processHtml";
+import type { ProcessHtmlResult } from "~/utils/html/processHtml";
 import {
   DANGEROUSLY_SKIP_SANITIZATION,
   processHtml,
@@ -11,7 +11,7 @@ import {
   rewriteLinks,
 } from "~/utils/html/transforms";
 
-export type NormHtml = ProcessedHtml<
+export type NormHtml = ProcessHtmlResult<
   {
     titel: string | undefined;
     amtlicheFussnoten: string | undefined;
@@ -139,7 +139,7 @@ function extractNormParts(document: Document) {
 
 export type NormArticleContent = {
   legislation: LegislationExpression;
-  html: ProcessedHtml<
+  html: ProcessHtmlResult<
     { ueberschrift: string | undefined },
     { headline: string | undefined; firstParagraph: string | undefined }
   >;

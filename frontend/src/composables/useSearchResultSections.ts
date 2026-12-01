@@ -1,4 +1,5 @@
 import type { TextMatch } from "~/types/api";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import {
   processSnippet,
   SEARCH_SNIPPET_ALLOWLIST,
@@ -9,7 +10,9 @@ export interface FieldDisplayProperties {
   title: string;
 }
 
-export type ExtendedTextMatch = TextMatch & FieldDisplayProperties;
+/** `text` is the highlighted snippet, or empty if it has no highlight */
+export type ExtendedTextMatch = Omit<TextMatch, "text"> &
+  FieldDisplayProperties & { text: ProcessedHtml | "" };
 
 /**
  * Composable that computes the ordered, sanitised preview sections for a search
@@ -35,7 +38,7 @@ export function useSearchResultSections(
       .toSorted((a, b) => keys.indexOf(a.name) - keys.indexOf(b.name))
       .map<ExtendedTextMatch>((match) => {
         const textHasHighlight = match.text.includes("<mark>");
-        const text = textHasHighlight
+        const text: ProcessedHtml | "" = textHasHighlight
           ? processSnippet(addEllipsis(match.text), SEARCH_SNIPPET_ALLOWLIST)
           : "";
 

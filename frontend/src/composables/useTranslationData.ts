@@ -5,7 +5,7 @@ import type {
   SearchResult,
 } from "~/types/api";
 import { getCurrentDateInGermanyFormatted } from "~/utils/dateFormatting";
-import type { ProcessedHtml } from "~/utils/html/processHtml";
+import type { ProcessHtmlResult } from "~/utils/html/processHtml";
 import {
   DANGEROUSLY_SKIP_SANITIZATION,
   processHtml,
@@ -23,7 +23,7 @@ export interface TranslationContent {
 
 export interface TranslationData {
   content: TranslationContent;
-  html: ProcessedHtml;
+  html: ProcessHtmlResult;
 }
 
 function notFoundError(message: string) {

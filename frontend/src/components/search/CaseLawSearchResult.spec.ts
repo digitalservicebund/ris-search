@@ -150,8 +150,7 @@ describe("CaselawSearchResult", () => {
     renderComponent({ textMatches });
 
     const heading = screen.getByRole("heading", { level: 2 });
-    const headlineSpan = heading.querySelector("span:has(mark)");
-    expect(headlineSpan?.innerHTML).toBe(expectedSanitized);
+    expect(heading.innerHTML).toBe(expectedSanitized);
 
     const contentItems = screen.getAllByTestId("highlighted-field");
     expect(contentItems).toHaveLength(1);

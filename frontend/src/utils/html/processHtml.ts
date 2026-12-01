@@ -7,6 +7,16 @@ export const DANGEROUSLY_SKIP_SANITIZATION = Symbol(
   "DANGEROUSLY_SKIP_SANITIZATION",
 );
 
+declare const processedHtmlBrand: unique symbol;
+
+/**
+ * HTML that came out of `processHtml` or `processSnippet`. Only these functions
+ * create it, and the `HtmlContent` component only accepts it, so HTML can't be
+ * rendered without being processed. Whether it is sanitized depends on the
+ * allowlist the caller passed.
+ */
+export type ProcessedHtml = string & { readonly [processedHtmlBrand]: true };
+
 /** HTML fragments extracted from a document */
 export type HtmlParts = Record<string, string | undefined>;
 
@@ -70,13 +80,13 @@ export type ProcessHtmlOptions<
   context?: TContext;
 };
 
-export type ProcessedHtml<
+export type ProcessHtmlResult<
   THtml extends HtmlParts = HtmlParts,
   TText extends TextParts = TextParts,
 > = {
   /** What remains of the document after extracting, as HTML. */
-  body: string;
-  parts: THtml;
+  body: ProcessedHtml;
+  parts: { [K in keyof THtml]: ProcessedHtml | Extract<THtml[K], undefined> };
   text: TText;
   isEmpty: boolean;
 };
@@ -98,7 +108,7 @@ export function processHtml<
 >(
   html: string,
   options: ProcessHtmlOptions<THtml, TText, TContext>,
-): ProcessedHtml<THtml, TText> {
+): ProcessHtmlResult<THtml, TText> {
   const document = parseDocument(html);
 
   for (const transform of options.transforms ?? []) {
@@ -115,19 +125,20 @@ export function processHtml<
   const body = document.body.innerHTML;
 
   const { allowlist } = options;
-  if (allowlist === DANGEROUSLY_SKIP_SANITIZATION) {
-    return { body, parts: extraction.html, text: extraction.text, isEmpty };
-  }
+  const sanitize = (part: string) =>
+    (allowlist === DANGEROUSLY_SKIP_SANITIZATION
+      ? part
+      : sanitizeHtml(part, allowlist)) as ProcessedHtml;
 
   const parts = Object.fromEntries(
     Object.entries(extraction.html).map(([name, part]) => [
       name,
-      part === undefined ? undefined : sanitizeHtml(part, allowlist),
+      part === undefined ? undefined : sanitize(part),
     ]),
-  ) as THtml;
+  ) as ProcessHtmlResult<THtml, TText>["parts"];
 
   return {
-    body: sanitizeHtml(body, allowlist),
+    body: sanitize(body),
     parts,
     text: extraction.text,
     isEmpty,

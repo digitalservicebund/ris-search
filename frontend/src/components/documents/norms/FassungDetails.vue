@@ -2,10 +2,11 @@
 import GesamtausgabenList from "~/components/documents/norms/GesamtausgabenList.vue";
 import { useShowMore } from "~/composables/useShowMore.ts";
 import type { LegislationExpression } from "~/types/api.ts";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 
 type FassungDetailsContent = {
   gesamtausgaben: LegislationExpression[];
-  html?: string;
+  html?: ProcessedHtml;
   error: boolean;
 };
 
@@ -181,7 +182,7 @@ const drawerId = useId();
       </template>
     </div>
     <DocumentsNormsLegislationContent v-if="!current">
-      <div class="akn-act px-16" v-html="detailsContent.html" />
+      <UiHtmlContent class="akn-act px-16" :html="detailsContent.html" />
     </DocumentsNormsLegislationContent>
   </template>
   <div v-else class="flex justify-center p-16">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 const { html, textLength = 0 } = defineProps<{
-  html: string;
+  html: ProcessedHtml;
   textLength?: number;
 }>();
 
@@ -17,14 +18,14 @@ const wrapFootnote = computed(() => textLength > threshold);
       header-expanded="Fußnote ausblenden"
       header-collapsed="Fußnote anzeigen"
     >
-      <div v-html="html"></div>
+      <UiHtmlContent :html="html" />
     </UiAccordion>
 
-    <div
+    <UiHtmlContent
       :data-show="!wrapFootnote"
       class="hidden data-[show=true]:block print:block"
-      v-html="html"
-    ></div>
+      :html="html"
+    />
   </div>
 </template>
 

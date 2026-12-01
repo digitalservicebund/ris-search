@@ -3,8 +3,8 @@ import type { Router } from "#vue-router";
 
 /**
  * Lets the router handle clicks on links inside HTML that Vue doesn't render
- * itself, such as server-rendered documents shown with `v-html`. Without this,
- * every internal link in that HTML causes a full page load.
+ * itself, such as server-rendered documents shown with `HtmlContent`. Without
+ * this, every internal link in that HTML causes a full page load.
  *
  * @param target The element containing the links. Usually a template ref.
  */

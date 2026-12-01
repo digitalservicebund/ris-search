@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 /**
  * Wrapper component for legislation content that provides scoped styling for
  * server-rendered AKN (Akoma Ntoso) HTML content.
@@ -6,7 +7,7 @@
 defineProps<{
   /** When true, applies single-article view styling (hides section headings) */
   singleArticle?: boolean;
-  inhaltsuebersicht?: string;
+  inhaltsuebersicht?: ProcessedHtml;
 }>();
 
 const contentElement = useTemplateRef("contentElement");
@@ -21,7 +22,7 @@ useClientSideLinks(contentElement);
     header-expanded="Amtliches Inhaltsverzeichnis ausblenden"
     header-collapsed="Amtliches Inhaltsverzeichnis einblenden"
   >
-    <div v-html="inhaltsuebersicht" />
+    <UiHtmlContent :html="inhaltsuebersicht" />
   </UiAccordion>
   <div
     ref="contentElement"

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import DetailsList from "./DetailsList.vue";
 import type { DetailsListItem } from "./DetailsList.vue";
 
@@ -116,13 +117,19 @@ describe("DetailsList", () => {
     });
 
     it("does not render entry when html is empty string", () => {
-      renderComponent([{ type: "html", label: "Fußnoten:", html: "" }]);
+      renderComponent([
+        { type: "html", label: "Fußnoten:", html: "" as ProcessedHtml },
+      ]);
       expect(screen.queryByRole("term")).not.toBeInTheDocument();
     });
 
     it("renders html content via v-html", () => {
       renderComponent([
-        { type: "html", label: "Fußnoten:", html: "<b>Hinweis</b>" },
+        {
+          type: "html",
+          label: "Fußnoten:",
+          html: "<b>Hinweis</b>" as ProcessedHtml,
+        },
       ]);
       expect(screen.getByRole("term")).toHaveTextContent("Fußnoten:");
       const definition = screen.getByRole("definition");
@@ -134,7 +141,7 @@ describe("DetailsList", () => {
         {
           type: "html",
           label: "Fußnoten:",
-          html: "<b>Hinweis</b>",
+          html: "<b>Hinweis</b>" as ProcessedHtml,
           htmlClass: "footnotes",
         },
       ]);
@@ -180,7 +187,11 @@ describe("DetailsList", () => {
         { type: "list", label: "Leere Liste:", values: [] },
         { type: "list", label: "Normen:", values: ["BGB § 1"] },
         { type: "html", label: "Kein HTML:" },
-        { type: "html", label: "Hinweis:", html: "<p>Text</p>" },
+        {
+          type: "html",
+          label: "Hinweis:",
+          html: "<p>Text</p>" as ProcessedHtml,
+        },
         { type: "link", label: "Kein Link:", text: "Download" },
         { type: "link", label: "Download:", url: "/f.zip", text: "Download" },
       ]);

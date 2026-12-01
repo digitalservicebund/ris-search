@@ -2,6 +2,7 @@ import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { userEvent } from "@testing-library/user-event";
 import { render, screen } from "@testing-library/vue";
 import { describe, it, expect, vi } from "vitest";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import LegislationContent from "./LegislationContent.vue";
 
 const { mockNavigateTo } = vi.hoisted(() => ({ mockNavigateTo: vi.fn() }));
@@ -42,7 +43,7 @@ describe("LegislationContent", () => {
         default: "<div>Test content</div>",
       },
       props: {
-        inhaltsuebersicht: "<div>inhaltsuebersicht</div>",
+        inhaltsuebersicht: "<div>inhaltsuebersicht</div>" as ProcessedHtml,
       },
     });
 

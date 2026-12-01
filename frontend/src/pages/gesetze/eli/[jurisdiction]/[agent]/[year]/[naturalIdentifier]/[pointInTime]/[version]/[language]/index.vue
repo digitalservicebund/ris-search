@@ -257,7 +257,7 @@ const gesamtausgabenDateFilterInputId = useId();
             <DocumentsNormsLegislationContent
               :inhaltsuebersicht="html.parts.inhaltsuebersicht"
             >
-              <div v-html="html.body" />
+              <UiHtmlContent :html="html.body" />
             </DocumentsNormsLegislationContent>
 
             <template #sidebar v-if="tableOfContents.length">

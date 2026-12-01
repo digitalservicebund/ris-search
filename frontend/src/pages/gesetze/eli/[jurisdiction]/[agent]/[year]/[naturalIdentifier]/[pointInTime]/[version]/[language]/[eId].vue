@@ -311,9 +311,10 @@ const fassungenDateFilterInputId = useId();
       >
         {{ shortOrLongTitle }}
       </p>
-      <h1
+      <UiHtmlContent
+        as="h1"
         class="typo-headline1-bold wrap-break-word hyphens-auto"
-        v-html="html?.parts.ueberschrift"
+        :html="html?.parts.ueberschrift"
       />
 
       <DocumentsNormsArticleVersionWarning
@@ -333,7 +334,7 @@ const fassungenDateFilterInputId = useId();
             <template v-if="!!html?.body">
               <DocumentsIncompleteDataMessage />
               <DocumentsNormsLegislationContent single-article>
-                <div class="akn-act" v-html="html?.body" />
+                <UiHtmlContent class="akn-act" :html="html?.body" />
               </DocumentsNormsLegislationContent>
 
               <nav

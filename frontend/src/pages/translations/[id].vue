@@ -139,7 +139,7 @@ const detailsTabPanelTitleId = useId();
         >
           <SidebarLayout>
             <h2 :id="textSectionId" class="sr-only">Text</h2>
-            <div v-html="html.body" />
+            <UiHtmlContent :html="html.body" />
           </SidebarLayout>
         </section>
       </template>
