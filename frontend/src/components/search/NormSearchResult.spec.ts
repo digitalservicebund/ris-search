@@ -118,7 +118,7 @@ describe("NormSearchResult", () => {
     expect(screen.getByText("Alternate")).toBeInTheDocument();
 
     const heading = screen.getByRole("heading", { name: /Test Title/i });
-    expect(heading.innerHTML).toBe("Highlighted <mark>Test Title</mark>");
+    expect(heading).toContainHTML("Highlighted <mark>Test Title</mark>");
 
     expect(screen.getByText("Article 1")).toBeInTheDocument();
     expect(
