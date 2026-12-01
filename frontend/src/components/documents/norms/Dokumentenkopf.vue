@@ -14,16 +14,16 @@ const normTitle = computed(() => getNormTitle(metadata));
     <hgroup>
       <!-- only show the alternate name as secondary if it isn't already being used as the main title -->
       <p
-        v-if="html?.parts.heading"
+        v-if="html?.parts.titel"
         class="word-wrap typo-headline3-regular mb-8 wrap-break-word hyphens-auto"
       >
         {{ metadata.alternateName }}
       </p>
 
       <div
-        v-if="html?.parts.heading"
+        v-if="html?.parts.titel"
         class="wrap-break-word hyphens-auto"
-        v-html="html.parts.heading"
+        v-html="html.parts.titel"
       ></div>
       <div v-else class="titel wrap-break-word">
         {{ normTitle }}
@@ -31,11 +31,11 @@ const normTitle = computed(() => getNormTitle(metadata));
     </hgroup>
 
     <div class="content-grid">
-      <DocumentsNormsHeadingFootnotes
-        v-if="html?.parts.headingAuthorialNotes"
+      <DocumentsNormsDokumentenkopfFussnoten
+        v-if="html?.parts.amtlicheFussnoten"
         class="content-grid-textblock mt-8"
-        :html="html.parts.headingAuthorialNotes"
-        :text-length="html.text.headingAuthorialNotesLength"
+        :html="html.parts.amtlicheFussnoten"
+        :text-length="html.text.amtlicheFussnotenLength"
       />
     </div>
   </div>

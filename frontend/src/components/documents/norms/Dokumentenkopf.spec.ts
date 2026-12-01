@@ -2,19 +2,19 @@ import { render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import type { NormHtml } from "~/composables/useFetchNormContent";
 import type { LegislationExpression } from "~/types/api";
-import HeadingGroup from "./HeadingGroup.vue";
+import Dokumentenkopf from "./Dokumentenkopf.vue";
 
 const createDefaultProps = () => ({
   html: {
     parts: {
-      heading: "<h1>Test Heading</h1>",
-      headingAuthorialNotes: "<p>Test Notes</p>",
-      headingNotes: undefined,
-      officialToc: undefined,
-      prefaceContainer: undefined,
+      titel: "<h1>Test Heading</h1>",
+      amtlicheFussnoten: "<p>Test Notes</p>",
+      nichtamtlicheFussnoten: undefined,
+      inhaltsuebersicht: undefined,
+      besondererHinweis: undefined,
     },
     text: {
-      headingAuthorialNotesLength: 10,
+      amtlicheFussnotenLength: 10,
     },
     body: "",
     isEmpty: false,
@@ -29,9 +29,9 @@ vi.mock("./titles", () => ({
   getNormTitle: vi.fn(() => `getNormTitle title`),
 }));
 
-describe("HeadingGroup", () => {
+describe("Dokumentenkopf", () => {
   it("renders correctly with all props provided", () => {
-    render(HeadingGroup, {
+    render(Dokumentenkopf, {
       props: createDefaultProps(),
     });
 
@@ -46,11 +46,11 @@ describe("HeadingGroup", () => {
     expect(screen.getByText("Test Notes")).toBeInTheDocument();
   });
 
-  it("still renders heading when no headingAuthorialNotes are provided", () => {
+  it("still renders heading when there are no amtliche Fußnoten", () => {
     const props = createDefaultProps();
-    props.html.parts.headingAuthorialNotes = "";
+    props.html.parts.amtlicheFussnoten = "";
 
-    render(HeadingGroup, { props });
+    render(Dokumentenkopf, { props });
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Test Heading",
@@ -59,9 +59,9 @@ describe("HeadingGroup", () => {
 
   it("shows the title of the norm if there is no heading", () => {
     const props = createDefaultProps();
-    props.html.parts.heading = "";
+    props.html.parts.titel = "";
 
-    render(HeadingGroup, { props });
+    render(Dokumentenkopf, { props });
 
     expect(screen.getByText("Test Law Name")).toBeInTheDocument();
     expect(screen.queryByText("Test Heading")).not.toBeInTheDocument();
@@ -69,9 +69,9 @@ describe("HeadingGroup", () => {
 
   it("only shows the alternate name together with the heading", () => {
     const props = createDefaultProps();
-    props.html.parts.heading = "";
+    props.html.parts.titel = "";
 
-    render(HeadingGroup, { props });
+    render(Dokumentenkopf, { props });
 
     expect(screen.queryByText("Test Alternate Name")).not.toBeInTheDocument();
   });

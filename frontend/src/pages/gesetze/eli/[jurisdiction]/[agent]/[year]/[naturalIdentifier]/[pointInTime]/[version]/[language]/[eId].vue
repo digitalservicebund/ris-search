@@ -313,7 +313,7 @@ const fassungenDateFilterInputId = useId();
       </p>
       <h1
         class="typo-headline1-bold wrap-break-word hyphens-auto"
-        v-html="html?.parts.heading"
+        v-html="html?.parts.ueberschrift"
       />
 
       <DocumentsNormsArticleVersionWarning

@@ -13,18 +13,15 @@ import {
 
 export type NormHtml = ProcessedHtml<
   {
-    heading: string | undefined;
-    /** Amtliche Fußnoten */
-    headingAuthorialNotes: string | undefined;
-    /** Nichtamtliche Fußnoten */
-    headingNotes: string | undefined;
-    officialToc: string | undefined;
-    /** Besonderer Hinweis */
-    prefaceContainer: string | undefined;
+    titel: string | undefined;
+    amtlicheFussnoten: string | undefined;
+    nichtamtlicheFussnoten: string | undefined;
+    inhaltsuebersicht: string | undefined;
+    besondererHinweis: string | undefined;
   },
   {
     /** Text length of the amtliche Fußnoten, with whitespace as users see it */
-    headingAuthorialNotesLength: number;
+    amtlicheFussnotenLength: number;
   }
 >;
 
@@ -41,9 +38,9 @@ export type UseFetchNormContentOptions = {
  * The header of the norm. Attachments have their own header, which is shown as
  * part of the text, so it doesn't count.
  */
-const NORM_HEADER = ".dokumentenkopf:not(.akn-attachments *)";
+const DOKUMENTENKOPF = ".dokumentenkopf:not(.akn-attachments *)";
 
-const OFFICIAL_TOC =
+const INHALTSUEBERSICHT =
   ".official-toc, .eingangsformel .inhaltsuebersicht .nichtamtliche-fussnoten";
 
 /**
@@ -93,7 +90,7 @@ function processNormHtml(
   const transforms = [
     ...(rewriteLink ? [rewriteLinks((href) => rewriteLink(href))] : []),
     insertLineBreaksBetweenBracketedBlocks(
-      `${NORM_HEADER} .nichtamtliche-fussnoten`,
+      `${DOKUMENTENKOPF} .nichtamtliche-fussnoten`,
     ),
   ];
 
@@ -108,26 +105,32 @@ function processNormHtml(
 
 function extractNormParts(document: Document) {
   // Text first, because taking the parts removes the elements it is read from
-  const authorialNotesText = getText(document, `${NORM_HEADER} .fussnoten`);
+  const amtlicheFussnotenText = getText(
+    document,
+    `${DOKUMENTENKOPF} .fussnoten`,
+  );
   const text = {
-    headingAuthorialNotesLength: normalizeSpaces(authorialNotesText.join(" "))
+    amtlicheFussnotenLength: normalizeSpaces(amtlicheFussnotenText.join(" "))
       .length,
   };
 
   const html = {
-    heading: takeElements(document, `${NORM_HEADER} .titel`),
-    headingAuthorialNotes: takeElements(document, `${NORM_HEADER} .fussnoten`),
-    headingNotes: takeElements(
+    titel: takeElements(document, `${DOKUMENTENKOPF} .titel`),
+    amtlicheFussnoten: takeElements(document, `${DOKUMENTENKOPF} .fussnoten`),
+    nichtamtlicheFussnoten: takeElements(
       document,
-      `${NORM_HEADER} .nichtamtliche-fussnoten`,
+      `${DOKUMENTENKOPF} .nichtamtliche-fussnoten`,
     ),
-    prefaceContainer: takeElements(document, `${NORM_HEADER} .akn-container`),
-    officialToc: takeElements(document, OFFICIAL_TOC),
+    besondererHinweis: takeElements(
+      document,
+      `${DOKUMENTENKOPF} .akn-container`,
+    ),
+    inhaltsuebersicht: takeElements(document, INHALTSUEBERSICHT),
   };
 
   // The rest of these elements is shown elsewhere on the page or not at all,
   // e.g. the short title or the heading of the official table of contents
-  takeElements(document, NORM_HEADER);
+  takeElements(document, DOKUMENTENKOPF);
   takeElements(document, ".akn-proprietary");
   takeElements(document, ".eingangsformel .inhaltsuebersicht");
 
@@ -137,7 +140,7 @@ function extractNormParts(document: Document) {
 export type NormArticleContent = {
   legislation: LegislationExpression;
   html: ProcessedHtml<
-    { heading: string | undefined },
+    { ueberschrift: string | undefined },
     { headline: string | undefined; firstParagraph: string | undefined }
   >;
 };
@@ -197,11 +200,11 @@ function extractArticleParts(document: Document) {
 
   // The page shows the heading inside its own title element, so only the
   // content of the heading is needed, not the element itself
-  const heading = takeElements(document, "h2.einzelvorschrift", {
+  const ueberschrift = takeElements(document, "h2.einzelvorschrift", {
     innerHtml: true,
   });
 
-  return { html: { heading }, text: { headline, firstParagraph } };
+  return { html: { ueberschrift }, text: { headline, firstParagraph } };
 }
 
 /**

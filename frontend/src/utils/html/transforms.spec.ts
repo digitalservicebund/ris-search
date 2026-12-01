@@ -134,16 +134,24 @@ describe("insertLineBreaksBetweenBracketedBlocks", () => {
   });
 
   describe("for heading notes", () => {
-    const headingNotesSelector = ".dokumentenkopf .nichtamtliche-fussnoten";
+    const nichtamtlicheFussnotenSelector =
+      ".dokumentenkopf .nichtamtliche-fussnoten";
 
     function process(html: string) {
       return processHtml(html, {
         allowlist: DANGEROUSLY_SKIP_SANITIZATION,
         transforms: [
-          insertLineBreaksBetweenBracketedBlocks(headingNotesSelector),
+          insertLineBreaksBetweenBracketedBlocks(
+            nichtamtlicheFussnotenSelector,
+          ),
         ],
         extract: (document) => ({
-          html: { headingNotes: takeElements(document, headingNotesSelector) },
+          html: {
+            nichtamtlicheFussnoten: takeElements(
+              document,
+              nichtamtlicheFussnotenSelector,
+            ),
+          },
           text: {},
         }),
       });
@@ -154,7 +162,7 @@ describe("insertLineBreaksBetweenBracketedBlocks", () => {
         `<section class="dokumentenkopf"><ul class="nichtamtliche-fussnoten"><li class="fussnote"><p>(+++ Textnachweis ab: 1.1.2000 +++) (+++ Zur Anwendung vgl. § 5 +++)</p></li></ul></section>`,
       );
 
-      expect(parts.headingNotes).toContain(
+      expect(parts.nichtamtlicheFussnoten).toContain(
         "(+++ Textnachweis ab: 1.1.2000 +++)<br>(+++ Zur Anwendung vgl. § 5 +++)",
       );
     });

@@ -42,12 +42,12 @@ describe("LegislationContent", () => {
         default: "<div>Test content</div>",
       },
       props: {
-        officialToc: "<div>officialToc</div>",
+        inhaltsuebersicht: "<div>inhaltsuebersicht</div>",
       },
     });
 
     expect(screen.getByText("Test content")).toBeInTheDocument();
-    expect(screen.getByText("officialToc")).toBeInTheDocument();
+    expect(screen.getByText("inhaltsuebersicht")).toBeInTheDocument();
   });
 
   it("applies single-article class", () => {
