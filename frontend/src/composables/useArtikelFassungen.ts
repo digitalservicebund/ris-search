@@ -1,11 +1,12 @@
 import type { JSONLDList, LegislationExpression } from "~/types/api.ts";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import {
   DANGEROUSLY_SKIP_SANITIZATION,
   processHtml,
 } from "~/utils/html/processHtml";
 
 interface ArtikelFassungCacheEntry {
-  html?: string;
+  html?: ProcessedHtml;
   gesamtausgaben: LegislationExpression[];
   error: boolean;
 }
@@ -86,7 +87,7 @@ export function useArtikelFassungen() {
 
 function processFassungHtml(html: string) {
   return processHtml(html, {
-    // TODO RISDEV-11107: replace with an allowlist
+    // TODO: replace with an allowlist (RISDEV-11107)
     allowlist: DANGEROUSLY_SKIP_SANITIZATION,
   });
 }

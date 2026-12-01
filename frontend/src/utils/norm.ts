@@ -102,17 +102,6 @@ export function getManifestationUrl(
   return encoding?.contentUrl;
 }
 
-/**
- * Extracts the bare eId from an einzelnorm cross-link found inside transformed
- * legislation HTML. The backend generates these links relative to the API URL
- * structure, shaped like `{subtype}/{eId}.html` (e.g.
- * `regelungstext-1/art-z1.html`). The portal route only carries the bare eId
- * (the manifestation/subtype are re-derived from metadata), so we strip the
- * subtype prefix and the `.html` suffix.
- *
- * @returns The bare eId, or null if the href is not an einzelnorm link (e.g. a
- *   hash-only, absolute, or resource link).
- */
 export function getEinzelnormEIdFromHref(href: string): string | null {
   const match = /^[^/#?:]+\/([^/#?]+)\.html$/.exec(href);
   return match?.[1] ?? null;
@@ -120,11 +109,6 @@ export function getEinzelnormEIdFromHref(href: string): string | null {
 
 export type RewriteNormLinkContext = { path: string; from?: string; url: URL };
 
-/**
- * Rewrites a link found in the HTML of a norm so it works in the portal.
- *
- * @returns The new href, or null if the link has no href
- */
 export function rewriteNormLink(
   href: string | null,
   { path, from, url }: RewriteNormLinkContext,
@@ -132,9 +116,6 @@ export function rewriteNormLink(
   if (!href) return null;
   if (href.startsWith("#")) return href;
 
-  // Einzelnorm cross-links are emitted by the backend relative to the API URL
-  // structure (`{subtype}/{eId}.html`). Rewrite them to the portal single
-  // article route, which only carries the bare eId.
   const eId = getEinzelnormEIdFromHref(href);
   if (eId !== null) {
     const target = new URL(`${path}/${eId}`, url);
@@ -161,7 +142,6 @@ export function decodeEId(eId: string): string {
   try {
     return decodeURIComponent(eId);
   } catch {
-    // not a valid encoding (e.g. a lone "%"), so it can't be encoded already
     return eId;
   }
 }
@@ -247,12 +227,6 @@ export function getNormMetadataItems({
   ];
 }
 
-/**
- * Checks if the document has a `<div>` with class `akn-body` and checks if it's
- * empty.
- *
- * @param document
- */
 export function isNormBodyEmpty(document?: Document): boolean {
   if (!document) {
     return true;

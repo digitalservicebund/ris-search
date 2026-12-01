@@ -2,13 +2,14 @@ import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { userEvent } from "@testing-library/user-event";
 import { screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import DokumentenkopfFussnoten from "./DokumentenkopfFussnoten.vue";
 
 describe("DokumentenkopfFussnoten", () => {
   it("shows short footnotes in full", async () => {
     await renderSuspended(DokumentenkopfFussnoten, {
       props: {
-        html: "content",
+        html: "content" as ProcessedHtml,
         textLength: 100,
       },
     });
@@ -22,7 +23,7 @@ describe("DokumentenkopfFussnoten", () => {
 
     await renderSuspended(DokumentenkopfFussnoten, {
       props: {
-        html: "longer content",
+        html: "longer content" as ProcessedHtml,
         textLength: 500,
       },
     });
@@ -43,7 +44,7 @@ describe("DokumentenkopfFussnoten", () => {
     ["shows a button for footnotes longer than three lines", 181, true],
   ])("%s", async (_, length, hasButton) => {
     await renderSuspended(DokumentenkopfFussnoten, {
-      props: { html: "content", textLength: length },
+      props: { html: "content" as ProcessedHtml, textLength: length },
     });
 
     expect(screen.queryByRole("button") !== null).toBe(hasButton);
@@ -51,7 +52,7 @@ describe("DokumentenkopfFussnoten", () => {
 
   it("shows footnotes without a text length in full", async () => {
     await renderSuspended(DokumentenkopfFussnoten, {
-      props: { html: "content" },
+      props: { html: "content" as ProcessedHtml },
     });
 
     expect(screen.queryByRole("button")).not.toBeInTheDocument();

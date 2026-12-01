@@ -64,7 +64,7 @@ const isEmptyDocument = computed(() => html.value?.isEmpty ?? true);
 const tocEntries = computed<TreeItem[]>(() => {
   return (html.value?.text.sections ?? []).map((entry) => ({
     key: entry.id,
-    subtitle: entry.title, // Subtitle for more subtle appearance
+    subtitle: entry.title,
     to: { hash: `#${entry.id}`, query: { from: route.query.from } },
   }));
 });
@@ -110,7 +110,7 @@ const detailItems = computed(() => getLiteratureDetailItems(literature.value));
         <section role="tabpanel" :aria-labelledby="textSectionId">
           <h2 :id="textSectionId" class="sr-only">Text</h2>
           <DocumentsIncompleteDataMessage class="my-24" />
-          <div class="literature" v-html="html?.body"></div>
+          <UiHtmlContent class="literature" :html="html?.body" />
         </section>
 
         <template #sidebar>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import IcOutlineFileDownload from "~icons/ic/outline-file-download";
 import type { RouteLocationRaw } from "#vue-router";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 
 export type TextEntry = {
   type: "text";
@@ -28,7 +29,7 @@ export type BadgeEntry = {
 export type HtmlEntry = {
   type: "html";
   label: string;
-  html?: string;
+  html?: ProcessedHtml;
   htmlClass?: string;
 };
 
@@ -147,7 +148,7 @@ function labelRowSpan(item: DisplayItem): number {
         class="typo-label1-regular col-span-12 md:col-span-9 md:col-start-4 lg:col-span-6 lg:col-start-4"
         :class="item.htmlClass"
       >
-        <div v-html="item.html" />
+        <UiHtmlContent :html="item.html" />
       </dd>
 
       <dd

@@ -5,6 +5,7 @@ import {
   processSnippet,
 } from "../../utils/html/processSnippet";
 import { tw } from "../../utils/tags";
+import UiHtmlContent from "./HtmlContent.vue";
 
 export type BadgeColor = "blue" | "green" | "yellow" | "red" | "gray";
 
@@ -69,7 +70,12 @@ const sanitizedLabel = computed(() => {
 </script>
 
 <template>
-  <span v-if="isMarkup" :class="rootClass" v-html="sanitizedLabel" />
+  <UiHtmlContent
+    v-if="isMarkup"
+    as="span"
+    :class="rootClass"
+    :html="sanitizedLabel"
+  />
   <span v-else :class="rootClass">
     {{ label }}
   </span>

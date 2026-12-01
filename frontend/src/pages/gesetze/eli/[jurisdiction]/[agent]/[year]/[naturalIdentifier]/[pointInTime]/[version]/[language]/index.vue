@@ -5,7 +5,7 @@ import type { DetailsListItem } from "~/components/documents/DetailsList.vue";
 import type { MetadataItem } from "~/components/documents/Metadata.vue";
 import type { TabView } from "~/components/documents/TabsLayout.vue";
 import { useSearchBackLink } from "~/composables/useSearchBackLink";
-import { DocumentKind, type LegislationExpression } from "~/types/api";
+import { DocumentKind } from "~/types/api";
 
 definePageMeta({
   alias:
@@ -46,17 +46,9 @@ if (error.value || !data.value) {
   throw createError({ status: error.value?.status ?? 500 });
 }
 
-const metadata: Ref<LegislationExpression> = computed(() => {
-  return data.value.legislation;
-});
+const { legislation: metadata, html } = data.value;
+const abbreviation = metadata.abbreviation;
 
-const abbreviation = data.value.legislation.abbreviation;
-
-/**
- * Resolves the link to the English translation of this norm, if one exists.
- * Returns the finished URL rather than the request state, since it can no
- * longer change once the page has loaded.
- */
 async function fetchTranslationUrl() {
   const { translations } = await fetchTranslationListWithIdFilter(abbreviation);
   return translations.value?.length ? `/translations/${abbreviation}` : "";
@@ -65,67 +57,61 @@ async function fetchTranslationUrl() {
 const [translationUrl, { sortedGesamtausgaben, error: gesamtausgabenError }] =
   await Promise.all([
     fetchTranslationUrl(),
-    useNormGesamtausgaben(
-      data.value.legislation.exampleOfWork.legislationIdentifier,
-    ),
+    useNormGesamtausgaben(metadata.exampleOfWork.legislationIdentifier),
   ]);
 
 if (gesamtausgabenError.value) {
   throw createError(gesamtausgabenError.value);
 }
 
-const html = computed(() => data.value.html);
-
-const zipUrl = computed(() =>
-  getManifestationUrl(metadata.value, "application/zip"),
-);
+const zipUrl = computed(() => getManifestationUrl(metadata, "application/zip"));
 
 const detailItems = computed<DetailsListItem[]>(() => [
   {
     type: "text",
     label: "Ausfertigungsdatum:",
-    value: dateFormattedDDMMYYYY(metadata.value.exampleOfWork.legislationDate),
+    value: dateFormattedDDMMYYYY(metadata.exampleOfWork.legislationDate),
   },
   {
     type: "text",
     label: "Vollzitat:",
-    value: metadata.value.fullCitation ?? undefined,
+    value: metadata.fullCitation ?? undefined,
   },
   {
     type: "list",
     label: "Stand:",
-    values: metadata.value.standangabe ?? [],
+    values: metadata.standangabe ?? [],
   },
   {
     type: "list",
     label: "Hinweis zum Stand:",
-    values: metadata.value.standDerDokumentarischenBearbeitung ?? [],
+    values: metadata.standDerDokumentarischenBearbeitung ?? [],
   },
   {
     type: "html",
     label: "Besonderer Hinweis:",
-    html: html.value.parts.besondererHinweis,
+    html: html.parts.besondererHinweis,
   },
   {
     type: "html",
     label: "Fußnoten:",
-    html: html.value.parts.nichtamtlicheFussnoten,
+    html: html.parts.nichtamtlicheFussnoten,
     htmlClass: "nichtamtliche-fussnoten",
   },
   {
     type: "link",
     label: "Download:",
     url: zipUrl.value,
-    text: `${metadata.value.abbreviation} als ZIP herunterladen`,
+    text: `${metadata.abbreviation} als ZIP herunterladen`,
   },
 ]);
 
 const tableOfContents = computed(() => {
-  if (!metadata.value.hasPart) return [];
+  if (!metadata.hasPart) return [];
   const normPath = route.path;
 
   return tocItemsToTreeViewItems(
-    metadata.value.hasPart,
+    metadata.hasPart,
     (id) => ({
       path: normPath,
       hash: `#${id}`,
@@ -141,23 +127,23 @@ const tableOfContents = computed(() => {
 
 const validityInterval = computed(() =>
   privateFeaturesEnabled
-    ? temporalCoverageToValidityInterval(metadata.value.temporalCoverage)
+    ? temporalCoverageToValidityInterval(metadata.temporalCoverage)
     : undefined,
 );
 
 const validityStatus = computed(() =>
-  metadata.value && validityInterval
+  metadata && validityInterval
     ? getValidityStatus(validityInterval.value)
     : undefined,
 );
 
 useNormSeo({
-  norm: data.value.legislation,
+  norm: metadata,
   validityInterval: validityInterval.value,
   validityStatus: validityStatus.value,
 });
 
-const normBreadcrumbTitle = computed(() => metadata.value.abbreviation);
+const normBreadcrumbTitle = computed(() => metadata.abbreviation);
 
 const searchBackLink = useSearchBackLink(DocumentKind.Norm);
 
@@ -168,7 +154,7 @@ const breadcrumbItems: ComputedRef<BreadcrumbItem[]> = computed(() => {
       route: searchBackLink.value.route,
     },
     {
-      route: `/gesetze/${metadata.value.legislationIdentifier}`,
+      route: `/gesetze/${metadata.legislationIdentifier}`,
       label: normBreadcrumbTitle.value,
     },
   ];
@@ -176,7 +162,7 @@ const breadcrumbItems: ComputedRef<BreadcrumbItem[]> = computed(() => {
 
 const metadataItems = computed<MetadataItem[]>(() => {
   if (privateFeaturesEnabled) {
-    return getNormMetadataItems(metadata.value);
+    return getNormMetadataItems(metadata);
   }
   return [
     {
@@ -208,7 +194,7 @@ const views = computed<OneOrMore<TabView>>(() => {
     label: "Text",
   } as const;
 
-  return html.value.isEmpty ? baseViews : [textTab, ...baseViews];
+  return html.isEmpty ? baseViews : [textTab, ...baseViews];
 });
 
 const {
@@ -257,7 +243,7 @@ const gesamtausgabenDateFilterInputId = useId();
             <DocumentsNormsLegislationContent
               :inhaltsuebersicht="html.parts.inhaltsuebersicht"
             >
-              <div v-html="html.body" />
+              <UiHtmlContent :html="html.body" />
             </DocumentsNormsLegislationContent>
 
             <template #sidebar v-if="tableOfContents.length">

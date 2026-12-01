@@ -1,4 +1,5 @@
 import type { TextMatch } from "~/types/api";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import {
   processSnippet,
   SEARCH_SNIPPET_ALLOWLIST,
@@ -13,7 +14,7 @@ export const TITLE_FALLBACK = "Titelzeile nicht vorhanden";
 export function getMatch(
   name: string,
   textMatches: TextMatch[],
-): string | undefined {
+): ProcessedHtml | undefined {
   const text = textMatches.find((m) => m.name === name)?.text;
   return typeof text === "string"
     ? processSnippet(text, SEARCH_SNIPPET_ALLOWLIST)
@@ -21,7 +22,10 @@ export function getMatch(
 }
 
 /** Returns the sanitized texts of all TextMatches with the given name. */
-export function getMatches(name: string, textMatches: TextMatch[]): string[] {
+export function getMatches(
+  name: string,
+  textMatches: TextMatch[],
+): ProcessedHtml[] {
   return textMatches
     .filter((m) => m.name === name)
     .map((m) => processSnippet(m.text, SEARCH_SNIPPET_ALLOWLIST));
@@ -33,7 +37,7 @@ export function getMatches(name: string, textMatches: TextMatch[]): string[] {
  */
 export function getTitleWithFallback(
   ...candidates: (string | undefined | null)[]
-): string {
+): ProcessedHtml {
   const value = candidates.find((c) => !!c) ?? TITLE_FALLBACK;
   return processSnippet(value, SEARCH_SNIPPET_ALLOWLIST);
 }

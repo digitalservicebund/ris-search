@@ -20,11 +20,11 @@ const normTitle = computed(() => getNormTitle(metadata));
         {{ metadata.alternateName }}
       </p>
 
-      <div
+      <UiHtmlContent
         v-if="html?.parts.titel"
         class="wrap-break-word hyphens-auto"
-        v-html="html.parts.titel"
-      ></div>
+        :html="html.parts.titel"
+      />
       <div v-else class="titel wrap-break-word">
         {{ normTitle }}
       </div>

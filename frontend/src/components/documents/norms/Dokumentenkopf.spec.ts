@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import type { NormHtml } from "~/composables/useFetchNormContent";
 import type { LegislationExpression } from "~/types/api";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import Dokumentenkopf from "./Dokumentenkopf.vue";
 
 const createDefaultProps = () => ({
@@ -48,7 +49,7 @@ describe("Dokumentenkopf", () => {
 
   it("still renders heading when there are no amtliche Fußnoten", () => {
     const props = createDefaultProps();
-    props.html.parts.amtlicheFussnoten = "";
+    props.html.parts.amtlicheFussnoten = "" as ProcessedHtml;
 
     render(Dokumentenkopf, { props });
 
@@ -59,7 +60,7 @@ describe("Dokumentenkopf", () => {
 
   it("shows the title of the norm if there is no heading", () => {
     const props = createDefaultProps();
-    props.html.parts.titel = "";
+    props.html.parts.titel = "" as ProcessedHtml;
 
     render(Dokumentenkopf, { props });
 
@@ -69,7 +70,7 @@ describe("Dokumentenkopf", () => {
 
   it("only shows the alternate name together with the heading", () => {
     const props = createDefaultProps();
-    props.html.parts.titel = "";
+    props.html.parts.titel = "" as ProcessedHtml;
 
     render(Dokumentenkopf, { props });
 

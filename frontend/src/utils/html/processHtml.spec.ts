@@ -42,7 +42,7 @@ describe("processHtml", () => {
       {
         allowlist: DANGEROUSLY_SKIP_SANITIZATION,
         extract: (document) => ({
-          html: {
+          parts: {
             title: takeElements(document, ".title"),
             missing: takeElements(document, ".missing"),
           },
@@ -85,7 +85,7 @@ describe("processHtml", () => {
       const result = processHtml("<p class='part'>Text</p>", {
         allowlist: DANGEROUSLY_SKIP_SANITIZATION,
         extract: (document) => ({
-          html: { part: takeElements(document, ".part") },
+          parts: { part: takeElements(document, ".part") },
           text: {},
         }),
       });
@@ -145,7 +145,7 @@ describe("processHtml", () => {
       const result = processHtml(html, {
         allowlist: DANGEROUSLY_SKIP_SANITIZATION,
         extract: (document) => ({
-          html: { part: takeElements(document, "p") },
+          parts: { part: takeElements(document, "p") },
           text: {},
         }),
       });
@@ -177,7 +177,7 @@ describe("processHtml", () => {
           allowedAttributes: { p: ["class"] },
         },
         extract: (document) => ({
-          html: {
+          parts: {
             part: takeElements(document, "p"),
             missing: takeElements(document, ".missing"),
           },
@@ -193,7 +193,7 @@ describe("processHtml", () => {
       const result = processHtml("<p>1 &lt; 2</p>", {
         allowlist: { allowedTags: [] },
         extract: (document) => ({
-          html: {},
+          parts: {},
           text: { p: document.querySelector("p")?.textContent ?? undefined },
         }),
       });
@@ -219,7 +219,7 @@ describe("processHtml", () => {
       const options = {
         allowlist: DANGEROUSLY_SKIP_SANITIZATION,
         extract: (document: Document) => ({
-          html: { part: takeElements(document, ".part") },
+          parts: { part: takeElements(document, ".part") },
           text: {},
         }),
       } as const;

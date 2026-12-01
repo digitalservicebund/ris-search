@@ -1,10 +1,10 @@
-# 27. HTML processing pipeline in the frontend
+# 30. HTML processing in the frontend
 
 Date: 2026-11-17
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -21,7 +21,7 @@ We are rebuilding this in [RISDEV-11107](https://digitalservicebund.atlassian.ne
 
 ## Decision
 
-Whenever the frontend shows backend-provided HTML, it passes through the same stages:
+Whenever the frontend shows backend-provided HTML, it is processed in the same stages:
 
 1. Fetch the HTML from the backend.
 2. Parse it into a DOM tree.
@@ -33,17 +33,17 @@ Whenever the frontend shows backend-provided HTML, it passes through the same st
 
 Stages 2 to 7 live in one function that does not depend on Nuxt, so we can unit test it on its own. Each use case supplies its own transforms, extraction, allowlist and emptiness check.
 
-Each use case has a composable that fetches the HTML and runs the pipeline inside `useAsyncData`. The result is plain, serializable data. The work happens either on the server or on the client, and the client does not parse again during hydration.
+Each use case has a composable that fetches the HTML and processes it inside `useAsyncData`. The result is plain, serializable data. The work happens either on the server or on the client, and the client does not parse again during hydration.
 
-The pipeline removes extracted parts from the DOM, so the body does not contain them twice.
+Processing removes extracted parts from the DOM, so the body does not contain them twice.
 
-The pipeline is the only place where we sanitize backend-provided HTML. Components render pipeline output as is and do not sanitize it again.
+Processing is the only place where we sanitize backend-provided HTML. Components render processed HTML as is and do not sanitize it again.
 
-Components show pipeline output through a single component instead of using `v-html` directly. This way, they cannot render HTML that has not passed through the pipeline.
+Components show processed HTML through a single component instead of using `v-html` directly. Its type only accepts processed HTML, so the type checker enforces that components use the result of processing.
 
-Sanitizing needs an allowlist for each use case. The documents contain many elements and attributes the styling depends on, so we cannot guess them. Until we have these allowlists, the pipeline can skip sanitizing for a use case. We turn sanitizing on once we know the allowlist.
+Sanitizing needs an allowlist for each use case. The documents contain many elements and attributes the styling depends on, so we cannot guess them. Until we have these allowlists, a use case can skip sanitizing, but it has to opt out explicitly. We turn sanitizing on once we know the allowlist.
 
-Short snippets, such as highlighted search results, need sanitizing but no DOM processing. They use a smaller variant of the pipeline with the same sanitizer.
+Short snippets, such as highlighted search results, need sanitizing but no DOM processing. They use a smaller variant of the processing with the same sanitizer.
 
 ## Consequences
 
@@ -51,6 +51,6 @@ Short snippets, such as highlighted search results, need sanitizing but no DOM p
 
 - Components no longer parse or sanitize backend-provided HTML, which removes duplicated work and gives us one place to defend against XSS.
 
-- Until we turn on sanitizing for a use case, we trust its HTML as before. With the pipeline, turning it on is one visible switch instead of changes in many places.
+- Until we turn on sanitizing for a use case, we trust its HTML as before. With processing in one place, turning it on is one visible switch instead of changes in many places.
 
 - Allowlists need maintenance. When the backend adds elements or attributes that the styling needs, we must add them to the allowlist, or the styling breaks.

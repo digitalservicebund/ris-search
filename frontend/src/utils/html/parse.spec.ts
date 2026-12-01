@@ -1,4 +1,4 @@
-import { parseDocument } from "./htmlParser";
+import { isDocumentEmpty, parseDocument } from "./parse";
 
 describe("parseDocument", () => {
   it("parses full HTML without wrapping", () => {

@@ -1,11 +1,10 @@
-import type { AsyncData, NuxtError } from "#app";
 import type {
   JSONLDList,
   LegislationExpression,
   SearchResult,
 } from "~/types/api";
 import { getCurrentDateInGermanyFormatted } from "~/utils/dateFormatting";
-import type { ProcessedHtml } from "~/utils/html/processHtml";
+import type { ProcessHtmlResult } from "~/utils/html/processHtml";
 import {
   DANGEROUSLY_SKIP_SANITIZATION,
   processHtml,
@@ -23,7 +22,7 @@ export interface TranslationContent {
 
 export interface TranslationData {
   content: TranslationContent;
-  html: ProcessedHtml;
+  html: ProcessHtmlResult;
 }
 
 function notFoundError(message: string) {
@@ -60,9 +59,7 @@ export async function fetchTranslationListWithIdFilter(id: string) {
   return { translations: data };
 }
 
-export function fetchTranslationAndHTML(
-  id: string,
-): AsyncData<TranslationData, NuxtError | undefined> {
+export function fetchTranslationAndHTML(id: string) {
   const { $risBackend } = useNuxtApp();
 
   return useAsyncData(
@@ -72,12 +69,12 @@ export function fetchTranslationAndHTML(
         translationDetailURL(id),
       );
 
-      if (!translationsList || translationsList.length === 0) {
+      const firstTranslationsListElement = translationsList?.[0];
+      if (!firstTranslationsListElement) {
         throw notFoundError("Translation not found");
       }
 
-      const firstTranslationsListElement = translationsList[0];
-      const htmlFilename = firstTranslationsListElement?.["ris:filename"];
+      const htmlFilename = firstTranslationsListElement["ris:filename"];
       if (htmlFilename === undefined) {
         throw notFoundError("Translation filename not found");
       }
@@ -93,7 +90,7 @@ export function fetchTranslationAndHTML(
 
       return {
         content: firstTranslationsListElement,
-        // TODO RISDEV-11107: replace with an allowlist
+        // TODO: replace with an allowlist (RISDEV-11107)
         html: processHtml(htmlData, {
           allowlist: DANGEROUSLY_SKIP_SANITIZATION,
         }),
@@ -103,17 +100,6 @@ export function fetchTranslationAndHTML(
   );
 }
 
-/**
- * Looks up the German original of a translation.
- *
- * Deliberately does not throw: a translation without a matching German norm is
- * a normal state, and so is a failed lookup — the link to the original is a
- * supplement to the page, not part of it. Both cases return null, and the
- * caller simply doesn't render the link.
- *
- * @param id - Abbreviation of the translated norm, e.g. "BGB"
- * @returns The matching German original, or null if there isn't one
- */
 export async function getGermanOriginal(id: string) {
   const { data } = await useRisBackend<
     JSONLDList<SearchResult<LegislationExpression>>

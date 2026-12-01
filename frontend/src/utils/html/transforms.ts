@@ -2,12 +2,7 @@
 
 import type { HtmlTransform } from "./processHtml";
 
-/**
- * Rewrites the `href` of every link in the document.
- *
- * @param rewrite Receives the current `href` (null if the link has none) and
- *   returns the new one. Returning null removes the `href`.
- */
+/** Rewrites the `href` of every link in the document. */
 export function rewriteLinks<TContext = undefined>(
   rewrite: (href: string | null, context: TContext) => string | null,
 ): HtmlTransform<TContext> {
@@ -22,12 +17,7 @@ export function rewriteLinks<TContext = undefined>(
 
 const BRACKETED_BLOCK_SEPARATOR = /\+\+\+\)\s+\(\+\+\+/g;
 
-/**
- * Lists all text nodes inside the node, in document order.
- *
- * This doesn't use a TreeWalker, because that needs the `NodeFilter` global,
- * which doesn't exist on the server, where documents come from jsdom.
- */
+/** Lists all text nodes inside the node, in document order. */
 function getTextNodes(node: Node): Text[] {
   if (node.nodeType === node.TEXT_NODE) return [node as Text];
   return [...node.childNodes].flatMap(getTextNodes);

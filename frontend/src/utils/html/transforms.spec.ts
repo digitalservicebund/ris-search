@@ -146,7 +146,7 @@ describe("insertLineBreaksBetweenBracketedBlocks", () => {
           ),
         ],
         extract: (document) => ({
-          html: {
+          parts: {
             nichtamtlicheFussnoten: takeElements(
               document,
               nichtamtlicheFussnotenSelector,

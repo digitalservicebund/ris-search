@@ -1,19 +1,28 @@
 import sanitizeHtml from "sanitize-html";
-import { isDocumentEmpty, parseDocument } from "~/utils/htmlParser";
 import type { Section } from "./extract";
+import { isDocumentEmpty, parseDocument } from "./parse";
 
 /** Pass as `allowlist` to explicitly skip sanitizing. */
 export const DANGEROUSLY_SKIP_SANITIZATION = Symbol(
   "DANGEROUSLY_SKIP_SANITIZATION",
 );
 
+declare const processedHtmlBrand: unique symbol;
+
+/**
+ * HTML that came out of `processHtml` or `processSnippet`. Only these functions
+ * create it, and the `HtmlContent` component only accepts it, so HTML can't be
+ * rendered without being processed. Whether it is sanitized depends on the
+ * allowlist the caller passed.
+ */
+export type ProcessedHtml = string & { readonly [processedHtmlBrand]: true };
+
 /** HTML fragments extracted from a document */
 export type HtmlParts = Record<string, string | undefined>;
 
 /**
- * Plain text and data extracted from a document, e.g. with `getText` or
- * `getSections`. This is not sanitized, because it's not meant to be HTML. Use
- * `HtmlParts` for anything that contains markup.
+ * Plain text and data extracted from a document. This is not sanitized; don't
+ * use it for HTML.
  */
 export type TextParts = Record<
   string,
@@ -23,7 +32,7 @@ export type TextParts = Record<
 /**
  * Changes the document in place, e.g. by rewriting links. The context is
  * whatever the caller passes as `context` to `processHtml`, for information the
- * transform needs but can't get from the document, like the current route.
+ * transform needs but can't get from the document itself.
  */
 export type HtmlTransform<TContext = undefined> = (
   document: Document,
@@ -34,7 +43,7 @@ export type HtmlExtraction<
   THtml extends HtmlParts = HtmlParts,
   TText extends TextParts = TextParts,
 > = {
-  html: THtml;
+  parts: THtml;
   text: TText;
 };
 
@@ -70,13 +79,12 @@ export type ProcessHtmlOptions<
   context?: TContext;
 };
 
-export type ProcessedHtml<
+export type ProcessHtmlResult<
   THtml extends HtmlParts = HtmlParts,
   TText extends TextParts = TextParts,
 > = {
-  /** What remains of the document after extracting, as HTML. */
-  body: string;
-  parts: THtml;
+  body: ProcessedHtml;
+  parts: { [K in keyof THtml]: ProcessedHtml | Extract<THtml[K], undefined> };
   text: TText;
   isEmpty: boolean;
 };
@@ -98,7 +106,7 @@ export function processHtml<
 >(
   html: string,
   options: ProcessHtmlOptions<THtml, TText, TContext>,
-): ProcessedHtml<THtml, TText> {
+): ProcessHtmlResult<THtml, TText> {
   const document = parseDocument(html);
 
   for (const transform of options.transforms ?? []) {
@@ -108,26 +116,27 @@ export function processHtml<
   const isEmpty = (options.isEmpty ?? isDocumentEmpty)(document);
 
   const extraction = options.extract?.(document) ?? {
-    html: {} as THtml,
+    parts: {} as THtml,
     text: {} as TText,
   };
 
   const body = document.body.innerHTML;
 
   const { allowlist } = options;
-  if (allowlist === DANGEROUSLY_SKIP_SANITIZATION) {
-    return { body, parts: extraction.html, text: extraction.text, isEmpty };
-  }
+  const sanitize = (part: string) =>
+    (allowlist === DANGEROUSLY_SKIP_SANITIZATION
+      ? part
+      : sanitizeHtml(part, allowlist)) as ProcessedHtml;
 
   const parts = Object.fromEntries(
-    Object.entries(extraction.html).map(([name, part]) => [
+    Object.entries(extraction.parts).map(([name, part]) => [
       name,
-      part === undefined ? undefined : sanitizeHtml(part, allowlist),
+      part === undefined ? undefined : sanitize(part),
     ]),
-  ) as THtml;
+  ) as ProcessHtmlResult<THtml, TText>["parts"];
 
   return {
-    body: sanitizeHtml(body, allowlist),
+    body: sanitize(body),
     parts,
     text: extraction.text,
     isEmpty,

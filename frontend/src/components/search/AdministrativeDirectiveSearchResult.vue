@@ -100,9 +100,7 @@ const previewSections = useSearchResultSections(
       :aria-describedby="resultTypeId"
       :class="headlineStyle.class"
     >
-      <component :is="headlineStyle.tag">
-        <span v-html="headline" />
-      </component>
+      <UiHtmlContent :as="headlineStyle.tag" :html="headline" />
     </NuxtLink>
 
     <div v-if="previewSections.length" class="flex w-full flex-col gap-6">
@@ -113,11 +111,12 @@ const previewSections = useSearchResultSections(
           external
           >{{ section.title }}:</NuxtLink
         >{{ " " }}
-        <span
+        <UiHtmlContent
           v-if="section.text"
+          as="span"
           data-testid="highlighted-field"
           class="ris-label1-regular"
-          v-html="section.text"
+          :html="section.text"
         />
       </div>
     </div>

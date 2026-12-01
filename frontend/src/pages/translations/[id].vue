@@ -31,7 +31,7 @@ const [{ data, error }, germanOriginal] = await Promise.all([
   getGermanOriginal(id),
 ]);
 
-if (error.value) {
+if (error.value || !data.value) {
   throw createError({ statusCode: error.value?.status ?? 500 });
 }
 
@@ -139,7 +139,7 @@ const detailsTabPanelTitleId = useId();
         >
           <SidebarLayout>
             <h2 :id="textSectionId" class="sr-only">Text</h2>
-            <div v-html="html.body" />
+            <UiHtmlContent :html="html.body" />
           </SidebarLayout>
         </section>
       </template>

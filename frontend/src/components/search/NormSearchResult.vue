@@ -5,6 +5,7 @@ import type {
   TextHeaderItem,
 } from "~/components/search/SearchResultHeader.vue";
 import type { LegislationExpression, SearchResult } from "~/types/api";
+import type { ProcessedHtml } from "~/utils/html/processHtml";
 import {
   processSnippet,
   SEARCH_SNIPPET_ALLOWLIST,
@@ -101,7 +102,7 @@ const relevantHighlights = computed(() =>
     .filter((highlight) => highlight.name != "name")
     .map((hl) => {
       const textHasHighlight = hl.text.includes("<mark>");
-      const text = textHasHighlight
+      const text: ProcessedHtml | "" = textHasHighlight
         ? processSnippet(addEllipsis(hl.text), SEARCH_SNIPPET_ALLOWLIST)
         : "";
 
@@ -135,7 +136,7 @@ const relevantHighlights = computed(() =>
       :aria-describedby="resultTypeId"
       :class="headlineStyle.class"
     >
-      <component :is="headlineStyle.tag"><span v-html="headline" /></component>
+      <UiHtmlContent :as="headlineStyle.tag" :html="headline" />
     </NuxtLink>
 
     <div
@@ -149,12 +150,12 @@ const relevantHighlights = computed(() =>
         class="flex flex-col"
       >
         <NuxtLink class="typo-link1-bold link-hover" :to="highlight.route">
-          <span v-html="highlight.name" />
+          <UiHtmlContent as="span" :html="highlight.name" />
         </NuxtLink>
-        <div
+        <UiHtmlContent
           v-if="highlight.text"
           data-testid="highlighted-field"
-          v-html="highlight.text"
+          :html="highlight.text"
         />
       </div>
     </div>
