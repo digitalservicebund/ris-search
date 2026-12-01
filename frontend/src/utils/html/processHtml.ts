@@ -1,6 +1,6 @@
 import sanitizeHtml from "sanitize-html";
-import { isDocumentEmpty, parseDocument } from "~/utils/htmlParser";
 import type { Section } from "./extract";
+import { isDocumentEmpty, parseDocument } from "./parse";
 
 /** Pass as `allowlist` to explicitly skip sanitizing. */
 export const DANGEROUSLY_SKIP_SANITIZATION = Symbol(
