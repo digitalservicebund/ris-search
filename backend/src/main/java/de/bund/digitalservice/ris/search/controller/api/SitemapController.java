@@ -101,12 +101,12 @@ public class SitemapController {
           ## Example 1
           Get the sitemap file listing all the case law sitemap files:
           ```http request
-          GET /v1/sitemaps/case-law/index.xml```
+          GET /v1/sitemaps/rechtsprechung/index.xml```
 
           ## Example 2
           Get the content of one sitemap file
           ```http request
-          GET /v1/sitemaps/case-law/1.xml
+          GET /v1/sitemaps/rechtsprechung/1.xml
           ```
           """)
   @ApiResponse(responseCode = "200")
