@@ -8,6 +8,7 @@ export const sentry: NuxtConfig["sentry"] = {
   enabled: isProduction,
   org: "digitalservice",
   project: "ris-search",
+  applicationKey: "ris-search",
   authToken: process.env.SENTRY_AUTH_TOKEN,
   sourcemaps: {
     disable: uploadSourceMaps ? false : "disable-upload",

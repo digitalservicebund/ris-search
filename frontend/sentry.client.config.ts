@@ -1,12 +1,19 @@
-import * as Sentry from "@sentry/nuxt";
+import { init, thirdPartyErrorFilterIntegration } from "@sentry/nuxt";
 
 const config = useRuntimeConfig();
 
 if (config.public.sentryDSN) {
-  Sentry.init({
+  init({
     dsn: config.public.sentryDSN,
     environment: config.public.sentryEnvironment,
     tracesSampleRate: 1,
+
+    integrations: [
+      thirdPartyErrorFilterIntegration({
+        filterKeys: ["ris-search"],
+        behaviour: "drop-error-if-contains-third-party-frames",
+      }),
+    ],
 
     // Drops error noise, see `shouldSuppressSentryEvent`:
     beforeSend(event, hint) {
