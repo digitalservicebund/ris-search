@@ -38,7 +38,7 @@ public class LiteratureSortParam implements SortParam {
   String sort = null;
 
   @Override
-  public Map<String, Literature.SortableFields> sortFields() {
-    return SORT_FIELDS;
+  public @Nullable Literature.SortableFields sortField(String sortName) {
+    return SORT_FIELDS.get(sortName);
   }
 }

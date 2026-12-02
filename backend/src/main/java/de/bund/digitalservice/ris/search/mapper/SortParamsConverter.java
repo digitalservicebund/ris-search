@@ -42,7 +42,7 @@ public class SortParamsConverter {
       direction = Sort.Direction.ASC;
     }
 
-    SortableField field = sortParam.sortFields().get(sortName);
+    SortableField field = sortParam.sortField(sortName);
     if (field == null) {
       throw new IllegalArgumentException("Unsupported sort field: " + sortName);
     }

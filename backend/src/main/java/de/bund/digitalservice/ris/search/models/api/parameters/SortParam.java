@@ -1,7 +1,7 @@
 package de.bund.digitalservice.ris.search.models.api.parameters;
 
 import de.bund.digitalservice.ris.search.models.opensearch.SortableField;
-import java.util.Map;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A sort request parameter that knows how to translate its own accepted sort names into OpenSearch
@@ -16,11 +16,13 @@ public interface SortParam {
   String getSort();
 
   /**
-   * The accepted sort names (without a leading {@code -}) mapped to the OpenSearch field they sort
-   * by. Implementations narrow the value type to the sortable fields of their entity. Not named as
-   * a getter so that it is not exposed as a request parameter.
+   * Looks up the OpenSearch field for an accepted sort name (without a leading {@code -}).
+   * Implementations narrow the return type to the sortable fields of their entity. Not named as a
+   * getter so that it is not exposed as a request parameter.
    *
-   * @return mapping from sort name to sortable OpenSearch field
+   * @param sortName the sort name as given in the request, without direction prefix
+   * @return the sortable OpenSearch field, or {@code null} if the sort name is not supported
    */
-  Map<String, ? extends SortableField> sortFields();
+  @Nullable
+  SortableField sortField(String sortName);
 }

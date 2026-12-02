@@ -40,7 +40,7 @@ public class CaseLawSortParam implements SortParam {
   String sort = null;
 
   @Override
-  public Map<String, CaseLawDocumentationUnit.SortableFields> sortFields() {
-    return SORT_FIELDS;
+  public @Nullable CaseLawDocumentationUnit.SortableFields sortField(String sortName) {
+    return SORT_FIELDS.get(sortName);
   }
 }

@@ -46,7 +46,7 @@ public class UniversalSortParam implements SortParam {
   String sort = null;
 
   @Override
-  public Map<String, SortableField> sortFields() {
-    return SORT_FIELDS;
+  public @Nullable SortableField sortField(String sortName) {
+    return SORT_FIELDS.get(sortName);
   }
 }

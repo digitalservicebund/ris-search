@@ -40,7 +40,7 @@ public class AdministrativeDirectiveSortParam implements SortParam {
   String sort = null;
 
   @Override
-  public Map<String, AdministrativeDirective.SortableFields> sortFields() {
-    return SORT_FIELDS;
+  public @Nullable AdministrativeDirective.SortableFields sortField(String sortName) {
+    return SORT_FIELDS.get(sortName);
   }
 }

@@ -39,7 +39,7 @@ public class NormsSortParam implements SortParam {
   String sort = null;
 
   @Override
-  public Map<String, Norm.SortableFields> sortFields() {
-    return SORT_FIELDS;
+  public @Nullable Norm.SortableFields sortField(String sortName) {
+    return SORT_FIELDS.get(sortName);
   }
 }
