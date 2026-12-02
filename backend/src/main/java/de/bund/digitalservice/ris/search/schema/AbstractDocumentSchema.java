@@ -56,4 +56,5 @@ public sealed interface AbstractDocumentSchema
     permits AdministrativeDirectiveSearchSchema,
         CaseLawSearchSchema,
         LegislationExpressionSearchSchema,
-        LiteratureSearchSchema {}
+        LiteratureSearchSchema,
+        LiteraturnachweisSearchSchema {}
