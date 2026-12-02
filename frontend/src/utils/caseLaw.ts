@@ -1,14 +1,7 @@
-import type {
-  NachgehendeEntscheidung,
-  VorgehendeEntscheidung,
-} from "~/types/api";
+import type { NachgehendeEntscheidung, VorgehendeEntscheidung } from "~/types/api";
 import { dateFormattedLongGerman } from "~/utils/dateFormatting";
 import { type DocumentLink, toDocumentLink } from "~/utils/documentLink";
-import {
-  formatArray,
-  isNotBlank,
-  truncateAtWord,
-} from "~/utils/textFormatting";
+import { formatArray, isNotBlank, truncateAtWord } from "~/utils/textFormatting";
 
 export type SecondaryTitleInput = {
   decisionNames: string[];
@@ -30,8 +23,7 @@ export function getCaselawSecondaryTitle(
 export function formatVerknuepfteEntscheidung(
   entscheidung: VorgehendeEntscheidung | NachgehendeEntscheidung,
 ): string | undefined {
-  const { gericht, dokumenttyp, entscheidungsdatum, aktenzeichen } =
-    entscheidung;
+  const { gericht, dokumenttyp, entscheidungsdatum, aktenzeichen } = entscheidung;
 
   const gerichtFormatted = [gericht?.gerichtstyp, gericht?.gerichtsort]
     .filter(isNotBlank)
@@ -50,8 +42,7 @@ export function formatVerknuepfteEntscheidung(
 
   if (!result) return undefined;
 
-  const isAnhaengig =
-    "art" in entscheidung && entscheidung.art?.toLowerCase() === "anhängig";
+  const isAnhaengig = "art" in entscheidung && entscheidung.art?.toLowerCase() === "anhängig";
   return isAnhaengig ? `${result} (anhängig)` : result;
 }
 

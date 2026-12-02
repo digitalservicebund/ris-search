@@ -2,10 +2,9 @@ import type { NuxtConfig } from "nuxt/schema";
 import { CONSENT_COOKIE_NAME } from "../src/utils/postHog";
 
 /**
- * PostHog EU cloud. Hardcoded so it can't be forgotten or misconfigured. Also
- * set in the client and server config, because those take precedence over the
- * host from the runtime config, which `NUXT_PUBLIC_POSTHOG_HOST` could
- * override.
+ * PostHog EU cloud. Hardcoded so it can't be forgotten or misconfigured. Also set in the client and
+ * server config, because those take precedence over the host from the runtime config, which
+ * `NUXT_PUBLIC_POSTHOG_HOST` could override.
  */
 const POSTHOG_HOST = "https://eu.i.posthog.com";
 

@@ -17,27 +17,20 @@ const headingId = useId();
 
       <div class="pt-8">
         <p>
-          Um zu verstehen, wie Sie den Service nutzen und um Verbesserungen
-          vornehmen zu können, kann ein Analyse-Cookie durch die Firma PostHog,
-          Inc. eingesetzt werden. Der Einsatz des Analyse-Cookies ist freiwillig
-          und erfolgt nur mit Ihrer Einwilligung. Sie können Ihre Einwilligung
-          jederzeit in den Cookie-Einstellungen widerrufen.
+          Um zu verstehen, wie Sie den Service nutzen und um Verbesserungen vornehmen zu können,
+          kann ein Analyse-Cookie durch die Firma PostHog, Inc. eingesetzt werden. Der Einsatz des
+          Analyse-Cookies ist freiwillig und erfolgt nur mit Ihrer Einwilligung. Sie können Ihre
+          Einwilligung jederzeit in den Cookie-Einstellungen widerrufen.
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-x-24 gap-y-8 pt-16 lg:pt-24">
         <AnalyticsConsentForm is-granted label="Akzeptieren" />
         <AnalyticsConsentForm :is-granted="false" label="Ablehnen" />
-        <NuxtLink
-          :to="{ name: 'datenschutzerklaerung' }"
-          class="typo-link1-regular"
-        >
+        <NuxtLink :to="{ name: 'datenschutzerklaerung' }" class="typo-link1-regular">
           Datenschutzerklärung
         </NuxtLink>
-        <NuxtLink
-          :to="{ name: 'cookie-einstellungen' }"
-          class="typo-link1-regular"
-        >
+        <NuxtLink :to="{ name: 'cookie-einstellungen' }" class="typo-link1-regular">
           Cookie-Einstellungen
         </NuxtLink>
       </div>

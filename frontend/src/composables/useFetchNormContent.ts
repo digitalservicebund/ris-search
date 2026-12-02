@@ -1,14 +1,8 @@
 import type { LegislationExpression } from "~/types/api";
 import { getText, takeElements } from "~/utils/html/extract";
 import type { ProcessHtmlResult } from "~/utils/html/processHtml";
-import {
-  DANGEROUSLY_SKIP_SANITIZATION,
-  processHtml,
-} from "~/utils/html/processHtml";
-import {
-  insertLineBreaksBetweenBracketedBlocks,
-  rewriteLinks,
-} from "~/utils/html/transforms";
+import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "~/utils/html/processHtml";
+import { insertLineBreaksBetweenBracketedBlocks, rewriteLinks } from "~/utils/html/transforms";
 
 export type NormHtml = ProcessHtmlResult<
   {
@@ -38,10 +32,7 @@ const DOKUMENTENKOPF = ".dokumentenkopf:not(.akn-attachments *)";
 const INHALTSUEBERSICHT =
   ".official-toc, .eingangsformel .inhaltsuebersicht .nichtamtliche-fussnoten";
 
-export function useFetchNormContent(
-  expressionEli: string,
-  options?: UseFetchNormContentOptions,
-) {
+export function useFetchNormContent(expressionEli: string, options?: UseFetchNormContentOptions) {
   const { $risBackend } = useNuxtApp();
 
   return useAsyncData(
@@ -63,16 +54,11 @@ export function useFetchNormContent(
   );
 }
 
-function processNormHtml(
-  html: string,
-  options?: UseFetchNormContentOptions,
-): NormHtml {
+function processNormHtml(html: string, options?: UseFetchNormContentOptions): NormHtml {
   const rewriteLink = options?.rewriteLink;
   const transforms = [
     ...(rewriteLink ? [rewriteLinks((href) => rewriteLink(href))] : []),
-    insertLineBreaksBetweenBracketedBlocks(
-      `${DOKUMENTENKOPF} .nichtamtliche-fussnoten`,
-    ),
+    insertLineBreaksBetweenBracketedBlocks(`${DOKUMENTENKOPF} .nichtamtliche-fussnoten`),
   ];
 
   return processHtml(html, {
@@ -86,26 +72,16 @@ function processNormHtml(
 
 function extractNormParts(document: Document) {
   // Text first, because taking the parts removes the elements it is read from
-  const amtlicheFussnotenText = getText(
-    document,
-    `${DOKUMENTENKOPF} .fussnoten`,
-  );
+  const amtlicheFussnotenText = getText(document, `${DOKUMENTENKOPF} .fussnoten`);
   const text = {
-    amtlicheFussnotenLength: normalizeSpaces(amtlicheFussnotenText.join(" "))
-      .length,
+    amtlicheFussnotenLength: normalizeSpaces(amtlicheFussnotenText.join(" ")).length,
   };
 
   const parts = {
     titel: takeElements(document, `${DOKUMENTENKOPF} .titel`),
     amtlicheFussnoten: takeElements(document, `${DOKUMENTENKOPF} .fussnoten`),
-    nichtamtlicheFussnoten: takeElements(
-      document,
-      `${DOKUMENTENKOPF} .nichtamtliche-fussnoten`,
-    ),
-    besondererHinweis: takeElements(
-      document,
-      `${DOKUMENTENKOPF} .akn-container`,
-    ),
+    nichtamtlicheFussnoten: takeElements(document, `${DOKUMENTENKOPF} .nichtamtliche-fussnoten`),
+    besondererHinweis: takeElements(document, `${DOKUMENTENKOPF} .akn-container`),
     inhaltsuebersicht: takeElements(document, INHALTSUEBERSICHT),
   };
 
@@ -124,10 +100,7 @@ export type NormArticleContent = {
   >;
 };
 
-export function useFetchNormArticleContent(
-  expressionEli: string,
-  articleEId: string,
-) {
+export function useFetchNormArticleContent(expressionEli: string, articleEId: string) {
   const { $risBackend } = useNuxtApp();
 
   return useAsyncData(
@@ -137,10 +110,7 @@ export function useFetchNormArticleContent(
         `/v1/legislation/eli/${expressionEli}`,
       );
       // build the article URL by appending the eId in front of the .html suffix
-      const adaptedContentUrl = getContentUrl(metadata).replace(
-        /\.html$/,
-        `/${articleEId}.html`,
-      );
+      const adaptedContentUrl = getContentUrl(metadata).replace(/\.html$/, `/${articleEId}.html`);
       const html = await $risBackend<string>(adaptedContentUrl, {
         headers: {
           Accept: "text/html",
@@ -172,9 +142,7 @@ function extractArticleParts(document: Document) {
 }
 
 function getContentUrl(metadata: LegislationExpression) {
-  const encoding = metadata?.encoding?.find(
-    (e) => e.encodingFormat === "text/html",
-  );
+  const encoding = metadata?.encoding?.find((e) => e.encodingFormat === "text/html");
 
   const contentUrl = encoding?.contentUrl;
 

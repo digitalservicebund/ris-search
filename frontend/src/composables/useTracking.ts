@@ -1,8 +1,8 @@
 import { DocumentKind } from "~/types/api";
 
 /**
- * Names of the document kinds in tracked events. They match the routes of the
- * document detail pages.
+ * Names of the document kinds in tracked events. They match the routes of the document detail
+ * pages.
  */
 export const trackingDocumentKinds = {
   [DocumentKind.All]: "alle",
@@ -24,24 +24,20 @@ export interface TrackingEvents {
 }
 
 /**
- * Composable for sending custom events to PostHog. Events are only captured
- * once the user has given their consent: until then, PostHog discards them.
+ * Composable for sending custom events to PostHog. Events are only captured once the user has given
+ * their consent: until then, PostHog discards them.
  */
 export function useTracking() {
   const { publicKey } = useRuntimeConfig().public.posthog;
   const posthog = usePostHog();
 
   /**
-   * Sends a custom event to PostHog. Does nothing if PostHog is disabled or
-   * during SSR.
+   * Sends a custom event to PostHog. Does nothing if PostHog is disabled or during SSR.
    *
    * @param event - Name of the event
    * @param properties - Properties of the event
    */
-  function track<T extends keyof TrackingEvents>(
-    event: T,
-    properties: TrackingEvents[T],
-  ) {
+  function track<T extends keyof TrackingEvents>(event: T, properties: TrackingEvents[T]) {
     if (!publicKey) return;
     posthog?.capture(event, properties);
   }

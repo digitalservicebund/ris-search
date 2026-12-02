@@ -10,17 +10,13 @@ export type RadioTreeChild = {
 };
 
 export type RadioTreeItem = RadioTreeChild & {
-  /**
-   * Sub-items of this item. They will be visible when the parent item is
-   * selected.
-   */
+  /** Sub-items of this item. They will be visible when the parent item is selected. */
   children?: RadioTreeChild[];
   /**
-   * Label of the row standing in for this item at the top of its own list of
-   * children, e.g. "Alle Gerichtsentscheidungen" below
-   * "Gerichtsentscheidungen". It is a second label for the same radio rather
-   * than a value of its own, so selecting either row selects this item. Ignored
-   * without `children`.
+   * Label of the row standing in for this item at the top of its own list of children, e.g. "Alle
+   * Gerichtsentscheidungen" below "Gerichtsentscheidungen". It is a second label for the same radio
+   * rather than a value of its own, so selecting either row selects this item. Ignored without
+   * `children`.
    */
   selfLabel?: string;
 };
@@ -41,10 +37,7 @@ const emit = defineEmits<{
 
 /** A branch is open exactly while the selection is inside it. */
 function isExpanded(item: RadioTreeItem) {
-  return (
-    item.value === modelValue ||
-    !!item.children?.some((child) => child.value === modelValue)
-  );
+  return item.value === modelValue || !!item.children?.some((child) => child.value === modelValue);
 }
 
 function hasSelfRow(item: RadioTreeItem) {
@@ -127,9 +120,7 @@ function selfClass(item: RadioTreeItem) {
         <!-- We need both `inset-0` and explicit width/height to ensure the
         input spans the full size of the control in all browsers. -->
         <input
-          :aria-labelledby="
-            showsSelfRow(item) ? selfLabelId(item.value) : undefined
-          "
+          :aria-labelledby="showsSelfRow(item) ? selfLabelId(item.value) : undefined"
           :checked="item.value === modelValue"
           class="peer absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
           :id="inputId(item.value)"
@@ -143,19 +134,12 @@ function selfClass(item: RadioTreeItem) {
         </label>
       </div>
 
-      <ul
-        v-if="item.children?.length && isExpanded(item)"
-        class="mt-2 flex flex-col gap-2 pl-20"
-      >
+      <ul v-if="item.children?.length && isExpanded(item)" class="mt-2 flex flex-col gap-2 pl-20">
         <!-- Hidden from assistive technology: this row is a second label for
         the radio of the item above, which is already announced under this
         row's own text. -->
         <li v-if="showsSelfRow(item)" aria-hidden="true">
-          <label
-            :class="selfClass(item)"
-            :for="inputId(item.value)"
-            :id="selfLabelId(item.value)"
-          >
+          <label :class="selfClass(item)" :for="inputId(item.value)" :id="selfLabelId(item.value)">
             {{ item.selfLabel }}
           </label>
         </li>

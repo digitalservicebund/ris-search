@@ -3,10 +3,7 @@ import { NuxtLink } from "#components";
 import type { RecentUpdatesDocumentKind } from "~/composables/useRecentUpdates";
 import { DocumentKind } from "~/types/api";
 
-const labels: Record<
-  RecentUpdatesDocumentKind,
-  { tab: string; button: string }
-> = {
+const labels: Record<RecentUpdatesDocumentKind, { tab: string; button: string }> = {
   [DocumentKind.Norm]: {
     tab: "Gesetze und Verordnungen",
     button: "Zu den Gesetzen und Verordnungen",
@@ -27,14 +24,11 @@ const labels: Record<
 
 const idBase = useId();
 
-const tabId = (documentKind: RecentUpdatesDocumentKind) =>
-  `${idBase}-${documentKind}`;
+const tabId = (documentKind: RecentUpdatesDocumentKind) => `${idBase}-${documentKind}`;
 
 const searches = await useRecentUpdates();
 
-const selected = ref<RecentUpdatesDocumentKind>(
-  RECENT_UPDATES_DOCUMENT_KINDS[0],
-);
+const selected = ref<RecentUpdatesDocumentKind>(RECENT_UPDATES_DOCUMENT_KINDS[0]);
 
 const tabs = searches.map(({ documentKind }) => ({
   documentKind,
@@ -84,12 +78,7 @@ const activeTab = computed(() => {
         :key="getIdentifier(searchResult.item)"
         class="border border-gray-200 bg-white p-16"
       >
-        <SearchResult
-          class="max-w-4xl"
-          :search-result
-          :order
-          heading-level="3"
-        />
+        <SearchResult class="max-w-4xl" :search-result :order heading-level="3" />
       </li>
     </ul>
 

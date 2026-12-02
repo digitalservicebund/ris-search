@@ -106,9 +106,7 @@ describe("Pagination", () => {
     });
     await renderSuspended(Pagination, { props: { page } });
 
-    expect(
-      screen.queryByRole("button", { name: "Zurück" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Zurück" })).not.toBeInTheDocument();
 
     expect(screen.getByRole("link", { name: "Weiter" })).toBeInTheDocument();
   });
@@ -126,9 +124,7 @@ describe("Pagination", () => {
 
     expect(screen.getByRole("link", { name: "Zurück" })).toBeInTheDocument();
 
-    expect(
-      screen.queryByRole("button", { name: "Weiter" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Weiter" })).not.toBeInTheDocument();
   });
 
   it("next button links to correct page", async () => {
@@ -210,9 +206,7 @@ describe("Pagination", () => {
     expect(slotContent).toBeInTheDocument();
 
     // Nav should come before slot content in DOM
-    expect(nav!.compareDocumentPosition(slotContent)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
+    expect(nav!.compareDocumentPosition(slotContent)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("renders navigation at bottom when navigationPosition is bottom", async () => {
@@ -231,9 +225,7 @@ describe("Pagination", () => {
     expect(slotContent).toBeInTheDocument();
 
     // Slot content should come before nav in DOM
-    expect(slotContent.compareDocumentPosition(nav!)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
+    expect(slotContent.compareDocumentPosition(nav!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("handles pages with more than 10,000 results", async () => {
@@ -244,9 +236,7 @@ describe("Pagination", () => {
       props: { page },
     });
 
-    expect(
-      screen.getByText(/Treffer 1–2 von mehr als 10\.000/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Treffer 1–2 von mehr als 10\.000/)).toBeInTheDocument();
   });
 
   it("formats large item counts with German locale", async () => {
@@ -268,9 +258,7 @@ describe("Pagination", () => {
       props: { page },
     });
 
-    expect(
-      screen.getByRole("navigation", { name: "Paginierung" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Paginierung" })).toBeInTheDocument();
   });
 
   it("handles single item on page correctly", async () => {

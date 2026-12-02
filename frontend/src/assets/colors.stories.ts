@@ -112,9 +112,7 @@ export const Colors: StoryObj<typeof meta> = {
       <table>
         <thead>
           <tr>
-            <th class="border border-gray-300 px-16 py-8 text-left">
-              Color Name
-            </th>
+            <th class="border border-gray-300 px-16 py-8 text-left">Color Name</th>
             <th class="border border-gray-300 px-16 py-8 text-left">Color</th>
           </tr>
         </thead>

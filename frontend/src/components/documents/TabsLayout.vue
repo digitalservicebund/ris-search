@@ -44,10 +44,7 @@ const currentView = computed(() => {
       </nav>
     </div>
 
-    <div
-      id="content"
-      class="min-h-96 border-t border-t-gray-400 bg-white print:py-0"
-    >
+    <div id="content" class="min-h-96 border-t border-t-gray-400 bg-white print:py-0">
       <div class="content-wrapper">
         <slot :name="currentView" />
       </div>

@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TextMatch } from "~/types/api";
-import {
-  TITLE_FALLBACK,
-  getMatch,
-  getMatches,
-  getTitleWithFallback,
-} from "./searchResults";
+import { TITLE_FALLBACK, getMatch, getMatches, getTitleWithFallback } from "./searchResults";
 
 const matches: TextMatch[] = [
   { name: "headline", text: "The <mark>Main</mark> Title" },
@@ -22,9 +17,7 @@ describe("searchResults", () => {
     });
 
     it("sanitizes disallowed tags from the matched text", () => {
-      const m: TextMatch[] = [
-        { name: "field", text: "<div><mark>hit</mark></div>" },
-      ];
+      const m: TextMatch[] = [{ name: "field", text: "<div><mark>hit</mark></div>" }];
       expect(getMatch("field", m)).toBe("<mark>hit</mark>");
     });
 
@@ -68,15 +61,13 @@ describe("searchResults", () => {
     });
 
     it("skips falsy candidates and returns the first truthy one", () => {
-      expect(getTitleWithFallback(undefined, null, "", "Fallback title")).toBe(
-        "Fallback title",
-      );
+      expect(getTitleWithFallback(undefined, null, "", "Fallback title")).toBe("Fallback title");
     });
 
     it("sanitizes disallowed tags from the resolved value", () => {
-      expect(
-        getTitleWithFallback("<div><mark>Highlighted</mark> title</div>"),
-      ).toBe("<mark>Highlighted</mark> title");
+      expect(getTitleWithFallback("<div><mark>Highlighted</mark> title</div>")).toBe(
+        "<mark>Highlighted</mark> title",
+      );
     });
 
     it("returns fallback when all candidates are falsy", () => {

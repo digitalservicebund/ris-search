@@ -1,10 +1,6 @@
 import { expect, navigate, test } from "./fixtures";
 
-export function testCopyLinkButton(
-  pageUrl: string,
-  buttonName: string,
-  linkRegex: RegExp,
-) {
+export function testCopyLinkButton(pageUrl: string, buttonName: string, linkRegex: RegExp) {
   test("desktop", async ({ page, isMobileTest }) => {
     test.skip(isMobileTest);
 
@@ -26,12 +22,8 @@ export function testCopyLinkButton(
 
     await button.click();
 
-    await expect(
-      page.getByRole("menuitem", { name: "Link kopiert" }),
-    ).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
-      linkRegex,
-    );
+    await expect(page.getByRole("menuitem", { name: "Link kopiert" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(linkRegex);
   });
 
   test("mobile", async ({ page, isMobileTest }) => {
@@ -44,9 +36,7 @@ export function testCopyLinkButton(
 
     await expect(page.getByText("Link kopiert")).toBeVisible();
 
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
-      linkRegex,
-    );
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(linkRegex);
   });
 }
 
@@ -61,9 +51,7 @@ export function testPrintButton(onPageUrl: string) {
     const button = page.getByRole("menuitem", { name: "Drucken" });
 
     await button.hover();
-    await expect(
-      page.getByRole("tooltip", { includeHidden: true, name: "Drucken" }),
-    ).toBeVisible({
+    await expect(page.getByRole("tooltip", { includeHidden: true, name: "Drucken" })).toBeVisible({
       timeout: 15000,
     });
 
@@ -103,9 +91,7 @@ export function testPdfButton(pageUrl: string) {
 
     await page.getByRole("button", { name: "Aktionen anzeigen" }).click();
 
-    await expect(
-      page.getByRole("button", { name: "Als PDF speichern" }),
-    ).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Als PDF speichern" })).toBeDisabled();
   });
 }
 

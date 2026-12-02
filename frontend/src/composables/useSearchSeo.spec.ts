@@ -119,9 +119,7 @@ describe("useSearchSeo", () => {
         });
 
         const capturedTitle = vi.mocked(useSeo).mock.lastCall?.[0].title;
-        expect(capturedTitle?.value).toEqual(
-          `${documentKindLabel}Suche, Seite 4`,
-        );
+        expect(capturedTitle?.value).toEqual(`${documentKindLabel}Suche, Seite 4`);
       },
     );
 
@@ -147,19 +145,13 @@ describe("useSearchSeo", () => {
       expect(capturedTitle?.value).toEqual("Erweiterte Suche, StGB");
 
       query.value = undefined;
-      expect(capturedTitle?.value).toEqual(
-        "Gesetze & Verordnungen, Erweiterte Suche",
-      );
+      expect(capturedTitle?.value).toEqual("Gesetze & Verordnungen, Erweiterte Suche");
 
       documentKind.value = DocumentKind.CaseLaw;
-      expect(capturedTitle?.value).toEqual(
-        "Gerichtsentscheidungen, Erweiterte Suche",
-      );
+      expect(capturedTitle?.value).toEqual("Gerichtsentscheidungen, Erweiterte Suche");
 
       pageIndex.value = 3;
-      expect(capturedTitle?.value).toEqual(
-        "Gerichtsentscheidungen, Erweiterte Suche, Seite 4",
-      );
+      expect(capturedTitle?.value).toEqual("Gerichtsentscheidungen, Erweiterte Suche, Seite 4");
     });
   });
 });

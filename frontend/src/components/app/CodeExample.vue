@@ -46,9 +46,7 @@ const select = (index: number) => {
 };
 
 const onKeydown = (event: KeyboardEvent) => {
-  const current = examples.findIndex(
-    (example) => example.id === activeId.value,
-  );
+  const current = examples.findIndex((example) => example.id === activeId.value);
 
   switch (event.key) {
     case "ArrowRight":

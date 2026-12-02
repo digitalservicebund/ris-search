@@ -63,9 +63,7 @@ describe("DetailsList", () => {
     });
 
     it("renders one definition element per value", () => {
-      renderComponent([
-        { type: "list", label: "Normen:", values: ["BGB § 1", "BGB § 2"] },
-      ]);
+      renderComponent([{ type: "list", label: "Normen:", values: ["BGB § 1", "BGB § 2"] }]);
       expect(screen.getByRole("term")).toHaveTextContent("Normen:");
       const definitions = screen.getAllByRole("definition");
       expect(definitions).toHaveLength(2);
@@ -86,9 +84,7 @@ describe("DetailsList", () => {
         },
       ]);
       expect(screen.getAllByRole("definition")).toHaveLength(3);
-      expect(screen.getByRole("link")).toHaveTextContent(
-        "VG Berlin - 1 K 23/19",
-      );
+      expect(screen.getByRole("link")).toHaveTextContent("VG Berlin - 1 K 23/19");
       expect(screen.getByText("VG Hamburg - 2 K 5/18")).toBeInTheDocument();
       expect(screen.getByText("OVG Bremen - 3 B 12/22")).toBeInTheDocument();
     });
@@ -101,9 +97,7 @@ describe("DetailsList", () => {
     });
 
     it("renders one badge element per value", () => {
-      renderComponent([
-        { type: "badge", label: "Normen:", values: ["BGB § 1", "BGB § 2"] },
-      ]);
+      renderComponent([{ type: "badge", label: "Normen:", values: ["BGB § 1", "BGB § 2"] }]);
       expect(screen.getByRole("term")).toHaveTextContent("Normen:");
       expect(screen.getByText("BGB § 1")).toBeInTheDocument();
       expect(screen.getByText("BGB § 2")).toBeInTheDocument();
@@ -117,9 +111,7 @@ describe("DetailsList", () => {
     });
 
     it("does not render entry when html is empty string", () => {
-      renderComponent([
-        { type: "html", label: "Fußnoten:", html: "" as ProcessedHtml },
-      ]);
+      renderComponent([{ type: "html", label: "Fußnoten:", html: "" as ProcessedHtml }]);
       expect(screen.queryByRole("term")).not.toBeInTheDocument();
     });
 
@@ -151,16 +143,12 @@ describe("DetailsList", () => {
 
   describe("link entries", () => {
     it("does not render entry when url is undefined", () => {
-      renderComponent([
-        { type: "link", label: "Download:", text: "Herunterladen" },
-      ]);
+      renderComponent([{ type: "link", label: "Download:", text: "Herunterladen" }]);
       expect(screen.queryByRole("term")).not.toBeInTheDocument();
     });
 
     it("does not render entry when url is empty string", () => {
-      renderComponent([
-        { type: "link", label: "Download:", url: "", text: "Herunterladen" },
-      ]);
+      renderComponent([{ type: "link", label: "Download:", url: "", text: "Herunterladen" }]);
       expect(screen.queryByRole("term")).not.toBeInTheDocument();
     });
 

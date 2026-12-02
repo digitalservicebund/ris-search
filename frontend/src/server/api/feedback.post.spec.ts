@@ -4,21 +4,17 @@ import type { EventHandlerRequest, H3Event } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import feedbackHandler from "./feedback.post";
 
-const {
-  mockReadBody,
-  mockGetHeader,
-  mockGetRequestURL,
-  mockSendRedirect,
-  mockFetch,
-} = vi.hoisted(() => {
-  return {
-    mockReadBody: vi.fn(),
-    mockGetHeader: vi.fn(),
-    mockGetRequestURL: vi.fn(),
-    mockSendRedirect: vi.fn(),
-    mockFetch: vi.fn(),
-  };
-});
+const { mockReadBody, mockGetHeader, mockGetRequestURL, mockSendRedirect, mockFetch } = vi.hoisted(
+  () => {
+    return {
+      mockReadBody: vi.fn(),
+      mockGetHeader: vi.fn(),
+      mockGetRequestURL: vi.fn(),
+      mockSendRedirect: vi.fn(),
+      mockFetch: vi.fn(),
+    };
+  },
+);
 
 vi.mock("h3", () => ({
   defineEventHandler: vi.fn((handler) => handler),
@@ -47,9 +43,7 @@ describe("feedback.post", () => {
   it("forwards feedback and empty honeypot to the backend by default", async () => {
     mockReadBody.mockResolvedValue({ text: "Great app!" });
     mockGetHeader.mockReturnValue("https://example.com/suche?query=test");
-    mockGetRequestURL.mockReturnValue(
-      new URL("https://example.com/api/feedback"),
-    );
+    mockGetRequestURL.mockReturnValue(new URL("https://example.com/api/feedback"));
     mockFetch.mockResolvedValue({});
 
     await feedbackHandler(mockEvent);
@@ -88,25 +82,18 @@ describe("feedback.post", () => {
   it("redirects with error parameter when backend fails", async () => {
     mockReadBody.mockResolvedValue({ text: "Feedback" });
     mockGetHeader.mockReturnValue("https://example.com/test");
-    mockGetRequestURL.mockReturnValue(
-      new URL("https://example.com/api/feedback"),
-    );
+    mockGetRequestURL.mockReturnValue(new URL("https://example.com/api/feedback"));
     mockFetch.mockRejectedValue(new Error("Backend error"));
 
     await feedbackHandler(mockEvent);
 
-    expect(mockSendRedirect).toHaveBeenCalledWith(
-      mockEvent,
-      "/test?feedback=error",
-    );
+    expect(mockSendRedirect).toHaveBeenCalledWith(mockEvent, "/test?feedback=error");
   });
 
   it("prevents open redirect by validating referer origin", async () => {
     mockReadBody.mockResolvedValue({ text: "Feedback" });
     mockGetHeader.mockReturnValue("https://evil.com/steal");
-    mockGetRequestURL.mockReturnValue(
-      new URL("https://example.com/api/feedback"),
-    );
+    mockGetRequestURL.mockReturnValue(new URL("https://example.com/api/feedback"));
     mockFetch.mockResolvedValue({});
 
     await feedbackHandler(mockEvent);
@@ -117,9 +104,7 @@ describe("feedback.post", () => {
   it("prevents open redirect via a protocol-relative referer path", async () => {
     mockReadBody.mockResolvedValue({ text: "Feedback" });
     mockGetHeader.mockReturnValue("https://example.com//evil.com");
-    mockGetRequestURL.mockReturnValue(
-      new URL("https://example.com/api/feedback"),
-    );
+    mockGetRequestURL.mockReturnValue(new URL("https://example.com/api/feedback"));
     mockFetch.mockResolvedValue({});
 
     await feedbackHandler(mockEvent);

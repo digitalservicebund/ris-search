@@ -91,19 +91,10 @@ const inputClass = computed(() => ({
 <template>
   <span
     v-if="clearable"
-    :class="[
-      { 'w-full': fluid },
-      rootClass,
-      'group/input relative inline-flex',
-    ]"
+    :class="[{ 'w-full': fluid }, rootClass, 'group/input relative inline-flex']"
     :style="rootStyle"
   >
-    <input
-      ref="inputRef"
-      v-model="model"
-      :class="inputClass"
-      v-bind="inputAttrs"
-    />
+    <input ref="inputRef" v-model="model" :class="inputClass" v-bind="inputAttrs" />
     <button
       v-if="showClearButton"
       class="absolute inset-y-6 right-6 flex aspect-square cursor-pointer items-center justify-center text-blue-800 hover:bg-blue-800 hover:text-white focus-visible:bg-blue-800 focus-visible:text-white focus-visible:outline-none"
@@ -114,13 +105,7 @@ const inputClass = computed(() => ({
       <CloseSmallIcon :class="{ 'h-32 w-32': size === 'large' }" />
     </button>
   </span>
-  <input
-    v-else
-    :class="inputClass"
-    ref="inputRef"
-    v-bind="$attrs"
-    v-model="model"
-  />
+  <input v-else :class="inputClass" ref="inputRef" v-bind="$attrs" v-model="model" />
 </template>
 
 <style scoped>

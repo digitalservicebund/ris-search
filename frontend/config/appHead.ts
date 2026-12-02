@@ -6,8 +6,7 @@ export const appHead: NuxtAppConfig["head"] = {
   meta: [
     {
       name: "description",
-      content:
-        "Gesetze & Verordnungen, Gerichtsentscheidungen und Verwaltungsvorschriften",
+      content: "Gesetze & Verordnungen, Gerichtsentscheidungen und Verwaltungsvorschriften",
     },
     { property: "og:image", content: "/og_image.png" },
     { name: "twitter:image", content: "/og_image.png" },

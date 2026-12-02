@@ -6,9 +6,7 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
   const userAgent = (getHeader(event, "User-Agent") ?? "").toUpperCase();
   const privateFeaturesEnabled = usePrivateFeaturesFlag();
-  const file = privateFeaturesEnabled
-    ? "robots.staging.txt"
-    : "robots.public.txt";
+  const file = privateFeaturesEnabled ? "robots.staging.txt" : "robots.public.txt";
 
   setHeader(event, "Content-Type", "text/plain; charset=utf-8");
   setHeader(event, "Vary", "User-Agent");

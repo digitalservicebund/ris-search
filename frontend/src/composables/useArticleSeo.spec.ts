@@ -22,17 +22,13 @@ describe("useArticleSeo", () => {
     it("uses abbreviation as base", () => {
       useArticleSeo({ abbreviation: "BGB" });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ title: "BGB" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ title: "BGB" }));
     });
 
     it("uses 'Gesetz' as fallback if abbreviation is missing", () => {
       useArticleSeo({});
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ title: "Gesetz" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ title: "Gesetz" }));
     });
 
     it("appends paragraph number", () => {
@@ -41,9 +37,7 @@ describe("useArticleSeo", () => {
         name: "§ 1",
       });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ title: "BGB, § 1" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ title: "BGB, § 1" }));
     });
 
     it.each([
@@ -58,9 +52,7 @@ describe("useArticleSeo", () => {
           temporalCoverage,
         });
 
-        expect(useSeo).toHaveBeenCalledWith(
-          expect.objectContaining({ title: expected }),
-        );
+        expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ title: expected }));
       },
     );
 
@@ -73,9 +65,7 @@ describe("useArticleSeo", () => {
         temporalCoverage: "1001-01-01/..",
       });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ title: "BGB, § 1" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ title: "BGB, § 1" }));
     });
 
     it("combines abbreviation, article name and validity interval", () => {
@@ -95,23 +85,18 @@ describe("useArticleSeo", () => {
     it("returns undefined without a first paragraph", () => {
       useArticleSeo({});
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ description: undefined }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ description: undefined }));
     });
 
     it("uses the first paragraph", () => {
       useArticleSeo({ firstParagraph: "Hello world" });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ description: "Hello world" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ description: "Hello world" }));
     });
 
     it("truncates description at 150 characters word boundary", () => {
       const longText =
-        "This is a long text " +
-        "LongWordWithoutWhiteSpacesShouldGetTruncated".repeat(3).trim();
+        "This is a long text " + "LongWordWithoutWhiteSpacesShouldGetTruncated".repeat(3).trim();
       useArticleSeo({ firstParagraph: longText });
 
       expect(useSeo).toHaveBeenCalledWith(
@@ -126,25 +111,19 @@ describe("useArticleSeo", () => {
     it("returns undefined if neither abbreviation nor headline is provided", () => {
       useArticleSeo({});
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ ogTitle: undefined }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ ogTitle: undefined }));
     });
 
     it("uses abbreviation when no headline is provided", () => {
       useArticleSeo({ abbreviation: "BGB" });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ ogTitle: "BGB" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ ogTitle: "BGB" }));
     });
 
     it("uses headline when no abbreviation is provided", () => {
       useArticleSeo({ headline: "§ 1 Allgemeines" });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ ogTitle: "§ 1 Allgemeines" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ ogTitle: "§ 1 Allgemeines" }));
     });
 
     it("combines abbreviation and headline with a colon separator", () => {
@@ -163,14 +142,11 @@ describe("useArticleSeo", () => {
         headline: "§ 1      Allgemeines",
       });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ ogTitle: "§ 1 Allgemeines" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ ogTitle: "§ 1 Allgemeines" }));
     });
 
     it("truncates ogTitle at 55 characters word boundary", () => {
-      const longHeadline =
-        "A very long paragraph thisReallyLongWordWillGetTruncated";
+      const longHeadline = "A very long paragraph thisReallyLongWordWillGetTruncated";
       useArticleSeo({
         abbreviation: "BGB",
         headline: longHeadline,

@@ -21,21 +21,13 @@ export function useArticleSeo({
 }: UseArticleSeoInput) {
   const privateFeaturesEnabled = usePrivateFeaturesFlag();
   useSeo({
-    title: buildTitle(
-      abbreviation,
-      name,
-      privateFeaturesEnabled ? temporalCoverage : undefined,
-    ),
+    title: buildTitle(abbreviation, name, privateFeaturesEnabled ? temporalCoverage : undefined),
     description: buildDescription(firstParagraph),
     ogTitle: buildOgTitle(abbreviation, headline),
   });
 }
 
-function buildTitle(
-  abbreviation?: string,
-  name?: string,
-  temporalCoverage?: string,
-) {
+function buildTitle(abbreviation?: string, name?: string, temporalCoverage?: string) {
   const paragraphNumber = name ? `, ${name}` : "";
   const validityIntervalLabel = buildValidityTitleLabel(
     temporalCoverageToValidityInterval(temporalCoverage),
@@ -53,10 +45,7 @@ function buildOgTitle(abbreviation?: string, headline?: string) {
   const base = abbreviation || normalizedHeadline;
   if (!base) return undefined;
 
-  const full =
-    abbreviation && normalizedHeadline
-      ? `${abbreviation}: ${normalizedHeadline}`
-      : base;
+  const full = abbreviation && normalizedHeadline ? `${abbreviation}: ${normalizedHeadline}` : base;
 
   return truncateAtWord(full, 55) || undefined;
 }

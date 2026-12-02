@@ -17,10 +17,7 @@ const {
   documentKind: DocumentKind;
   /** True if the component should be displayed in a loading state */
   loading?: boolean;
-  /**
-   * ID of the underlying form element to connect it with other items on the
-   * screen
-   */
+  /** ID of the underlying form element to connect it with other items on the screen */
   formId?: string;
   /** Element to scroll to when the skip link is used */
   skipLinkTarget?: SkipLink["to"];
@@ -30,10 +27,7 @@ const {
 const query = defineModel<string>({ default: "" });
 
 const emit = defineEmits<{
-  /**
-   * Emitted when the search button is clicked or the query is submitted by
-   * pressing Enter
-   */
+  /** Emitted when the search button is clicked or the query is submitted by pressing Enter */
   submit: [];
 }>();
 
@@ -51,9 +45,7 @@ const documentKindDativeLabels: Record<DocumentKind, string> = {
   [DocumentKind.All]: "Datensätzen",
 };
 
-const searchLabel = computed(
-  () => `In ${documentKindDativeLabels[documentKind]} suchen`,
-);
+const searchLabel = computed(() => `In ${documentKindDativeLabels[documentKind]} suchen`);
 
 const dataFieldsForDocumentKind = computed(
   // Need to cast explicitly because the Vue types don't seem to be working here
@@ -96,12 +88,7 @@ function submitUnlessLoading() {
       {{ searchLabel }}
     </p>
 
-    <form
-      :id="formId"
-      data-testid="form"
-      @submit.prevent="submitUnlessLoading()"
-      class="mb-16"
-    >
+    <form :id="formId" data-testid="form" @submit.prevent="submitUnlessLoading()" class="mb-16">
       <div class="flex">
         <UiInputText
           :id="queryInputId"
@@ -125,9 +112,7 @@ function submitUnlessLoading() {
     </form>
 
     <div class="hidden lg:block">
-      <p class="typo-label2-regular mb-8">
-        Diese Datenfelder können gezielt durchsucht werden:
-      </p>
+      <p class="typo-label2-regular mb-8">Diese Datenfelder können gezielt durchsucht werden:</p>
 
       <DataFieldList
         :data-fields="dataFieldsForDocumentKind"

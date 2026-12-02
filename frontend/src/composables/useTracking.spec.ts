@@ -11,16 +11,13 @@ const { postHogConfig, postHogMock, postHogState } = vi.hoisted(() => {
   };
 });
 
-mockNuxtImport<() => ReturnType<typeof useRuntimeConfig>>(
-  "useRuntimeConfig",
-  (original) => {
-    return () =>
-      ({
-        ...original(),
-        public: { ...original().public, posthog: postHogConfig },
-      }) as ReturnType<typeof useRuntimeConfig>;
-  },
-);
+mockNuxtImport<() => ReturnType<typeof useRuntimeConfig>>("useRuntimeConfig", (original) => {
+  return () =>
+    ({
+      ...original(),
+      public: { ...original().public, posthog: postHogConfig },
+    }) as ReturnType<typeof useRuntimeConfig>;
+});
 
 mockNuxtImport("usePostHog", () => () => postHogState.instance);
 

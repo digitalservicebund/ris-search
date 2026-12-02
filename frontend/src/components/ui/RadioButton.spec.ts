@@ -82,10 +82,7 @@ describe("RadioButton", () => {
       attrs: { "aria-invalid": "true", "aria-label": "Zeitraum" },
     });
 
-    expect(screen.getByRole("radio", { name: "Zeitraum" })).toHaveAttribute(
-      "aria-invalid",
-      "true",
-    );
+    expect(screen.getByRole("radio", { name: "Zeitraum" })).toHaveAttribute("aria-invalid", "true");
   });
 
   it("applies class to the wrapper rather than the input", () => {

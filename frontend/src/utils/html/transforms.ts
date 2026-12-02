@@ -24,9 +24,8 @@ function getTextNodes(node: Node): Text[] {
 }
 
 /**
- * Puts consecutive "(+++ ... +++)" blocks on separate lines by inserting a
- * `<br>` between them. Only affects text inside elements matching the
- * selector.
+ * Puts consecutive "(+++ ... +++)" blocks on separate lines by inserting a `<br>` between them.
+ * Only affects text inside elements matching the selector.
  */
 export function insertLineBreaksBetweenBracketedBlocks<TContext = undefined>(
   selector: string,

@@ -12,9 +12,7 @@ describe("tocHeadlineAdditionLabel", () => {
   });
 
   it("returns from and to date for a full temporal coverage string", () => {
-    expect(tocHeadlineAdditionLabel("2025-09-01/2025-12-01")).toBe(
-      "(01.09.2025 - 01.12.2025)",
-    );
+    expect(tocHeadlineAdditionLabel("2025-09-01/2025-12-01")).toBe("(01.09.2025 - 01.12.2025)");
   });
 
   it("returns only the from date for an open end temporal coverage string", () => {
@@ -49,8 +47,6 @@ describe("getNewestExpression", () => {
   it("prefers expressions with a start date over those without", () => {
     const withStart = expression("2020-01-01/..");
 
-    expect(getNewestExpression([expression("../2030-01-01"), withStart])).toBe(
-      withStart,
-    );
+    expect(getNewestExpression([expression("../2030-01-01"), withStart])).toBe(withStart);
   });
 });

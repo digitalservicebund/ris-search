@@ -44,57 +44,33 @@ describe("DataFieldPicker", () => {
       },
     });
 
-    expect(
-      screen.getByRole("button", { name: "Caselaw 1 einfügen" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Caselaw 1 einfügen" })).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("button", { name: "Caselaw 2 einfügen" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Caselaw 2 einfügen" })).toBeInTheDocument();
 
-    expect(
-      screen.queryByRole("button", { name: /Norm/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Norm/ })).not.toBeInTheDocument();
 
-    expect(
-      screen.queryByRole("button", { name: /Literature/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Literature/ })).not.toBeInTheDocument();
 
     await rerender({ documentKind: DocumentKind.Norm });
 
-    expect(
-      screen.getByRole("button", { name: "Norm 1 einfügen" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Norm 1 einfügen" })).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("button", { name: "Norm 2 einfügen" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Norm 2 einfügen" })).toBeInTheDocument();
 
-    expect(
-      screen.queryByRole("button", { name: /Caselaw/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Caselaw/ })).not.toBeInTheDocument();
 
-    expect(
-      screen.queryByRole("button", { name: /Literature/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Literature/ })).not.toBeInTheDocument();
 
     await rerender({ documentKind: DocumentKind.Literature });
 
-    expect(
-      screen.getByRole("button", { name: "Literature 1 einfügen" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Literature 1 einfügen" })).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("button", { name: "Literature 2 einfügen" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Literature 2 einfügen" })).toBeInTheDocument();
 
-    expect(
-      screen.queryByRole("button", { name: /Caselaw/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Caselaw/ })).not.toBeInTheDocument();
 
-    expect(
-      screen.queryByRole("button", { name: /Norm/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Norm/ })).not.toBeInTheDocument();
   });
 
   it("displays the search query", async () => {
@@ -142,9 +118,7 @@ describe("DataFieldPicker", () => {
       },
     });
 
-    await user.click(
-      screen.getByRole("button", { name: "Caselaw 1 einfügen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Caselaw 1 einfügen" }));
 
     expect(emitted("update:modelValue")).toEqual([["test query CS:"]]);
   });
@@ -166,9 +140,7 @@ describe("DataFieldPicker", () => {
       },
     });
 
-    await user.click(
-      screen.getByRole("button", { name: "Caselaw 1 einfügen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Caselaw 1 einfügen" }));
 
     expect(emitted("update:modelValue")).toEqual([["test query CS:"]]);
   });
@@ -178,10 +150,7 @@ describe("DataFieldPicker", () => {
 
     // JSDom has some issues around setting the selection properly, using calls
     // to the method that sets the selection as a proxy instead
-    const setSelectionRange = vi.spyOn(
-      globalThis.HTMLInputElement.prototype,
-      "setSelectionRange",
-    );
+    const setSelectionRange = vi.spyOn(globalThis.HTMLInputElement.prototype, "setSelectionRange");
 
     let modelValue = "test query";
 
@@ -200,9 +169,7 @@ describe("DataFieldPicker", () => {
       },
     });
 
-    await user.click(
-      screen.getByRole("button", { name: "Caselaw 1 einfügen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Caselaw 1 einfügen" }));
 
     await rerender({ modelValue });
 
@@ -219,10 +186,7 @@ describe("DataFieldPicker", () => {
 
     // JSDom has some issues around setting the selection properly, using calls
     // to the method that sets the selection as a proxy instead
-    const setSelectionRange = vi.spyOn(
-      globalThis.HTMLInputElement.prototype,
-      "setSelectionRange",
-    );
+    const setSelectionRange = vi.spyOn(globalThis.HTMLInputElement.prototype, "setSelectionRange");
 
     let modelValue = "test query";
 
@@ -241,9 +205,7 @@ describe("DataFieldPicker", () => {
       },
     });
 
-    await user.click(
-      screen.getByRole("button", { name: "Caselaw 1 einfügen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Caselaw 1 einfügen" }));
 
     await rerender({ modelValue });
 
@@ -272,9 +234,7 @@ describe("DataFieldPicker", () => {
       },
     });
 
-    await user.click(
-      screen.getByRole("button", { name: "Caselaw 1 einfügen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Caselaw 1 einfügen" }));
 
     expect(emitted("update:modelValue")).toEqual([["CS:"]]);
   });
@@ -296,9 +256,7 @@ describe("DataFieldPicker", () => {
       },
     });
 
-    await user.click(
-      screen.getByRole("button", { name: "Caselaw 1 einfügen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Caselaw 1 einfügen" }));
 
     expect(emitted("update:modelValue")).toEqual([["test query CS:"]]);
   });

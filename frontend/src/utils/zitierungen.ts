@@ -17,14 +17,13 @@ export type Zitierungen = {
 type Zitierung = Pick<ZitierungRechtsprechung, "richtung" | "dokumentnummer">;
 
 /**
- * Formats a cited court decision, e.g. "Parallelentscheidung BVerwG Leipzig, 27.
- * August 2026 — 6 B 13.26"
+ * Formats a cited court decision, e.g. "Parallelentscheidung BVerwG Leipzig, 27. August 2026 — 6 B
+ * 13.26"
  */
 export function formatZitierungRechtsprechung(
   zitierung: ZitierungRechtsprechung,
 ): string | undefined {
-  const { artDerZitierung, gericht, entscheidungsdatum, aktenzeichen } =
-    zitierung;
+  const { artDerZitierung, gericht, entscheidungsdatum, aktenzeichen } = zitierung;
 
   const artUndGericht = joinNonBlank(
     [artDerZitierung, gericht?.gerichtstyp, gericht?.gerichtsort],
@@ -37,8 +36,8 @@ export function formatZitierungRechtsprechung(
 }
 
 /**
- * Formats a cited dependent publication (ULI), e.g. "Kugelmüller-Pugh, Anette;
- * DStR (Deutsches Steuerrecht) 2026, 1636"
+ * Formats a cited dependent publication (ULI), e.g. "Kugelmüller-Pugh, Anette; DStR (Deutsches
+ * Steuerrecht) 2026, 1636"
  */
 export function formatZitierungLiteraturUnselbststaendig(
   zitierung: ZitierungLiteraturUnselbststaendig,
@@ -48,11 +47,7 @@ export function formatZitierungLiteraturUnselbststaendig(
   const titel = fundstelle?.periodikum?.titel;
   const titelInKlammern = isNotBlank(titel) ? `(${titel})` : undefined;
   const fundstelleFormatted = joinNonBlank(
-    [
-      fundstelle?.periodikum?.abkuerzung,
-      titelInKlammern,
-      fundstelle?.zitatstelle,
-    ],
+    [fundstelle?.periodikum?.abkuerzung, titelInKlammern, fundstelle?.zitatstelle],
     " ",
   );
 
@@ -60,8 +55,8 @@ export function formatZitierungLiteraturUnselbststaendig(
 }
 
 /**
- * Formats a cited independent publication (SLI), e.g. "Böhringer, Ayse-Martina;
- * Pandemie im offenen Grundrechtsstaat 2021"
+ * Formats a cited independent publication (SLI), e.g. "Böhringer, Ayse-Martina; Pandemie im offenen
+ * Grundrechtsstaat 2021"
  */
 export function formatZitierungLiteraturSelbststaendig(
   zitierung: ZitierungLiteraturSelbststaendig,
@@ -95,9 +90,9 @@ function isPassiv(zitierung: Zitierung): boolean {
 }
 
 /**
- * Collects the citations of a court decision that are shown in the Zitierungen
- * tab. Selbstständige and unselbstständige Literatur are merged into one list
- * (SLI first), because the API delivers them separately.
+ * Collects the citations of a court decision that are shown in the Zitierungen tab. Selbstständige
+ * and unselbstständige Literatur are merged into one list (SLI first), because the API delivers
+ * them separately.
  *
  * @returns The citations, or undefined if there is nothing to show
  */
@@ -106,10 +101,8 @@ export function getZitierungen(
   from?: string,
 ): Zitierungen | undefined {
   const rechtsprechungen = rechtsprechung.zitierungenRechtsprechung ?? [];
-  const selbststaendig =
-    rechtsprechung.zitierungenLiteraturSelbststaendig ?? [];
-  const unselbststaendig =
-    rechtsprechung.zitierungenLiteraturUnselbststaendig ?? [];
+  const selbststaendig = rechtsprechung.zitierungenLiteraturSelbststaendig ?? [];
+  const unselbststaendig = rechtsprechung.zitierungenLiteraturUnselbststaendig ?? [];
 
   const zitierungen: Zitierungen = {
     aktivRechtsprechung: toLinks(
@@ -140,8 +133,6 @@ export function getZitierungen(
     ],
   };
 
-  const hasZitierungen = Object.values(zitierungen).some(
-    (links) => links.length > 0,
-  );
+  const hasZitierungen = Object.values(zitierungen).some((links) => links.length > 0);
   return hasZitierungen ? zitierungen : undefined;
 }

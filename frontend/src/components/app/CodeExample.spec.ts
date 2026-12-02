@@ -6,8 +6,7 @@ import CodeExample from "./CodeExample.vue";
 
 // The code is spelled out as markup in the template, these are the same
 // snippets as plain text
-const curlCode =
-  'curl "https://testphase.rechtsinformationen.bund.de/v1/document?size=10"';
+const curlCode = 'curl "https://testphase.rechtsinformationen.bund.de/v1/document?size=10"';
 
 const javascriptCode = [
   'const url = "https://testphase.rechtsinformationen.bund.de/v1/document";',
@@ -52,14 +51,8 @@ describe("CodeExample", () => {
     await renderSuspended(CodeExample);
 
     expect(tab("JavaScript")).toHaveAttribute("aria-selected", "false");
-    expect(panel()).toHaveAttribute(
-      "id",
-      tab("cURL").getAttribute("aria-controls"),
-    );
-    expect(panel()).toHaveAttribute(
-      "aria-labelledby",
-      tab("cURL").getAttribute("id"),
-    );
+    expect(panel()).toHaveAttribute("id", tab("cURL").getAttribute("aria-controls"));
+    expect(panel()).toHaveAttribute("aria-labelledby", tab("cURL").getAttribute("id"));
   });
 
   it("makes only the selected tab reachable with the tab key", async () => {
@@ -82,10 +75,7 @@ describe("CodeExample", () => {
   it("hides the prompt from screen readers", async () => {
     await renderSuspended(CodeExample);
 
-    expect(within(panel()).getByText("$")).toHaveAttribute(
-      "aria-hidden",
-      "true",
-    );
+    expect(within(panel()).getByText("$")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("shows the example of the tab that is clicked", async () => {

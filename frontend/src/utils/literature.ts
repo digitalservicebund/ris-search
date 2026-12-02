@@ -10,9 +10,7 @@ export function getTitle(literature?: Partial<Literature>) {
   ].find((title) => title !== null && title !== undefined);
 }
 
-export function getLiteratureMetadataItems(
-  literature?: Partial<Literature>,
-): MetadataItem[] {
+export function getLiteratureMetadataItems(literature?: Partial<Literature>): MetadataItem[] {
   const references = [
     ...(literature?.dependentReferences ?? []),
     ...(literature?.independentReferences ?? []),
@@ -42,18 +40,14 @@ export function getLiteratureMetadataItems(
   ];
 }
 
-export function getLiteratureDetailItems(
-  literature?: Partial<Literature>,
-): DetailsListItem[] {
+export function getLiteratureDetailItems(literature?: Partial<Literature>): DetailsListItem[] {
   if (literature?.literatureType == "sli") {
     return getSliLiteratureDetailItems(literature);
   }
   return getUliLiteratureDetailItems(literature);
 }
 
-export function getUliLiteratureDetailItems(
-  literature?: Partial<Literature>,
-): DetailsListItem[] {
+export function getUliLiteratureDetailItems(literature?: Partial<Literature>): DetailsListItem[] {
   const normReferences = literature?.normReferences ?? [];
   const conferenceNotes = literature?.conferenceNotes ?? [];
   return [
@@ -74,20 +68,14 @@ export function getUliLiteratureDetailItems(
     },
     {
       type: "text",
-      label: getSingularOrPlural(
-        "Kongress:",
-        "Kongresse:",
-        conferenceNotes.length,
-      ),
+      label: getSingularOrPlural("Kongress:", "Kongresse:", conferenceNotes.length),
       value: formatArray(conferenceNotes),
     },
     getDownloadDetailItem(literature),
   ];
 }
 
-export function getSliLiteratureDetailItems(
-  literature?: Partial<Literature>,
-): DetailsListItem[] {
+export function getSliLiteratureDetailItems(literature?: Partial<Literature>): DetailsListItem[] {
   const normReferences = literature?.normReferences ?? [];
   const conferenceNotes = literature?.conferenceNotes ?? [];
   const universityNotes = literature?.universityNotes ?? [];
@@ -149,29 +137,19 @@ export function getSliLiteratureDetailItems(
     },
     {
       type: "text",
-      label: getSingularOrPlural(
-        "Kongress:",
-        "Kongresse:",
-        conferenceNotes.length,
-      ),
+      label: getSingularOrPlural("Kongress:", "Kongresse:", conferenceNotes.length),
       value: formatArray(conferenceNotes),
     },
     {
       type: "text",
-      label: getSingularOrPlural(
-        "Hochschule:",
-        "Hochschulen:",
-        universityNotes.length,
-      ),
+      label: getSingularOrPlural("Hochschule:", "Hochschulen:", universityNotes.length),
       value: formatArray(universityNotes),
     },
     getDownloadDetailItem(literature),
   ];
 }
 
-function getDownloadDetailItem(
-  literature?: Partial<Literature>,
-): DetailsListItem {
+function getDownloadDetailItem(literature?: Partial<Literature>): DetailsListItem {
   return {
     type: "link",
     label: "Download:",

@@ -54,8 +54,6 @@ describe("dateFormattedLongGerman", () => {
   });
 
   it("returns formatted date if input is dayjs object", () => {
-    expect(dateFormattedLongGerman(dayjs("2042-12-31"))).toBe(
-      "31. Dezember 2042",
-    );
+    expect(dateFormattedLongGerman(dayjs("2042-12-31"))).toBe("31. Dezember 2042");
   });
 });

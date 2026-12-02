@@ -35,10 +35,7 @@ export default defineNuxtConfig({
     head: appHead,
   },
   css: ["~/assets/main.css"],
-  ignore: [
-    "**/**/*.{spec,test}.{js,cts,mts,ts,jsx,tsx}",
-    "**/**/*.{spec,test}.data.ts",
-  ],
+  ignore: ["**/**/*.{spec,test}.{js,cts,mts,ts,jsx,tsx}", "**/**/*.{spec,test}.data.ts"],
 
   // runtime
   runtimeConfig,

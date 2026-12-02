@@ -28,8 +28,6 @@ export function buildItemsOnPageString(page?: Page | null) {
       : `${firstItemIndex}–${lastItemIndex}`;
 
   const totalCount =
-    page.totalItems === 10000
-      ? "mehr als 10.000"
-      : page.totalItems.toLocaleString("de-DE");
+    page.totalItems === 10000 ? "mehr als 10.000" : page.totalItems.toLocaleString("de-DE");
   return `Treffer ${rangeExpression} von ${totalCount}`;
 }

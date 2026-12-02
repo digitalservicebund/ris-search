@@ -13,12 +13,8 @@ describe("DataFieldList", () => {
       },
     });
 
-    expect(
-      screen.getByRole("button", { name: "Field 1 einfügen" }),
-    ).toBeVisible();
-    expect(
-      screen.getByRole("button", { name: "Field 2 einfügen" }),
-    ).toBeVisible();
+    expect(screen.getByRole("button", { name: "Field 1 einfügen" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Field 2 einfügen" })).toBeVisible();
   });
 
   it("emits the data field on click", async () => {
@@ -34,9 +30,7 @@ describe("DataFieldList", () => {
     });
 
     await user.click(screen.getByRole("button", { name: "Field 1 einfügen" }));
-    expect(emitted("clickDataField")).toEqual([
-      [{ label: "Field 1", pattern: "field1" }],
-    ]);
+    expect(emitted("clickDataField")).toEqual([[{ label: "Field 1", pattern: "field1" }]]);
   });
 
   it("does not render anything when the data fields are empty", () => {

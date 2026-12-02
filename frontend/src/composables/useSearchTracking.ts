@@ -9,12 +9,12 @@ type CurrentSearch = {
 };
 
 /**
- * Composable for tracking searches in the simple search. Call it only when the
- * user explicitly starts a search, e.g. by submitting the search field, so that
- * revisiting the search results doesn't count as a new search.
+ * Composable for tracking searches in the simple search. Call it only when the user explicitly
+ * starts a search, e.g. by submitting the search field, so that revisiting the search results
+ * doesn't count as a new search.
  *
- * @param currentSearch - Search the user is currently looking at, if any.
- *   Searches with the same query and document kind are not tracked again.
+ * @param currentSearch - Search the user is currently looking at, if any. Searches with the same
+ *   query and document kind are not tracked again.
  */
 export function useSearchTracking(currentSearch?: CurrentSearch) {
   const { track } = useTracking();
@@ -28,8 +28,8 @@ export function useSearchTracking(currentSearch?: CurrentSearch) {
   }
 
   /**
-   * Tracks a search. Searches without a query are not tracked, and neither are
-   * searches with the same query and document kind as the current search.
+   * Tracks a search. Searches without a query are not tracked, and neither are searches with the
+   * same query and document kind as the current search.
    *
    * @param search - Query and document kind of the search
    */

@@ -117,9 +117,7 @@ describe("Message", () => {
       slots: { default: () => "Die Suche ist fehlgeschlagen." },
     });
 
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Die Suche ist fehlgeschlagen.",
-    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Die Suche ist fehlgeschlagen.");
   });
 
   it("applies a passed-through class to the root", () => {

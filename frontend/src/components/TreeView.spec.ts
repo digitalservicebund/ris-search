@@ -42,17 +42,11 @@ describe("TreeView", () => {
 
     expect(screen.getByRole("tree")).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("treeitem", { name: "Item A" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("treeitem", { name: "Item A" })).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("treeitem", { name: "Item B" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("treeitem", { name: "Item B" })).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("treeitem", { name: "Item C" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("treeitem", { name: "Item C" })).toBeInTheDocument();
   });
 
   it("renders nested items", async () => {
@@ -70,9 +64,7 @@ describe("TreeView", () => {
       await renderSuspended(TreeView, {
         props: { items: flatItems, heading: "My heading" },
       });
-      expect(
-        screen.getByRole("heading", { name: "My heading" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "My heading" })).toBeInTheDocument();
     });
 
     it("does not render a heading element when heading prop is absent", async () => {
@@ -116,36 +108,24 @@ describe("TreeView", () => {
       await renderSuspended(TreeView, {
         props: { items: flatItems, heading: "Auto label" },
       });
-      expect(
-        screen.getByRole("tree", { name: "Auto label" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("navigation", { name: "Auto label" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("tree", { name: "Auto label" })).toBeInTheDocument();
+      expect(screen.getByRole("navigation", { name: "Auto label" })).toBeInTheDocument();
     });
 
     it("applies aria-label to the root element", async () => {
       await renderSuspended(TreeView, {
         props: { items: flatItems, label: "Table of contents" },
       });
-      expect(
-        screen.getByRole("tree", { name: "Table of contents" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("navigation", { name: "Table of contents" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("tree", { name: "Table of contents" })).toBeInTheDocument();
+      expect(screen.getByRole("navigation", { name: "Table of contents" })).toBeInTheDocument();
     });
 
     it("heading takes precedence over label", async () => {
       await renderSuspended(TreeView, {
         props: { items: flatItems, heading: "My Heading", label: "Fallback" },
       });
-      expect(
-        screen.getByRole("navigation", { name: "My Heading" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.queryByRole("navigation", { name: "Fallback" }),
-      ).not.toBeInTheDocument();
+      expect(screen.getByRole("navigation", { name: "My Heading" })).toBeInTheDocument();
+      expect(screen.queryByRole("navigation", { name: "Fallback" })).not.toBeInTheDocument();
     });
   });
 
@@ -155,18 +135,14 @@ describe("TreeView", () => {
         props: { items: deepItems, expandToKey: "leaf" },
       });
 
-      expect(
-        screen.getByRole("treeitem", { name: "Leaf" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("treeitem", { name: "Leaf" })).toBeInTheDocument();
     });
 
     it("does nothing when expandToKey is not set", async () => {
       await renderSuspended(TreeView, {
         props: { items: deepItems },
       });
-      expect(
-        screen.queryByRole("treeitem", { name: "Leaf" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("treeitem", { name: "Leaf" })).not.toBeInTheDocument();
     });
 
     it("does not collapse already-expanded keys when expanding ancestors", async () => {
@@ -187,12 +163,8 @@ describe("TreeView", () => {
       await renderSuspended(TreeView, {
         props: { items, expandedKeys: ["root"], expandToKey: "leaf" },
       });
-      expect(
-        screen.getByRole("treeitem", { name: "Leaf" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("treeitem", { name: "Sibling" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("treeitem", { name: "Leaf" })).toBeInTheDocument();
+      expect(screen.getByRole("treeitem", { name: "Sibling" })).toBeInTheDocument();
     });
 
     it("updates when expandToKey changes", async () => {
@@ -211,17 +183,11 @@ describe("TreeView", () => {
       const view = await renderSuspended(TreeView, {
         props: { items, expandToKey: "a-child" },
       });
-      expect(
-        screen.getByRole("treeitem", { name: "A Child" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.queryByRole("treeitem", { name: "B Child" }),
-      ).not.toBeInTheDocument();
+      expect(screen.getByRole("treeitem", { name: "A Child" })).toBeInTheDocument();
+      expect(screen.queryByRole("treeitem", { name: "B Child" })).not.toBeInTheDocument();
 
       await view.rerender({ items, expandToKey: "b-child" });
-      expect(
-        screen.getByRole("treeitem", { name: "B Child" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("treeitem", { name: "B Child" })).toBeInTheDocument();
     });
   });
 
@@ -385,9 +351,7 @@ describe("TreeView", () => {
       });
       parentItem.focus();
       await user.keyboard("{ArrowRight}");
-      expect(emitted("update:expandedKeys")).toContainEqual([
-        expect.arrayContaining(["parent"]),
-      ]);
+      expect(emitted("update:expandedKeys")).toContainEqual([expect.arrayContaining(["parent"])]);
     });
 
     it("moves focus to first child when parent is expanded", async () => {

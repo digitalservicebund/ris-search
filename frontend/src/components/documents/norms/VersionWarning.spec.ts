@@ -119,11 +119,7 @@ describe("VersionWarning", () => {
   });
 
   it("renders message but no link when no InForce version exists", () => {
-    const versionsWithoutInForce = [
-      testVersions[0]!,
-      testVersions[2]!,
-      testVersions[3]!,
-    ];
+    const versionsWithoutInForce = [testVersions[0]!, testVersions[2]!, testVersions[3]!];
 
     const { container } = render(VersionWarning, {
       props: {
@@ -144,9 +140,7 @@ describe("VersionWarning", () => {
       },
     });
 
-    expect(
-      screen.getByText("Sie lesen eine historische Gesamtausgabe."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Sie lesen eine historische Gesamtausgabe.")).toBeInTheDocument();
     expect(screen.queryByRole("link")).toBeNull();
     expect(container).not.toBeEmptyDOMElement();
   });

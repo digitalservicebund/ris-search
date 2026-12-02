@@ -3,14 +3,11 @@ import { computed, type Component } from "vue";
 
 export type DataTableColumn<T> = {
   /**
-   * Property of the row rendered in this column. Doubles as the suffix of the
-   * `cell-<key>` slot name.
+   * Property of the row rendered in this column. Doubles as the suffix of the `cell-<key>` slot
+   * name.
    */
   key: Extract<keyof T, string>;
-  /**
-   * Column header on wide viewports, and the label in front of the value on
-   * narrow ones.
-   */
+  /** Column header on wide viewports, and the label in front of the value on narrow ones. */
   label: string;
 };
 
@@ -18,14 +15,14 @@ export type DataTableRow = {
   /** Stable identity of the row. */
   key: string;
   /**
-   * Attributes applied onto the row element. Use this to turn rows into links,
-   * e.g. `{ to: "/target" }` together with a link component as `rowAs`, or `{
-   * href: "/target" }` together with `rowAs="a"`.
+   * Attributes applied onto the row element. Use this to turn rows into links, e.g. `{ to:
+   * "/target" }` together with a link component as `rowAs`, or `{ href: "/target" }` together with
+   * `rowAs="a"`.
    */
   attrs?: Record<string, unknown>;
   /**
-   * Marks the row as the one currently being displayed. It is highlighted and
-   * announced as the current page.
+   * Marks the row as the one currently being displayed. It is highlighted and announced as the
+   * current page.
    */
   current?: boolean;
 };
@@ -38,9 +35,9 @@ const {
   /** Columns to render, in order. */
   columns: DataTableColumn<T>[];
   /**
-   * Element or component used for each row. Pass a link component to make whole
-   * rows navigable; use `row.attrs` to apply props to the component. Rows must
-   * be focusable for the exposed `focusRow` to have an effect.
+   * Element or component used for each row. Pass a link component to make whole rows navigable; use
+   * `row.attrs` to apply props to the component. Rows must be focusable for the exposed `focusRow`
+   * to have an effect.
    */
   rowAs?: string | Component;
   /** Rows to render, in order. */
@@ -50,8 +47,8 @@ const {
   hideHeader?: boolean;
 
   /**
-   * If true the first column has reduced left padding on wide viewports, so its
-   * content sits closer to the table's left edge
+   * If true the first column has reduced left padding on wide viewports, so its content sits closer
+   * to the table's left edge
    */
   reducedFirstColumnPadding?: boolean;
 }>();
@@ -62,22 +59,17 @@ defineSlots<
     empty?: () => unknown;
   } & {
     /**
-     * Overrides how the cell of the column with that key is rendered. Without
-     * it, the row's value for that key is rendered as plain text.
+     * Overrides how the cell of the column with that key is rendered. Without it, the row's value
+     * for that key is rendered as plain text.
      */
-    [key in `cell-${string}`]?: (props: {
-      row: T;
-      column: DataTableColumn<T>;
-    }) => unknown;
+    [key in `cell-${string}`]?: (props: { row: T; column: DataTableColumn<T> }) => unknown;
   }
 >();
 
 const gridTemplateColumns = computed(() =>
   // Columns are sized to their content, except for the last one which takes up
   // the remaining space.
-  columns.length > 1
-    ? `repeat(${columns.length - 1}, auto) minmax(0, 1fr)`
-    : "minmax(0, 1fr)",
+  columns.length > 1 ? `repeat(${columns.length - 1}, auto) minmax(0, 1fr)` : "minmax(0, 1fr)",
 );
 
 const list = useTemplateRef("list");

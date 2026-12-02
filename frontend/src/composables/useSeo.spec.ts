@@ -124,9 +124,7 @@ describe("useSeo composable", () => {
 
       useSeo({ title: "Title", description: "Description" });
 
-      expect(useSeoMeta).toHaveBeenCalledWith(
-        expect.objectContaining({ ogUrl: href }),
-      );
+      expect(useSeoMeta).toHaveBeenCalledWith(expect.objectContaining({ ogUrl: href }));
       expect(useHead).toHaveBeenCalledWith({
         link: [{ rel: "canonical", href }],
       });

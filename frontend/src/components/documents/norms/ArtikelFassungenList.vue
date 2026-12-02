@@ -5,12 +5,7 @@ import FassungDetails from "~/components/documents/norms/FassungDetails.vue";
 import { useArtikelFassungen } from "~/composables/useArtikelFassungen.ts";
 import type { ArtikelFassung } from "~/types/api.ts";
 
-const {
-  currentLegislationIdentifier,
-  currentFassungId,
-  fassungen,
-  dateFilter,
-} = defineProps<{
+const { currentLegislationIdentifier, currentFassungId, fassungen, dateFilter } = defineProps<{
   currentLegislationIdentifier: string;
   currentFassungId: string;
   fassungen: ArtikelFassung[];
@@ -44,14 +39,12 @@ function hasBothDates(row: FassungRow) {
 }
 
 const rows = computed<FassungRow[]>(() => {
-  const visibleFassungen = versionDateFilter(fassungen, dateFilter).toSorted(
-    (a, b) => b.temporalCoverage.localeCompare(a.temporalCoverage),
+  const visibleFassungen = versionDateFilter(fassungen, dateFilter).toSorted((a, b) =>
+    b.temporalCoverage.localeCompare(a.temporalCoverage),
   );
 
   return visibleFassungen.map((fassung) => {
-    const validityInterval = temporalCoverageToValidityInterval(
-      fassung.temporalCoverage,
-    );
+    const validityInterval = temporalCoverageToValidityInterval(fassung.temporalCoverage);
 
     return {
       key: fassung["@id"],
@@ -172,17 +165,16 @@ watch(
               class="col-span-2 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-16 gap-y-4 md:grid-cols-subgrid md:gap-0"
             >
               <template v-for="column in columns" :key="column.key">
-                <span
-                  class="typo-label1-bold flex min-h-32 items-center md:sr-only"
+                <span class="typo-label1-bold flex min-h-32 items-center md:sr-only"
                   >{{ column.label }}:</span
                 >
                 {{ " " }}
                 <span
                   class="typo-label1-regular flex min-h-32 items-center md:relative md:min-h-48 md:px-16 md:py-10"
                 >
-                  <span
-                    :class="{ 'md:hidden': row[column.key] === missingDate }"
-                    >{{ row[column.key] }}</span
+                  <span :class="{ 'md:hidden': row[column.key] === missingDate }">{{
+                    row[column.key]
+                  }}</span
                   ><span
                     v-if="column.key === 'fromDate' && hasBothDates(row)"
                     aria-hidden="true"
@@ -211,9 +203,7 @@ watch(
     </template>
 
     <template v-else>
-      <li class="col-span-full px-16 py-12 text-left text-gray-900">
-        Keine Ergebnisse gefunden
-      </li>
+      <li class="col-span-full px-16 py-12 text-left text-gray-900">Keine Ergebnisse gefunden</li>
     </template>
   </ul>
 </template>

@@ -20,9 +20,7 @@ export function useShowMore<T>(
     const allValues = toValue(items);
     return {
       hasMore: allValues.length > displayLimit,
-      itemsToDisplay: showingAll.value
-        ? allValues
-        : toValue(items).slice(0, displayLimit),
+      itemsToDisplay: showingAll.value ? allValues : toValue(items).slice(0, displayLimit),
       showingAll: showingAll.value,
     };
   });

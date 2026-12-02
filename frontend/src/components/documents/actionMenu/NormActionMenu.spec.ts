@@ -3,10 +3,7 @@ import { userEvent } from "@testing-library/user-event/dist/cjs/index.js";
 import { screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import NormActionMenu from "~/components/documents/actionMenu/NormActionMenu.vue";
-import type {
-  LegislationExpression,
-  LegislationManifestation,
-} from "~/types/api";
+import type { LegislationExpression, LegislationManifestation } from "~/types/api";
 
 vi.mock("~/composables/useBackendUrl", () => ({
   default: vi.fn((url?: string) => url),
@@ -63,12 +60,8 @@ describe("NormActionMenu", () => {
     const menuitems = await screen.findAllByRole("menuitem");
 
     expect(menuitems).toHaveLength(5);
-    expect(menuitems[0]).toHaveAccessibleName(
-      "Link zur jeweils gültigen Fassung kopieren",
-    );
-    expect(menuitems[1]).toHaveAccessibleName(
-      "Link zu dieser Fassung kopieren",
-    );
+    expect(menuitems[0]).toHaveAccessibleName("Link zur jeweils gültigen Fassung kopieren");
+    expect(menuitems[1]).toHaveAccessibleName("Link zu dieser Fassung kopieren");
     expect(menuitems[2]).toHaveAccessibleName("Drucken");
     expect(menuitems[3]).toHaveAccessibleName("Als PDF speichern");
     expect(menuitems[4]).toHaveAccessibleName("XML anzeigen");
@@ -126,9 +119,7 @@ describe("NormActionMenu", () => {
 
     await user.click(copyButton);
 
-    expect(await navigator.clipboard.readText()).toEqual(
-      "https://example.com/eli/foo",
-    );
+    expect(await navigator.clipboard.readText()).toEqual("https://example.com/eli/foo");
   });
 
   it("can open the print dialog", async () => {
@@ -165,10 +156,7 @@ describe("NormActionMenu", () => {
     });
     expect(xmlLink).toBeVisible();
     expect(xmlLink).toBeEnabled();
-    expect(xmlLink).toHaveAttribute(
-      "href",
-      "https://example.com/v1/xml-content",
-    );
+    expect(xmlLink).toHaveAttribute("href", "https://example.com/v1/xml-content");
   });
 
   it("does not show translation link button if no translation url given", async () => {

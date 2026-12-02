@@ -114,9 +114,7 @@ describe("useIntersectionObserver", () => {
   });
 
   describe("handles intersection entries", () => {
-    let wrapper: Awaited<
-      ReturnType<typeof mountSuspended<typeof TestComponent>>
-    >;
+    let wrapper: Awaited<ReturnType<typeof mountSuspended<typeof TestComponent>>>;
 
     beforeAll(async () => {
       wrapper = await mountSuspended(TestComponent, {});

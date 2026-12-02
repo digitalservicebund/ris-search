@@ -13,9 +13,7 @@ const { isConsentGiven } = useConsent();
         <IconClose v-else />
       </template>
       <div v-if="isConsentGiven" class="space-y-4">
-        <p class="typo-label2-bold">
-          Ich bin mit der Nutzung von Analyse-Cookies einverstanden.
-        </p>
+        <p class="typo-label2-bold">Ich bin mit der Nutzung von Analyse-Cookies einverstanden.</p>
         <p>Damit helfen Sie uns, das Portal weiter zu verbessern.</p>
       </div>
       <div v-else class="space-y-4">

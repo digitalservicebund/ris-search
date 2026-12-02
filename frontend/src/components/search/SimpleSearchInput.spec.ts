@@ -10,9 +10,7 @@ describe("SimpleSearchInput", () => {
     // Testing via container as an unlabelled search is not recognized in JSDOM
     expect(container.querySelector("search")).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("searchbox", { name: "Suchbegriff eingeben" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("searchbox", { name: "Suchbegriff eingeben" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Suchen" })).toBeInTheDocument();
   });
 
@@ -70,9 +68,7 @@ describe("SimpleSearchInput", () => {
     });
 
     expect(screen.getByRole("button", { name: "Suchen" })).toBeDisabled();
-    expect(
-      container.querySelector("[aria-label='Ladestatus']"),
-    ).toBeInTheDocument();
+    expect(container.querySelector("[aria-label='Ladestatus']")).toBeInTheDocument();
   });
 
   it("does not submit while loading", async () => {
@@ -86,9 +82,7 @@ describe("SimpleSearchInput", () => {
 
     const form = container.querySelector("form");
     expect(form).toBeInTheDocument();
-    form?.dispatchEvent(
-      new Event("submit", { bubbles: true, cancelable: true }),
-    );
+    form?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     await nextTick();
 
     expect(emitted("update:modelValue")).toBeFalsy();
@@ -106,8 +100,6 @@ describe("SimpleSearchInput", () => {
     const input = screen.getByRole("searchbox", { name: "Custom Input Label" });
     expect(input).toBeInTheDocument();
     expect(input).toHaveAttribute("placeholder", "Custom placeholder text");
-    expect(
-      screen.getByRole("button", { name: "Custom Submit" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Custom Submit" })).toBeInTheDocument();
   });
 });

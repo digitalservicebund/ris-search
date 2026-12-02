@@ -13,9 +13,7 @@ describe("Tooltip", () => {
       slots: { default: trigger },
     });
 
-    expect(
-      screen.getByRole("button", { name: "Auslöser" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Auslöser" })).toBeInTheDocument();
   });
 
   it("does not show the tooltip text until triggered", () => {
@@ -24,9 +22,7 @@ describe("Tooltip", () => {
       slots: { default: trigger },
     });
 
-    expect(
-      screen.queryByRole("tooltip", { hidden: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("tooltip", { hidden: true })).not.toBeInTheDocument();
   });
 
   it("shows the tooltip text on focus and hides it on blur", async () => {
@@ -38,15 +34,11 @@ describe("Tooltip", () => {
 
     await user.tab();
 
-    expect(screen.getByRole("tooltip", { hidden: true })).toHaveTextContent(
-      "Hinweis",
-    );
+    expect(screen.getByRole("tooltip", { hidden: true })).toHaveTextContent("Hinweis");
 
     await user.tab();
 
-    expect(
-      screen.queryByRole("tooltip", { hidden: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("tooltip", { hidden: true })).not.toBeInTheDocument();
   });
 
   it("marks the trigger as described by the tooltip content while open", async () => {
@@ -74,8 +66,6 @@ describe("Tooltip", () => {
 
     await user.tab();
 
-    expect(
-      screen.queryByRole("tooltip", { hidden: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("tooltip", { hidden: true })).not.toBeInTheDocument();
   });
 });

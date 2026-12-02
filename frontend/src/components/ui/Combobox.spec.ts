@@ -37,14 +37,10 @@ describe("Combobox", () => {
     const user = userEvent.setup();
     render(Combobox, { props: { options } });
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
 
     expect(screen.getAllByRole("option")).toHaveLength(2);
-    expect(
-      screen.getByRole("option", { name: "Bundesfinanzhof BFH" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Bundesfinanzhof BFH" })).toBeInTheDocument();
   });
 
   it("reflects loading with a spinner", () => {
@@ -89,9 +85,7 @@ describe("Combobox", () => {
     const user = userEvent.setup();
     const { emitted } = render(Combobox, { props: { options } });
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
 
     expect(emitted("update:open")).toContainEqual([true]);
   });
@@ -100,9 +94,7 @@ describe("Combobox", () => {
     const user = userEvent.setup();
     const { emitted } = render(Combobox, { props: { options } });
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
     await user.click(screen.getByRole("option", { name: "Bundesgerichtshof" }));
 
     expect(emitted("update:modelValue")).toContainEqual(["BGH"]);
@@ -126,18 +118,14 @@ describe("Combobox", () => {
   it("does not show a clear button when there is nothing to clear", () => {
     render(Combobox, { props: { options } });
 
-    expect(
-      screen.queryByRole("button", { name: "Entfernen" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Entfernen" })).not.toBeInTheDocument();
   });
 
   it("keeps a selected option's label once it drops out of options", async () => {
     const user = userEvent.setup();
     const { rerender } = render(Combobox, { props: { options } });
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
     await user.click(screen.getByRole("option", { name: "Bundesgerichtshof" }));
 
     expect(screen.getByRole("combobox")).toHaveValue("Bundesgerichtshof");
@@ -153,9 +141,7 @@ describe("Combobox", () => {
     const user = userEvent.setup();
     render(Combobox, { props: { options: [] } });
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
 
     expect(screen.getByText("Keine Ergebnisse gefunden")).toBeInTheDocument();
   });
@@ -164,13 +150,9 @@ describe("Combobox", () => {
     const user = userEvent.setup();
     render(Combobox, { props: { options } });
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
 
-    expect(
-      screen.queryByText("Keine Ergebnisse gefunden"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Keine Ergebnisse gefunden")).not.toBeInTheDocument();
   });
 
   it("keeps the clear and trigger buttons reachable via Tab", async () => {
@@ -182,9 +164,7 @@ describe("Combobox", () => {
     expect(screen.getByRole("button", { name: "Entfernen" })).toHaveFocus();
 
     await user.tab();
-    expect(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    ).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Vorschläge anzeigen" })).toHaveFocus();
   });
 
   it("forwards placeholder and aria-labelledby to the input", () => {
@@ -209,9 +189,7 @@ describe("Combobox", () => {
     const input = screen.getByRole("combobox");
     expect(input).toHaveAttribute("aria-expanded", "false");
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
 
     expect(input).toHaveAttribute("aria-expanded", "true");
   });

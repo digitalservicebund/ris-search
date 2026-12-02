@@ -5,8 +5,8 @@ const { active = false, as = "button" } = defineProps<{
   /** Whether this tab is the currently selected one. */
   active?: boolean;
   /**
-   * The element or component to render as. Defaults to a native button; pass a
-   * link component or `"a"` for tabs that navigate.
+   * The element or component to render as. Defaults to a native button; pass a link component or
+   * `"a"` for tabs that navigate.
    */
   as?: string | Component;
 }>();

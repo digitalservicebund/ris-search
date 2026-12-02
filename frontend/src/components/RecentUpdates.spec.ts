@@ -93,17 +93,13 @@ describe("RecentUpdates", () => {
   it("labels the tab list", async () => {
     await renderComponent();
 
-    expect(screen.getByRole("tablist")).toHaveAccessibleName(
-      "Aktuelles nach Dokumentart",
-    );
+    expect(screen.getByRole("tablist")).toHaveAccessibleName("Aktuelles nach Dokumentart");
   });
 
   it("renders one tab per document kind", async () => {
     await renderComponent();
 
-    expect(
-      screen.getAllByRole("tab").map((tab) => tab.textContent?.trim()),
-    ).toEqual([
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent?.trim())).toEqual([
       "Gesetze und Verordnungen",
       "Gerichtsentscheidungen",
       "Verwaltungsvorschriften",
@@ -125,10 +121,7 @@ describe("RecentUpdates", () => {
     await renderComponent();
 
     const selectedTab = screen.getAllByRole("tab")[0]!;
-    expect(screen.getByRole("tabpanel")).toHaveAttribute(
-      "aria-labelledby",
-      selectedTab.id,
-    );
+    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", selectedTab.id);
   });
 
   it("shows the results of the selected document kind", async () => {
@@ -149,26 +142,27 @@ describe("RecentUpdates", () => {
   it("links to the simple search for the selected document kind", async () => {
     await renderComponent();
 
-    expect(
-      screen.getByRole("link", { name: "Zu den Gesetzen und Verordnungen" }),
-    ).toHaveAttribute("data-document-kind", DocumentKind.Norm);
+    expect(screen.getByRole("link", { name: "Zu den Gesetzen und Verordnungen" })).toHaveAttribute(
+      "data-document-kind",
+      DocumentKind.Norm,
+    );
   });
 
   it("swaps results and button label when another tab is selected", async () => {
     await renderComponent();
 
-    await userEvent.click(
-      screen.getByRole("tab", { name: "Literaturnachweise" }),
-    );
+    await userEvent.click(screen.getByRole("tab", { name: "Literaturnachweise" }));
 
     expect(screen.getByText("Ein Aufsatz")).toBeInTheDocument();
     expect(screen.queryByText("Luftverkehrsgesetz")).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Zu den Literaturnachweisen" }),
-    ).toHaveAttribute("data-document-kind", DocumentKind.Literature);
-    expect(
-      screen.getByRole("tab", { name: "Literaturnachweise" }),
-    ).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("link", { name: "Zu den Literaturnachweisen" })).toHaveAttribute(
+      "data-document-kind",
+      DocumentKind.Literature,
+    );
+    expect(screen.getByRole("tab", { name: "Literaturnachweise" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
   it("shows an error on the failing tab only", async () => {
@@ -183,25 +177,18 @@ describe("RecentUpdates", () => {
       "Die Ergebnisse konnten nicht geladen werden.",
     );
 
-    await userEvent.click(
-      screen.getByRole("tab", { name: "Gerichtsentscheidungen" }),
-    );
+    await userEvent.click(screen.getByRole("tab", { name: "Gerichtsentscheidungen" }));
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.getByText("Ein Urteil")).toBeInTheDocument();
   });
 
   it("shows a notice when a tab has no results", async () => {
-    mockSearches([
-      { documentKind: DocumentKind.Norm, results: [] },
-      ...defaultSearches.slice(1),
-    ]);
+    mockSearches([{ documentKind: DocumentKind.Norm, results: [] }, ...defaultSearches.slice(1)]);
 
     await renderComponent();
 
-    expect(
-      screen.getByText("Derzeit keine Einträge verfügbar."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Derzeit keine Einträge verfügbar.")).toBeInTheDocument();
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
 });

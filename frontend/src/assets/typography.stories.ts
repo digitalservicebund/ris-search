@@ -188,9 +188,7 @@ export const ResponsiveLabel1: StoryObj<typeof meta> = {
 export const ResponsiveLabel1Compact: StoryObj<typeof meta> = {
   render: () => ({
     setup() {},
-    template: html`<div class="typo-label1-compact-regular">
-        Label 1 compact
-      </div>
+    template: html`<div class="typo-label1-compact-regular">Label 1 compact</div>
       <div class="typo-label1-compact-bold">Label 1 compact</div>`,
   }),
 };
@@ -213,12 +211,8 @@ export const ResponsiveMono: StoryObj<typeof meta> = {
 export const ResponsiveHeadlineSearchresult: StoryObj<typeof meta> = {
   render: () => ({
     setup() {},
-    template: html`<div class="typo-headline-searchresult">
-        Headline search result
-      </div>
-      <a href="#" class="typo-headline-searchresult"
-        >Headline search result</a
-      >`,
+    template: html`<div class="typo-headline-searchresult">Headline search result</div>
+      <a href="#" class="typo-headline-searchresult">Headline search result</a>`,
   }),
 };
 
@@ -228,18 +222,14 @@ export const ResponsiveHeadlineSearchresultCompact: StoryObj<typeof meta> = {
     template: html`<div class="typo-headline-searchresult-compact">
         Headline search result compact
       </div>
-      <a href="#" class="typo-headline-searchresult-compact"
-        >Headline search result compact</a
-      >`,
+      <a href="#" class="typo-headline-searchresult-compact">Headline search result compact</a>`,
   }),
 };
 
 export const ResponsiveLandingpageLead: StoryObj<typeof meta> = {
   render: () => ({
     setup() {},
-    template: html`<div class="typo-landingpage-lead-regular">
-        Landing page lead
-      </div>
+    template: html`<div class="typo-landingpage-lead-regular">Landing page lead</div>
       <div class="typo-landingpage-lead-bold">Landing page lead</div>`,
   }),
 };

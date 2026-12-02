@@ -3,8 +3,7 @@ import { screen } from "@testing-library/vue";
 import dayjs from "dayjs";
 import VersionWarningMessage from "./VersionWarningMessage.vue";
 
-const inForceVersionLink =
-  "/gesetze/eli/bund/bgbl-1/2000/s100/2000-01-01/1/deu";
+const inForceVersionLink = "/gesetze/eli/bund/bgbl-1/2000/s100/2000-01-01/1/deu";
 
 const futureVersion = {
   to: "/gesetze/eli/bund/bgbl-1/2000/s100/2100-01-01/1/deu",
@@ -30,9 +29,7 @@ describe("VersionWarningMessage", () => {
       global: { stubs: linkStub },
     });
 
-    expect(
-      screen.getByText("Ab 01.01.2100 gilt eine neue Fassung."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Ab 01.01.2100 gilt eine neue Fassung.")).toBeInTheDocument();
 
     const link = screen.getByRole("link", {
       name: "Zur zukünftigen Fassung",
@@ -114,11 +111,7 @@ describe("VersionWarningMessage", () => {
       },
     });
 
-    expect(
-      screen.getByText("Ab 01.01.2100 gilt eine neue Gesamtausgabe."),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Zur zukünftigen Gesamtausgabe" }),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Ab 01.01.2100 gilt eine neue Gesamtausgabe.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Zur zukünftigen Gesamtausgabe" })).toBeInTheDocument();
   });
 });

@@ -1,13 +1,7 @@
 import type { FetchHook } from "ofetch";
 import { describe, expect, it, vi } from "vitest";
-import type {
-  LegislationExpression,
-  LegislationManifestation,
-} from "~/types/api";
-import {
-  useFetchNormArticleContent,
-  useFetchNormContent,
-} from "./useFetchNormContent";
+import type { LegislationExpression, LegislationManifestation } from "~/types/api";
+import { useFetchNormArticleContent, useFetchNormContent } from "./useFetchNormContent";
 
 const { mockFetch } = vi.hoisted(() => {
   return {
@@ -21,12 +15,8 @@ vi.mock("~/plugins/risBackend", () => ({
 }));
 
 describe("useFetchNormContent", () => {
-  const consoleInfoMock = vi
-    .spyOn(console, "info")
-    .mockImplementation(() => undefined);
-  const consoleErrorMock = vi
-    .spyOn(console, "error")
-    .mockImplementation(() => undefined);
+  const consoleInfoMock = vi.spyOn(console, "info").mockImplementation(() => undefined);
+  const consoleErrorMock = vi.spyOn(console, "error").mockImplementation(() => undefined);
 
   afterAll(() => {
     consoleInfoMock.mockReset();
@@ -68,9 +58,7 @@ describe("useFetchNormContent", () => {
    <div class="akn-body">Test HTML content</div>`;
 
     mockFetch.mockReturnValueOnce(mockMetadata);
-    mockFetch.mockReturnValueOnce(
-      "<html><body>" + expectedHtml + "</body></html>",
-    );
+    mockFetch.mockReturnValueOnce("<html><body>" + expectedHtml + "</body></html>");
 
     const { data } = await useFetchNormContent(expressionEli);
     expect(data.value?.legislation).toEqual(mockMetadata);
@@ -84,9 +72,7 @@ describe("useFetchNormContent", () => {
     expect(data.value?.html.text).toEqual({
       amtlicheFussnotenLength: 16,
     });
-    expect(data.value?.html.body.trim()).toBe(
-      `<div class="akn-body">Test HTML content</div>`,
-    );
+    expect(data.value?.html.body.trim()).toBe(`<div class="akn-body">Test HTML content</div>`);
     expect(data.value?.html.isEmpty).toBe(false);
 
     expect(mockFetch).toHaveBeenCalledTimes(2);
@@ -175,9 +161,7 @@ describe("useFetchNormContent", () => {
       rewriteLink: (href) => (href ? `/rewritten${href}` : null),
     });
 
-    expect(data.value?.html.parts.nichtamtlicheFussnoten).toContain(
-      'href="/rewritten/in/header"',
-    );
+    expect(data.value?.html.parts.nichtamtlicheFussnoten).toContain('href="/rewritten/in/header"');
   });
 
   it("removes the href if the link rewriter returns nothing", async () => {
@@ -194,14 +178,9 @@ describe("useFetchNormContent", () => {
     const articleEId = "eid-1";
 
     it("should fetch JSON and HTML data for articles", async () => {
-      mockHtml(
-        `<h2 class="einzelvorschrift">§ 1 Some article</h2><div>Test HTML content</div>`,
-      );
+      mockHtml(`<h2 class="einzelvorschrift">§ 1 Some article</h2><div>Test HTML content</div>`);
 
-      const { data } = await useFetchNormArticleContent(
-        expressionEli,
-        articleEId,
-      );
+      const { data } = await useFetchNormArticleContent(expressionEli, articleEId);
       expect(data.value?.legislation).toEqual(mockMetadata);
       expect(data.value?.html.parts.ueberschrift).toBe("§ 1 Some article");
       expect(data.value?.html.text.headline).toBe("§ 1 Some article");
@@ -210,25 +189,17 @@ describe("useFetchNormContent", () => {
       expect(mockFetch).toHaveBeenCalledTimes(2);
       expect(mockFetch).toHaveBeenCalledWith("/v1/legislation/eli/test-eli");
 
-      expect(mockFetch).toHaveBeenCalledWith(
-        "/v1/test-content-url/eid-1.html",
-        {
-          headers: {
-            Accept: "text/html",
-          },
+      expect(mockFetch).toHaveBeenCalledWith("/v1/test-content-url/eid-1.html", {
+        headers: {
+          Accept: "text/html",
         },
-      );
+      });
     });
 
     it("takes the heading out of the body", async () => {
-      mockHtml(
-        `<h2 class="einzelvorschrift">§ 1 Some article</h2><div>Test HTML content</div>`,
-      );
+      mockHtml(`<h2 class="einzelvorschrift">§ 1 Some article</h2><div>Test HTML content</div>`);
 
-      const { data } = await useFetchNormArticleContent(
-        expressionEli,
-        articleEId,
-      );
+      const { data } = await useFetchNormArticleContent(expressionEli, articleEId);
 
       expect(data.value?.html.body).toBe("<div>Test HTML content</div>");
     });
@@ -238,10 +209,7 @@ describe("useFetchNormContent", () => {
         `<h2 class="einzelvorschrift"><span class="akn-num">§ 1</span> <b>Some</b> article</h2><div>Text</div>`,
       );
 
-      const { data } = await useFetchNormArticleContent(
-        expressionEli,
-        articleEId,
-      );
+      const { data } = await useFetchNormArticleContent(expressionEli, articleEId);
 
       expect(data.value?.html.parts.ueberschrift).toBe(
         '<span class="akn-num">§ 1</span> <b>Some</b> article',
@@ -252,10 +220,7 @@ describe("useFetchNormContent", () => {
     it("has no heading if the article doesn't have one", async () => {
       mockHtml(`<div>Test HTML content</div>`);
 
-      const { data } = await useFetchNormArticleContent(
-        expressionEli,
-        articleEId,
-      );
+      const { data } = await useFetchNormArticleContent(expressionEli, articleEId);
 
       expect(data.value?.html.parts.ueberschrift).toBeUndefined();
       expect(data.value?.html.text.headline).toBeUndefined();
@@ -264,30 +229,15 @@ describe("useFetchNormContent", () => {
 
     describe("first paragraph", () => {
       it.each([
-        [
-          "is the text of the first paragraph",
-          "<p>Hello world</p><p>Second</p>",
-          "Hello world",
-        ],
+        ["is the text of the first paragraph", "<p>Hello world</p><p>Second</p>", "Hello world"],
         ["has no markup", "<p>Hello <b>world</b></p>", "Hello world"],
         ["skips paragraphs without text", "<p>   </p><p>Second</p>", "Second"],
-        [
-          "is missing if there is no paragraph",
-          "<div>no paragraph here</div>",
-          undefined,
-        ],
-        [
-          "is missing if the only paragraph has just whitespace",
-          "<p>   </p>",
-          undefined,
-        ],
+        ["is missing if there is no paragraph", "<div>no paragraph here</div>", undefined],
+        ["is missing if the only paragraph has just whitespace", "<p>   </p>", undefined],
       ])("%s", async (_, body, expected) => {
         mockHtml(body);
 
-        const { data } = await useFetchNormArticleContent(
-          expressionEli,
-          articleEId,
-        );
+        const { data } = await useFetchNormArticleContent(expressionEli, articleEId);
 
         expect(data.value?.html.text.firstParagraph).toBe(expected);
       });
@@ -327,20 +277,15 @@ describe("useFetchNormContent", () => {
     ["simple footnote", 15],
     ["<span>with html</span>", 9],
     ["\n   <span>With\n  whitespace  \n</span>   \n", 15],
-  ])(
-    "returns the text length for authorial note '%s'",
-    async (footnote, expectedLength) => {
-      mockFetch.mockReturnValueOnce(mockMetadata);
-      mockFetch.mockReturnValueOnce(
-        `<section class="dokumentenkopf"><div class="fussnoten">${footnote}</div></section>`,
-      );
+  ])("returns the text length for authorial note '%s'", async (footnote, expectedLength) => {
+    mockFetch.mockReturnValueOnce(mockMetadata);
+    mockFetch.mockReturnValueOnce(
+      `<section class="dokumentenkopf"><div class="fussnoten">${footnote}</div></section>`,
+    );
 
-      const { data } = await useFetchNormContent(expressionEli);
-      expect(data.value?.html.text.amtlicheFussnotenLength).toBe(
-        expectedLength,
-      );
-    },
-  );
+    const { data } = await useFetchNormContent(expressionEli);
+    expect(data.value?.html.text.amtlicheFussnotenLength).toBe(expectedLength);
+  });
 
   it("inserts line breaks between consecutive bracketed blocks in footnotes", async () => {
     mockFetch.mockReturnValueOnce(mockMetadata);
@@ -356,9 +301,7 @@ describe("useFetchNormContent", () => {
 
   it("rewrites links", async () => {
     mockFetch.mockReturnValueOnce(mockMetadata);
-    mockFetch.mockReturnValueOnce(
-      `<html><body><a href="/original/path">link</a></body></html>`,
-    );
+    mockFetch.mockReturnValueOnce(`<html><body><a href="/original/path">link</a></body></html>`);
 
     const { data } = await useFetchNormContent("rewrite-test-eli", {
       rewriteLink: (href) => (href ? `/rewritten${href}` : null),
@@ -397,16 +340,13 @@ describe("useFetchNormContent", () => {
     const { data } = await useFetchNormContent(expressionEli);
 
     const parser = new DOMParser();
-    const doc = parser.parseFromString(
-      data.value?.html.parts.inhaltsuebersicht ?? "",
-      "text/html",
-    );
+    const doc = parser.parseFromString(data.value?.html.parts.inhaltsuebersicht ?? "", "text/html");
 
     expect(doc.querySelector(".official-toc")).not.toBeNull();
     expect(doc.querySelector(".fussnote")).not.toBeNull();
-    expect(
-      doc.querySelector("#meta-n1_editfnote-n2_text-n1")?.textContent,
-    ).toBe("Inhaltsübersicht: präambel Fußnote");
+    expect(doc.querySelector("#meta-n1_editfnote-n2_text-n1")?.textContent).toBe(
+      "Inhaltsübersicht: präambel Fußnote",
+    );
   });
 
   it("keeps Eingangsformel footnotes out of the official toc", async () => {
@@ -419,9 +359,7 @@ describe("useFetchNormContent", () => {
       "Eingangsformel: Eingangsformel Fußnote",
     );
 
-    expect(data.value?.html.body).toContain(
-      "Eingangsformel: Eingangsformel Fußnote",
-    );
+    expect(data.value?.html.body).toContain("Eingangsformel: Eingangsformel Fußnote");
   });
 
   it("removes the whole document header from the body", async () => {

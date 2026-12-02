@@ -18,8 +18,7 @@ const data = [
   },
   {
     operator: "~5",
-    description:
-      "Findet Treffer, in denen zwei Wörter max. 5 Wörter auseinander stehen ",
+    description: "Findet Treffer, in denen zwei Wörter max. 5 Wörter auseinander stehen ",
   },
 ];
 

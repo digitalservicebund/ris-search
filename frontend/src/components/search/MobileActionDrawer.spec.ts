@@ -25,9 +25,7 @@ describe("MobileActionDrawer", () => {
     const user = userEvent.setup();
     await renderDrawer();
 
-    expect(
-      screen.queryByRole("dialog", { name: "Filtern" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Filtern" })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Filtern" }));
 
@@ -52,9 +50,7 @@ describe("MobileActionDrawer", () => {
 
     expect(emitted("reset")).toHaveLength(1);
     await waitFor(() =>
-      expect(
-        screen.queryByRole("dialog", { name: "Filtern" }),
-      ).not.toBeInTheDocument(),
+      expect(screen.queryByRole("dialog", { name: "Filtern" })).not.toBeInTheDocument(),
     );
   });
 
@@ -67,9 +63,7 @@ describe("MobileActionDrawer", () => {
 
     expect(emitted("apply")).toHaveLength(1);
     await waitFor(() =>
-      expect(
-        screen.queryByRole("dialog", { name: "Filtern" }),
-      ).not.toBeInTheDocument(),
+      expect(screen.queryByRole("dialog", { name: "Filtern" })).not.toBeInTheDocument(),
     );
   });
 
@@ -82,9 +76,7 @@ describe("MobileActionDrawer", () => {
 
     expect(emitted("apply")).toBeFalsy();
     await waitFor(() =>
-      expect(
-        screen.queryByRole("dialog", { name: "Filtern" }),
-      ).not.toBeInTheDocument(),
+      expect(screen.queryByRole("dialog", { name: "Filtern" })).not.toBeInTheDocument(),
     );
   });
 

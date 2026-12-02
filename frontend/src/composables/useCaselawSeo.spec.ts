@@ -56,8 +56,7 @@ describe("useCaselawSeo", () => {
     it("uses leitsatz's first two sentences", () => {
       useCaselawSeo({
         rechtsprechung: {
-          leitsatz:
-            "Fist sentence. Second sentence. Third sentence should be cut off.",
+          leitsatz: "Fist sentence. Second sentence. Third sentence should be cut off.",
         } as Rechtsprechung,
         firstParagraph: "Not used in this case.",
       });
@@ -92,8 +91,7 @@ describe("useCaselawSeo", () => {
 
     it("truncates description at 150 characters word boundary", () => {
       const leitsatz =
-        "This is a long text " +
-        "LongWordWithoutWhiteSpacesShouldGetTruncated".repeat(3).trim();
+        "This is a long text " + "LongWordWithoutWhiteSpacesShouldGetTruncated".repeat(3).trim();
       useCaselawSeo({ rechtsprechung: { leitsatz } as Rechtsprechung });
 
       expect(useSeo).toHaveBeenCalledWith(
@@ -136,8 +134,7 @@ describe("useCaselawSeo", () => {
 
       expect(useSeo).toHaveBeenCalledWith(
         expect.objectContaining({
-          ogTitle:
-            "Bundesgerichtshof: Gerichtsentscheidung vom 15.06.2023 – VIII ZR 12/23",
+          ogTitle: "Bundesgerichtshof: Gerichtsentscheidung vom 15.06.2023 – VIII ZR 12/23",
         }),
       );
     });

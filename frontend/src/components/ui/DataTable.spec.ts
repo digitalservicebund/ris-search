@@ -30,8 +30,8 @@ type Props = {
 };
 
 /**
- * `render` can't infer the component's type parameter and falls back to its
- * constraint, so the strongly typed props need a cast to get through.
+ * `render` can't infer the component's type parameter and falls back to its constraint, so the
+ * strongly typed props need a cast to get through.
  */
 function renderTable(
   props: Props,
@@ -67,10 +67,7 @@ describe("DataTable", () => {
     renderTable({ columns, rows });
 
     // The visual header row, which is hidden from assistive technology
-    expect(screen.getByText("Gültig ab").closest("li")).toHaveAttribute(
-      "aria-hidden",
-      "true",
-    );
+    expect(screen.getByText("Gültig ab").closest("li")).toHaveAttribute("aria-hidden", "true");
 
     // The per-row labels, which carry the information for screen readers and
     // are shown next to the value on narrow viewports
@@ -128,11 +125,7 @@ describe("DataTable", () => {
       {
         slots: {
           "cell-status": (scope: { row: Row; column: DataTableColumn<Row> }) =>
-            h(
-              "span",
-              { "data-testid": "status" },
-              `${scope.column.label}: ${scope.row.status}`,
-            ),
+            h("span", { "data-testid": "status" }, `${scope.column.label}: ${scope.row.status}`),
         },
       },
     );
@@ -143,10 +136,7 @@ describe("DataTable", () => {
   });
 
   it("renders the empty slot when there are no rows", () => {
-    renderTable(
-      { columns, rows: [] },
-      { slots: { empty: () => "Keine Ergebnisse gefunden" } },
-    );
+    renderTable({ columns, rows: [] }, { slots: { empty: () => "Keine Ergebnisse gefunden" } });
 
     expect(screen.getByText("Keine Ergebnisse gefunden")).toBeInTheDocument();
   });

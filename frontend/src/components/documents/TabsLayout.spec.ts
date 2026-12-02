@@ -33,12 +33,8 @@ describe("TabsLayout", () => {
       slots: { "view-a": "Content A", "view-b": "Content B" },
     });
 
-    expect(
-      screen.queryByRole("tab", { name: /Tab A/i }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("navigation", { name: "Tab" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /Tab A/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Tab" })).not.toBeInTheDocument();
     expect(screen.getByText("Content A")).toBeVisible();
     expect(screen.queryByText("Content B")).not.toBeInTheDocument();
   });
@@ -69,14 +65,8 @@ describe("TabsLayout", () => {
 
     await renderSuspended(TabsLayout, { props: { views } });
 
-    expect(screen.getByRole("tab", { name: /Tab A/i })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    expect(screen.getByRole("tab", { name: /Tab B/i })).toHaveAttribute(
-      "aria-selected",
-      "false",
-    );
+    expect(screen.getByRole("tab", { name: /Tab A/i })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: /Tab B/i })).toHaveAttribute("aria-selected", "false");
   });
 
   it("marks only the tab matching route.query.view as active", async () => {
@@ -84,15 +74,9 @@ describe("TabsLayout", () => {
 
     await renderSuspended(TabsLayout, { props: { views } });
 
-    expect(screen.getByRole("tab", { name: /Tab A/i })).toHaveAttribute(
-      "aria-selected",
-      "false",
-    );
+    expect(screen.getByRole("tab", { name: /Tab A/i })).toHaveAttribute("aria-selected", "false");
 
-    expect(screen.getByRole("tab", { name: /Tab B/i })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    expect(screen.getByRole("tab", { name: /Tab B/i })).toHaveAttribute("aria-selected", "true");
   });
 
   it("renders the named slot for the active view", async () => {
@@ -125,14 +109,8 @@ describe("TabsLayout", () => {
     const tabA = screen.getByRole("tab", { name: /Tab A/i });
     const tabB = screen.getByRole("tab", { name: /Tab B/i });
 
-    expect(tabA).toHaveAttribute(
-      "href",
-      expect.stringContaining("view=view-a"),
-    );
-    expect(tabB).toHaveAttribute(
-      "href",
-      expect.stringContaining("view=view-b"),
-    );
+    expect(tabA).toHaveAttribute("href", expect.stringContaining("view=view-a"));
+    expect(tabB).toHaveAttribute("href", expect.stringContaining("view=view-b"));
   });
 
   it("preserves existing query params in tab links", async () => {
@@ -144,10 +122,7 @@ describe("TabsLayout", () => {
 
     const tabB = screen.getByRole("tab", { name: /Tab B/i });
 
-    expect(tabB).toHaveAttribute(
-      "href",
-      expect.stringContaining("view=view-b"),
-    );
+    expect(tabB).toHaveAttribute("href", expect.stringContaining("view=view-b"));
     expect(tabB).toHaveAttribute("href", expect.stringContaining("from="));
   });
 
@@ -160,20 +135,14 @@ describe("TabsLayout", () => {
       slots: { "view-a": "Content A", "view-b": "Content B" },
     });
 
-    expect(screen.getByRole("tab", { name: /Tab A/i })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    expect(screen.getByRole("tab", { name: /Tab A/i })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Content A")).toBeInTheDocument();
     expect(screen.queryByText("Content B")).not.toBeInTheDocument();
 
     route.query = { view: "view-b" };
     await nextTick();
 
-    expect(screen.getByRole("tab", { name: /Tab B/i })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    expect(screen.getByRole("tab", { name: /Tab B/i })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Content B")).toBeInTheDocument();
     expect(screen.queryByText("Content A")).not.toBeInTheDocument();
   });

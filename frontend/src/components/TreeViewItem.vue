@@ -42,9 +42,7 @@ const accessibleLabel = computed(() => {
   return label || undefined;
 });
 
-const isSelected = computed(
-  () => selectionEnabled && item.key === selected.value,
-);
+const isSelected = computed(() => selectionEnabled && item.key === selected.value);
 
 function onSelect() {
   emit("click", item);
@@ -68,9 +66,7 @@ function toggleSelf() {
   }
 }
 
-const itemIsDeepExpanded = computed(() =>
-  isDeepExpanded(item, expandedKeys.value),
-);
+const itemIsDeepExpanded = computed(() => isDeepExpanded(item, expandedKeys.value));
 
 function onToggleDeep() {
   expandedKeys.value = toggleDeep(item, expandedKeys.value);
@@ -135,11 +131,7 @@ function onToggleDeep() {
           class="h-40 w-40"
           tabindex="-1"
           type="button"
-          :aria-label="
-            itemIsDeepExpanded
-              ? 'Alle Ebenen zuklappen'
-              : 'Alle Ebenen ausklappen'
-          "
+          :aria-label="itemIsDeepExpanded ? 'Alle Ebenen zuklappen' : 'Alle Ebenen ausklappen'"
           @click.stop="onToggleDeep"
         >
           <IcBaselineUnfoldLess v-if="itemIsDeepExpanded" />

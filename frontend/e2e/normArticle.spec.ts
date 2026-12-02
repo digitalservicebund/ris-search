@@ -9,9 +9,7 @@ test.describe("view norm article page", () => {
         "gesetze/eli/bund/bgbl-1/2020/s1126/2022-08-04/1/deu/hauptteil-n1_abschnitt-n1_art-z1",
       );
 
-      await expect(
-        page.getByRole("tab", { name: "Text", selected: true }),
-      ).toBeVisible();
+      await expect(page.getByRole("tab", { name: "Text", selected: true })).toBeVisible();
 
       await expect(
         page
@@ -28,11 +26,8 @@ test.describe("view norm article page", () => {
     },
   );
 
-  test("can navigate to a single norm article and between articles", async ({
-    page,
-  }) => {
-    const mainExpressionEliUrl =
-      "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
+  test("can navigate to a single norm article and between articles", async ({ page }) => {
+    const mainExpressionEliUrl = "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
     await navigate(page, mainExpressionEliUrl);
 
     await test.step("navigate from main norm view to a single article", async () => {
@@ -95,8 +90,7 @@ test.describe("view norm article page", () => {
     });
 
     await test.step("navigate back between single articles", async () => {
-      const expressionEliUrl =
-        "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
+      const expressionEliUrl = "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
       await page.goto(`${expressionEliUrl}/art-z3`, {
         waitUntil: "commit",
       });
@@ -135,8 +129,7 @@ test.describe("view norm article page", () => {
   test("navigates from the norm text to a single article without a full page load", async ({
     page,
   }) => {
-    const mainExpressionEliUrl =
-      "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
+    const mainExpressionEliUrl = "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
     await navigate(page, mainExpressionEliUrl);
 
     // A full page load would discard this marker
@@ -150,16 +143,11 @@ test.describe("view norm article page", () => {
       page.getByRole("heading", { level: 1, name: "§ 1 Anwendungsbereich" }),
     ).toBeVisible();
 
-    const hasMarker = await page.evaluate(
-      () => "clientSideNavigationMarker" in globalThis,
-    );
+    const hasMarker = await page.evaluate(() => "clientSideNavigationMarker" in globalThis);
     expect(hasMarker).toBe(true);
   });
 
-  test("keeps search state when navigating to a single norm", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("keeps search state when navigating to a single norm", async ({ page, isMobileTest }) => {
     test.skip(isMobileTest);
 
     await navigate(page, "/suche?query=FrSaftErfrischV&documentKind=N");
@@ -170,10 +158,7 @@ test.describe("view norm article page", () => {
       })
       .click();
 
-    await page
-      .getByRole("main")
-      .getByRole("link", { name: "§ 1 Anwendungsbereich" })
-      .click();
+    await page.getByRole("main").getByRole("link", { name: "§ 1 Anwendungsbereich" }).click();
 
     await expect(
       page.getByRole("heading", { level: 1, name: "§ 1 Anwendungsbereich" }),
@@ -188,8 +173,7 @@ test.describe("view norm article page", () => {
   });
 
   test("can navigate to and view an attachment", async ({ page }) => {
-    const mainExpressionEliUrl =
-      "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
+    const mainExpressionEliUrl = "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
     await navigate(page, mainExpressionEliUrl);
 
     const table = page.getByRole("table");
@@ -202,14 +186,9 @@ test.describe("view norm article page", () => {
       const attachmentTitle =
         "Anlage T1 (zu § 4 Absatz 2, § 5 Absatz 1 bis 3, § 6 Absatz 2 bis 4 und § 8)";
 
-      const link = page
-        .getByRole("main")
-        .getByRole("link", { name: attachmentTitle })
-        .first();
+      const link = page.getByRole("main").getByRole("link", { name: attachmentTitle }).first();
 
-      await expect(
-        page.getByRole("heading", { name: attachmentTitle }).first(),
-      ).toBeVisible();
+      await expect(page.getByRole("heading", { name: attachmentTitle }).first()).toBeVisible();
       await link.click({ force: true });
       await page.waitForURL(new RegExp("anlagen-n1_anlage-n1$"), {
         waitUntil: "commit",
@@ -220,16 +199,12 @@ test.describe("view norm article page", () => {
 
   test("navigate back to main norm view", async ({ page, isMobileTest }) => {
     test.skip(isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu/art-z2",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu/art-z2");
 
     await page.getByRole("link", { name: "FrSaftErfrischV" }).first().click();
-    await page.waitForURL(
-      "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu",
-      { waitUntil: "commit" },
-    );
+    await page.waitForURL("/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu", {
+      waitUntil: "commit",
+    });
   });
 
   test("can view images", async ({ page }) => {
@@ -244,36 +219,22 @@ test.describe("view norm article page", () => {
         .first()
         .click();
       await page.waitForURL(/\/art-z1$/g, { waitUntil: "commit" });
-      await expect(
-        page.getByRole("img", { name: "Beispielbild" }),
-      ).toBeVisible();
+      await expect(page.getByRole("img", { name: "Beispielbild" })).toBeVisible();
     });
   });
 
   test("clicking Eingangsformel heading link navigates to Eingangsformel article", async ({
     page,
   }) => {
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/2020/s1126/2022-08-04/1/deu",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2020/s1126/2022-08-04/1/deu");
 
     // The Eingangsformel heading in the main content is wrapped in a link to the article page
-    await page
-      .getByRole("main")
-      .getByRole("link", { name: "Eingangsformel" })
-      .first()
-      .click();
+    await page.getByRole("main").getByRole("link", { name: "Eingangsformel" }).first().click();
 
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Eingangsformel" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Eingangsformel" })).toBeVisible();
   });
 
-  test("highlights Eingangsformel as selected in TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("highlights Eingangsformel as selected in TOC", async ({ page, isMobileTest }) => {
     test.skip(isMobileTest);
 
     await navigate(
@@ -281,9 +242,10 @@ test.describe("view norm article page", () => {
       "/gesetze/eli/bund/bgbl-1/2020/s1126/2022-08-04/1/deu/praeambel-n1_formel-n1",
     );
 
-    await expect(
-      page.getByRole("treeitem", { name: "Eingangsformel" }),
-    ).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("treeitem", { name: "Eingangsformel" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
   test("clicking Nächster Paragraf on Eingangsformel article navigates to next article", async ({
@@ -320,18 +282,11 @@ test.describe("view norm article page", () => {
     const tocNav = page.getByRole("navigation", { name: "Inhalte" });
     await tocNav.getByRole("link", { name: "Eingangsformel" }).click();
 
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Eingangsformel" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Eingangsformel" })).toBeVisible();
   });
 
-  test("navigates to a repealed article by clicking on a heading link", async ({
-    page,
-  }) => {
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu",
-    );
+  test("navigates to a repealed article by clicking on a heading link", async ({ page }) => {
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu");
 
     await page
       .getByRole("main")
@@ -347,10 +302,7 @@ test.describe("view norm article page", () => {
     ).toBeVisible();
   });
 
-  test("highlights repealed article as selected in TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("highlights repealed article as selected in TOC", async ({ page, isMobileTest }) => {
     test.skip(isMobileTest);
 
     await navigate(
@@ -363,13 +315,8 @@ test.describe("view norm article page", () => {
     ).toHaveAttribute("aria-selected", "true");
   });
 
-  test("navigates to a repealed article by clicking Nächster Paragraf", async ({
-    page,
-  }) => {
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu/art-z3",
-    );
+  test("navigates to a repealed article by clicking Nächster Paragraf", async ({ page }) => {
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu/art-z3");
 
     await page
       .getByRole("navigation", { name: "Paragrafen" })
@@ -384,9 +331,7 @@ test.describe("view norm article page", () => {
     ).toBeVisible();
   });
 
-  test("navigates to previous article from a repealed article", async ({
-    page,
-  }) => {
+  test("navigates to previous article from a repealed article", async ({ page }) => {
     await navigate(
       page,
       "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu/art-z%C2%A7%C2%A7%2018%20bis%2021",
@@ -418,10 +363,7 @@ test.describe("view norm article page", () => {
   }) => {
     test.skip(isMobileTest);
 
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu/art-z3",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu/art-z3");
 
     const tocNav = page.getByRole("navigation", { name: "Inhalte" });
     await tocNav.getByRole("link", { name: "§§ 18 bis 21" }).click();
@@ -439,8 +381,7 @@ test.describe("view norm article page", () => {
     isMobileTest,
   }) => {
     test.skip(isMobileTest);
-    const expressionEliUrl =
-      "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
+    const expressionEliUrl = "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
     await navigate(page, `${expressionEliUrl}/art-z1`);
 
     const tocNav = page.getByRole("navigation", { name: "Inhalte" });
@@ -463,10 +404,7 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
     async ({ page, privateFeaturesEnabled, isMobileTest }) => {
       test.skip(!privateFeaturesEnabled);
 
-      await navigate(
-        page,
-        "gesetze/eli/bund/bgbl-1/2020/s1234/2020-01-01/1/deu/art-z1",
-      );
+      await navigate(page, "gesetze/eli/bund/bgbl-1/2020/s1234/2020-01-01/1/deu/art-z1");
 
       await page.getByRole("tab", { name: "Fassungen" }).click();
 
@@ -524,9 +462,7 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
         "gesetze/eli/bund/bgbl-1/2020/s1234/2020-01-01/1/deu/art-z1?view=fassungen",
       );
 
-      const listItems = page
-        .getByRole("list", { name: "Fassungen" })
-        .getByRole("listitem");
+      const listItems = page.getByRole("list", { name: "Fassungen" }).getByRole("listitem");
 
       await expect(listItems).toHaveCount(4);
 
@@ -548,9 +484,7 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
         "gesetze/eli/bund/bgbl-1/2020/s1234/2020-01-01/1/deu/art-z1?view=fassungen",
       );
 
-      const listItems = page
-        .getByRole("list", { name: "Fassungen" })
-        .getByRole("listitem");
+      const listItems = page.getByRole("list", { name: "Fassungen" }).getByRole("listitem");
 
       await expect(listItems).toHaveCount(4);
 
@@ -580,9 +514,10 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
       await page.getByText(/Gültig ab:\s+01\.01\.2022/).click();
 
       await expect(page.getByText("Dritte Version des § 1.")).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /^Gesamtausgabe .*öffnen$/ }),
-      ).toHaveAttribute("href", /\/s1234\/2022-01-01\/1\/deu\/art-z1$/);
+      await expect(page.getByRole("link", { name: /^Gesamtausgabe .*öffnen$/ })).toHaveAttribute(
+        "href",
+        /\/s1234\/2022-01-01\/1\/deu\/art-z1$/,
+      );
       await expect(
         page
           .getByRole("list", { name: "Fassungen" })
@@ -641,12 +576,8 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
 
       // With the lower row's header at the very top of the viewport, the
       // collapsing row above pushes it out of view unless it is scrolled back
-      const lowerRow = page
-        .locator("summary")
-        .filter({ hasText: /Gültig ab:\s+01\.01\.2021/ });
-      await lowerRow.evaluate((element) =>
-        element.scrollIntoView({ block: "start" }),
-      );
+      const lowerRow = page.locator("summary").filter({ hasText: /Gültig ab:\s+01\.01\.2021/ });
+      await lowerRow.evaluate((element) => element.scrollIntoView({ block: "start" }));
       await lowerRow.click();
 
       await expect(page.getByText("Zweite Version des § 1.")).toBeVisible();
@@ -669,26 +600,13 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
       await page.getByText(/Gültig ab:\s+01\.01\.2021/).click();
       await expect(page.getByText("Zweite Version des § 2.")).toBeVisible();
 
-      await page
-        .getByRole("button", { name: "Gesamtausgabe auswählen" })
-        .click();
+      await page.getByRole("button", { name: "Gesamtausgabe auswählen" }).click();
 
-      const links = page
-        .getByRole("list", { name: "Gesamtausgaben" })
-        .getByRole("link");
+      const links = page.getByRole("list", { name: "Gesamtausgaben" }).getByRole("link");
       await expect(links).toHaveCount(3);
-      await expect(links.nth(0)).toHaveAttribute(
-        "href",
-        /\/s1234\/2920-01-01\/1\/deu\/art-z2$/,
-      );
-      await expect(links.nth(1)).toHaveAttribute(
-        "href",
-        /\/s1234\/2022-01-01\/1\/deu\/art-z2$/,
-      );
-      await expect(links.nth(2)).toHaveAttribute(
-        "href",
-        /\/s1234\/2021-01-01\/1\/deu\/art-z2$/,
-      );
+      await expect(links.nth(0)).toHaveAttribute("href", /\/s1234\/2920-01-01\/1\/deu\/art-z2$/);
+      await expect(links.nth(1)).toHaveAttribute("href", /\/s1234\/2022-01-01\/1\/deu\/art-z2$/);
+      await expect(links.nth(2)).toHaveAttribute("href", /\/s1234\/2021-01-01\/1\/deu\/art-z2$/);
     },
   );
 
@@ -715,22 +633,11 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
       const drawer = page.getByRole("dialog", { name: "Gesamtausgaben" });
       await expect(drawer).toBeVisible();
 
-      const links = drawer
-        .getByRole("list", { name: "Gesamtausgaben" })
-        .getByRole("link");
+      const links = drawer.getByRole("list", { name: "Gesamtausgaben" }).getByRole("link");
       await expect(links).toHaveCount(3);
-      await expect(links.nth(0)).toHaveAttribute(
-        "href",
-        /\/s1234\/2920-01-01\/1\/deu\/art-z2$/,
-      );
-      await expect(links.nth(1)).toHaveAttribute(
-        "href",
-        /\/s1234\/2022-01-01\/1\/deu\/art-z2$/,
-      );
-      await expect(links.nth(2)).toHaveAttribute(
-        "href",
-        /\/s1234\/2021-01-01\/1\/deu\/art-z2$/,
-      );
+      await expect(links.nth(0)).toHaveAttribute("href", /\/s1234\/2920-01-01\/1\/deu\/art-z2$/);
+      await expect(links.nth(1)).toHaveAttribute("href", /\/s1234\/2022-01-01\/1\/deu\/art-z2$/);
+      await expect(links.nth(2)).toHaveAttribute("href", /\/s1234\/2021-01-01\/1\/deu\/art-z2$/);
 
       await drawer.getByRole("button", { name: "Schließen" }).click();
 
@@ -762,10 +669,7 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
         currentRow.getByRole("link", {
           name: "Zum Text-Tab",
         }),
-      ).toHaveAttribute(
-        "href",
-        /\/s1234\/2020-01-01\/1\/deu\/art-z1\?view=text#top$/,
-      );
+      ).toHaveAttribute("href", /\/s1234\/2020-01-01\/1\/deu\/art-z1\?view=text#top$/);
       await expect(page.getByText("Erste Version des § 1.")).not.toBeVisible();
     },
   );
@@ -781,26 +685,17 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
       "gesetze/eli/bund/bgbl-1/2025/130/2025-05-05/1/deu/praeambel-n1_formel-n1",
     );
 
-    await expect(
-      page.getByRole("navigation", { name: "Tab" }),
-    ).not.toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Tab" })).not.toBeVisible();
   });
 
   test(
     "hides fassungen tab when article has only one fassung in one gesamtausgabe",
     { tag: ["@RISDEV-12983"] },
     async ({ page }) => {
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2025/130/2025-05-05/1/deu/art-z1",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/2025/130/2025-05-05/1/deu/art-z1");
 
-      await expect(
-        page.getByRole("heading", { name: "§ 1 Gültiger Paragraph" }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("tab", { name: "Fassungen" }),
-      ).not.toBeVisible();
+      await expect(page.getByRole("heading", { name: "§ 1 Gültiger Paragraph" })).toBeVisible();
+      await expect(page.getByRole("tab", { name: "Fassungen" })).not.toBeVisible();
     },
   );
 
@@ -824,9 +719,7 @@ test.describe("fassungen tab", { tag: ["@RISDEV-11132"] }, () => {
       }),
     ).toBeVisible();
 
-    await expect(
-      page.getByRole("link", { name: "Mehr über Nutzungstest erfahren" }),
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Mehr über Nutzungstest erfahren" })).toBeVisible();
   });
 });
 
@@ -836,10 +729,7 @@ test.describe("can view metadata of norm articles", () => {
     privateFeaturesEnabled,
   }) => {
     test.skip(!privateFeaturesEnabled);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/2025/130/2025-05-05/1/deu/art-z1",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2025/130/2025-05-05/1/deu/art-z1");
     const metadataList = page.getByTestId("metadata-list");
 
     await expect(
@@ -853,19 +743,13 @@ test.describe("can view metadata of norm articles", () => {
   }) => {
     test.skip(privateFeaturesEnabled);
 
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/2025/130/2025-05-05/1/deu/art-z1",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2025/130/2025-05-05/1/deu/art-z1");
 
     await expect(page.getByTestId("metadata-list")).not.toBeVisible();
   });
 });
 
-test("shows correct breadcrumbs for a nested article", async ({
-  page,
-  isMobileTest,
-}) => {
+test("shows correct breadcrumbs for a nested article", async ({ page, isMobileTest }) => {
   test.skip(isMobileTest);
 
   await navigate(
@@ -879,10 +763,7 @@ test("shows correct breadcrumbs for a nested article", async ({
 
   const searchBreadcrumb = breadcrumb.getByRole("link", { name: "Suche" });
   await expect(searchBreadcrumb).toBeVisible();
-  await expect(searchBreadcrumb).toHaveAttribute(
-    "href",
-    "/suche?query=example",
-  );
+  await expect(searchBreadcrumb).toHaveAttribute("href", "/suche?query=example");
 
   await expect(breadcrumb.getByRole("link", { name: "BWahlGV" })).toBeVisible();
 
@@ -890,27 +771,18 @@ test("shows correct breadcrumbs for a nested article", async ({
     name: "Dritter Abschnitt",
   });
   await expect(sectionBreadcrumb).toBeVisible();
-  await expect(sectionBreadcrumb).toHaveAttribute(
-    "href",
-    /from=\/suche\?query=example/,
-  );
+  await expect(sectionBreadcrumb).toHaveAttribute("href", /from=\/suche\?query=example/);
 
   const subsectionBreadcrumb = breadcrumb.getByRole("link", {
     name: "Erster Unterabschnitt",
   });
   await expect(subsectionBreadcrumb).toBeVisible();
-  await expect(subsectionBreadcrumb).toHaveAttribute(
-    "href",
-    /from=\/suche\?query=example/,
-  );
+  await expect(subsectionBreadcrumb).toHaveAttribute("href", /from=\/suche\?query=example/);
 
   await expect(breadcrumb.getByText("§ 9")).toBeVisible();
 });
 
-test("shows correct breadcrumbs for an Eingangsformel", async ({
-  page,
-  isMobileTest,
-}) => {
+test("shows correct breadcrumbs for an Eingangsformel", async ({ page, isMobileTest }) => {
   test.skip(isMobileTest);
 
   await navigate(
@@ -924,33 +796,22 @@ test("shows correct breadcrumbs for an Eingangsformel", async ({
 
   const searchBreadcrumb = breadcrumb.getByRole("link", { name: "Suche" });
   await expect(searchBreadcrumb).toBeVisible();
-  await expect(searchBreadcrumb).toHaveAttribute(
-    "href",
-    "/suche?query=example",
-  );
+  await expect(searchBreadcrumb).toHaveAttribute("href", "/suche?query=example");
 
   const normBreadcrumb = breadcrumb.getByRole("link", { name: "MFG" });
   await expect(normBreadcrumb).toBeVisible();
-  await expect(normBreadcrumb).toHaveAttribute(
-    "href",
-    /from=\/suche\?query=example/,
-  );
+  await expect(normBreadcrumb).toHaveAttribute("href", /from=\/suche\?query=example/);
 
   await expect(breadcrumb.getByText("Eingangsformel")).toBeVisible();
 });
 
-test("keeps search state when navigating to other paragraphs", async ({
-  page,
-  isMobileTest,
-}) => {
+test("keeps search state when navigating to other paragraphs", async ({ page, isMobileTest }) => {
   test.skip(isMobileTest);
 
   await navigate(page, "/suche?query=aktuelle%2520fassung&documentKind=N");
 
   await page.getByRole("link", { name: "Eingangsformel" }).first().click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Eingangsformel" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Eingangsformel" })).toBeVisible();
 
   await page.getByRole("link", { name: "Nächster Paragraf" }).click();
   await expect(
@@ -958,9 +819,7 @@ test("keeps search state when navigating to other paragraphs", async ({
   ).toBeVisible();
 
   await page.getByRole("link", { name: "Vorheriger Paragraf" }).click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Eingangsformel" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Eingangsformel" })).toBeVisible();
 
   await page
     .getByRole("navigation", { name: "Pfadnavigation" })
@@ -971,55 +830,32 @@ test("keeps search state when navigating to other paragraphs", async ({
 });
 
 test.describe("mobile table of contents", () => {
-  test("floating button for the TOC is visible", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("floating button for the TOC is visible", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3");
 
-    await expect(
-      page.getByRole("button", { name: "Inhalte BWahlGV" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Inhalte BWahlGV" })).toBeVisible();
   });
 
-  test("clicking the floating button opens the TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("clicking the floating button opens the TOC", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3");
 
     await page.getByRole("button", { name: "Inhalte BWahlGV" }).click();
 
     await expect(page.getByRole("dialog", { name: "Inhalte" })).toBeVisible();
   });
 
-  test("collapsing a TOC item does not close the TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("collapsing a TOC item does not close the TOC", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3");
 
     await page.getByRole("button", { name: "Inhalte BWahlGV" }).click();
 
     const dialog = page.getByRole("dialog", { name: "Inhalte" });
     await expect(dialog).toBeVisible();
 
-    await dialog
-      .getByRole("button", { name: "Ebene schließen" })
-      .first()
-      .click();
+    await dialog.getByRole("button", { name: "Ebene schließen" }).first().click();
 
     await expect(dialog).toBeVisible();
   });
@@ -1029,10 +865,7 @@ test.describe("mobile table of contents", () => {
     isMobileTest,
   }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3");
 
     await page.getByRole("button", { name: "Inhalte BWahlGV" }).click();
 
@@ -1055,15 +888,9 @@ test.describe("mobile table of contents", () => {
     ).toBeVisible();
   });
 
-  test("current article is highlighted as selected in the TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("current article is highlighted as selected in the TOC", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3");
 
     await page.getByRole("button", { name: "Inhalte BWahlGV" }).click();
 
@@ -1085,10 +912,7 @@ test.describe("mobile breadcrumbs", () => {
   }) => {
     test.skip(!privateFeaturesEnabled || !isMobileTest);
 
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu/art-z3");
 
     const breadcrumb = page.getByRole("navigation", { name: "Pfadnavigation" });
 
@@ -1104,26 +928,17 @@ test.describe("mobile breadcrumbs", () => {
     await expect(dialog.getByRole("link", { name: "Start" })).toBeVisible();
     await expect(dialog.getByRole("link", { name: "Suche" })).toBeVisible();
     await expect(dialog.getByRole("link", { name: "BWahlGV" })).toBeVisible();
-    await expect(
-      dialog.getByRole("link", { name: "Dritter Abschnitt" }),
-    ).toBeVisible();
-    await expect(
-      dialog.getByRole("link", { name: "Erster Unterabschnitt" }),
-    ).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Dritter Abschnitt" })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Erster Unterabschnitt" })).toBeVisible();
     await expect(dialog.getByText("§ 9")).toBeVisible();
   });
 
   test("navigate back to main norm view", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu/art-z2",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu/art-z2");
 
     await page.getByRole("button", { name: "Navigiere zu" }).click();
-    await expect(
-      page.getByRole("dialog", { name: "Navigiere zu" }),
-    ).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "Navigiere zu" })).toBeVisible();
 
     await page.getByRole("link", { name: "FrSaftErfrischV" }).first().click();
 
@@ -1136,27 +951,19 @@ test.describe("mobile breadcrumbs", () => {
   });
 });
 
-noJsTest(
-  "tabs work without JavaScript",
-  { tag: ["@RISDEV-11132"] },
-  async ({ page }) => {
-    await navigate(
-      page,
-      "gesetze/eli/bund/bgbl-1/2020/s1126/2022-08-04/1/deu/hauptteil-n1_abschnitt-n1_art-z1",
-    );
+noJsTest("tabs work without JavaScript", { tag: ["@RISDEV-11132"] }, async ({ page }) => {
+  await navigate(
+    page,
+    "gesetze/eli/bund/bgbl-1/2020/s1126/2022-08-04/1/deu/hauptteil-n1_abschnitt-n1_art-z1",
+  );
 
-    await test.step("text", async () => {
-      await expect(
-        page.getByRole("tab", { name: "Text", selected: true }),
-      ).toBeVisible();
-    });
+  await test.step("text", async () => {
+    await expect(page.getByRole("tab", { name: "Text", selected: true })).toBeVisible();
+  });
 
-    await test.step("fassungen", async () => {
-      await page.getByRole("tab", { name: "Fassungen" }).click();
+  await test.step("fassungen", async () => {
+    await page.getByRole("tab", { name: "Fassungen" }).click();
 
-      await expect(
-        page.getByRole("tab", { name: "Fassungen", selected: true }),
-      ).toBeVisible();
-    });
-  },
-);
+    await expect(page.getByRole("tab", { name: "Fassungen", selected: true })).toBeVisible();
+  });
+});

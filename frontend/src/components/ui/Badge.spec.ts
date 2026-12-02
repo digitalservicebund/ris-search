@@ -22,9 +22,7 @@ describe("Badge", () => {
         isMarkup: true,
       },
     });
-    expect(container.querySelector("mark")).toHaveTextContent(
-      "Highlighted Content",
-    );
+    expect(container.querySelector("mark")).toHaveTextContent("Highlighted Content");
   });
 
   it("sanitizes html content", () => {
@@ -37,9 +35,7 @@ describe("Badge", () => {
     });
 
     expect(container.querySelectorAll("script")).toHaveLength(0);
-    expect(container.querySelector("mark")).toHaveTextContent(
-      "Highlighted Content",
-    );
+    expect(container.querySelector("mark")).toHaveTextContent("Highlighted Content");
   });
 
   it("applies blue styling for blue color", () => {

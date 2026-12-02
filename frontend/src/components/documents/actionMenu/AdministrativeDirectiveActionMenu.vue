@@ -15,9 +15,8 @@ const actions = computed(() => {
   const permalink = requestUrl.href;
 
   const xmlUrl = useBackendUrl(
-    administrativeDirective?.encoding?.find(
-      (e) => e.encodingFormat === "application/xml",
-    )?.contentUrl ?? undefined,
+    administrativeDirective?.encoding?.find((e) => e.encodingFormat === "application/xml")
+      ?.contentUrl ?? undefined,
   );
 
   return [

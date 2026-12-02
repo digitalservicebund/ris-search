@@ -1,10 +1,4 @@
-import {
-  defineEventHandler,
-  readBody,
-  sendRedirect,
-  getHeader,
-  getRequestURL,
-} from "h3";
+import { defineEventHandler, readBody, sendRedirect, getHeader, getRequestURL } from "h3";
 import useBackendUrl from "~/composables/useBackendUrl";
 import { getSameOriginUrl } from "~/server/utils/sameOriginUrl";
 
@@ -55,10 +49,7 @@ export default defineEventHandler(async (event) => {
       },
     });
 
-    return sendRedirect(
-      event,
-      buildRedirectPath(referer, getRequestURL(event), "sent"),
-    );
+    return sendRedirect(event, buildRedirectPath(referer, getRequestURL(event), "sent"));
   } catch (error) {
     // Log feedback submission errors for debugging
     // This catches network errors, HTTP errors etc
@@ -70,9 +61,6 @@ export default defineEventHandler(async (event) => {
         name: body?.name,
       },
     });
-    return sendRedirect(
-      event,
-      buildRedirectPath(referer, getRequestURL(event), "error"),
-    );
+    return sendRedirect(event, buildRedirectPath(referer, getRequestURL(event), "error"));
   }
 });

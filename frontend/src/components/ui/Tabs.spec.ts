@@ -9,11 +9,7 @@ const renderTabs = (props?: { scrollerClass?: string }) =>
     props,
     attrs: { "aria-label": "Ansichten" },
     slots: {
-      default: [
-        `<Tab active>Text</Tab>`,
-        `<Tab>Details</Tab>`,
-        `<Tab>Fassungen</Tab>`,
-      ].join(""),
+      default: [`<Tab active>Text</Tab>`, `<Tab>Details</Tab>`, `<Tab>Fassungen</Tab>`].join(""),
     },
     global: { components: { Tab } },
   });

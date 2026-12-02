@@ -9,9 +9,7 @@ dayjs.extend(timezone);
 
 const TIMEZONE_GERMANY = "Europe/Berlin";
 
-export function dateFormattedDDMMYYYY(
-  date?: Dayjs | string,
-): string | undefined {
+export function dateFormattedDDMMYYYY(date?: Dayjs | string): string | undefined {
   const dayjsDate = typeof date === "string" ? dayjs(date) : date;
 
   if (!dayjsDate?.isValid()) {
@@ -21,9 +19,7 @@ export function dateFormattedDDMMYYYY(
   return dayjsDate.format("DD.MM.YYYY");
 }
 
-export function dateFormattedLongGerman(
-  date?: Dayjs | string,
-): string | undefined {
+export function dateFormattedLongGerman(date?: Dayjs | string): string | undefined {
   const dayjsDate = typeof date === "string" ? dayjs(date) : date;
 
   if (!dayjsDate?.isValid()) {
@@ -33,9 +29,7 @@ export function dateFormattedLongGerman(
   return dayjsDate.locale("de").format("D. MMMM YYYY");
 }
 
-export function parseDateGermanLocalTime(
-  dateString?: string | null,
-): Dayjs | undefined {
+export function parseDateGermanLocalTime(dateString?: string | null): Dayjs | undefined {
   if (!dateString || dateString === "") return undefined;
   return dayjs.tz(dateString, TIMEZONE_GERMANY);
 }

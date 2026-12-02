@@ -2,11 +2,7 @@ import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { render, screen } from "@testing-library/vue";
 import { describe } from "vitest";
 import LiteratureSearchResult from "~/components/search/LiteratureSearchResult.vue";
-import type {
-  LiteratureSearchSchema,
-  SearchResult,
-  TextMatch,
-} from "~/types/api";
+import type { LiteratureSearchSchema, SearchResult, TextMatch } from "~/types/api";
 import type { SearchResultHeadingLevel } from "~/utils/search/searchResults";
 
 const { useRouteMock } = vi.hoisted(() => ({
@@ -102,9 +98,7 @@ describe("LiteratureSearchResult", () => {
     it("renders the expected title", async () => {
       renderComponent({});
       expect(
-        screen.getByText(
-          "Eine Untersuchung der juristischen Methoden im 21. Jahrhundert",
-        ),
+        screen.getByText("Eine Untersuchung der juristischen Methoden im 21. Jahrhundert"),
       ).toBeInTheDocument();
     });
 
@@ -128,9 +122,7 @@ describe("LiteratureSearchResult", () => {
         textMatches: [],
       };
       renderComponent(searchResultWithoutTitle);
-      expect(
-        screen.getByText("Titelzeile nicht vorhanden"),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Titelzeile nicht vorhanden")).toBeInTheDocument();
     });
 
     it("displays highlighted headline when main title has highlights", async () => {
@@ -196,15 +188,11 @@ describe("LiteratureSearchResult", () => {
 
       renderComponent({ textMatches });
 
-      expect(
-        screen.getByRole("link", { name: "Gliederung:" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Gliederung:" })).toBeInTheDocument();
       const outlineMark = screen.getByText("I. Einführung");
       expect(outlineMark.tagName).toBe("MARK");
 
-      expect(
-        screen.getByRole("link", { name: "Kurzreferat:" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Kurzreferat:" })).toBeInTheDocument();
       const shortReportMark = screen.getByText("highlighted Text");
       expect(shortReportMark.tagName).toBe("MARK");
     });
@@ -212,8 +200,7 @@ describe("LiteratureSearchResult", () => {
     it("filters HTML tags except mark, i, b", () => {
       const text =
         '<mark>mark</mark> <i>i</i> <b>b</b> <img src="" alt="do not show"> <div>div</div> plain_text.';
-      const expectedSanitized =
-        "<mark>mark</mark> <i>i</i> <b>b</b>  div plain_text.";
+      const expectedSanitized = "<mark>mark</mark> <i>i</i> <b>b</b>  div plain_text.";
 
       const textMatches: TextMatch[] = [
         {
@@ -258,9 +245,7 @@ describe("LiteratureSearchResult", () => {
       name: "Eine Untersuchung der juristischen Methoden im 21. Jahrhundert",
     });
     const href = new URL(link.getAttribute("href")!, "http://localhost");
-    expect(href.searchParams.get("from")).toBe(
-      "/suche?query=Recht&documentKind=L&pageIndex=3",
-    );
+    expect(href.searchParams.get("from")).toBe("/suche?query=Recht&documentKind=L&pageIndex=3");
   });
 
   it("includes the current search URL as query param in preview section links", () => {
@@ -281,9 +266,7 @@ describe("LiteratureSearchResult", () => {
 
     const sectionLink = screen.getByRole("link", { name: "Kurzreferat:" });
     const href = new URL(sectionLink.getAttribute("href")!, "http://localhost");
-    expect(href.searchParams.get("from")).toBe(
-      "/suche?query=Recht&documentKind=L&pageIndex=3",
-    );
+    expect(href.searchParams.get("from")).toBe("/suche?query=Recht&documentKind=L&pageIndex=3");
   });
 
   describe("heading level", () => {
@@ -300,12 +283,8 @@ describe("LiteratureSearchResult", () => {
 
       const heading = screen.getByRole("heading", { level: 3 });
       expect(heading).toBeInTheDocument();
-      expect(
-        screen.queryByRole("heading", { level: 2 }),
-      ).not.toBeInTheDocument();
-      expect(heading.closest("a")).toHaveClass(
-        "typo-headline-searchresult-compact",
-      );
+      expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
+      expect(heading.closest("a")).toHaveClass("typo-headline-searchresult-compact");
     });
   });
 });

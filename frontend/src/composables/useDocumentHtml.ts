@@ -1,10 +1,7 @@
 import type { Section } from "~/utils/html/extract";
 import { getSections, getText } from "~/utils/html/extract";
 import type { ProcessHtmlResult } from "~/utils/html/processHtml";
-import {
-  DANGEROUSLY_SKIP_SANITIZATION,
-  processHtml,
-} from "~/utils/html/processHtml";
+import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "~/utils/html/processHtml";
 
 export type DocumentHtml = ProcessHtmlResult<
   Record<never, never>,

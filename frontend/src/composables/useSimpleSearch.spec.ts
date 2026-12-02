@@ -2,38 +2,31 @@ import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref, type ComputedRef, type Ref } from "vue";
 import { DocumentKind } from "~/types/api";
-import {
-  useSimpleSearch,
-  type SimpleSearchEndpointParams,
-} from "./useSimpleSearch";
+import { useSimpleSearch, type SimpleSearchEndpointParams } from "./useSimpleSearch";
 
 type BackendOptions = {
   query: ComputedRef<SimpleSearchEndpointParams>;
 };
 
-const { useRisBackendMock, executeMock, getCurrentDateMock } = vi.hoisted(
-  () => {
-    const executeMockFn = vi.fn();
+const { useRisBackendMock, executeMock, getCurrentDateMock } = vi.hoisted(() => {
+  const executeMockFn = vi.fn();
 
-    return {
-      useRisBackendMock: vi.fn<
-        (url: Ref<string>, opts: BackendOptions) => unknown
-      >(() => {
-        return {
-          status: ref("success"),
-          data: computed(() => ref({ content: [], totalItems: 0 })),
-          error: ref(null),
-          pending: ref(false),
-          execute: executeMockFn,
-          refresh: vi.fn(),
-          clear: vi.fn(),
-        };
-      }),
-      executeMock: executeMockFn,
-      getCurrentDateMock: vi.fn(() => "2024-01-15"),
-    };
-  },
-);
+  return {
+    useRisBackendMock: vi.fn<(url: Ref<string>, opts: BackendOptions) => unknown>(() => {
+      return {
+        status: ref("success"),
+        data: computed(() => ref({ content: [], totalItems: 0 })),
+        error: ref(null),
+        pending: ref(false),
+        execute: executeMockFn,
+        refresh: vi.fn(),
+        clear: vi.fn(),
+      };
+    }),
+    executeMock: executeMockFn,
+    getCurrentDateMock: vi.fn(() => "2024-01-15"),
+  };
+});
 
 mockNuxtImport("useRisBackend", () => {
   return useRisBackendMock;
@@ -283,13 +276,7 @@ describe("useSimpleSearch", () => {
     });
 
     it("does not include court for non-caselaw document kinds", async () => {
-      await useSimpleSearch(
-        "example",
-        { documentKind: DocumentKind.Norm },
-        undefined,
-        "BGH",
-        {},
-      );
+      await useSimpleSearch("example", { documentKind: DocumentKind.Norm }, undefined, "BGH", {});
 
       expect(useRisBackendMock).toHaveBeenCalled();
       expect(getQueryValue().court).toBeUndefined();

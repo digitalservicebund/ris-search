@@ -44,9 +44,7 @@ const sortedTranslations = computed<TranslationContent[] | null>(() => {
   if (!translationList) return null;
 
   if (!searchTerm) {
-    return [...translationList].toSorted((a, b) =>
-      a.name.localeCompare(b.name),
-    );
+    return [...translationList].toSorted((a, b) => a.name.localeCompare(b.name));
   }
 
   return minisearch.value
@@ -97,18 +95,16 @@ const translationsListId = useId();
         </h1>
         <div class="content-grid-textblock">
           <p class="mb-16">
-            We provide translations of our German content to help you. Please
-            note that the original German versions are the only authoritative
-            source.
+            We provide translations of our German content to help you. Please note that the original
+            German versions are the only authoritative source.
           </p>
           <p class="mb-16">
-            The translations published on this website may be used in accordance
-            with the applicable copyright exceptions. In particular, single
-            copies may be made including in the form of downloads or printouts
-            for private, non-commercial use. Any reproduction, processing,
-            distribution or other type of use of these translations that does
-            not fall within the relevant copyright exceptions requires the prior
-            consent of the author or other rights holder.
+            The translations published on this website may be used in accordance with the applicable
+            copyright exceptions. In particular, single copies may be made including in the form of
+            downloads or printouts for private, non-commercial use. Any reproduction, processing,
+            distribution or other type of use of these translations that does not fall within the
+            relevant copyright exceptions requires the prior consent of the author or other rights
+            holder.
           </p>
           <SearchSimpleSearchInput
             v-model="activeSearchTerm"
@@ -158,9 +154,7 @@ const translationsListId = useId();
 
         <div v-else class="mt-8">
           <p class="typo-body-bold">We didn’t find anything.</p>
-          <p class="mb-16">
-            Try checking the spelling or using a different title.
-          </p>
+          <p class="mb-16">Try checking the spelling or using a different title.</p>
         </div>
       </section>
     </div>

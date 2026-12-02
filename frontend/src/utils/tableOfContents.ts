@@ -25,11 +25,7 @@ export function tocItemsToTreeViewItems(
       : {
           ...childTreeItem,
           to: getHeadingTarget(child.eId),
-          children: tocItemsToTreeViewItems(
-            child.hasPart,
-            getHeadingTarget,
-            getLeafTarget,
-          ),
+          children: tocItemsToTreeViewItems(child.hasPart, getHeadingTarget, getLeafTarget),
         };
   });
 }
@@ -50,11 +46,7 @@ export function findNodePath<T extends TreePathNode>(
       return newPath;
     }
     if (node.children) {
-      const foundPath = findNodePath(
-        node.children as T[],
-        selectedKey,
-        newPath,
-      );
+      const foundPath = findNodePath(node.children as T[], selectedKey, newPath);
       if (foundPath) {
         return foundPath;
       }

@@ -75,9 +75,7 @@ describe("SortSelect", () => {
       },
     });
 
-    expect(
-      screen.getByRole("combobox", { name: "Sortieren nach" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Sortieren nach" })).toBeInTheDocument();
   });
 
   it("emits the new model value when the dropdown value changes", async () => {

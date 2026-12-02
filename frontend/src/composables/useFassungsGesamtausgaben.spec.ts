@@ -26,9 +26,7 @@ describe("useFassungsGesamtausgaben", () => {
   it("fetches the Gesamtausgaben the Fassung is part of", async () => {
     const { data } = await useFassungsGesamtausgaben("revision-1");
 
-    expect(mockFetch).toHaveBeenCalledWith(
-      "/v1/article/revision-1/legislations",
-    );
+    expect(mockFetch).toHaveBeenCalledWith("/v1/article/revision-1/legislations");
     expect(data.value).toEqual(gesamtausgaben);
   });
 

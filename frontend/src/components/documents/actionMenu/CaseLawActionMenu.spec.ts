@@ -69,9 +69,7 @@ describe("CaseLawActionMenu", () => {
 
     await user.click(copyButton);
 
-    expect(await navigator.clipboard.readText()).toEqual(
-      "https://example.com/case-law",
-    );
+    expect(await navigator.clipboard.readText()).toEqual("https://example.com/case-law");
   });
 
   it("can open the print dialog", async () => {

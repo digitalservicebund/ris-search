@@ -34,9 +34,7 @@ describe("Tab", () => {
   it("does not reference a tab panel", () => {
     render(Tab, { slots: { default: "Text" } });
 
-    expect(screen.getByRole("tab", { name: "Text" })).not.toHaveAttribute(
-      "aria-controls",
-    );
+    expect(screen.getByRole("tab", { name: "Text" })).not.toHaveAttribute("aria-controls");
   });
 
   it("renders as another element when `as` is set", () => {
@@ -59,10 +57,7 @@ describe("Tab", () => {
       slots: { default: "Text" },
     });
 
-    expect(screen.getByRole("tab", { name: "Text" })).toHaveAttribute(
-      "data-attr",
-      "text-tab",
-    );
+    expect(screen.getByRole("tab", { name: "Text" })).toHaveAttribute("data-attr", "text-tab");
   });
 
   it("can be clicked", async () => {

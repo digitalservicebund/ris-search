@@ -1,7 +1,7 @@
 /**
- * Composable for reading and changing the user's tracking consent. PostHog
- * persists the decision in a cookie, which is also read during SSR so the
- * consent state is known before the app is hydrated.
+ * Composable for reading and changing the user's tracking consent. PostHog persists the decision in
+ * a cookie, which is also read during SSR so the consent state is known before the app is
+ * hydrated.
  */
 export function useConsent() {
   const { publicKey } = useRuntimeConfig().public.posthog;
@@ -17,12 +17,10 @@ export function useConsent() {
   const isConsentGiven = computed(() => consentStatus.value === "granted");
 
   /**
-   * Whether the consent banner should be shown to the user. True once PostHog
-   * is enabled, and no consent decision has been made yet.
+   * Whether the consent banner should be shown to the user. True once PostHog is enabled, and no
+   * consent decision has been made yet.
    */
-  const isBannerVisible = computed(
-    () => isPostHogEnabled && consentStatus.value === "pending",
-  );
+  const isBannerVisible = computed(() => isPostHogEnabled && consentStatus.value === "pending");
 
   /**
    * Opts in to or out of tracking. PostHog persists the decision.

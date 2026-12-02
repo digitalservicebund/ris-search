@@ -33,8 +33,6 @@ describe("useFeedback", () => {
   it("throws if sending the feedback fails", async () => {
     useRisBackendMock.mockReturnValueOnce({ error: { value: new Error() } });
     const { sendFeedback } = useFeedback();
-    await expect(sendFeedback("test", "")).rejects.toThrow(
-      "Error sending feedback",
-    );
+    await expect(sendFeedback("test", "")).rejects.toThrow("Error sending feedback");
   });
 });

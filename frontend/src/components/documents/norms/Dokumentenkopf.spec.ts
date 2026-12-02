@@ -36,9 +36,7 @@ describe("Dokumentenkopf", () => {
       props: createDefaultProps(),
     });
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Test Heading",
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Test Heading");
     expect(document.querySelector(".dokumentenkopf")).toBeInTheDocument();
     expect(document.querySelector(".typo-headline3-regular")).toHaveTextContent(
       "Test Alternate Name",
@@ -53,9 +51,7 @@ describe("Dokumentenkopf", () => {
 
     render(Dokumentenkopf, { props });
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Test Heading",
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Test Heading");
   });
 
   it("shows the title of the norm if there is no heading", () => {

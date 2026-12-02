@@ -12,45 +12,27 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
   <nav aria-label="Servicemenü">
     <ul :class="listClass">
       <li>
-        <ExternalLink
-          class="nav-link gap-0!"
-          url="https://docs.rechtsinformationen.bund.de"
+        <ExternalLink class="nav-link gap-0!" url="https://docs.rechtsinformationen.bund.de"
           >API-Dokumentation
         </ExternalLink>
       </li>
       <li v-if="privateFeaturesEnabled">
-        <NuxtLink
-          class="nav-link"
-          :to="{ name: 'translations' }"
-          @click="$emit('selectItem')"
-        >
+        <NuxtLink class="nav-link" :to="{ name: 'translations' }" @click="$emit('selectItem')">
           English translations
         </NuxtLink>
       </li>
       <li v-if="privateFeaturesEnabled">
-        <NuxtLink
-          class="nav-link"
-          :to="{ name: 'gebaerdensprache' }"
-          @click="$emit('selectItem')"
-        >
+        <NuxtLink class="nav-link" :to="{ name: 'gebaerdensprache' }" @click="$emit('selectItem')">
           <IcBaselineSignLanguage class="size-16" />Gebärdensprache
         </NuxtLink>
       </li>
       <li v-if="privateFeaturesEnabled">
-        <NuxtLink
-          class="nav-link"
-          :to="{ name: 'leichte-sprache' }"
-          @click="$emit('selectItem')"
-        >
+        <NuxtLink class="nav-link" :to="{ name: 'leichte-sprache' }" @click="$emit('selectItem')">
           <IcBaselineLocalLibrary class="size-16" />Leichte Sprache
         </NuxtLink>
       </li>
       <li>
-        <NuxtLink
-          class="nav-link"
-          :to="{ name: 'kontakt' }"
-          @click="$emit('selectItem')"
-        >
+        <NuxtLink class="nav-link" :to="{ name: 'kontakt' }" @click="$emit('selectItem')">
           Kontakt
         </NuxtLink>
       </li>

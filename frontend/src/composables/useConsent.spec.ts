@@ -10,16 +10,13 @@ const { postHogConfig, postHogMock } = vi.hoisted(() => ({
   },
 }));
 
-mockNuxtImport<() => ReturnType<typeof useRuntimeConfig>>(
-  "useRuntimeConfig",
-  (original) => {
-    return () =>
-      ({
-        ...original(),
-        public: { ...original().public, posthog: postHogConfig },
-      }) as ReturnType<typeof useRuntimeConfig>;
-  },
-);
+mockNuxtImport<() => ReturnType<typeof useRuntimeConfig>>("useRuntimeConfig", (original) => {
+  return () =>
+    ({
+      ...original(),
+      public: { ...original().public, posthog: postHogConfig },
+    }) as ReturnType<typeof useRuntimeConfig>;
+});
 
 mockNuxtImport("usePostHog", () => () => postHogMock);
 
@@ -28,8 +25,7 @@ function setConsentCookie(value: string) {
 }
 
 function clearConsentCookie() {
-  document.cookie =
-    "consent_given=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+  document.cookie = "consent_given=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
 }
 
 describe("useConsent", () => {

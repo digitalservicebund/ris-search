@@ -44,20 +44,12 @@ export function getAdministrativeDirectiveDetailItems(
   return [
     {
       type: "badge",
-      label: getSingularOrPlural(
-        "Fundstelle:",
-        "Fundstellen:",
-        references.length,
-      ),
+      label: getSingularOrPlural("Fundstelle:", "Fundstellen:", references.length),
       values: references,
     },
     {
       type: "text",
-      label: getSingularOrPlural(
-        "Zitierdatum:",
-        "Zitierdaten:",
-        formattedCitationDates.length,
-      ),
+      label: getSingularOrPlural("Zitierdatum:", "Zitierdaten:", formattedCitationDates.length),
       value: formatArray(formattedCitationDates),
     },
     {

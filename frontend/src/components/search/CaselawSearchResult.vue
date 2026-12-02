@@ -37,15 +37,9 @@ const fields = new Map([
   ["tenor", { id: "tenor", title: "Tenor" }],
   ["grounds", { id: "gruende", title: "Gründe" }],
   ["caseFacts", { id: "tatbestand", title: "Tatbestand" }],
-  [
-    "decisionGrounds",
-    { id: "entscheidungsgruende", title: "Entscheidungsgründe" },
-  ],
+  ["decisionGrounds", { id: "entscheidungsgruende", title: "Entscheidungsgründe" }],
   ["rechtsfrageGesamt", { id: "rechtsfrage", title: "Rechtsfrage" }],
-  [
-    "erledigungsvermerk",
-    { id: "erledigungsvermerk", title: "Erledigungsvermerk" },
-  ],
+  ["erledigungsvermerk", { id: "erledigungsvermerk", title: "Erledigungsvermerk" }],
 ]);
 
 const headline = computed(() =>
@@ -124,11 +118,7 @@ const detailPageRoute = computed(() => ({
   query: { from: route.fullPath },
 }));
 
-const previewSections = useSearchResultSections(
-  () => searchResult.textMatches,
-  fields,
-  4,
-);
+const previewSections = useSearchResultSections(() => searchResult.textMatches, fields, 4);
 </script>
 
 <template>
@@ -138,11 +128,7 @@ const previewSections = useSearchResultSections(
       :items="headerItems.otherItems"
       :secondary-item="secondaryTitle"
     />
-    <NuxtLink
-      :to="detailPageRoute"
-      :aria-describedby="resultTypeId"
-      :class="headlineStyle.class"
-    >
+    <NuxtLink :to="detailPageRoute" :aria-describedby="resultTypeId" :class="headlineStyle.class">
       <UiHtmlContent :as="headlineStyle.tag" :html="headline" />
     </NuxtLink>
 

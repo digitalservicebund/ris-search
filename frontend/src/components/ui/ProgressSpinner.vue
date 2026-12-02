@@ -1,10 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <output
-    aria-label="Ladestatus"
-    class="mx-auto inline-block h-28 w-28 animate-spin text-blue-800"
-  >
+  <output aria-label="Ladestatus" class="mx-auto inline-block h-28 w-28 animate-spin text-blue-800">
     <svg viewBox="25 25 50 50" class="h-full w-full">
       <circle
         cx="50"

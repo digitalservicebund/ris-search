@@ -27,10 +27,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The field tracks the width of the selected option rather than staying as wide
- * as the longest one, so switching between "Relevanz" and "Datum: Neueste
- * zuerst" resizes it. Browsers without `field-sizing` support keep it at the
- * width of the longest option.
+ * The field tracks the width of the selected option rather than staying as wide as the longest one,
+ * so switching between "Relevanz" and "Datum: Neueste zuerst" resizes it. Browsers without
+ * `field-sizing` support keep it at the width of the longest option.
  */
 export const Default: Story = {
   render: (args) => ({
@@ -43,10 +42,7 @@ export const Default: Story = {
   }),
 };
 
-/**
- * Without a selection, the placeholder is shown as a disabled option so it can
- * never be picked.
- */
+/** Without a selection, the placeholder is shown as a disabled option so it can never be picked. */
 export const WithPlaceholder: Story = {
   args: { placeholder: "Bitte auswählen" },
   render: (args) => ({
@@ -60,8 +56,8 @@ export const WithPlaceholder: Story = {
 };
 
 /**
- * The accessible name comes from an associated label. Use `aria-labelledby`
- * when the label should not also toggle the field.
+ * The accessible name comes from an associated label. Use `aria-labelledby` when the label should
+ * not also toggle the field.
  */
 export const WithLabel: Story = {
   render: (args) => ({
@@ -71,9 +67,7 @@ export const WithLabel: Story = {
       return { args, selected };
     },
     template: html`
-      <label for="with-label" class="typo-label2-regular mb-4 block">
-        Sortieren nach
-      </label>
+      <label for="with-label" class="typo-label2-regular mb-4 block"> Sortieren nach </label>
       <UiSelect v-bind="args" v-model="selected" id="with-label" />
     `,
   }),
@@ -88,9 +82,7 @@ export const WithHorizontalLabel: Story = {
     },
     template: html`
       <span class="flex items-center gap-8">
-        <label for="with-horizontal-label" class="typo-label2-regular">
-          Sortieren nach
-        </label>
+        <label for="with-horizontal-label" class="typo-label2-regular"> Sortieren nach </label>
         <UiSelect v-bind="args" v-model="selected" id="with-horizontal-label" />
       </span>
     `,
@@ -98,8 +90,8 @@ export const WithHorizontalLabel: Story = {
 };
 
 /**
- * Options may also be plain strings, in which case each string is used as both
- * the label and the value.
+ * Options may also be plain strings, in which case each string is used as both the label and the
+ * value.
  */
 export const PlainStringOptions: Story = {
   args: {
@@ -127,10 +119,9 @@ export const Disabled: Story = {
 };
 
 /**
- * There is no `invalid` prop. Set `aria-invalid` instead, so the accessible
- * state and the styling can never disagree, and point `aria-describedby` at the
- * hint. A `<small>` placed directly after the select is styled as that hint
- * automatically.
+ * There is no `invalid` prop. Set `aria-invalid` instead, so the accessible state and the styling
+ * can never disagree, and point `aria-describedby` at the hint. A `<small>` placed directly after
+ * the select is styled as that hint automatically.
  */
 export const Invalid: Story = {
   render: (args) => ({

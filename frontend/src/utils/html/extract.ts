@@ -4,8 +4,8 @@
 // - `get...` only reads content and doesn't change it
 
 /**
- * Removes all elements matching the selector and returns their HTML,
- * concatenated in document order.
+ * Removes all elements matching the selector and returns their HTML, concatenated in document
+ * order.
  *
  * Mutates the input document.
  */
@@ -24,17 +24,15 @@ export function takeElements(
   if (outermost.length === 0) return undefined;
 
   const html = outermost
-    .map((element) =>
-      options.innerHtml ? element.innerHTML : element.outerHTML,
-    )
+    .map((element) => (options.innerHtml ? element.innerHTML : element.outerHTML))
     .join("");
   for (const element of outermost) element.remove();
   return html;
 }
 
 /**
- * Reads the text content of all elements matching the selector, in document
- * order. The text is trimmed, elements without text are skipped.
+ * Reads the text content of all elements matching the selector, in document order. The text is
+ * trimmed, elements without text are skipped.
  */
 export function getText(root: ParentNode, selector: string): string[] {
   return [...root.querySelectorAll(selector)]
@@ -45,13 +43,10 @@ export function getText(root: ParentNode, selector: string): string[] {
 export type Section = { id: string; title: string };
 
 /**
- * Lists the sections of a document, e.g. for a table of contents. The title of
- * a section is the text of its first `<h2>` that has text.
+ * Lists the sections of a document, e.g. for a table of contents. The title of a section is the
+ * text of its first `<h2>` that has text.
  */
-export function getSections(
-  document: Document,
-  elementName: string,
-): Section[] {
+export function getSections(document: Document, elementName: string): Section[] {
   return [...document.querySelectorAll(elementName)].map((element) => ({
     id: element.id,
     title: getText(element, "h2")[0] ?? "",

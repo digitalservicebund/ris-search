@@ -15,17 +15,14 @@ const submitFeedback = async () => {
     return;
   }
   try {
-    const result = await fetch(
-      `https://testphase.rechtsinformationen.bund.de/v1/feedback`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          text: feedback.value,
-          url: globalThis.location.href,
-        }),
-      },
-    );
+    const result = await fetch(`https://testphase.rechtsinformationen.bund.de/v1/feedback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: feedback.value,
+        url: globalThis.location.href,
+      }),
+    });
 
     if (!result.ok) {
       errorMessage.value = SENDING_ERROR_MESSAGE;
@@ -47,8 +44,8 @@ const submitFeedback = async () => {
     <div v-else>
       <h3>Give us feedback</h3>
       <p>
-        Your feedback will help us to improve the documentation. Describe your
-        request in as much detail as possible. Do not enter any personal data.
+        Your feedback will help us to improve the documentation. Describe your request in as much
+        detail as possible. Do not enter any personal data.
       </p>
       <form novalidate @submit.prevent="submitFeedback">
         <div :class="$style.field">

@@ -7,12 +7,8 @@ import AppHeader from "./Header.vue";
 describe("Header", () => {
   it("renders correctly", async () => {
     await renderSuspended(AppHeader);
-    expect(
-      screen.getByRole("navigation", { name: "Servicemenü" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("navigation", { name: "Hauptmenü" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Servicemenü" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Hauptmenü" })).toBeInTheDocument();
   });
 
   it("toggles the mobile menu", async () => {

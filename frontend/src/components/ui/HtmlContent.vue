@@ -3,8 +3,8 @@ import { defineComponent, h, type PropType } from "vue";
 import type { ProcessedHtml } from "../../utils/html/processHtml";
 
 /**
- * Renders HTML from `processHtml` or `processSnippet`. Use this instead of
- * `v-html`, so all HTML shown to users has been processed.
+ * Renders HTML from `processHtml` or `processSnippet`. Use this instead of `v-html`, so all HTML
+ * shown to users has been processed.
  */
 export default defineComponent({
   props: {

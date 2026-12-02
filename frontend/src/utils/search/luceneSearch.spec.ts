@@ -10,10 +10,7 @@ describe("luceneSearch", () => {
       [DocumentKind.Norm, "/v1/document/lucene-search/legislation"],
       [DocumentKind.CaseLaw, "/v1/document/lucene-search/case-law"],
       [DocumentKind.Literature, "/v1/document/lucene-search/literature"],
-      [
-        DocumentKind.AdministrativeDirective,
-        "/v1/document/lucene-search/administrative-directive",
-      ],
+      [DocumentKind.AdministrativeDirective, "/v1/document/lucene-search/administrative-directive"],
       [DocumentKind.All, "/v1/document/lucene-search"],
     ])("returns the endpoint for %s", (documentKind, expected) => {
       expect(getLuceneSearchPath(documentKind)).toBe(expected);
@@ -27,15 +24,11 @@ describe("luceneSearch", () => {
     });
 
     it("wraps a user query in parentheses", () => {
-      expect(
-        buildLuceneQuery("test query", allTime, DocumentKind.CaseLaw),
-      ).toBe("(test query)");
+      expect(buildLuceneQuery("test query", allTime, DocumentKind.CaseLaw)).toBe("(test query)");
     });
 
     it("trims the user query", () => {
-      expect(
-        buildLuceneQuery("  test  ", undefined, DocumentKind.CaseLaw),
-      ).toBe("(test)");
+      expect(buildLuceneQuery("  test  ", undefined, DocumentKind.CaseLaw)).toBe("(test)");
     });
 
     it("returns only the date filter when the user query is blank", () => {
@@ -55,18 +48,12 @@ describe("luceneSearch", () => {
     });
 
     it("drops a date filter that doesn't apply to the document kind", () => {
-      expect(
-        buildLuceneQuery("test", currentlyInForce, DocumentKind.CaseLaw),
-      ).toBe("(test)");
+      expect(buildLuceneQuery("test", currentlyInForce, DocumentKind.CaseLaw)).toBe("(test)");
     });
 
     it("throws for unsupported filter types", () => {
       expect(() =>
-        buildLuceneQuery(
-          "",
-          { type: "before", to: "2024-01-01" },
-          DocumentKind.Norm,
-        ),
+        buildLuceneQuery("", { type: "before", to: "2024-01-01" }, DocumentKind.Norm),
       ).toThrow("Attempted to convert unsupported filter type before to query");
     });
   });

@@ -1,9 +1,6 @@
 import type { TextMatch } from "~/types/api";
 import type { ProcessedHtml } from "~/utils/html/processHtml";
-import {
-  processSnippet,
-  SEARCH_SNIPPET_ALLOWLIST,
-} from "~/utils/html/processSnippet";
+import { processSnippet, SEARCH_SNIPPET_ALLOWLIST } from "~/utils/html/processSnippet";
 
 export interface FieldDisplayProperties {
   id: string;
@@ -15,14 +12,11 @@ export type ExtendedTextMatch = Omit<TextMatch, "text"> &
   FieldDisplayProperties & { text: ProcessedHtml | "" };
 
 /**
- * Composable that computes the ordered, sanitised preview sections for a search
- * result card.
+ * Composable that computes the ordered, sanitised preview sections for a search result card.
  *
  * @param textMatches - The raw text matches returned by the API for this result
- * @param fields - Ordered map from API field name to display properties (id,
- *   title)
- * @param maxSections - Optional cap on the number of sections shown (default:
- *   unlimited)
+ * @param fields - Ordered map from API field name to display properties (id, title)
+ * @param maxSections - Optional cap on the number of sections shown (default: unlimited)
  */
 export function useSearchResultSections(
   textMatches: MaybeRefOrGetter<TextMatch[]>,
@@ -46,9 +40,7 @@ export function useSearchResultSections(
         return { ...match, text, ...fields.get(match.name)! };
       });
 
-    return Number.isInteger(maxSections)
-      ? sections.slice(0, maxSections)
-      : sections;
+    return Number.isInteger(maxSections) ? sections.slice(0, maxSections) : sections;
   });
 
   return previewSections;

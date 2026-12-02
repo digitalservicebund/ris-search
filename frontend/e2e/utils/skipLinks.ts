@@ -6,10 +6,7 @@ export type SkipLinkExpectation = {
   target: `#${string}`;
 };
 
-export async function expectPageSkipLinks(
-  page: Page,
-  skipLinks: readonly SkipLinkExpectation[],
-) {
+export async function expectPageSkipLinks(page: Page, skipLinks: readonly SkipLinkExpectation[]) {
   const nav = page.getByRole("navigation", { name: "Sprunglinks" });
   await expect(nav).toBeAttached();
 

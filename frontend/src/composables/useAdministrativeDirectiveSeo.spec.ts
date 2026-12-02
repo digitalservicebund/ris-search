@@ -23,8 +23,7 @@ describe("useAdministrativeDirectiveSeo", () => {
 
       expect(useSeo).toHaveBeenCalledWith(
         expect.objectContaining({
-          title:
-            "Verwaltungsvorschrift vom 15.01.2023, Richtlinie zur Datenverwaltung",
+          title: "Verwaltungsvorschrift vom 15.01.2023, Richtlinie zur Datenverwaltung",
         }),
       );
     });
@@ -37,8 +36,7 @@ describe("useAdministrativeDirectiveSeo", () => {
 
       expect(useSeo).toHaveBeenCalledWith(
         expect.objectContaining({
-          title:
-            "Verwaltungsvorschrift vom 15.01.2023, Richtlinie zur Datenverwaltung",
+          title: "Verwaltungsvorschrift vom 15.01.2023, Richtlinie zur Datenverwaltung",
         }),
       );
     });

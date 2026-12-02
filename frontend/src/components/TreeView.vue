@@ -28,13 +28,13 @@ const {
   /** When set, the subheading becomes a link to this route */
   subheadingTo?: RouteLocationRaw;
   /**
-   * Accessible label of the tree. Used as a fallback if the tree doesn't have a
-   * visible heading. Make sure that either heading or label is set.
+   * Accessible label of the tree. Used as a fallback if the tree doesn't have a visible heading.
+   * Make sure that either heading or label is set.
    */
   label?: string;
   /**
-   * When set, recursively expand the tree to make sure the item with that key
-   * is visible. Any pre-existing expansions are not affected.
+   * When set, recursively expand the tree to make sure the item with that key is visible. Any
+   * pre-existing expansions are not affected.
    */
   expandToKey?: string;
   /** Enables selected state and selection updates for tree items. */
@@ -77,8 +77,8 @@ async function focusCurrent() {
 }
 
 /**
- * Lists all visible items, i.e. all root items, as well as all items that are a
- * child of an expanded item.
+ * Lists all visible items, i.e. all root items, as well as all items that are a child of an
+ * expanded item.
  */
 function getVisibleItems(allItems: TreeItem[], expanded: string[]): TreeItem[] {
   const result: TreeItem[] = [];
@@ -114,10 +114,7 @@ function collectParentsByKey(
 
 const parentByKey = computed(() => collectParentsByKey(items));
 
-/**
- * Gets the keys of all ancestors of an item, i.e. the item's parent, the
- * parent's parent etc.
- */
+/** Gets the keys of all ancestors of an item, i.e. the item's parent, the parent's parent etc. */
 function getAncestorKeys(key: string): string[] {
   const ancestors: string[] = [];
   let current = parentByKey.value.get(key);
@@ -286,10 +283,7 @@ async function onKeydown(event: KeyboardEvent) {
     :aria-label="heading ? undefined : label"
     class="flex flex-col"
   >
-    <div
-      v-if="heading"
-      class="flex-none space-y-4 border-b border-b-gray-400 px-[1.375rem] py-16"
-    >
+    <div v-if="heading" class="flex-none space-y-4 border-b border-b-gray-400 px-[1.375rem] py-16">
       <h2 :id="headingId" class="typo-headline3-bold">{{ heading }}</h2>
       <NuxtLink
         v-if="subheading && subheadingTo"

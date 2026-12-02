@@ -2,16 +2,12 @@
 import { debounce } from "lodash-es";
 import type { ComboboxOption } from "~/components/ui/Combobox.vue";
 import type { CourtSearchResult, CourtsSearchParams } from "~/types/api";
-import {
-  courtFilterDefaultSuggestions,
-  knownCourtLabels,
-} from "~/utils/search/courtFilter";
+import { courtFilterDefaultSuggestions, knownCourtLabels } from "~/utils/search/courtFilter";
 
 const { appendTo } = defineProps<{
   /**
-   * Where to portal the suggestion panel. Defaults to `document.body`. Pass a
-   * Drawer's `append-target` when rendering inside one to guarantee correct
-   * placement of the overlay.
+   * Where to portal the suggestion panel. Defaults to `document.body`. Pass a Drawer's
+   * `append-target` when rendering inside one to guarantee correct placement of the overlay.
    */
   appendTo?: HTMLElement;
 }>();
@@ -32,10 +28,9 @@ const search = async (prefix?: string) => {
   loading.value = true;
   try {
     const query: CourtsSearchParams = prefix ? { prefix } : {};
-    searchResults.value = await $risBackend<CourtSearchResult[]>(
-      "/v1/rechtsprechung/courts",
-      { query },
-    );
+    searchResults.value = await $risBackend<CourtSearchResult[]>("/v1/rechtsprechung/courts", {
+      query,
+    });
   } finally {
     loading.value = false;
   }
@@ -45,9 +40,7 @@ const searchDebounced = debounce(search, 250);
 
 const options = computed<ComboboxOption[]>(() =>
   searchResults.value
-    .filter(
-      (i): i is typeof i & { id: string; label: string } => !!i.id && !!i.label,
-    )
+    .filter((i): i is typeof i & { id: string; label: string } => !!i.id && !!i.label)
     .map((i) => ({
       id: i.id,
       label: i.label,
@@ -63,8 +56,7 @@ watch(
   searchResults,
   (results) => {
     for (const result of results) {
-      if (result.id && result.label)
-        knownCourtLabels.set(result.id, result.label);
+      if (result.id && result.label) knownCourtLabels.set(result.id, result.label);
     }
   },
   { immediate: true },
@@ -82,9 +74,7 @@ const initialLabel = computed(() =>
 const lastSelectedLabel = ref<string>();
 
 watch(modelValue, (selectedId) => {
-  lastSelectedLabel.value = selectedId
-    ? knownCourtLabels.get(selectedId)
-    : undefined;
+  lastSelectedLabel.value = selectedId ? knownCourtLabels.get(selectedId) : undefined;
   searchResults.value = [];
 });
 

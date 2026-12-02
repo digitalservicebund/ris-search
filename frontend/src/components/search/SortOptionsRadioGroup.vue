@@ -23,14 +23,8 @@ const legendId = useId();
 
 <template>
   <fieldset :aria-labelledby="legendId" class="flex flex-col gap-16">
-    <legend :id="legendId" class="typo-label1-bold mb-16">
-      Sortieren nach
-    </legend>
-    <div
-      v-for="option in options"
-      :key="option.value"
-      class="flex items-center gap-8"
-    >
+    <legend :id="legendId" class="typo-label1-bold mb-16">Sortieren nach</legend>
+    <div v-for="option in options" :key="option.value" class="flex items-center gap-8">
       <UiRadioButton
         v-model="model"
         :id="`${name}-${option.value}`"

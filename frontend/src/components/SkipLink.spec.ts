@@ -45,14 +45,8 @@ describe("SkipLink", () => {
     });
 
     const link = screen.getByRole("link", { name: "Zum Inhalt springen" });
-    expect(link).toHaveAttribute(
-      "href",
-      expect.stringContaining("#main-content"),
-    );
+    expect(link).toHaveAttribute("href", expect.stringContaining("#main-content"));
     expect(link).toHaveAttribute("href", expect.stringContaining("query=test"));
-    expect(link).toHaveAttribute(
-      "href",
-      expect.stringContaining("documentKind=R"),
-    );
+    expect(link).toHaveAttribute("href", expect.stringContaining("documentKind=R"));
   });
 });

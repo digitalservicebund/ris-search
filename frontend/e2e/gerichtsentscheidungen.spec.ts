@@ -16,9 +16,7 @@ async function getSidebar(page: Page) {
 test("shows 404 page when case law is not found", async ({ page }) => {
   await page.goto("/gerichtsentscheidungen/NONEXISTENT123");
 
-  await expect(
-    page.getByRole("heading", { name: "Diese Seite existiert nicht" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Diese Seite existiert nicht" })).toBeVisible();
 });
 
 test("can view a single case law documentation unit", async ({ page }) => {
@@ -30,10 +28,7 @@ test("can view a single case law documentation unit", async ({ page }) => {
     page.getByRole("heading", { name: "Testheader für Urteil 6." }).first(),
   ).toBeVisible();
 
-  const firstSectionHeader = page
-    .getByRole("main")
-    .getByRole("heading", { level: 2 })
-    .first();
+  const firstSectionHeader = page.getByRole("main").getByRole("heading", { level: 2 }).first();
   await expect(firstSectionHeader).toBeVisible();
 
   await firstSectionHeader.scrollIntoViewIfNeeded();
@@ -46,15 +41,11 @@ test.describe("hides text tabs for empty documents", () => {
     async ({ page }) => {
       await navigate(page, "/gerichtsentscheidungen/KORE000001234");
 
-      await expect(
-        page.getByText(/Die Metadaten dieser Gerichtsentscheidung/),
-      ).toBeVisible();
+      await expect(page.getByText(/Die Metadaten dieser Gerichtsentscheidung/)).toBeVisible();
 
       await expect(page.getByRole("tablist")).not.toBeVisible();
 
-      await expect(
-        page.getByRole("heading", { level: 2, name: "Details" }),
-      ).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name: "Details" })).toBeVisible();
 
       await expect(page.getByTestId("details-list")).toBeVisible();
     },
@@ -66,15 +57,11 @@ test.describe("hides text tabs for empty documents", () => {
     async ({ page }) => {
       await navigate(page, "/gerichtsentscheidungen/KORE000005678");
 
-      await expect(
-        page.getByText(/Die Metadaten dieser Gerichtsentscheidung/),
-      ).not.toBeVisible();
+      await expect(page.getByText(/Die Metadaten dieser Gerichtsentscheidung/)).not.toBeVisible();
 
       await expect(page.getByRole("tablist")).not.toBeVisible();
 
-      await expect(
-        page.getByRole("heading", { level: 2, name: "Details" }),
-      ).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name: "Details" })).toBeVisible();
 
       await expect(page.getByTestId("details-list")).toBeVisible();
     },
@@ -91,9 +78,7 @@ test("sidebar TOC renders on desktop and clicking a link scrolls to the section"
   const sidebar = await getSidebar(page);
   await sidebar.getByRole("link", { name: "Tatbestand" }).click();
 
-  await expect(page).toHaveURL(
-    "/gerichtsentscheidungen/JURE200030030#tatbestand",
-  );
+  await expect(page).toHaveURL("/gerichtsentscheidungen/JURE200030030#tatbestand");
 
   const heading = page.getByRole("heading", { name: "Tatbestand" });
   await expect(heading).toBeInViewport();
@@ -102,20 +87,14 @@ test("sidebar TOC renders on desktop and clicking a link scrolls to the section"
 });
 
 test.describe("mobile table of contents", () => {
-  test("floating button for the TOC is visible", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("floating button for the TOC is visible", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
     await navigate(page, "/gerichtsentscheidungen/JURE200030030");
 
     await expect(page.getByRole("button", { name: "Inhalte" })).toBeVisible();
   });
 
-  test("clicking the floating button opens the TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("clicking the floating button opens the TOC", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
     await navigate(page, "/gerichtsentscheidungen/JURE200030030");
 
@@ -139,9 +118,7 @@ test.describe("mobile table of contents", () => {
     await dialog.getByRole("link", { name: "Tatbestand" }).click();
     await expect(dialog).not.toBeVisible();
 
-    const targetHeading = page
-      .getByRole("main")
-      .getByRole("heading", { name: "Tatbestand" });
+    const targetHeading = page.getByRole("main").getByRole("heading", { name: "Tatbestand" });
 
     await expect(targetHeading).toBeInViewport();
   });
@@ -160,9 +137,7 @@ test("jumps to Randnummern", async ({ page }) => {
   await expect(page).toHaveURL(/\?from=\/suche/);
 
   await expect(
-    page.getByText(
-      "Fiktiver Hintergrundtext für den Testfall zur Randnummernverlinkung.",
-    ),
+    page.getByText("Fiktiver Hintergrundtext für den Testfall zur Randnummernverlinkung."),
   ).toBeInViewport();
 });
 
@@ -191,52 +166,40 @@ test.describe("actions menu", () => {
   });
 });
 
-test(
-  "can view metadata",
-  { tag: ["@RISDEV-10568", "@RISDEV-11766"] },
-  async ({ page }) => {
-    await navigate(page, "/gerichtsentscheidungen/KORE600500000");
-    const metadataList = page.getByTestId("metadata-list");
-    const defs = metadataList.getByRole("definition");
+test("can view metadata", { tag: ["@RISDEV-10568", "@RISDEV-11766"] }, async ({ page }) => {
+  await navigate(page, "/gerichtsentscheidungen/KORE600500000");
+  const metadataList = page.getByTestId("metadata-list");
+  const defs = metadataList.getByRole("definition");
 
-    await expect(metadataList.getByRole("term")).toHaveText([
-      "Dokumenttyp",
-      "Gericht",
-      "Aktenzeichen",
-      "Entscheidungsdatum",
-    ]);
+  await expect(metadataList.getByRole("term")).toHaveText([
+    "Dokumenttyp",
+    "Gericht",
+    "Aktenzeichen",
+    "Entscheidungsdatum",
+  ]);
 
-    await expect(defs.nth(0)).toHaveText("Urteil");
-    await expect(defs.nth(1)).toHaveText("LG Test6 Label");
-    // Aktenzeichen are rendered as badges (spans)
-    await expect(defs.nth(2).locator("span")).toHaveText(["TS 123456"]);
-    await expect(defs.nth(3)).toHaveText("09.04.2025");
-  },
-);
+  await expect(defs.nth(0)).toHaveText("Urteil");
+  await expect(defs.nth(1)).toHaveText("LG Test6 Label");
+  // Aktenzeichen are rendered as badges (spans)
+  await expect(defs.nth(2).locator("span")).toHaveText(["TS 123456"]);
+  await expect(defs.nth(3)).toHaveText("09.04.2025");
+});
 
 test.describe("date label", { tag: ["@RISDEV-11766"] }, () => {
   test("shows Entscheidungsdatum", async ({ page }) => {
     await navigate(page, "/gerichtsentscheidungen/KORE600500000");
     const metadataList = page.getByTestId("metadata-list");
 
-    await expect(metadataList.getByRole("term").nth(3)).toHaveText(
-      "Entscheidungsdatum",
-    );
-    await expect(metadataList.getByRole("definition").nth(3)).toHaveText(
-      "09.04.2025",
-    );
+    await expect(metadataList.getByRole("term").nth(3)).toHaveText("Entscheidungsdatum");
+    await expect(metadataList.getByRole("definition").nth(3)).toHaveText("09.04.2025");
   });
 
   test("shows Mitteilungsdatum", async ({ page }) => {
     await navigate(page, "/gerichtsentscheidungen/KORE600500002");
     const metadataList = page.getByTestId("metadata-list");
 
-    await expect(metadataList.getByRole("term").nth(3)).toHaveText(
-      "Mitteilungsdatum",
-    );
-    await expect(metadataList.getByRole("definition").nth(3)).toHaveText(
-      "22.11.2023",
-    );
+    await expect(metadataList.getByRole("term").nth(3)).toHaveText("Mitteilungsdatum");
+    await expect(metadataList.getByRole("definition").nth(3)).toHaveText("22.11.2023");
   });
 
   test("shows Datum der Zustellung an Verkündungs statt as Entscheidungsdatum", async ({
@@ -245,12 +208,8 @@ test.describe("date label", { tag: ["@RISDEV-11766"] }, () => {
     await navigate(page, "/gerichtsentscheidungen/KORE600500001");
     const metadataList = page.getByTestId("metadata-list");
 
-    await expect(metadataList.getByRole("term").nth(3)).toHaveText(
-      "Entscheidungsdatum",
-    );
-    await expect(metadataList.getByRole("definition").nth(3)).toHaveText(
-      "15.06.2024",
-    );
+    await expect(metadataList.getByRole("term").nth(3)).toHaveText("Entscheidungsdatum");
+    await expect(metadataList.getByRole("definition").nth(3)).toHaveText("15.06.2024");
   });
 });
 
@@ -259,9 +218,7 @@ test("can view details", { tag: ["@RISDEV-12108"] }, async ({ page }) => {
   await page.getByRole("tab", { name: "Details" }).click();
   const detailsList = page.getByTestId("details-list");
 
-  await expect(
-    detailsList.getByRole("term").or(detailsList.getByRole("definition")),
-  ).toHaveText([
+  await expect(detailsList.getByRole("term").or(detailsList.getByRole("definition"))).toHaveText([
     "Spruchkörper:",
     "27. Senat",
     "ECLI:",
@@ -287,9 +244,7 @@ test.describe(
 
       const tabPanel = page.getByRole("tabpanel", { name: "Zitierungen" });
 
-      await expect(tabPanel.getByRole("heading", { level: 2 })).toHaveText(
-        "Zitierungen",
-      );
+      await expect(tabPanel.getByRole("heading", { level: 2 })).toHaveText("Zitierungen");
 
       await expect(
         tabPanel.getByRole("heading", {
@@ -306,9 +261,7 @@ test.describe(
         }),
       ).toBeVisible();
       await expect(
-        tabPanel.getByText(
-          "Becker, Jana; NVwZ (Neue Zeitschrift für Verwaltungsrecht) 2020, 7",
-        ),
+        tabPanel.getByText("Becker, Jana; NVwZ (Neue Zeitschrift für Verwaltungsrecht) 2020, 7"),
       ).toBeVisible();
       await expect(
         tabPanel.getByRole("link", {
@@ -322,9 +275,7 @@ test.describe(
           name: "Diese Entscheidung zitiert",
         }),
       ).toBeVisible();
-      await expect(
-        tabPanel.getByText("BVerfG, 11. November 2020 — 1 BvR 1/20"),
-      ).toBeVisible();
+      await expect(tabPanel.getByText("BVerfG, 11. November 2020 — 1 BvR 1/20")).toBeVisible();
 
       await expect(
         tabPanel.getByRole("heading", {
@@ -334,10 +285,7 @@ test.describe(
       ).toHaveCount(2);
     });
 
-    test("can follow a zitierung link to Literatur", async ({
-      page,
-      privateFeaturesEnabled,
-    }) => {
+    test("can follow a zitierung link to Literatur", async ({ page, privateFeaturesEnabled }) => {
       test.skip(!privateFeaturesEnabled);
       await navigate(page, "/gerichtsentscheidungen/BDRE000800001");
       await page.getByRole("tab", { name: "Zitierungen" }).click();
@@ -383,9 +331,7 @@ test.describe(
     }) => {
       test.skip(!privateFeaturesEnabled);
       await navigate(page, "/gerichtsentscheidungen/BORE040030050");
-      await expect(
-        page.getByRole("tab", { name: "Zitierungen" }),
-      ).not.toBeVisible();
+      await expect(page.getByRole("tab", { name: "Zitierungen" })).not.toBeVisible();
     });
 
     test("does not show zitierungen if private features disabled", async ({
@@ -394,9 +340,7 @@ test.describe(
     }) => {
       test.skip(privateFeaturesEnabled);
       await navigate(page, "/gerichtsentscheidungen/BDRE000800001");
-      await expect(
-        page.getByRole("tab", { name: "Zitierungen" }),
-      ).not.toBeVisible();
+      await expect(page.getByRole("tab", { name: "Zitierungen" })).not.toBeVisible();
     });
   },
 );
@@ -442,9 +386,7 @@ test(
       await linkedDecision.click();
 
       await expect(
-        page
-          .getByRole("main")
-          .getByRole("heading", { level: 1, name: "Testheader für Urteil 8." }),
+        page.getByRole("main").getByRole("heading", { level: 1, name: "Testheader für Urteil 8." }),
       ).toBeVisible();
     });
   },
@@ -457,9 +399,7 @@ test(
     await navigate(page, "/gerichtsentscheidungen/KORE600500000");
     await page.getByRole("tab", { name: "Details" }).click();
     const detailsList = page.getByTestId("details-list");
-    const detailsEntries = detailsList
-      .getByRole("term")
-      .or(detailsList.getByRole("definition"));
+    const detailsEntries = detailsList.getByRole("term").or(detailsList.getByRole("definition"));
 
     await expect(detailsEntries).toHaveCount(4);
     await expect(detailsEntries).toHaveText([
@@ -479,23 +419,16 @@ test("renders the download link", async ({ page }) => {
     name: "Diese Gerichtsentscheidung als ZIP herunterladen",
   });
   await expect(zipLink).toBeVisible();
-  await expect(zipLink).toHaveAttribute(
-    "href",
-    "/v1/rechtsprechung/KORE600500000.zip",
-  );
+  await expect(zipLink).toHaveAttribute("href", "/v1/rechtsprechung/KORE600500000.zip");
 });
 
 noJsTest("tabs work without JavaScript", async ({ page }) => {
   await navigate(page, "/gerichtsentscheidungen/JURE200030030");
 
   await test.step("text", async () => {
-    await expect(
-      page.getByRole("heading", { name: "Orientierungssatz" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Orientierungssatz" })).toBeVisible();
 
-    await expect(
-      page.getByRole("tab", { name: "Text", selected: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Text", selected: true })).toBeVisible();
   });
 
   await test.step("details", async () => {
@@ -503,17 +436,12 @@ noJsTest("tabs work without JavaScript", async ({ page }) => {
 
     await expect(page.getByRole("heading", { name: "Details" })).toBeVisible();
 
-    await expect(
-      page.getByRole("tab", { name: "Details", selected: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Details", selected: true })).toBeVisible();
   });
 });
 
 test("shows correct breadcrumbs for case law", async ({ page }) => {
-  await navigate(
-    page,
-    "/gerichtsentscheidungen/KORE600500000?from=/suche?query=example",
-  );
+  await navigate(page, "/gerichtsentscheidungen/KORE600500000?from=/suche?query=example");
 
   const breadcrumb = page.getByRole("navigation", { name: "Pfadnavigation" });
 
@@ -521,10 +449,7 @@ test("shows correct breadcrumbs for case law", async ({ page }) => {
 
   const searchBreadcrumb = breadcrumb.getByRole("link", { name: "Suche" });
   await expect(searchBreadcrumb).toBeVisible();
-  await expect(searchBreadcrumb).toHaveAttribute(
-    "href",
-    "/suche?query=example",
-  );
+  await expect(searchBreadcrumb).toHaveAttribute("href", "/suche?query=example");
 
   await expect(breadcrumb.getByText("Testheader für Urteil 6.")).toBeVisible();
 });

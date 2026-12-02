@@ -36,9 +36,7 @@ const isNativeButton = computed(() => props.as === "button");
 
 const hasLabel = computed(() => props.label != null || slots.default != null);
 
-const iconOnly = computed(
-  () => (slots.icon != null || props.loading) && !hasLabel.value,
-);
+const iconOnly = computed(() => (slots.icon != null || props.loading) && !hasLabel.value);
 
 // Classes ------------------------------------------------
 
@@ -99,9 +97,7 @@ const rootClass = computed(() => {
     <ProgressSpinner
       v-if="loading"
       :class="
-        size === 'large'
-          ? 'h-24! w-24! text-current!'
-          : 'h-[1.34em]! w-[1.34em]! text-current!'
+        size === 'large' ? 'h-24! w-24! text-current!' : 'h-[1.34em]! w-[1.34em]! text-current!'
       "
       aria-hidden="true"
     />

@@ -48,9 +48,7 @@ describe("SkipLinks", () => {
 
     await renderSuspended(AppSkipLinks, { route: "/example" });
 
-    expect(
-      screen.queryByRole("navigation", { name: "Sprunglinks" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Sprunglinks" })).not.toBeInTheDocument();
   });
 
   it("focuses nav when navigating to a different path", async () => {

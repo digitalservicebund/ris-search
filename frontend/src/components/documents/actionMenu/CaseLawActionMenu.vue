@@ -14,9 +14,7 @@ const actions = computed(() => {
   requestUrl.search = "";
   const permalink = requestUrl.href;
 
-  const xmlUrl = useBackendUrl(
-    getEncodingURL(rechtsprechung?.encoding, "application/xml"),
-  );
+  const xmlUrl = useBackendUrl(getEncodingURL(rechtsprechung?.encoding, "application/xml"));
 
   return [
     useCopyUrlActionItem(permalink),

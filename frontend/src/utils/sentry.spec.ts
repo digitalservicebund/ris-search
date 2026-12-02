@@ -17,15 +17,11 @@ function serializedPayloadError(status: number) {
 describe("sentry", () => {
   describe("shouldSuppressSentryEvent", () => {
     it("suppresses client errors created via createError", () => {
-      expect(shouldSuppressSentryEvent(createError({ status: 404 }))).toBe(
-        true,
-      );
+      expect(shouldSuppressSentryEvent(createError({ status: 404 }))).toBe(true);
     });
 
     it("reports server errors created via createError", () => {
-      expect(shouldSuppressSentryEvent(createError({ status: 500 }))).toBe(
-        false,
-      );
+      expect(shouldSuppressSentryEvent(createError({ status: 500 }))).toBe(false);
     });
 
     it("suppresses client errors that lost their Nuxt error marker", () => {
@@ -33,9 +29,7 @@ describe("sentry", () => {
     });
 
     it("reports server errors that lost their Nuxt error marker", () => {
-      expect(shouldSuppressSentryEvent(serializedPayloadError(500))).toBe(
-        false,
-      );
+      expect(shouldSuppressSentryEvent(serializedPayloadError(500))).toBe(false);
     });
 
     it("reports errors that are not Nuxt errors, even with a client error status", () => {
@@ -63,9 +57,7 @@ describe("sentry", () => {
 
     it("suppresses aborted requests", () => {
       expect(
-        shouldSuppressSentryEvent(
-          new DOMException("The user aborted a request.", "AbortError"),
-        ),
+        shouldSuppressSentryEvent(new DOMException("The user aborted a request.", "AbortError")),
       ).toBe(true);
     });
 
@@ -79,10 +71,7 @@ describe("sentry", () => {
 
     it("suppresses Nuxt errors caused by an aborted request", () => {
       const error = createError({
-        cause: new DOMException(
-          "Left the page while it was loading",
-          "AbortError",
-        ),
+        cause: new DOMException("Left the page while it was loading", "AbortError"),
       });
 
       expect(shouldSuppressSentryEvent(error)).toBe(true);

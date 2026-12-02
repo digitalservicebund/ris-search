@@ -1,14 +1,7 @@
-import type {
-  JSONLDList,
-  LegislationExpression,
-  SearchResult,
-} from "~/types/api";
+import type { JSONLDList, LegislationExpression, SearchResult } from "~/types/api";
 import { getCurrentDateInGermanyFormatted } from "~/utils/dateFormatting";
 import type { ProcessHtmlResult } from "~/utils/html/processHtml";
-import {
-  DANGEROUSLY_SKIP_SANITIZATION,
-  processHtml,
-} from "~/utils/html/processHtml";
+import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "~/utils/html/processHtml";
 
 export interface TranslationContent {
   "@id": string;
@@ -46,16 +39,12 @@ function legislationSearchURL(id: string, currentDate: string) {
 }
 
 export async function fetchTranslationList() {
-  const { data } = await useRisBackend<TranslationContent[]>(
-    translationsListURL(),
-  );
+  const { data } = await useRisBackend<TranslationContent[]>(translationsListURL());
   return { translations: data };
 }
 
 export async function fetchTranslationListWithIdFilter(id: string) {
-  const { data } = await useRisBackend<TranslationContent[]>(
-    translationDetailURL(id),
-  );
+  const { data } = await useRisBackend<TranslationContent[]>(translationDetailURL(id));
   return { translations: data };
 }
 
@@ -65,9 +54,7 @@ export function fetchTranslationAndHTML(id: string) {
   return useAsyncData(
     `translation-and-html-${id}`,
     async () => {
-      const translationsList = await $risBackend<TranslationContent[]>(
-        translationDetailURL(id),
-      );
+      const translationsList = await $risBackend<TranslationContent[]>(translationDetailURL(id));
 
       const firstTranslationsListElement = translationsList?.[0];
       if (!firstTranslationsListElement) {
@@ -79,14 +66,11 @@ export function fetchTranslationAndHTML(id: string) {
         throw notFoundError("Translation filename not found");
       }
 
-      const htmlData = await $risBackend<string>(
-        translationHtmlURL(htmlFilename),
-        {
-          headers: {
-            Accept: "text/html",
-          },
+      const htmlData = await $risBackend<string>(translationHtmlURL(htmlFilename), {
+        headers: {
+          Accept: "text/html",
         },
-      );
+      });
 
       return {
         content: firstTranslationsListElement,
@@ -101,9 +85,9 @@ export function fetchTranslationAndHTML(id: string) {
 }
 
 export async function getGermanOriginal(id: string) {
-  const { data } = await useRisBackend<
-    JSONLDList<SearchResult<LegislationExpression>>
-  >(legislationSearchURL(id, getCurrentDateInGermanyFormatted()));
+  const { data } = await useRisBackend<JSONLDList<SearchResult<LegislationExpression>>>(
+    legislationSearchURL(id, getCurrentDateInGermanyFormatted()),
+  );
 
   const firstResult = data.value?.member?.[0];
   return firstResult?.item?.abbreviation === id ? firstResult : null;

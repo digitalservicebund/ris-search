@@ -10,11 +10,7 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
   <div>
     <ul :class="listClass">
       <li>
-        <NuxtLink
-          class="nav-link"
-          :to="{ name: 'suche' }"
-          @click="$emit('selectItem')"
-        >
+        <NuxtLink class="nav-link" :to="{ name: 'suche' }" @click="$emit('selectItem')">
           Suche
         </NuxtLink>
       </li>
@@ -27,21 +23,12 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
         >
           Erweiterte Suche
         </NuxtLink>
-        <NuxtLink
-          v-else
-          class="nav-link"
-          :to="{ name: 'feedback' }"
-          @click="$emit('selectItem')"
-        >
+        <NuxtLink v-else class="nav-link" :to="{ name: 'feedback' }" @click="$emit('selectItem')">
           Feedback geben
         </NuxtLink>
       </li>
       <li>
-        <NuxtLink
-          class="nav-link"
-          :to="{ name: 'ueber' }"
-          @click="$emit('selectItem')"
-        >
+        <NuxtLink class="nav-link" :to="{ name: 'ueber' }" @click="$emit('selectItem')">
           Über den Service
         </NuxtLink>
       </li>

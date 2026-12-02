@@ -17,9 +17,7 @@ describe("zitierungen", () => {
           dokumenttyp: "Beschluss",
           aktenzeichen: "6 B 13.26",
         }),
-      ).toBe(
-        "Parallelentscheidung BVerwG Leipzig, 27. August 2026 — 6 B 13.26",
-      );
+      ).toBe("Parallelentscheidung BVerwG Leipzig, 27. August 2026 — 6 B 13.26");
     });
 
     it("leaves out missing Art der Zitierung and Gerichtsort", () => {
@@ -51,9 +49,7 @@ describe("zitierungen", () => {
     });
 
     it("formats a citation with only an Aktenzeichen", () => {
-      expect(formatZitierungRechtsprechung({ aktenzeichen: "I ZR 1/24" })).toBe(
-        "I ZR 1/24",
-      );
+      expect(formatZitierungRechtsprechung({ aktenzeichen: "I ZR 1/24" })).toBe("I ZR 1/24");
     });
 
     it("ignores blank fields", () => {
@@ -81,9 +77,7 @@ describe("zitierungen", () => {
             zitatstelle: "2026, 1636",
           },
         }),
-      ).toBe(
-        "Kugelmüller-Pugh, Anette; DStR (Deutsches Steuerrecht) 2026, 1636",
-      );
+      ).toBe("Kugelmüller-Pugh, Anette; DStR (Deutsches Steuerrecht) 2026, 1636");
     });
 
     it("leaves out the parentheses of a missing Periodikum title", () => {
@@ -110,15 +104,11 @@ describe("zitierungen", () => {
     });
 
     it("formats a citation with only an Autor", () => {
-      expect(
-        formatZitierungLiteraturUnselbststaendig({ autor: "Müller" }),
-      ).toBe("Müller");
+      expect(formatZitierungLiteraturUnselbststaendig({ autor: "Müller" })).toBe("Müller");
     });
 
     it("returns undefined if there is nothing to show", () => {
-      expect(
-        formatZitierungLiteraturUnselbststaendig({ fundstelle: {} }),
-      ).toBeUndefined();
+      expect(formatZitierungLiteraturUnselbststaendig({ fundstelle: {} })).toBeUndefined();
     });
   });
 
@@ -130,9 +120,7 @@ describe("zitierungen", () => {
           titel: "Pandemie im offenen Grundrechtsstaat",
           veroeffentlichungsjahr: "2021",
         }),
-      ).toBe(
-        "Böhringer, Ayse-Martina; Pandemie im offenen Grundrechtsstaat 2021",
-      );
+      ).toBe("Böhringer, Ayse-Martina; Pandemie im offenen Grundrechtsstaat 2021");
     });
 
     it("leaves out the separator of a missing Autor", () => {
@@ -237,9 +225,7 @@ describe("zitierungen", () => {
         ],
       } as Rechtsprechung;
 
-      expect(getZitierungen(rechtsprechung)?.passivRechtsprechung).toEqual([
-        { text: "P 2/20" },
-      ]);
+      expect(getZitierungen(rechtsprechung)?.passivRechtsprechung).toEqual([{ text: "P 2/20" }]);
     });
 
     it("returns undefined if there are no citations", () => {
@@ -248,12 +234,8 @@ describe("zitierungen", () => {
 
     it("returns undefined if there are only citations that aren't shown", () => {
       const rechtsprechung = {
-        zitierungenLiteraturSelbststaendig: [
-          { richtung: "aktiv", autor: "SLI aktiv" },
-        ],
-        zitierungenVerwaltungsvorschriften: [
-          { richtung: "passiv", jurisAbkuerzung: "VV" },
-        ],
+        zitierungenLiteraturSelbststaendig: [{ richtung: "aktiv", autor: "SLI aktiv" }],
+        zitierungenVerwaltungsvorschriften: [{ richtung: "passiv", jurisAbkuerzung: "VV" }],
       } as Rechtsprechung;
 
       expect(getZitierungen(rechtsprechung)).toBeUndefined();

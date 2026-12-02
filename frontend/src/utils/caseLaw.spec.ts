@@ -31,9 +31,9 @@ describe("caselaw", () => {
     });
 
     it("truncates the secondary title to 90 characters", () => {
-      expect(
-        getCaselawSecondaryTitle({ decisionNames: ["a".repeat(100)] }),
-      ).toBe("a".repeat(90) + "…");
+      expect(getCaselawSecondaryTitle({ decisionNames: ["a".repeat(100)] })).toBe(
+        "a".repeat(90) + "…",
+      );
     });
 
     it("truncates the secondary title after formatting decision names", () => {
@@ -48,9 +48,7 @@ describe("caselaw", () => {
 
     it("does not truncate the title when disabled", () => {
       const fullTItle = "a".repeat(100);
-      expect(
-        getCaselawSecondaryTitle({ decisionNames: [fullTItle] }, false),
-      ).toBe(fullTItle);
+      expect(getCaselawSecondaryTitle({ decisionNames: [fullTItle] }, false)).toBe(fullTItle);
     });
   });
 
@@ -144,9 +142,7 @@ describe("caselaw", () => {
     });
 
     it("returns undefined when no parts are present", () => {
-      expect(
-        formatVerknuepfteEntscheidung({ art: "anhängig" }),
-      ).toBeUndefined();
+      expect(formatVerknuepfteEntscheidung({ art: "anhängig" })).toBeUndefined();
     });
   });
 
@@ -182,15 +178,13 @@ describe("caselaw", () => {
     });
 
     it("returns text without a link when there is no Dokumentnummer", () => {
-      expect(
-        toVerknuepfteEntscheidungLink({ aktenzeichen: "1 K 23/19" }),
-      ).toStrictEqual({ text: "1 K 23/19" });
+      expect(toVerknuepfteEntscheidungLink({ aktenzeichen: "1 K 23/19" })).toStrictEqual({
+        text: "1 K 23/19",
+      });
     });
 
     it("returns undefined when the decision cannot be formatted", () => {
-      expect(
-        toVerknuepfteEntscheidungLink({ dokumentnummer: "KORE300002025" }),
-      ).toBeUndefined();
+      expect(toVerknuepfteEntscheidungLink({ dokumentnummer: "KORE300002025" })).toBeUndefined();
     });
   });
 });

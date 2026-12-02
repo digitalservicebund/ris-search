@@ -52,9 +52,7 @@ watch(dateFilter, (val) => {
 });
 
 const strictDateFilter = computed(() =>
-  isStrictDateFilterValue(localDateFilter.value)
-    ? localDateFilter.value
-    : undefined,
+  isStrictDateFilterValue(localDateFilter.value) ? localDateFilter.value : undefined,
 );
 
 // Document kind -------------------------------------------
@@ -102,11 +100,7 @@ const dateFilterDraft = useDraftValue(dateFilter, filterDrawerVisible, {
   type: SIMPLE_SEARCH_DEFAULTS.dateFilterType,
 });
 
-const sortDraft = useDraftValue(
-  sort,
-  sortDrawerVisible,
-  SIMPLE_SEARCH_DEFAULTS.sort,
-);
+const sortDraft = useDraftValue(sort, sortDrawerVisible, SIMPLE_SEARCH_DEFAULTS.sort);
 
 const itemsPerPageDraft = useDraftValue(
   itemsPerPage,
@@ -121,9 +115,7 @@ async function resetFilterDrawer() {
 }
 
 async function applyFilterDrawer() {
-  const strictDraftDateFilter = isStrictDateFilterValue(
-    dateFilterDraft.draft.value,
-  )
+  const strictDraftDateFilter = isStrictDateFilterValue(dateFilterDraft.draft.value)
     ? dateFilterDraft.draft.value
     : undefined;
 
@@ -143,8 +135,7 @@ async function resetSortDrawer() {
 async function applySortDrawer() {
   await navigateToSearch({
     sort: sortDraft.draft.value ?? SIMPLE_SEARCH_DEFAULTS.sort,
-    itemsPerPage:
-      itemsPerPageDraft.draft.value ?? SIMPLE_SEARCH_DEFAULTS.itemsPerPage,
+    itemsPerPage: itemsPerPageDraft.draft.value ?? SIMPLE_SEARCH_DEFAULTS.itemsPerPage,
     pageIndex: 0,
   });
 }
@@ -155,23 +146,12 @@ const itemsPerPageLabelId = useId();
 const resultsContainerRef = ref<HTMLElement | null>(null);
 const scrollToResultsOnLoad = ref(false);
 
-const {
-  searchError,
-  searchResults,
-  searchStatus,
-  submitSearch,
-  totalItemCount,
-} = await useSimpleSearch(
-  query,
-  documentKindAndGroup,
-  strictDateFilter,
-  court,
-  {
+const { searchError, searchResults, searchStatus, submitSearch, totalItemCount } =
+  await useSimpleSearch(query, documentKindAndGroup, strictDateFilter, court, {
     itemsPerPage,
     sort,
     pageIndex,
-  },
-);
+  });
 
 // Perform initial search with any existing filter + query params
 await submitSearch();
@@ -213,9 +193,7 @@ watch(
   { immediate: true },
 );
 
-const formattedResultCount = computed(() =>
-  formatResultCount(totalItemCount.value),
-);
+const formattedResultCount = computed(() => formatResultCount(totalItemCount.value));
 
 const { isSearching } = useSearchLoadingIndicator(searchStatus);
 
@@ -287,9 +265,7 @@ watch(searchStatus, async (newStatus, oldStatus) => {
         />
       </div>
 
-      <SkipLink to="#search-results" class="mt-8">
-        Zu den Ergebnissen
-      </SkipLink>
+      <SkipLink to="#search-results" class="mt-8"> Zu den Ergebnissen </SkipLink>
 
       <p v-if="privateFeaturesEnabled" class="typo-label2-regular mt-8">
         Mehr Suchoptionen finden Sie unter
@@ -334,14 +310,9 @@ watch(searchStatus, async (newStatus, oldStatus) => {
               @reset="resetSortDrawer"
               @apply="applySortDrawer"
             >
-              <SearchSortOptionsRadioGroup
-                v-model="sortDraft.draft.value"
-                :document-kind
-              />
+              <SearchSortOptionsRadioGroup v-model="sortDraft.draft.value" :document-kind />
 
-              <SearchItemsPerPageRadioGroup
-                v-model="itemsPerPageDraft.draft.value"
-              />
+              <SearchItemsPerPageRadioGroup v-model="itemsPerPageDraft.draft.value" />
             </SearchMobileActionDrawer>
           </div>
 
@@ -366,11 +337,7 @@ watch(searchStatus, async (newStatus, oldStatus) => {
               />
             </div>
 
-            <SearchSortSelect
-              :model-value="sort"
-              :document-kind
-              @update:model-value="updateSort"
-            />
+            <SearchSortSelect :model-value="sort" :document-kind @update:model-value="updateSort" />
           </div>
         </div>
 
@@ -378,10 +345,7 @@ watch(searchStatus, async (newStatus, oldStatus) => {
           class="col-span-12 md:col-span-4 md:pb-10 lg:col-span-3"
           :aria-labelledby="filterHeadingId"
         >
-          <h2
-            :id="filterHeadingId"
-            class="typo-label1-bold mb-16 flex items-center"
-          >
+          <h2 :id="filterHeadingId" class="typo-label1-bold mb-16 flex items-center">
             Dokumentart
           </h2>
 
@@ -413,24 +377,17 @@ watch(searchStatus, async (newStatus, oldStatus) => {
           ref="resultsContainerRef"
           class="col-span-12 scroll-mt-16 flex-col justify-end gap-8 md:col-span-8 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-5"
         >
-          <Pagination
-            :page="searchResults"
-            navigation-position="bottom"
-            @update-page="updatePage"
-          >
+          <Pagination :page="searchResults" navigation-position="bottom" @update-page="updatePage">
             <UiMessage v-if="!!searchError" severity="error" role="alert">
               {{ searchError.message }}
             </UiMessage>
 
             <UiMessage severity="warn" role="status">
-              <p class="typo-label2-bold">
-                Dieser Service befindet sich in der Testphase.
-              </p>
+              <p class="typo-label2-bold">Dieser Service befindet sich in der Testphase.</p>
               <p>
-                Der Datenbestand ist noch nicht vollständig und die
-                Suchpriorisierung noch nicht final. Der Service ist in
-                Entwicklung. Wir arbeiten an der Ergänzung und Darstellung aller
-                Inhalte.
+                Der Datenbestand ist noch nicht vollständig und die Suchpriorisierung noch nicht
+                final. Der Service ist in Entwicklung. Wir arbeiten an der Ergänzung und Darstellung
+                aller Inhalte.
               </p>
             </UiMessage>
 

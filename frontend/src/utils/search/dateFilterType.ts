@@ -34,9 +34,8 @@ export function isFilterType(maybe: string): maybe is FilterType {
 }
 
 /**
- * Similar to DateFilterValue, except that the properties need to be consistent
- * with the type. E.g. when the type is "period", both the "from" and "to" dates
- * need to be specified.
+ * Similar to DateFilterValue, except that the properties need to be consistent with the type. E.g.
+ * when the type is "period", both the "from" and "to" dates need to be specified.
  */
 export type StrictDateFilterValue =
   | { type: "allTime" | "currentlyInForce"; to: undefined; from: undefined }
@@ -46,20 +45,16 @@ export type StrictDateFilterValue =
   | { type: "after"; from: string; to: undefined };
 
 /**
- * Takes a date filter from the UI and makes sure that its internal state is
- * consistent based on the type:
+ * Takes a date filter from the UI and makes sure that its internal state is consistent based on the
+ * type:
  *
- * - If the filter contains properties that aren't needed for the type, removes
- *   them
- * - If the filter is missing required information based on the type, throws an
- *   error
+ * - If the filter contains properties that aren't needed for the type, removes them
+ * - If the filter is missing required information based on the type, throws an error
  *
  * @param filter Filter value to check
  * @returns Strict date filter
  */
-function validateDateFilterValue(
-  filter: DateFilterValue,
-): StrictDateFilterValue {
+function validateDateFilterValue(filter: DateFilterValue): StrictDateFilterValue {
   const filterType = filter.type;
   let { from, to } = filter;
 
@@ -75,10 +70,9 @@ function validateDateFilterValue(
     to = undefined;
   } else if (filterType === "period") {
     if (!(from && to)) {
-      throw new Error(
-        `Missing 'from' or 'to' date in filter type ${filterType}`,
-        { cause: filter },
-      );
+      throw new Error(`Missing 'from' or 'to' date in filter type ${filterType}`, {
+        cause: filter,
+      });
     }
   } else if (filterType === "before") {
     if (!to) {
@@ -93,8 +87,8 @@ function validateDateFilterValue(
 }
 
 /**
- * Validates that the date filter value is internally consistent based on the
- * type without returning the result or throwing errors.
+ * Validates that the date filter value is internally consistent based on the type without returning
+ * the result or throwing errors.
  *
  * @param candidate Date filter to check
  * @returns True if the date filter is internally consistent
@@ -117,24 +111,22 @@ function validAtPointInTime(pointInTime: string): string {
 /**
  * Converts a date filter to a Lucene query string.
  *
- * The "before" and "after" filter types are not currently supported. Attempting
- * to use them will throw an error.
+ * The "before" and "after" filter types are not currently supported. Attempting to use them will
+ * throw an error.
  *
  * @param filter Date filter to convert
  * @returns Lucene query string or undefined if the filter is "allTime"
- * @throws If the provided filter is in an inconsistent state (e.g. required
- *   parameters for the current type are missing) or unsupported in Lucene
- *   queries
+ * @throws If the provided filter is in an inconsistent state (e.g. required parameters for the
+ *   current type are missing) or unsupported in Lucene queries
  */
 export function dateFilterToQuery(
   filter: DateFilterValue,
   documentKind: DocumentKind,
 ): string | undefined {
   if (filter.type === "before" || filter.type === "after") {
-    throw new Error(
-      `Attempted to convert unsupported filter type ${filter.type} to query`,
-      { cause: filter },
-    );
+    throw new Error(`Attempted to convert unsupported filter type ${filter.type} to query`, {
+      cause: filter,
+    });
   }
 
   if (filter.type === "allTime") return undefined;
@@ -155,11 +147,7 @@ export function dateFilterToQuery(
   }
 
   // Case law or Administrative directive
-  else if (
-    [DocumentKind.CaseLaw, DocumentKind.AdministrativeDirective].includes(
-      documentKind,
-    )
-  ) {
+  else if ([DocumentKind.CaseLaw, DocumentKind.AdministrativeDirective].includes(documentKind)) {
     if (strictFilter.type === "period") {
       filterStr = `DATUM:[${strictFilter.from} TO ${strictFilter.to}]`;
     } else if (strictFilter.type === "specificDate") {
@@ -180,29 +168,26 @@ export function dateFilterToQuery(
 }
 
 /**
- * Converts a date filter to a query that can be submitted to the simple search
- * endpoint.
+ * Converts a date filter to a query that can be submitted to the simple search endpoint.
  *
- * The "currentlyInForce" filter type is not currently supported. Attempting to
- * use it will throw an error.
+ * The "currentlyInForce" filter type is not currently supported. Attempting to use it will throw an
+ * error.
  *
  * @param filter Date filter to convert
- * @param documentKind Kind of document being searched. For literature the
- *   filter stores plain years, which are expanded to full ISO dates here.
+ * @param documentKind Kind of document being searched. For literature the filter stores plain
+ *   years, which are expanded to full ISO dates here.
  * @returns Filter object or undefined if the filter is "allTime"
- * @throws If the provided filter is in an inconsistent state (e.g. required
- *   parameters for the current type are missing) or unsupported in the simple
- *   search
+ * @throws If the provided filter is in an inconsistent state (e.g. required parameters for the
+ *   current type are missing) or unsupported in the simple search
  */
 export function dateFilterToSimpleSearchParams(
   filter: DateFilterValue,
   documentKind: DocumentKind,
 ): { dateFrom?: string; dateTo?: string } | undefined {
   if (filter.type === "currentlyInForce") {
-    throw new Error(
-      `Attempted to convert unsupported filter type ${filter.type} to query`,
-      { cause: filter },
-    );
+    throw new Error(`Attempted to convert unsupported filter type ${filter.type} to query`, {
+      cause: filter,
+    });
   }
 
   let { type, from, to } = validateDateFilterValue(filter);

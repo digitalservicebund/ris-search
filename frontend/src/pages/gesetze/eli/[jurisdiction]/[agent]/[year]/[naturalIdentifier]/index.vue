@@ -3,9 +3,7 @@ import type { JSONLDList, LegislationExpression } from "~/types/api";
 
 const route = useRoute();
 
-const { data, error: loadError } = await useRisBackend<
-  JSONLDList<LegislationExpression>
->(
+const { data, error: loadError } = await useRisBackend<JSONLDList<LegislationExpression>>(
   `/v1/legislation/work-example/eli/${route.params.jurisdiction}/${route.params.agent}/${route.params.year}/${route.params.naturalIdentifier}`,
 );
 

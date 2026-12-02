@@ -22,8 +22,7 @@ export const useIntersectionObserver = () => {
         }
       } else {
         // stopped intersecting
-        visibleIds.value =
-          visibleIds.value?.filter((id) => id !== entry.target.id) ?? [];
+        visibleIds.value = visibleIds.value?.filter((id) => id !== entry.target.id) ?? [];
       }
     });
     const sorted = visibleIds.value.toSorted();

@@ -13,11 +13,7 @@ export const security: Partial<ModuleOptions> = {
       "default-src": "'self'",
       "style-src": ["'self'", "https:", "'unsafe-inline'"],
       "img-src": ["'self'", "data:", "'unsafe-inline'"],
-      "script-src": [
-        "'strict-dynamic'",
-        "'nonce-{{nonce}}'",
-        ...allowedExternalSrc,
-      ],
+      "script-src": ["'strict-dynamic'", "'nonce-{{nonce}}'", ...allowedExternalSrc],
       "connect-src": isDevelopment
         ? ["'self'", "http:", ...allowedExternalSrc]
         : ["'self'", ...allowedExternalSrc],

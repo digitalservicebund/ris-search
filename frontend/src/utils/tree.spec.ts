@@ -60,15 +60,11 @@ describe("tree", () => {
 
   describe("toggleDeep", () => {
     it("expands all when none are expanded", () => {
-      expect(toggleDeep(deep, [])).toEqual(
-        expect.arrayContaining(["root", "mid"]),
-      );
+      expect(toggleDeep(deep, [])).toEqual(expect.arrayContaining(["root", "mid"]));
     });
 
     it("expands all when only partially expanded", () => {
-      expect(toggleDeep(deep, ["root"])).toEqual(
-        expect.arrayContaining(["root", "mid"]),
-      );
+      expect(toggleDeep(deep, ["root"])).toEqual(expect.arrayContaining(["root", "mid"]));
     });
 
     it("collapses all when fully expanded", () => {

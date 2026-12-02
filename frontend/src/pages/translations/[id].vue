@@ -4,10 +4,7 @@ import { NuxtLink } from "#components";
 import NormTranslationActionMenu from "~/components/documents/actionMenu/NormTranslationActionMenu.vue";
 import type { DetailsListItem } from "~/components/documents/DetailsList.vue";
 import type { TabView } from "~/components/documents/TabsLayout.vue";
-import {
-  fetchTranslationAndHTML,
-  getGermanOriginal,
-} from "~/composables/useTranslationData";
+import { fetchTranslationAndHTML, getGermanOriginal } from "~/composables/useTranslationData";
 import { useTranslationSeo } from "~/composables/useTranslationSeo";
 import { removePrefix } from "~/utils/textFormatting";
 
@@ -73,10 +70,7 @@ const detailItems = computed<DetailsListItem[]>(() => [
   {
     type: "text",
     label: "Translation provided by:",
-    value: removePrefix(
-      currentTranslation.translator,
-      "Translation provided by",
-    ),
+    value: removePrefix(currentTranslation.translator, "Translation provided by"),
   },
   {
     type: "text",
@@ -118,12 +112,8 @@ const detailsTabPanelTitleId = useId();
       <UiMessage v-if="germanOriginal" class="my-24 sm:my-32 md:my-40">
         <p class="typo-label2-bold">Version Information</p>
         <p>
-          Translations may not be updated at the same time as the German legal
-          provision.
-          <NuxtLink
-            class="typo-link2-regular"
-            :to="`/gesetze/${germanOriginalWorkEli}`"
-          >
+          Translations may not be updated at the same time as the German legal provision.
+          <NuxtLink class="typo-link2-regular" :to="`/gesetze/${germanOriginalWorkEli}`">
             Go to the German version</NuxtLink
           >.
         </p>
@@ -132,11 +122,7 @@ const detailsTabPanelTitleId = useId();
 
     <DocumentsTabsLayout :views>
       <template #text>
-        <section
-          class="pt-32 pb-32 md:pb-56"
-          role="tabpanel"
-          :aria-labelledby="textSectionId"
-        >
+        <section class="pt-32 pb-32 md:pb-56" role="tabpanel" :aria-labelledby="textSectionId">
           <SidebarLayout>
             <h2 :id="textSectionId" class="sr-only">Text</h2>
             <UiHtmlContent :html="html.body" />
@@ -145,13 +131,8 @@ const detailsTabPanelTitleId = useId();
       </template>
 
       <template #details>
-        <section
-          class="pt-32 pb-32 md:pb-56"
-          :aria-labelledby="detailsTabPanelTitleId"
-        >
-          <h2 :id="detailsTabPanelTitleId" class="typo-headline3-bold">
-            Details
-          </h2>
+        <section class="pt-32 pb-32 md:pb-56" :aria-labelledby="detailsTabPanelTitleId">
+          <h2 :id="detailsTabPanelTitleId" class="typo-headline3-bold">Details</h2>
           <DocumentsDetailsList class="mt-24" :items="detailItems" />
         </section>
       </template>

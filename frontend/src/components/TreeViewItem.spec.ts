@@ -43,9 +43,7 @@ function render(
 describe("TreeViewItem", () => {
   it("renders the item", async () => {
     await render(leaf);
-    expect(
-      screen.getByRole("treeitem", { name: "Item A" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("treeitem", { name: "Item A" })).toBeInTheDocument();
   });
 
   describe("expansion", () => {
@@ -96,18 +94,12 @@ describe("TreeViewItem", () => {
   describe("selection", () => {
     it("sets selection state on the selected item", async () => {
       await render(leaf, [], "a");
-      expect(screen.getByRole("treeitem")).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
+      expect(screen.getByRole("treeitem")).toHaveAttribute("aria-selected", "true");
     });
 
     it("sets selection state on a non-selected item", async () => {
       await render(leaf, [], "other");
-      expect(screen.getByRole("treeitem")).toHaveAttribute(
-        "aria-selected",
-        "false",
-      );
+      expect(screen.getByRole("treeitem")).toHaveAttribute("aria-selected", "false");
     });
 
     it("updates the model when expanding a node", async () => {
@@ -129,20 +121,14 @@ describe("TreeViewItem", () => {
     it("updates the model when expanding all children", async () => {
       const user = userEvent.setup();
       const { emitted } = await render(deepParent, []);
-      await user.click(
-        screen.getByRole("button", { name: "Alle Ebenen ausklappen" }),
-      );
-      expect(emitted("update:expandedKeys")).toContainEqual([
-        expect.arrayContaining(["p", "c"]),
-      ]);
+      await user.click(screen.getByRole("button", { name: "Alle Ebenen ausklappen" }));
+      expect(emitted("update:expandedKeys")).toContainEqual([expect.arrayContaining(["p", "c"])]);
     });
 
     it("updates the model when collapsing all children", async () => {
       const user = userEvent.setup();
       const { emitted } = await render(deepParent, ["p", "c"]);
-      await user.click(
-        screen.getAllByRole("button", { name: "Alle Ebenen zuklappen" })[0]!,
-      );
+      await user.click(screen.getAllByRole("button", { name: "Alle Ebenen zuklappen" })[0]!);
       expect(emitted("update:expandedKeys")).toContainEqual([
         expect.not.arrayContaining(["p", "c"]),
       ]);
@@ -214,9 +200,7 @@ describe("TreeViewItem", () => {
         {
           key: "p",
           title: "Parent",
-          children: [
-            { key: "c1", title: "Child 1", subtitle: "Child description" },
-          ],
+          children: [{ key: "c1", title: "Child 1", subtitle: "Child description" }],
         },
         ["p"],
       );
@@ -231,9 +215,7 @@ describe("TreeViewItem", () => {
 
     it("includes the subtitle in the accessible label of a leaf item", async () => {
       await render({ key: "a", title: "Item A", subtitle: "A description" });
-      expect(
-        screen.getByRole("treeitem", { name: "Item A, A description" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("treeitem", { name: "Item A, A description" })).toBeInTheDocument();
     });
 
     it("includes the subtitle in the accessible label of a parent item", async () => {
@@ -260,17 +242,13 @@ describe("TreeViewItem", () => {
 
     it("uses the subtitle as the accessible label when title is empty", async () => {
       await render({ key: "a", title: "", subtitle: "A description" });
-      expect(
-        screen.getByRole("treeitem", { name: "A description" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("treeitem", { name: "A description" })).toBeInTheDocument();
     });
 
     it("renders when only subtitle is provided", async () => {
       await render({ key: "a", subtitle: "A description" });
       expect(screen.getByText("A description")).toBeInTheDocument();
-      expect(
-        screen.getByRole("treeitem", { name: "A description" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("treeitem", { name: "A description" })).toBeInTheDocument();
     });
   });
 

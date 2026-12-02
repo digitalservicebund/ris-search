@@ -31,10 +31,7 @@ export const Default: Story = {
     setup() {
       return { args };
     },
-    template: html`<UiCombobox
-      v-bind="args"
-      placeholder="Auswählen oder suchen"
-    />`,
+    template: html`<UiCombobox v-bind="args" placeholder="Auswählen oder suchen" />`,
   }),
 };
 
@@ -45,10 +42,7 @@ export const Preselected: Story = {
     setup() {
       return { args };
     },
-    template: html`<UiCombobox
-      v-bind="args"
-      placeholder="Auswählen oder suchen"
-    />`,
+    template: html`<UiCombobox v-bind="args" placeholder="Auswählen oder suchen" />`,
   }),
 };
 
@@ -59,10 +53,7 @@ export const Loading: Story = {
     setup() {
       return { args };
     },
-    template: html`<UiCombobox
-      v-bind="args"
-      placeholder="Auswählen oder suchen"
-    />`,
+    template: html`<UiCombobox v-bind="args" placeholder="Auswählen oder suchen" />`,
   }),
 };
 
@@ -73,9 +64,6 @@ export const Empty: Story = {
     setup() {
       return { args };
     },
-    template: html`<UiCombobox
-      v-bind="args"
-      placeholder="Auswählen oder suchen"
-    />`,
+    template: html`<UiCombobox v-bind="args" placeholder="Auswählen oder suchen" />`,
   }),
 };

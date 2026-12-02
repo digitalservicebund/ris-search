@@ -18,8 +18,7 @@ export const test = base.extend<{}, WorkerFixtures>({
   privateFeaturesEnabled: [
     // oxlint-disable-next-line no-empty-pattern -- Playwright fixture syntax requires this
     async ({}, use) => {
-      const privateFeaturesEnabled =
-        process.env.NUXT_PUBLIC_PRIVATE_FEATURES_ENABLED === "true";
+      const privateFeaturesEnabled = process.env.NUXT_PUBLIC_PRIVATE_FEATURES_ENABLED === "true";
       await use(privateFeaturesEnabled);
     },
     { scope: "worker" },
@@ -37,8 +36,7 @@ export const expect = baseExpect.extend({
     let matcherResult: string | undefined;
     try {
       matcherResult = await locator.evaluate(
-        (select: HTMLSelectElement) =>
-          select.options[select.options.selectedIndex]?.textContent,
+        (select: HTMLSelectElement) => select.options[select.options.selectedIndex]?.textContent,
         options,
       );
       baseExpect(matcherResult).toBe(expected);
@@ -58,9 +56,7 @@ export const expect = baseExpect.extend({
           "\n\n" +
           `Locator: ${locator}\n` +
           `Expected: ${this.isNot ? "not" : ""}${this.utils.printExpected(expected)}\n` +
-          (matcherResult
-            ? `Received: ${this.utils.printReceived(matcherResult)}`
-            : "")
+          (matcherResult ? `Received: ${this.utils.printReceived(matcherResult)}` : "")
       : () =>
           this.utils.matcherHint(assertionName, undefined, undefined, {
             isNot: this.isNot,
@@ -68,9 +64,7 @@ export const expect = baseExpect.extend({
           "\n\n" +
           `Locator: ${locator}\n` +
           `Expected: ${this.utils.printExpected(expected)}\n` +
-          (matcherResult
-            ? `Received: ${this.utils.printReceived(matcherResult)}`
-            : "");
+          (matcherResult ? `Received: ${this.utils.printReceived(matcherResult)}` : "");
 
     return {
       message,

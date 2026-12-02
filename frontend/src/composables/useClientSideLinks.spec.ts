@@ -42,9 +42,7 @@ describe("useClientSideLinks", () => {
 
     await userEvent.click(screen.getByRole("link", { name: "§ 1" }));
 
-    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(
-      `${normPath}/art-z1?from=suche`,
-    );
+    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(`${normPath}/art-z1?from=suche`);
   });
 
   it("navigates with the router when clicking inside a link", async () => {
@@ -52,9 +50,7 @@ describe("useClientSideLinks", () => {
 
     await userEvent.click(screen.getByRole("heading", { name: "§ 1" }));
 
-    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(
-      `${normPath}/art-z1`,
-    );
+    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(`${normPath}/art-z1`);
   });
 
   it("navigates with the router when pressing enter on a focused link", async () => {
@@ -64,9 +60,7 @@ describe("useClientSideLinks", () => {
     screen.getByRole("link", { name: "§ 1" }).focus();
     await user.keyboard("{Enter}");
 
-    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(
-      `${normPath}/art-z1`,
-    );
+    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(`${normPath}/art-z1`);
   });
 
   it("navigates with the router for absolute links to the same origin", async () => {
@@ -75,9 +69,7 @@ describe("useClientSideLinks", () => {
 
     await userEvent.click(screen.getByRole("link", { name: "§ 1" }));
 
-    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(
-      `${normPath}/art-z1`,
-    );
+    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(`${normPath}/art-z1`);
   });
 
   it("keeps encoded characters in the path", async () => {
@@ -86,9 +78,7 @@ describe("useClientSideLinks", () => {
 
     await userEvent.click(screen.getByRole("link", { name: "§§ 18 bis 21" }));
 
-    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(
-      `${normPath}/${eId}`,
-    );
+    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(`${normPath}/${eId}`);
   });
 
   it("leaves links to other origins to the browser", async () => {
@@ -151,9 +141,7 @@ describe("useClientSideLinks", () => {
 
   it("leaves anchors on the current page to the browser", async () => {
     const currentPath = globalThis.location.pathname;
-    await renderLinks(
-      `<a href="#fussnote-1">1</a><a href="${currentPath}#fussnote-2">2</a>`,
-    );
+    await renderLinks(`<a href="#fussnote-1">1</a><a href="${currentPath}#fussnote-2">2</a>`);
 
     await userEvent.click(screen.getByRole("link", { name: "1" }));
     await userEvent.click(screen.getByRole("link", { name: "2" }));

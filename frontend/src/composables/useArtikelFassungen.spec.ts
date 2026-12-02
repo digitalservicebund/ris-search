@@ -50,9 +50,7 @@ describe("useArtikelFassungen", () => {
     expect(mockFetch).toHaveBeenCalledWith(contentUrl, {
       headers: { Accept: "text/html" },
     });
-    expect(mockFetch).toHaveBeenCalledWith(
-      `/v1/article/${revision}/legislations`,
-    );
+    expect(mockFetch).toHaveBeenCalledWith(`/v1/article/${revision}/legislations`);
     expect(fassungenCache.value.get("row-1")).toEqual({
       html: "<div>Content</div>",
       gesamtausgaben: [gesamtausgabe],
@@ -99,19 +97,16 @@ describe("useArtikelFassungen", () => {
   it.each([
     { case: "content URL", contentUrl: undefined, revision },
     { case: "revision", contentUrl, revision: undefined },
-  ])(
-    "stores an error entry without fetching when the $case is missing",
-    async (params) => {
-      const { fassungenCache, updateCache } = useArtikelFassungen();
-      await updateCache({ key: "row-1", ...params });
+  ])("stores an error entry without fetching when the $case is missing", async (params) => {
+    const { fassungenCache, updateCache } = useArtikelFassungen();
+    await updateCache({ key: "row-1", ...params });
 
-      expect(mockFetch).not.toHaveBeenCalled();
-      expect(fassungenCache.value.get("row-1")).toEqual({
-        error: true,
-        gesamtausgaben: [],
-      });
-    },
-  );
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(fassungenCache.value.get("row-1")).toEqual({
+      error: true,
+      gesamtausgaben: [],
+    });
+  });
 
   it.each([
     { case: "HTML request", htmlFails: true },
@@ -147,9 +142,7 @@ describe("useArtikelFassungen", () => {
 
   it("fetches and caches Fassungen independently per key", async () => {
     mockFetch.mockImplementation(async (url: string) =>
-      url.endsWith("/legislations")
-        ? { member: [] }
-        : `<html><body>${url}</body></html>`,
+      url.endsWith("/legislations") ? { member: [] } : `<html><body>${url}</body></html>`,
     );
 
     const { fassungenCache, updateCache } = useArtikelFassungen();

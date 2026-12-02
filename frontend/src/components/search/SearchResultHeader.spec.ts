@@ -5,10 +5,7 @@ import SearchResultHeader, {
   type TextHeaderItem,
 } from "~/components/search/SearchResultHeader.vue";
 
-function renderComponent(
-  items: SearchResultHeaderItem[] = [],
-  secondaryItem?: TextHeaderItem,
-) {
+function renderComponent(items: SearchResultHeaderItem[] = [], secondaryItem?: TextHeaderItem) {
   return render(SearchResultHeader, {
     props: {
       documentType: { type: "text", value: "DocumentType", id: "DocTypeID" },

@@ -8,8 +8,8 @@ export type BreadcrumbItem = {
   /** Default label of the item */
   label: string;
   /**
-   * Optional label with more information. Will be shown instead of the label in
-   * places where there's more space available (currently: the drawer)
+   * Optional label with more information. Will be shown instead of the label in places where
+   * there's more space available (currently: the drawer)
    */
   extendedLabel?: string;
   /** Navigation target of the item */
@@ -23,9 +23,8 @@ const {
   forceOneLine = true,
 } = defineProps<{
   /**
-   * When set, the breadcrumbs will show a maximum of 3 items, after which all
-   * items between the first and the last item will be tucked away in a drawer
-   * that can be opened with a button.
+   * When set, the breadcrumbs will show a maximum of 3 items, after which all items between the
+   * first and the last item will be tucked away in a drawer that can be opened with a button.
    */
   collapse?: boolean;
   items?: BreadcrumbItem[];
@@ -34,18 +33,12 @@ const {
   forceOneLine?: boolean;
 }>();
 
-const itemsWithHome = computed(() => [
-  { label: "Start", route: { name: "index" } },
-  ...items,
-]);
+const itemsWithHome = computed(() => [{ label: "Start", route: { name: "index" } }, ...items]);
 
 type EffectiveBreadcrumbItem = {
   label: string;
   route?: RouteLocationRaw;
-  command?: (event: {
-    item: EffectiveBreadcrumbItem;
-    originalEvent: Event;
-  }) => void;
+  command?: (event: { item: EffectiveBreadcrumbItem; originalEvent: Event }) => void;
 };
 
 const effectiveItems = computed(() => {
@@ -91,14 +84,10 @@ const drawerId = useId();
           ref="drawerTriggerRef"
           type="button"
           class="typo-body-regular flex h-32 w-32 items-center justify-center rounded-xs border border-blue-500 bg-blue-200 text-blue-800 outline-offset-4 outline-blue-800 focus-visible:outline-4 active:bg-blue-400"
-          :aria-label="
-            typeof slot.item.label === 'string' ? slot.item.label : undefined
-          "
+          :aria-label="typeof slot.item.label === 'string' ? slot.item.label : undefined"
           :aria-controls="drawerId"
           :aria-expanded="drawerVisible"
-          @click="
-            (e) => slot.item.command?.({ item: slot.item, originalEvent: e })
-          "
+          @click="(e) => slot.item.command?.({ item: slot.item, originalEvent: e })"
         >
           <IcBaselineMoreHoriz />
         </button>
@@ -138,10 +127,7 @@ const drawerId = useId();
           {{ i.extendedLabel ?? i.label }}
         </NuxtLink>
 
-        <span
-          v-else
-          class="typo-body-regular flex cursor-not-allowed py-12 text-gray-900"
-        >
+        <span v-else class="typo-body-regular flex cursor-not-allowed py-12 text-gray-900">
           {{ i.extendedLabel ?? i.label }}
         </span>
       </li>

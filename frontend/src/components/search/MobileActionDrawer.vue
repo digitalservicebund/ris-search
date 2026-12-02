@@ -47,12 +47,7 @@ function handleApply() {
       </template>
     </UiButton>
 
-    <UiDrawer
-      :id="drawerId"
-      :aria-label="label"
-      :header="label"
-      v-model:visible="visible"
-    >
+    <UiDrawer :id="drawerId" :aria-label="label" :header="label" v-model:visible="visible">
       <template #default="{ appendTarget }">
         <div class="mobile-action-drawer-content space-y-24 pt-8">
           <slot :append-target="appendTarget" />
@@ -61,18 +56,8 @@ function handleApply() {
 
       <template #footer>
         <div class="flex gap-8">
-          <UiButton
-            class="flex-1"
-            label="Zurücksetzen"
-            severity="secondary"
-            @click="handleReset"
-          />
-          <UiButton
-            class="flex-1"
-            label="Anwenden"
-            severity="primary"
-            @click="handleApply"
-          />
+          <UiButton class="flex-1" label="Zurücksetzen" severity="secondary" @click="handleReset" />
+          <UiButton class="flex-1" label="Anwenden" severity="primary" @click="handleApply" />
         </div>
       </template>
     </UiDrawer>

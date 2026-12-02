@@ -14,10 +14,7 @@ defineEmits<{
 </script>
 
 <template>
-  <ul
-    aria-label="Durchsuchbare Datenfelder"
-    class="flex flex-col gap-4 md:flex-row md:flex-wrap"
-  >
+  <ul aria-label="Durchsuchbare Datenfelder" class="flex flex-col gap-4 md:flex-row md:flex-wrap">
     <li v-for="field in dataFields" :key="field.pattern">
       <!-- z-index is incresed for focused buttons to prevent visual glitches
       from overlapping buttons/focus outlines -->

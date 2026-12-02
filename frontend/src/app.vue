@@ -1,9 +1,7 @@
 <script setup lang="ts">
 useHead({
   titleTemplate: (pageTitle) =>
-    pageTitle
-      ? `${pageTitle} — Rechtsinformationen des Bundes`
-      : "Rechtsinformationen des Bundes",
+    pageTitle ? `${pageTitle} — Rechtsinformationen des Bundes` : "Rechtsinformationen des Bundes",
 });
 </script>
 

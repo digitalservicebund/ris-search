@@ -37,21 +37,18 @@ describe("processHtml", () => {
   });
 
   it("extracts parts and text and removes the parts from the body", () => {
-    const result = processHtml(
-      '<h1 class="title">Title</h1><p>Text</p><p class="note">Note</p>',
-      {
-        allowlist: DANGEROUSLY_SKIP_SANITIZATION,
-        extract: (document) => ({
-          parts: {
-            title: takeElements(document, ".title"),
-            missing: takeElements(document, ".missing"),
-          },
-          text: {
-            note: document.querySelector(".note")?.textContent ?? undefined,
-          },
-        }),
-      },
-    );
+    const result = processHtml('<h1 class="title">Title</h1><p>Text</p><p class="note">Note</p>', {
+      allowlist: DANGEROUSLY_SKIP_SANITIZATION,
+      extract: (document) => ({
+        parts: {
+          title: takeElements(document, ".title"),
+          missing: takeElements(document, ".missing"),
+        },
+        text: {
+          note: document.querySelector(".note")?.textContent ?? undefined,
+        },
+      }),
+    });
 
     expect(result.parts.title).toBe('<h1 class="title">Title</h1>');
     expect(result.parts.missing).toBeUndefined();
@@ -128,10 +125,7 @@ describe("processHtml", () => {
       });
 
       it("is true if the norm has no body", () => {
-        const result = processHtml(
-          "<html><body><p>Text</p></body></html>",
-          options,
-        );
+        const result = processHtml("<html><body><p>Text</p></body></html>", options);
 
         expect(result.isEmpty).toBe(true);
       });
