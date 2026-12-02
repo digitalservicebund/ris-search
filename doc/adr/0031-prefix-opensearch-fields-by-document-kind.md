@@ -18,7 +18,7 @@ The search across all document kinds queries all indices at once through the
 field. With German names, fields of different document kinds would collide,
 for example `dokumenttyp` or `datum`, although their meaning, mapping and boost
 value can differ. Boosts are set per field name, so we could no longer weight
-the same field differently for case law and literature.
+the same field differently for e.g. case law and literature.
 
 ## Decision
 
