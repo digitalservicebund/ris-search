@@ -25,23 +25,15 @@ definePageMeta({
 
 const route = useRoute();
 
-const {
-  dateFilter,
-  documentKind,
-  itemsPerPage,
-  navigateToSearch,
-  pageIndex,
-  query,
-  sort,
-} = useAdvancedSearchRouteParams();
+const { dateFilter, documentKind, itemsPerPage, navigateToSearch, pageIndex, query, sort } =
+  useAdvancedSearchRouteParams();
 
 useSearchSeo({
   query,
   documentKind,
   pageIndex,
   searchType: "Erweiterte Suche",
-  description:
-    "Finden Sie gezielt Rechtsinformationen – schnell, präzise und übersichtlich.",
+  description: "Finden Sie gezielt Rechtsinformationen – schnell, präzise und übersichtlich.",
   ogTitle: "Erweiterte Suche im Rechtsinformationsportal des Bundes",
 });
 
@@ -56,9 +48,7 @@ watch(dateFilter, (val) => {
 });
 
 const strictDateFilter = computed(() =>
-  isStrictDateFilterValue(localDateFilter.value)
-    ? localDateFilter.value
-    : undefined,
+  isStrictDateFilterValue(localDateFilter.value) ? localDateFilter.value : undefined,
 );
 
 // Query input ---------------------------------------------
@@ -94,11 +84,7 @@ const dateFilterDraft = useDraftValue(dateFilter, filterDrawerVisible, {
   type: getDefaultDateFilterType(documentKind.value),
 });
 
-const sortDraft = useDraftValue(
-  sort,
-  sortDrawerVisible,
-  ADVANCED_SEARCH_DEFAULTS.sort,
-);
+const sortDraft = useDraftValue(sort, sortDrawerVisible, ADVANCED_SEARCH_DEFAULTS.sort);
 
 const itemsPerPageDraft = useDraftValue(
   itemsPerPage,
@@ -107,9 +93,7 @@ const itemsPerPageDraft = useDraftValue(
 );
 
 async function applyFilterDrawer() {
-  const strictDraftDateFilter = isStrictDateFilterValue(
-    dateFilterDraft.draft.value,
-  )
+  const strictDraftDateFilter = isStrictDateFilterValue(dateFilterDraft.draft.value)
     ? dateFilterDraft.draft.value
     : undefined;
 
@@ -129,8 +113,7 @@ async function resetFilterDrawer() {
 async function applySortDrawer() {
   await navigateToSearch({
     sort: sortDraft.draft.value ?? ADVANCED_SEARCH_DEFAULTS.sort,
-    itemsPerPage:
-      itemsPerPageDraft.draft.value ?? ADVANCED_SEARCH_DEFAULTS.itemsPerPage,
+    itemsPerPage: itemsPerPageDraft.draft.value ?? ADVANCED_SEARCH_DEFAULTS.itemsPerPage,
     pageIndex: 0,
   });
 }
@@ -147,17 +130,12 @@ const itemsPerPageLabelId = useId();
 const resultsContainerRef = ref<HTMLElement | null>(null);
 const scrollToResultsOnLoad = ref(false);
 
-const {
-  searchError,
-  searchResults,
-  searchStatus,
-  submitSearch,
-  totalItemCount,
-} = await useAdvancedSearch(query, documentKind, strictDateFilter, {
-  itemsPerPage,
-  sort,
-  pageIndex,
-});
+const { searchError, searchResults, searchStatus, submitSearch, totalItemCount } =
+  await useAdvancedSearch(query, documentKind, strictDateFilter, {
+    itemsPerPage,
+    sort,
+    pageIndex,
+  });
 
 // Perform initial search with any existing filter + query params
 await submitSearch();
@@ -191,9 +169,7 @@ watch(
   { immediate: true },
 );
 
-const formattedResultCount = computed(() =>
-  formatResultCount(totalItemCount.value),
-);
+const formattedResultCount = computed(() => formatResultCount(totalItemCount.value));
 
 const { isSearching } = useSearchLoadingIndicator(searchStatus);
 
@@ -244,23 +220,17 @@ watch(searchStatus, async (newStatus, oldStatus) => {
       <Breadcrumbs :items="[{ label: 'Erweiterte Suche' }]" />
     </template>
 
-    <div
-      class="content-wrapper content-grid gap-y-40 pb-32 md:pb-56 lg:gap-y-64"
-    >
+    <div class="content-wrapper content-grid gap-y-40 pb-32 md:pb-56 lg:gap-y-64">
       <div class="col-span-12">
         <h1 class="typo-headline1-bold mb-16">Erweiterte Suche</h1>
         <p class="text-balance">
-          Nutzen Sie die erweiterte Suche, um genau das zu finden, was Sie
-          brauchen – ob im Leitsatz, Titel oder direkt im Volltext. Mit
-          Suchoperatoren wie AND, OR und NOT bekommen Sie noch präzisere
-          Ergebnisse.
+          Nutzen Sie die erweiterte Suche, um genau das zu finden, was Sie brauchen – ob im
+          Leitsatz, Titel oder direkt im Volltext. Mit Suchoperatoren wie AND, OR und NOT bekommen
+          Sie noch präzisere Ergebnisse.
         </p>
       </div>
 
-      <aside
-        class="col-span-12 lg:col-span-4 lg:row-span-2 xl:col-span-3"
-        aria-label="Filter"
-      >
+      <aside class="col-span-12 lg:col-span-4 lg:row-span-2 xl:col-span-3" aria-label="Filter">
         <fieldset class="md:mb-40">
           <legend class="typo-label1-bold mb-8">Dokumentart</legend>
           <UiRadioTree
@@ -279,10 +249,7 @@ watch(searchStatus, async (newStatus, oldStatus) => {
         </div>
       </aside>
 
-      <div
-        id="search"
-        class="col-span-12 row-2 md:row-auto lg:col-span-8 lg:col-start-5"
-      >
+      <div id="search" class="col-span-12 row-2 md:row-auto lg:col-span-8 lg:col-start-5">
         <SearchDataFieldPicker
           v-model="localQuery"
           :data-fields="queryableDataFields"
@@ -310,10 +277,7 @@ watch(searchStatus, async (newStatus, oldStatus) => {
               @reset="resetFilterDrawer"
               @apply="applyFilterDrawer"
             >
-              <SearchDateFilter
-                v-model="dateFilterDraft.draft.value"
-                :document-kind
-              />
+              <SearchDateFilter v-model="dateFilterDraft.draft.value" :document-kind />
             </SearchMobileActionDrawer>
 
             <SearchMobileActionDrawer
@@ -324,14 +288,9 @@ watch(searchStatus, async (newStatus, oldStatus) => {
               @reset="resetSortDrawer"
               @apply="applySortDrawer"
             >
-              <SearchSortOptionsRadioGroup
-                v-model="sortDraft.draft.value"
-                :document-kind
-              />
+              <SearchSortOptionsRadioGroup v-model="sortDraft.draft.value" :document-kind />
 
-              <SearchItemsPerPageRadioGroup
-                v-model="itemsPerPageDraft.draft.value"
-              />
+              <SearchItemsPerPageRadioGroup v-model="itemsPerPageDraft.draft.value" />
             </SearchMobileActionDrawer>
           </div>
 
@@ -373,11 +332,7 @@ watch(searchStatus, async (newStatus, oldStatus) => {
               {{ searchError.message }}
             </UiMessage>
 
-            <ul
-              v-if="searchResults"
-              aria-label="Suchergebnisse"
-              class="space-y-40"
-            >
+            <ul v-if="searchResults" aria-label="Suchergebnisse" class="space-y-40">
               <li
                 v-for="searchResult in searchResults.member"
                 :key="getIdentifier(searchResult.item)"

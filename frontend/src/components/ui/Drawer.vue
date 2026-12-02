@@ -177,10 +177,7 @@ onBeforeUnmount(() => {
         <slot :append-target="appendTargetRef" />
       </div>
 
-      <div
-        v-if="slots.footer"
-        class="drawer-footer sticky bottom-0 bg-white px-16 pt-16 pb-24"
-      >
+      <div v-if="slots.footer" class="drawer-footer sticky bottom-0 bg-white px-16 pt-16 pb-24">
         <slot name="footer" />
       </div>
     </template>
@@ -218,19 +215,11 @@ onBeforeUnmount(() => {
 
 @supports (color: color-mix(in lab, red, red)) {
   .drawer-root::backdrop {
-    background-color: color-mix(
-      in oklab,
-      var(--color-gray-900) 0%,
-      transparent
-    );
+    background-color: color-mix(in oklab, var(--color-gray-900) 0%, transparent);
   }
 
   .drawer-root.drawer-open::backdrop {
-    background-color: color-mix(
-      in oklab,
-      var(--color-gray-900) 30%,
-      transparent
-    );
+    background-color: color-mix(in oklab, var(--color-gray-900) 30%, transparent);
   }
 }
 

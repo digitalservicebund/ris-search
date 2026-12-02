@@ -129,8 +129,7 @@ describe("CaselawSearchResult", () => {
   it("filters HTML tags except mark, i, b", () => {
     const text =
       '<mark>mark</mark> <i>i</i> <b>b</b> <img src="" alt="do not show"> <div>div</div> plain_text.';
-    const expectedSanitized =
-      "<mark>mark</mark> <i>i</i> <b>b</b>  div plain_text.";
+    const expectedSanitized = "<mark>mark</mark> <i>i</i> <b>b</b>  div plain_text.";
 
     const textMatches: TextMatch[] = [
       {
@@ -160,9 +159,7 @@ describe("CaselawSearchResult", () => {
   it("uses item headline as fallback when no text match is present", () => {
     renderComponent({ textMatches: [] });
 
-    expect(
-      screen.getByRole("link", { name: "Test Headline" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Test Headline" })).toBeInTheDocument();
   });
 
   it("displays static text when title is not present", () => {
@@ -443,9 +440,7 @@ describe("CaselawSearchResult", () => {
 
     const link = screen.getByRole("link", { name: "Test Headline" });
     const href = new URL(link.getAttribute("href")!, "http://localhost");
-    expect(href.searchParams.get("from")).toBe(
-      "/suche?query=BGB&documentKind=R&pageIndex=2",
-    );
+    expect(href.searchParams.get("from")).toBe("/suche?query=BGB&documentKind=R&pageIndex=2");
   });
 
   it("includes the current search URL as query param in preview section links", () => {
@@ -466,9 +461,7 @@ describe("CaselawSearchResult", () => {
 
     const sectionLink = screen.getByRole("link", { name: "Leitsatz:" });
     const href = new URL(sectionLink.getAttribute("href")!, "http://localhost");
-    expect(href.searchParams.get("from")).toBe(
-      "/suche?query=BGB&documentKind=R&pageIndex=2",
-    );
+    expect(href.searchParams.get("from")).toBe("/suche?query=BGB&documentKind=R&pageIndex=2");
   });
 
   describe("heading level", () => {
@@ -485,12 +478,8 @@ describe("CaselawSearchResult", () => {
 
       const heading = screen.getByRole("heading", { level: 3 });
       expect(heading).toBeInTheDocument();
-      expect(
-        screen.queryByRole("heading", { level: 2 }),
-      ).not.toBeInTheDocument();
-      expect(heading.closest("a")).toHaveClass(
-        "typo-headline-searchresult-compact",
-      );
+      expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
+      expect(heading.closest("a")).toHaveClass("typo-headline-searchresult-compact");
     });
   });
 });

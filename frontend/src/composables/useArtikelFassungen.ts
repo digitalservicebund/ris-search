@@ -1,9 +1,6 @@
 import type { JSONLDList, LegislationExpression } from "~/types/api.ts";
 import type { ProcessedHtml } from "~/utils/html/processHtml";
-import {
-  DANGEROUSLY_SKIP_SANITIZATION,
-  processHtml,
-} from "~/utils/html/processHtml";
+import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "~/utils/html/processHtml";
 
 interface ArtikelFassungCacheEntry {
   html?: ProcessedHtml;

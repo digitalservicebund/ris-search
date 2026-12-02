@@ -69,9 +69,7 @@ describe("LiteratureActionMenu", () => {
 
     await user.click(copyButton);
 
-    expect(await navigator.clipboard.readText()).toEqual(
-      "https://example.com/literature",
-    );
+    expect(await navigator.clipboard.readText()).toEqual("https://example.com/literature");
   });
 
   it("can open the print dialog", async () => {
@@ -108,9 +106,6 @@ describe("LiteratureActionMenu", () => {
     });
     expect(xmlLink).toBeVisible();
     expect(xmlLink).toBeEnabled();
-    expect(xmlLink).toHaveAttribute(
-      "href",
-      "https://example.com/v1/literature/XXLU000000001.xml",
-    );
+    expect(xmlLink).toHaveAttribute("href", "https://example.com/v1/literature/XXLU000000001.xml");
   });
 });

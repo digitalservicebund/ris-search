@@ -5,10 +5,7 @@ export type UseCaselawSeoInput = {
   firstParagraph?: string;
 };
 
-export function useCaselawSeo({
-  rechtsprechung,
-  firstParagraph,
-}: UseCaselawSeoInput) {
+export function useCaselawSeo({ rechtsprechung, firstParagraph }: UseCaselawSeoInput) {
   useSeo({
     title: buildTitle(rechtsprechung),
     description: buildDescription(rechtsprechung, firstParagraph),
@@ -25,9 +22,7 @@ function buildDescription(
   firstParagraph: string | undefined,
 ) {
   if (rechtsprechung?.leitsatz) {
-    const sentences = rechtsprechung.leitsatz
-      .split(/(?<=[.!?])\s+/)
-      .filter(Boolean);
+    const sentences = rechtsprechung.leitsatz.split(/(?<=[.!?])\s+/).filter(Boolean);
 
     return truncateAtWord(sentences.slice(0, 2).join(" "), 150);
   }
@@ -48,17 +43,10 @@ function buildOgTitle(rechtsprechung?: Rechtsprechung) {
 
   const court = rechtsprechung.gericht?.trim() || "";
   const dtype = rechtsprechung.dokumenttyp || fallback;
-  const date = rechtsprechung.datum
-    ? dateFormattedDDMMYYYY(rechtsprechung.datum)
-    : "";
+  const date = rechtsprechung.datum ? dateFormattedDDMMYYYY(rechtsprechung.datum) : "";
   const file = rechtsprechung.aktenzeichenListe?.[0] || "";
 
-  const parts = [
-    court && `${court}:`,
-    dtype,
-    date && `vom ${date}`,
-    file && `– ${file}`,
-  ]
+  const parts = [court && `${court}:`, dtype, date && `vom ${date}`, file && `– ${file}`]
     .filter(Boolean)
     .join(" ");
 

@@ -146,11 +146,7 @@ export const Clearable: Story = {
       const model = ref("Text");
       return { args, model };
     },
-    template: html`<UiInputText
-      v-model="model"
-      aria-label="Suchbegriff"
-      v-bind="args"
-    />`,
+    template: html`<UiInputText v-model="model" aria-label="Suchbegriff" v-bind="args" />`,
   }),
 };
 
@@ -164,11 +160,6 @@ export const SearchType: Story = {
       const model = ref("Suchbegriff");
       return { args, model };
     },
-    template: html`<UiInputText
-      v-model="model"
-      aria-label="Suche"
-      type="search"
-      v-bind="args"
-    />`,
+    template: html`<UiInputText v-model="model" aria-label="Suche" type="search" v-bind="args" />`,
   }),
 };

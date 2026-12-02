@@ -124,11 +124,7 @@ describe("getAdministrativeDirectiveDetailItems", () => {
     [["2025-01-01"], "01.01.2025", "Zitierdatum:"],
     [["2025-01-01", "invalid"], "01.01.2025", "Zitierdatum:"],
     [["2019-07-01", "2025-01-20"], "01.07.2019, 20.01.2025", "Zitierdaten:"],
-    [
-      ["2019-07-01", "invalid", "2025-01-20"],
-      "01.07.2019, 20.01.2025",
-      "Zitierdaten:",
-    ],
+    [["2019-07-01", "invalid", "2025-01-20"], "01.07.2019, 20.01.2025", "Zitierdaten:"],
   ])(
     "given citationDates '%o' creates item with value '%s' labeled '%s'",
     (citationDates, expectedValue, expectedLabel) => {

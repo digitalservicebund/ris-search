@@ -57,11 +57,7 @@ const sections = computed<Section[]>(() => {
               :key="`${index}-${link.text}`"
               class="typo-label1-regular wrap-break-word"
             >
-              <NuxtLink
-                v-if="link.to"
-                class="typo-link1-regular link-hover"
-                :to="link.to"
-              >
+              <NuxtLink v-if="link.to" class="typo-link1-regular link-hover" :to="link.to">
                 {{ link.text }}
               </NuxtLink>
               <template v-else>{{ link.text }}</template>

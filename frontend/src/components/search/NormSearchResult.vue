@@ -6,10 +6,7 @@ import type {
 } from "~/components/search/SearchResultHeader.vue";
 import type { LegislationExpression, SearchResult } from "~/types/api";
 import type { ProcessedHtml } from "~/utils/html/processHtml";
-import {
-  processSnippet,
-  SEARCH_SNIPPET_ALLOWLIST,
-} from "~/utils/html/processSnippet";
+import { processSnippet, SEARCH_SNIPPET_ALLOWLIST } from "~/utils/html/processSnippet";
 import type { SearchResultHeadingLevel } from "~/utils/search/searchResults";
 import {
   getMatch,
@@ -30,10 +27,7 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
 const route = useRoute();
 
 const headline = computed(() =>
-  getTitleWithFallback(
-    getMatch("name", searchResult.textMatches),
-    searchResult.item.name,
-  ),
+  getTitleWithFallback(getMatch("name", searchResult.textMatches), searchResult.item.name),
 );
 
 const secondaryTitle = computed<TextHeaderItem | undefined>(() =>
@@ -68,9 +62,7 @@ const headerItems = computed(() => {
   );
 
   if (privateFeaturesEnabled) {
-    const coverage = temporalCoverageToValidityInterval(
-      searchResult.item.temporalCoverage,
-    );
+    const coverage = temporalCoverageToValidityInterval(searchResult.item.temporalCoverage);
     const from = dateFormattedDDMMYYYY(coverage?.from);
     const to = dateFormattedDDMMYYYY(coverage?.to);
     dateValue = from && to ? `${from} - ${to}` : from;

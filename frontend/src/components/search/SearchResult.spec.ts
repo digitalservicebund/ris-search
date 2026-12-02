@@ -25,9 +25,7 @@ describe("SearchResult", () => {
       },
     });
 
-    expect(
-      container.querySelector("search-caselaw-search-result-stub"),
-    ).toBeInTheDocument();
+    expect(container.querySelector("search-caselaw-search-result-stub")).toBeInTheDocument();
   });
 
   it("shows the correct result for norm", () => {
@@ -44,9 +42,7 @@ describe("SearchResult", () => {
       },
     });
 
-    expect(
-      container.querySelector("search-norm-search-result-stub"),
-    ).toBeInTheDocument();
+    expect(container.querySelector("search-norm-search-result-stub")).toBeInTheDocument();
   });
 
   it("shows the correct result for literature", () => {
@@ -63,9 +59,7 @@ describe("SearchResult", () => {
       },
     });
 
-    expect(
-      container.querySelector("search-literature-search-result-stub"),
-    ).toBeInTheDocument();
+    expect(container.querySelector("search-literature-search-result-stub")).toBeInTheDocument();
   });
 
   it("shows the correct result for administrative directive", () => {
@@ -83,9 +77,7 @@ describe("SearchResult", () => {
     });
 
     expect(
-      container.querySelector(
-        "search-administrative-directive-search-result-stub",
-      ),
+      container.querySelector("search-administrative-directive-search-result-stub"),
     ).toBeInTheDocument();
   });
 
@@ -116,9 +108,10 @@ describe("SearchResult", () => {
       },
     });
 
-    expect(
-      container.querySelector("search-caselaw-search-result-stub"),
-    ).toHaveAttribute("headinglevel", "3");
+    expect(container.querySelector("search-caselaw-search-result-stub")).toHaveAttribute(
+      "headinglevel",
+      "3",
+    );
   });
 
   it("defaults the heading level to 2", () => {
@@ -135,8 +128,9 @@ describe("SearchResult", () => {
       },
     });
 
-    expect(
-      container.querySelector("search-caselaw-search-result-stub"),
-    ).toHaveAttribute("headinglevel", "2");
+    expect(container.querySelector("search-caselaw-search-result-stub")).toHaveAttribute(
+      "headinglevel",
+      "2",
+    );
   });
 });

@@ -19,9 +19,7 @@ describe("LegislationContent", () => {
 
     await userEvent.click(screen.getByRole("link", { name: "§ 1" }));
 
-    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(
-      `${normPath}/art-z1`,
-    );
+    expect(mockNavigateTo).toHaveBeenCalledExactlyOnceWith(`${normPath}/art-z1`);
   });
 
   it("renders slot content", () => {
@@ -32,9 +30,7 @@ describe("LegislationContent", () => {
     });
 
     expect(screen.getByText("Test content")).toBeInTheDocument();
-    expect(
-      screen.queryByText("Amtliches Inhaltsverzeichnis"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Amtliches Inhaltsverzeichnis")).not.toBeInTheDocument();
   });
 
   it("renders slot content and official Toc", () => {

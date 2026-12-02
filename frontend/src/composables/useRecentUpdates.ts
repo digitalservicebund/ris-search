@@ -7,10 +7,7 @@ import { DocumentKind } from "~/types/api";
 import { isLegislation } from "~/utils/anyDocument";
 import { getCurrentDateInGermany } from "~/utils/dateFormatting";
 import { temporalCoverageToValidityInterval } from "~/utils/norm";
-import {
-  buildLuceneQuery,
-  getLuceneSearchPath,
-} from "~/utils/search/luceneSearch";
+import { buildLuceneQuery, getLuceneSearchPath } from "~/utils/search/luceneSearch";
 
 export const RECENT_UPDATES_DOCUMENT_KINDS = [
   DocumentKind.Norm,
@@ -20,8 +17,7 @@ export const RECENT_UPDATES_DOCUMENT_KINDS = [
 ] as const;
 
 /** A document kind shown in the "Aktuelles" section. */
-export type RecentUpdatesDocumentKind =
-  (typeof RECENT_UPDATES_DOCUMENT_KINDS)[number];
+export type RecentUpdatesDocumentKind = (typeof RECENT_UPDATES_DOCUMENT_KINDS)[number];
 
 /** Number of results shown per document kind. */
 const RESULTS_PER_KIND = 5;
@@ -50,30 +46,22 @@ function fetchResults(
   });
 }
 
-function getNormDate(
-  searchResult: SearchResult<AnyDocument>,
-): Dayjs | undefined {
+function getNormDate(searchResult: SearchResult<AnyDocument>): Dayjs | undefined {
   if (!isLegislation(searchResult.item)) return undefined;
-  const coverage = temporalCoverageToValidityInterval(
-    searchResult.item.temporalCoverage,
-  );
+  const coverage = temporalCoverageToValidityInterval(searchResult.item.temporalCoverage);
   return coverage?.from;
 }
 
 /**
- * Picks the norms to show from a list of past and future norms. Tries to evenly
- * distribute between past and future by getting the results closest to today
- * from each. If not enough results are found, fills up with norms from the
- * other list if possible, or returns fewer results.
+ * Picks the norms to show from a list of past and future norms. Tries to evenly distribute between
+ * past and future by getting the results closest to today from each. If not enough results are
+ * found, fills up with norms from the other list if possible, or returns fewer results.
  *
  * @param past Norms that entered into force on or before today
  * @param future Norms entering into force after today
  * @returns List of recently updated norms
  */
-function pickNorms(
-  past: SearchResult<AnyDocument>[],
-  future: SearchResult<AnyDocument>[],
-) {
+function pickNorms(past: SearchResult<AnyDocument>[], future: SearchResult<AnyDocument>[]) {
   const reservedPerHalf = 2;
 
   const today = getCurrentDateInGermany().startOf("day");
@@ -100,22 +88,16 @@ function pickNorms(
   ];
 
   const remaining = sortBy(
-    [
-      ...nearestPast.slice(reservedPerHalf),
-      ...nearestFuture.slice(reservedPerHalf),
-    ],
+    [...nearestPast.slice(reservedPerHalf), ...nearestFuture.slice(reservedPerHalf)],
     "distanceToToday",
   );
 
   const picked = [...reserved, ...remaining].slice(0, RESULTS_PER_KIND);
 
-  return orderBy(picked, "timestamp", "desc").map(
-    ({ searchResult }) => searchResult,
-  );
+  return orderBy(picked, "timestamp", "desc").map(({ searchResult }) => searchResult);
 }
 
-const normWindowQuery = (range: string) =>
-  buildLuceneQuery(range, undefined, DocumentKind.Norm);
+const normWindowQuery = (range: string) => buildLuceneQuery(range, undefined, DocumentKind.Norm);
 
 function searchNorms() {
   const normWindowDays = 10;
@@ -143,16 +125,10 @@ function searchNorms() {
   return { requests: [past, future], search };
 }
 
-function searchOtherDocuments(
-  documentKind: Exclude<RecentUpdatesDocumentKind, DocumentKind.Norm>,
-) {
+function searchOtherDocuments(documentKind: Exclude<RecentUpdatesDocumentKind, DocumentKind.Norm>) {
   const request = fetchResults(documentKind, {
     key: `recent-updates-${documentKind}`,
-    query: buildLuceneQuery(
-      "",
-      { type: getDefaultDateFilterType(documentKind) },
-      documentKind,
-    ),
+    query: buildLuceneQuery("", { type: getDefaultDateFilterType(documentKind) }, documentKind),
     sort: "-date",
   });
 
@@ -172,9 +148,7 @@ function searchOtherDocuments(
  */
 export async function useRecentUpdates() {
   const searches = RECENT_UPDATES_DOCUMENT_KINDS.map((documentKind) =>
-    documentKind === DocumentKind.Norm
-      ? searchNorms()
-      : searchOtherDocuments(documentKind),
+    documentKind === DocumentKind.Norm ? searchNorms() : searchOtherDocuments(documentKind),
   );
 
   await Promise.all(searches.flatMap(({ requests }) => requests));

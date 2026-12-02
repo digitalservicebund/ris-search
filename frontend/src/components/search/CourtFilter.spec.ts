@@ -3,10 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { screen, waitFor } from "@testing-library/vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import CourtFilter from "~/components/search/CourtFilter.vue";
-import {
-  courtFilterDefaultSuggestions,
-  knownCourtLabels,
-} from "~/utils/search/courtFilter";
+import { courtFilterDefaultSuggestions, knownCourtLabels } from "~/utils/search/courtFilter";
 
 const mockData = [{ id: "TG Berlin", label: "Tagesgericht Berlin", count: 1 }];
 
@@ -38,9 +35,7 @@ describe("court autocomplete", () => {
 
     const input = screen.getByRole("combobox");
     expect(input).toHaveAccessibleName("Gericht");
-    expect(
-      screen.getByText("Bundesgericht auswählen oder weiteres Gericht suchen"),
-    ).toBeVisible();
+    expect(screen.getByText("Bundesgericht auswählen oder weiteres Gericht suchen")).toBeVisible();
   });
 
   it("renders an empty input field", async () => {
@@ -147,17 +142,13 @@ describe("court autocomplete", () => {
 
     await renderSuspended(CourtFilter);
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
     await user.click(screen.getByText("Bundesverfassungsgericht"));
 
     // The input now displays the expanded label, not the id. Reopening
     // should still search by "BVerfG" (what the backend's court filter
     // matches on), not "Bundesverfassungsgericht".
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
 
     await waitFor(() => {
       expect(mockFetch).toHaveBeenCalledWith("/v1/rechtsprechung/courts", {
@@ -172,16 +163,12 @@ describe("court autocomplete", () => {
     const user = userEvent.setup();
     const { unmount } = await renderSuspended(CourtFilter);
 
-    await user.click(
-      screen.getByRole("button", { name: "Vorschläge anzeigen" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Vorschläge anzeigen" }));
     await user.click(screen.getByText("Bundesverfassungsgericht"));
     unmount();
 
     await renderSuspended(CourtFilter, { props: { modelValue: "BVerfG" } });
 
-    expect(screen.getByRole("combobox")).toHaveValue(
-      "Bundesverfassungsgericht",
-    );
+    expect(screen.getByRole("combobox")).toHaveValue("Bundesverfassungsgericht");
   });
 });

@@ -29,9 +29,7 @@ const itemsWithContent = computed(() => items.filter((i) => !!i.value));
 
 <template>
   <div>
-    <p
-      class="typo-label2-regular flex flex-wrap items-baseline gap-x-12 gap-y-4 hyphens-auto"
-    >
+    <p class="typo-label2-regular flex flex-wrap items-baseline gap-x-12 gap-y-4 hyphens-auto">
       <span v-if="documentType" class="font-bold!" :id="documentType.id">{{
         documentType.value
       }}</span>
@@ -48,10 +46,7 @@ const itemsWithContent = computed(() => items.filter((i) => !!i.value));
         />
       </template>
     </p>
-    <p
-      v-if="secondaryItem?.value"
-      class="typo-label1-regular mt-8 hyphens-auto"
-    >
+    <p v-if="secondaryItem?.value" class="typo-label1-regular mt-8 hyphens-auto">
       <span>{{ secondaryItem.value }}</span>
     </p>
   </div>

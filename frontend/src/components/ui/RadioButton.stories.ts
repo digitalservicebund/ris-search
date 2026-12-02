@@ -24,11 +24,7 @@ export const Default: Story = {
       const checked = ref("");
       return { args, checked };
     },
-    template: html`<UiRadioButton
-      v-bind="args"
-      v-model="checked"
-      name="radio"
-    />`,
+    template: html`<UiRadioButton v-bind="args" v-model="checked" name="radio" />`,
   }),
 };
 
@@ -41,12 +37,7 @@ export const WithLabel: Story = {
     },
     template: html`
       <div class="flex items-center">
-        <UiRadioButton
-          v-bind="args"
-          v-model="checked"
-          id="radio-with-label"
-          name="radio"
-        />
+        <UiRadioButton v-bind="args" v-model="checked" id="radio-with-label" name="radio" />
         <label for="radio-with-label">Radio with label</label>
       </div>
     `,
@@ -63,30 +54,15 @@ export const Group: Story = {
     template: html`
       <div class="flex gap-32">
         <div class="flex items-center">
-          <UiRadioButton
-            v-model="checked"
-            id="radio-1"
-            name="radios"
-            value="radio-1"
-          />
+          <UiRadioButton v-model="checked" id="radio-1" name="radios" value="radio-1" />
           <label for="radio-1">One</label>
         </div>
         <div class="flex items-center">
-          <UiRadioButton
-            v-model="checked"
-            id="radio-2"
-            name="radios"
-            value="radio-2"
-          />
+          <UiRadioButton v-model="checked" id="radio-2" name="radios" value="radio-2" />
           <label for="radio-2">Two</label>
         </div>
         <div class="flex items-center">
-          <UiRadioButton
-            v-model="checked"
-            id="radio-3"
-            name="radios"
-            value="radio-3"
-          />
+          <UiRadioButton v-model="checked" id="radio-3" name="radios" value="radio-3" />
           <label for="radio-3">Three</label>
         </div>
       </div>
@@ -103,13 +79,7 @@ export const Disabled: Story = {
     },
     template: html`
       <div class="flex items-center">
-        <UiRadioButton
-          v-bind="args"
-          v-model="checked"
-          disabled
-          id="radio-disabled"
-          name="radio"
-        />
+        <UiRadioButton v-bind="args" v-model="checked" disabled id="radio-disabled" name="radio" />
         <label for="radio-disabled">Disabled radio</label>
       </div>
     `,
@@ -135,9 +105,7 @@ export const Invalid: Story = {
         />
         <label for="radio-invalid">Radio with error</label>
       </div>
-      <div id="radio-error" class="typo-label2-regular text-red-800">
-        Error description
-      </div>
+      <div id="radio-error" class="typo-label2-regular text-red-800">Error description</div>
     `,
   }),
 };

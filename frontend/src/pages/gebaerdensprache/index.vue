@@ -13,9 +13,7 @@ definePageMeta({
 <template>
   <NuxtLayout name="markdown-page" :static-content="text">
     <template #breadcrumb>
-      <Breadcrumbs
-        :items="[{ label: 'Inhalte in Deutscher Gebärdensprache (DGS)' }]"
-      />
+      <Breadcrumbs :items="[{ label: 'Inhalte in Deutscher Gebärdensprache (DGS)' }]" />
     </template>
   </NuxtLayout>
 </template>

@@ -27,9 +27,7 @@ export function temporalCoverageToValidityInterval(
 
 export type ValidityStatus = "InForce" | "FutureInForce" | "Expired";
 
-export function getValidityStatusLabel(
-  status?: ValidityStatus,
-): string | undefined {
+export function getValidityStatusLabel(status?: ValidityStatus): string | undefined {
   switch (status) {
     case "Expired":
       return "Außer Kraft";
@@ -42,9 +40,7 @@ export function getValidityStatusLabel(
   }
 }
 
-export function getValidityStatus(
-  validityInterval?: ValidityInterval,
-): ValidityStatus | undefined {
+export function getValidityStatus(validityInterval?: ValidityInterval): ValidityStatus | undefined {
   if (!validityInterval?.from && !validityInterval?.to) return undefined;
 
   const currentDate = getCurrentDateInGermany();
@@ -94,10 +90,7 @@ export function findNextFutureVersion<T extends WithTemporalCoverage>(
   return nextFutureVersion;
 }
 
-export function getManifestationUrl(
-  metadata: LegislationExpression | undefined,
-  format: string,
-) {
+export function getManifestationUrl(metadata: LegislationExpression | undefined, format: string) {
   const encoding = metadata?.encoding?.find((e) => e.encodingFormat === format);
   return encoding?.contentUrl;
 }
@@ -133,10 +126,9 @@ export function rewriteNormLink(
 }
 
 /**
- * Some eIds are already encoded in the XML data (e.g. "art-z§§ 1 bis 3"), but
- * the router decodes route params and encodes them again when building links.
- * Decoding the eId first makes it comparable to route params and prevents
- * double encoding, which would lead to 404s.
+ * Some eIds are already encoded in the XML data (e.g. "art-z§§ 1 bis 3"), but the router decodes
+ * route params and encodes them again when building links. Decoding the eId first makes it
+ * comparable to route params and prevents double encoding, which would lead to 404s.
  */
 export function decodeEId(eId: string): string {
   try {
@@ -146,13 +138,8 @@ export function decodeEId(eId: string): string {
   }
 }
 
-export function legislationArticlePath(
-  identifier: string,
-  eId?: string,
-): string {
-  return eId
-    ? `/gesetze/${identifier}/${decodeEId(eId)}`
-    : `/gesetze/${identifier}`;
+export function legislationArticlePath(identifier: string, eId?: string): string {
+  return eId ? `/gesetze/${identifier}/${decodeEId(eId)}` : `/gesetze/${identifier}`;
 }
 
 export function getNormTitle(norm: LegislationExpression): string {
@@ -175,20 +162,14 @@ export function getMostRelevantExpression(
   }
 
   const referenceDate = getCurrentDateInGermanyFormatted();
-  const [future, past] = partition(
-    expressions,
-    (item) => item.temporalCoverage >= referenceDate,
-  );
+  const [future, past] = partition(expressions, (item) => item.temporalCoverage >= referenceDate);
 
   if (future.length > 0) {
     return sortBy(future, "legislationLegalForce")[0]?.legislationIdentifier;
   }
 
   if (past.length > 0) {
-    return (
-      sortBy(past, "legislationLegalForce").at(-1)?.legislationIdentifier ??
-      null
-    );
+    return sortBy(past, "legislationLegalForce").at(-1)?.legislationIdentifier ?? null;
   }
 }
 

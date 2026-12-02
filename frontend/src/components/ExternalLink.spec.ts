@@ -14,10 +14,7 @@ describe("ExternalLink", () => {
       name: "Example (öffnet in einem neuen Tab)",
     });
 
-    expect(link).toHaveAttribute(
-      "href",
-      expect.stringContaining("https://example.com"),
-    );
+    expect(link).toHaveAttribute("href", expect.stringContaining("https://example.com"));
 
     expect(link).toHaveAttribute("target", "_blank");
   });

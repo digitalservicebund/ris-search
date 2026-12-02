@@ -19,9 +19,7 @@ describe("document", () => {
       },
     });
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Title",
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Title");
   });
 
   it("renders an optional secondary title above the main title", async () => {
@@ -34,9 +32,7 @@ describe("document", () => {
     });
 
     expect(screen.getByText("Secondary title")).toBeVisible();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Title",
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Title");
   });
 
   it("renders title placeholder if no title provided", async () => {
@@ -47,9 +43,7 @@ describe("document", () => {
       },
     });
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Title Placeholder",
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Title Placeholder");
   });
 
   it("renders message slot", async () => {
@@ -69,10 +63,7 @@ describe("document", () => {
     await renderSuspended(DocumentLayout, {
       props: {
         titlePlaceholder: "Title Placeholder",
-        breadcrumbs: [
-          { label: "Breadcrumb 1", route: "/someRoute" },
-          { label: "Breadcrumb 2" },
-        ],
+        breadcrumbs: [{ label: "Breadcrumb 1", route: "/someRoute" }, { label: "Breadcrumb 2" }],
         views: defaultViews,
       },
       global: {
@@ -158,14 +149,8 @@ describe("document", () => {
       },
     });
 
-    expect(screen.getByRole("tab", { name: /Text/ })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    expect(screen.getByRole("tab", { name: /Details/ })).toHaveAttribute(
-      "aria-selected",
-      "false",
-    );
+    expect(screen.getByRole("tab", { name: /Text/ })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: /Details/ })).toHaveAttribute("aria-selected", "false");
     expect(screen.getByText("Text Content")).toBeVisible();
   });
 
@@ -183,14 +168,8 @@ describe("document", () => {
       },
     });
 
-    expect(screen.getByRole("tab", { name: /Text/ })).toHaveAttribute(
-      "aria-selected",
-      "false",
-    );
-    expect(screen.getByRole("tab", { name: /Details/ })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    expect(screen.getByRole("tab", { name: /Text/ })).toHaveAttribute("aria-selected", "false");
+    expect(screen.getByRole("tab", { name: /Details/ })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Details Content")).toBeVisible();
   });
 });

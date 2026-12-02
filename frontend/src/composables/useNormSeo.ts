@@ -8,11 +8,7 @@ export type UseNormSeoInput = {
   validityStatus?: ValidityStatus;
 };
 
-export function useNormSeo({
-  norm,
-  validityInterval,
-  validityStatus,
-}: UseNormSeoInput) {
+export function useNormSeo({ norm, validityInterval, validityStatus }: UseNormSeoInput) {
   useSeo({
     title: buildTitle(norm, validityInterval, validityStatus),
     description: buildDescription(norm),
@@ -26,18 +22,16 @@ function buildTitle(
   validityStatus?: ValidityStatus,
 ) {
   const validityIntervalPart = buildValidityTitleLabel(validityInterval);
-  const validityStatusPart = validityStatus
-    ? `, ${getValidityStatusLabel(validityStatus)}`
-    : "";
+  const validityStatusPart = validityStatus ? `, ${getValidityStatusLabel(validityStatus)}` : "";
 
   return `${norm.abbreviation}${validityIntervalPart}${validityStatusPart}`;
 }
 
 /**
- * Build a label to be used as part of a page title. If both dates are available
- * it returns a range e.g. `, 01.01.2025-01.01.2026`. If only one of the dates
- * exists, the date prefixed with a `vom` or `bis` is returned. NOTE: the string
- * is prefixed with a `, ` so it can directly be inserted in to a title string.
+ * Build a label to be used as part of a page title. If both dates are available it returns a range
+ * e.g. `, 01.01.2025-01.01.2026`. If only one of the dates exists, the date prefixed with a `vom`
+ * or `bis` is returned. NOTE: the string is prefixed with a `, ` so it can directly be inserted in
+ * to a title string.
  *
  * @param validityInterval
  */

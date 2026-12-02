@@ -44,7 +44,6 @@ test("public: serves ecli robots.txt for DG_JUSTICE_CRAWLER user agent", async (
     headers: { "User-Agent": "DG_JUSTICE_CRAWLER" },
   });
 
-  const expected =
-    "User-agent: *\nDisallow: /\nUser-agent: DG_JUSTICE_CRAWLER\n";
+  const expected = "User-agent: *\nDisallow: /\nUser-agent: DG_JUSTICE_CRAWLER\n";
   expect(await response.text()).toBe(expected);
 });

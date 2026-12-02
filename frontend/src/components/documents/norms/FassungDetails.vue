@@ -10,14 +10,13 @@ type FassungDetailsContent = {
   error: boolean;
 };
 
-const { currentLegislationIdentifier, current, fassungEId, detailsContent } =
-  defineProps<{
-    currentLegislationIdentifier: string;
-    current: boolean;
-    fassungEId: string;
-    /** Undefined while the content is loading */
-    detailsContent?: FassungDetailsContent;
-  }>();
+const { currentLegislationIdentifier, current, fassungEId, detailsContent } = defineProps<{
+  currentLegislationIdentifier: string;
+  current: boolean;
+  fassungEId: string;
+  /** Undefined while the content is loading */
+  detailsContent?: FassungDetailsContent;
+}>();
 
 const route = useRoute();
 
@@ -31,24 +30,17 @@ const gesamtausgabeLink = computed(() => {
   if (gesamtausgabenSorted.value.length !== 1) return undefined;
 
   const gesamtausgabe = gesamtausgabenSorted.value[0]!;
-  const formattedTemporalCoverage = formatTemporalCoverage(
-    gesamtausgabe.temporalCoverage,
-  );
+  const formattedTemporalCoverage = formatTemporalCoverage(gesamtausgabe.temporalCoverage);
   const label = `Gesamtausgabe ${formattedTemporalCoverage}öffnen`;
   const to = {
-    path: legislationArticlePath(
-      gesamtausgabe.legislationIdentifier,
-      fassungEId,
-    ),
+    path: legislationArticlePath(gesamtausgabe.legislationIdentifier, fassungEId),
     query: { from: route.query.from },
   };
 
   return {
     label,
     to,
-    alreadyOpen:
-      current &&
-      gesamtausgabe.legislationIdentifier === currentLegislationIdentifier,
+    alreadyOpen: current && gesamtausgabe.legislationIdentifier === currentLegislationIdentifier,
   };
 });
 
@@ -86,12 +78,7 @@ const drawerId = useId();
 </script>
 
 <template>
-  <UiMessage
-    v-if="detailsContent?.error"
-    severity="error"
-    class="m-16"
-    role="alert"
-  >
+  <UiMessage v-if="detailsContent?.error" severity="error" class="m-16" role="alert">
     Es ist ein Fehler aufgetreten.
   </UiMessage>
   <template v-else-if="detailsContent">
@@ -138,11 +125,7 @@ const drawerId = useId();
             <div class="flex">
               <UiButton
                 severity="info"
-                :label="
-                  showMoreMobile.showingAll
-                    ? 'Weniger anzeigen'
-                    : 'Alles anzeigen'
-                "
+                :label="showMoreMobile.showingAll ? 'Weniger anzeigen' : 'Alles anzeigen'"
                 class="flex-1"
                 @click="toggleShowMoreMobile"
               />
@@ -169,11 +152,7 @@ const drawerId = useId();
               v-if="showMoreDesktop.hasMore"
               severity="info"
               size="small"
-              :label="
-                showMoreDesktop.showingAll
-                  ? 'Weniger anzeigen'
-                  : 'Alles anzeigen'
-              "
+              :label="showMoreDesktop.showingAll ? 'Weniger anzeigen' : 'Alles anzeigen'"
               class="mt-8 mb-4 scroll-my-16"
               @click="toggleShowMoreDesktop"
             />

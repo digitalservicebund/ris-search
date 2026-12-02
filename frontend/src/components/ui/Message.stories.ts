@@ -99,9 +99,7 @@ export const WithLink: Story = {
     template: html`
       <UiMessage v-bind="args">
         Sie lesen einen historischen Paragraphen.
-        <a href="#" class="typo-link2-regular"
-          >Zum aktuell gültigen Paragraphen</a
-        >
+        <a href="#" class="typo-link2-regular">Zum aktuell gültigen Paragraphen</a>
       </UiMessage>
     `,
   }),
@@ -123,9 +121,9 @@ export const WithHeadingAndContent: Story = {
 };
 
 /**
- * Each severity comes with a default icon. Use the `icon` slot to replace it,
- * for example when the message reflects a state rather than a severity. The
- * custom icon is sized and colored to match the severity automatically.
+ * Each severity comes with a default icon. Use the `icon` slot to replace it, for example when the
+ * message reflects a state rather than a severity. The custom icon is sized and colored to match
+ * the severity automatically.
  */
 export const WithCustomIcon: Story = {
   render: (args) => ({

@@ -1,8 +1,5 @@
 import { DocumentKind } from "~/types/api";
-import {
-  dateFilterToQuery,
-  type DateFilterValue,
-} from "~/utils/search/dateFilterType";
+import { dateFilterToQuery, type DateFilterValue } from "~/utils/search/dateFilterType";
 
 /**
  * Returns the Lucene search endpoint for a document kind.
@@ -31,7 +28,7 @@ export function getLuceneSearchPath(documentKind: DocumentKind): string {
  * @param dateFilter Date filter to apply, if any
  * @param documentKind Kind of documents to search for
  * @returns Combined Lucene query, or an empty string if there is nothing to
- *   filter by
+ * filter by
  */
 export function buildLuceneQuery(
   query: string,

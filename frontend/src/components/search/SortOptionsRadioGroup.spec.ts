@@ -13,12 +13,8 @@ describe("SortOptionsRadioGroup", () => {
     const options = screen.getAllByRole("radio");
     expect(options).toHaveLength(3);
     expect(screen.getByRole("radio", { name: "Relevanz" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("radio", { name: "Datum: Älteste zuerst" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("radio", { name: "Datum: Neueste zuerst" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Datum: Älteste zuerst" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Datum: Neueste zuerst" })).toBeInTheDocument();
   });
 
   it("computes correct sort options for 'caselaw' document kind", () => {
@@ -27,12 +23,8 @@ describe("SortOptionsRadioGroup", () => {
     });
 
     expect(screen.getAllByRole("radio")).toHaveLength(5);
-    expect(
-      screen.getByRole("radio", { name: "Gericht: Von A nach Z" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("radio", { name: "Gericht: Von Z nach A" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Gericht: Von A nach Z" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Gericht: Von Z nach A" })).toBeInTheDocument();
   });
 
   it("reflects the current model value as the checked option", () => {
@@ -58,9 +50,7 @@ describe("SortOptionsRadioGroup", () => {
       props: { documentKind: DocumentKind.All },
     });
 
-    await user.click(
-      screen.getByRole("radio", { name: "Datum: Älteste zuerst" }),
-    );
+    await user.click(screen.getByRole("radio", { name: "Datum: Älteste zuerst" }));
 
     expect(emitted("update:modelValue")).toContainEqual(["date"]);
   });

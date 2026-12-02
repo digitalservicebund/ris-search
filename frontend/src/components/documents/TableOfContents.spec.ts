@@ -106,12 +106,8 @@ describe("TableOfContents", () => {
         name: "Inhalte",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("treeitem", { name: "1, Chapter 1" }),
-    ).toBeVisible();
-    expect(
-      screen.getByRole("treeitem", { name: "2, Chapter 2" }),
-    ).toBeVisible();
+    expect(screen.getByRole("treeitem", { name: "1, Chapter 1" })).toBeVisible();
+    expect(screen.getByRole("treeitem", { name: "2, Chapter 2" })).toBeVisible();
   });
 
   it("renders the navigation subtitle", async () => {
@@ -142,20 +138,20 @@ describe("TableOfContents", () => {
   it("does not expand any nodes by default", async () => {
     await renderComponent();
 
-    expect(
-      screen.queryByRole("treeitem", { name: "1.1, Section 1.1" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("treeitem", { name: "1.1, Section 1.1" })).not.toBeInTheDocument();
   });
 
   it("expands the selected path and selects the target item", async () => {
     await renderComponent({ selectedKey: "subsection1-2-1" });
 
-    expect(
-      screen.getByRole("treeitem", { name: "1.2, Section 1.2" }),
-    ).toHaveAttribute("aria-expanded", "true");
-    expect(
-      screen.getByRole("treeitem", { name: "1.2.1, Subsection 1.2.1" }),
-    ).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("treeitem", { name: "1.2, Section 1.2" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    expect(screen.getByRole("treeitem", { name: "1.2.1, Subsection 1.2.1" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
   it("toggles a node open and closed via the expand button", async () => {
@@ -167,14 +163,10 @@ describe("TableOfContents", () => {
     });
 
     await user.click(expandButtons[0]!);
-    expect(
-      screen.getByRole("treeitem", { name: "1.1, Section 1.1" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("treeitem", { name: "1.1, Section 1.1" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Ebene schließen" }));
-    expect(
-      screen.queryByRole("treeitem", { name: "1.1, Section 1.1" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("treeitem", { name: "1.1, Section 1.1" })).not.toBeInTheDocument();
   });
 
   it("shows the floating button before the drawer is opened", async () => {

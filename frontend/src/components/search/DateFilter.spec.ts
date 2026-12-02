@@ -13,25 +13,15 @@ describe("DateFilter", () => {
         },
       });
 
-      expect(
-        screen.getByRole("form", { name: "Filter nach Datum" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("form", { name: "Filter nach Datum" })).toBeInTheDocument();
 
-      expect(
-        screen.queryByRole("radio", { name: "Aktuell gültig" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("radio", { name: "Aktuell gültig" })).not.toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Bestimmtes Datum" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Bestimmtes Datum" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" })).toBeInTheDocument();
     });
 
     it("filters by 'Keine zeitliche Begrenzung'", async () => {
@@ -44,9 +34,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.click(
-        screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }),
-      );
+      await user.click(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }));
 
       expect(emitted("update:modelValue")).toContainEqual([
         { type: "allTime", form: undefined, to: undefined },
@@ -82,10 +70,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "Datum" }),
-        "01.01.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "Datum" }), "01.01.2026");
 
       expect(modelValue).toEqual({ type: "specificDate", from: "2026-01-01" });
     });
@@ -100,9 +85,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.click(
-        screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }),
-      );
+      await user.click(screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }));
 
       expect(emitted("update:modelValue")).toContainEqual([
         { type: "period", form: undefined, to: undefined },
@@ -121,10 +104,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "von" }),
-        "01.01.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "von" }), "01.01.2026");
 
       expect(modelValue).toEqual({
         type: "period",
@@ -145,10 +125,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "bis" }),
-        "31.12.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "bis" }), "31.12.2026");
 
       expect(modelValue).toEqual({
         type: "period",
@@ -166,25 +143,15 @@ describe("DateFilter", () => {
         },
       });
 
-      expect(
-        screen.getByRole("form", { name: "Filter nach Gültigkeit" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("form", { name: "Filter nach Gültigkeit" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Aktuell gültig" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Aktuell gültig" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Bestimmtes Datum" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Bestimmtes Datum" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" })).toBeInTheDocument();
     });
 
     it("filters by 'Aktuell gültig'", async () => {
@@ -214,9 +181,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.click(
-        screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }),
-      );
+      await user.click(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }));
 
       expect(emitted("update:modelValue")).toContainEqual([
         { type: "allTime", form: undefined, to: undefined },
@@ -252,10 +217,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "Datum" }),
-        "01.01.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "Datum" }), "01.01.2026");
 
       expect(modelValue).toEqual({ type: "specificDate", from: "2026-01-01" });
     });
@@ -270,9 +232,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.click(
-        screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }),
-      );
+      await user.click(screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }));
 
       expect(emitted("update:modelValue")).toContainEqual([
         { type: "period", form: undefined, to: undefined },
@@ -291,10 +251,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "von" }),
-        "01.01.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "von" }), "01.01.2026");
 
       expect(modelValue).toEqual({
         type: "period",
@@ -315,10 +272,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "bis" }),
-        "31.12.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "bis" }), "31.12.2026");
 
       expect(modelValue).toEqual({
         type: "period",
@@ -336,25 +290,15 @@ describe("DateFilter", () => {
         },
       });
 
-      expect(
-        screen.getByRole("form", { name: "Filter nach Inkrafttreten" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("form", { name: "Filter nach Inkrafttreten" })).toBeInTheDocument();
 
-      expect(
-        screen.queryByRole("radio", { name: "Aktuell gültig" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("radio", { name: "Aktuell gültig" })).not.toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Bestimmtes Datum" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Bestimmtes Datum" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" })).toBeInTheDocument();
     });
 
     it("filters by 'Keine zeitliche Begrenzung'", async () => {
@@ -367,9 +311,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.click(
-        screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }),
-      );
+      await user.click(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }));
 
       expect(emitted("update:modelValue")).toContainEqual([
         { type: "allTime", form: undefined, to: undefined },
@@ -405,10 +347,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "Datum" }),
-        "01.01.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "Datum" }), "01.01.2026");
 
       expect(modelValue).toEqual({ type: "specificDate", from: "2026-01-01" });
     });
@@ -423,9 +362,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.click(
-        screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }),
-      );
+      await user.click(screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }));
 
       expect(emitted("update:modelValue")).toContainEqual([
         { type: "period", form: undefined, to: undefined },
@@ -444,10 +381,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "von" }),
-        "01.01.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "von" }), "01.01.2026");
 
       expect(modelValue).toEqual({
         type: "period",
@@ -468,10 +402,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.type(
-        screen.getByRole("textbox", { name: "bis" }),
-        "31.12.2026",
-      );
+      await user.type(screen.getByRole("textbox", { name: "bis" }), "31.12.2026");
 
       expect(modelValue).toEqual({
         type: "period",
@@ -493,25 +424,15 @@ describe("DateFilter", () => {
         screen.getByRole("form", { name: "Filter nach Veröffentlichungsjahr" }),
       ).toBeInTheDocument();
 
-      expect(
-        screen.queryByRole("radio", { name: "Aktuell gültig" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("radio", { name: "Aktuell gültig" })).not.toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" })).toBeInTheDocument();
 
-      expect(
-        screen.queryByRole("radio", { name: "Bestimmtes Datum" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("radio", { name: "Bestimmtes Datum" })).not.toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Bestimmtes Jahr" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Bestimmtes Jahr" })).toBeInTheDocument();
 
-      expect(
-        screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" })).toBeInTheDocument();
     });
 
     it("filters by 'Keine zeitliche Begrenzung'", async () => {
@@ -524,9 +445,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.click(
-        screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }),
-      );
+      await user.click(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }));
 
       expect(emitted("update:modelValue")).toContainEqual([
         { type: "allTime", form: undefined, to: undefined },
@@ -577,9 +496,7 @@ describe("DateFilter", () => {
         },
       });
 
-      await user.click(
-        screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }),
-      );
+      await user.click(screen.getByRole("radio", { name: "Innerhalb eines Zeitraums" }));
 
       expect(emitted("update:modelValue")).toContainEqual([
         { type: "period", form: undefined, to: undefined },

@@ -13,10 +13,7 @@ const mobileServiceMenuId = useId();
 </script>
 
 <template>
-  <header
-    id="top"
-    class="flex flex-col border-b border-b-gray-400 bg-white print:hidden"
-  >
+  <header id="top" class="flex flex-col border-b border-b-gray-400 bg-white print:hidden">
     <AppBanner />
     <AppServiceMenu
       class="content-gutters hidden py-16 md:flex md:justify-end"
@@ -25,9 +22,7 @@ const mobileServiceMenuId = useId();
     />
     <nav class="flex flex-col pt-16 md:gap-24 md:pt-0" aria-label="Hauptmenü">
       <!-- Desktop nav -->
-      <div
-        class="content-gutters flex items-center justify-between gap-16 pb-16"
-      >
+      <div class="content-gutters flex items-center justify-between gap-16 pb-16">
         <AppLogo />
 
         <!-- Mobile menu toggle -->

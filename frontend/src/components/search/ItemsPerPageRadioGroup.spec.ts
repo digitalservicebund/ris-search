@@ -21,9 +21,7 @@ describe("ItemsPerPageRadioGroup", () => {
     });
 
     expect(screen.getByRole("radio", { name: "50" })).toBeChecked();
-    expect(
-      screen.getByRole("radio", { name: itemsPerPageOptions[0] }),
-    ).not.toBeChecked();
+    expect(screen.getByRole("radio", { name: itemsPerPageOptions[0] })).not.toBeChecked();
   });
 
   it("emits the new model value when an option is selected", async () => {

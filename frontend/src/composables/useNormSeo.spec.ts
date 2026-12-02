@@ -38,9 +38,7 @@ describe("useNormSeo", () => {
         norm: { abbreviation: "FooBar" } as LegislationExpression,
       });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ title: "FooBar" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ title: "FooBar" }));
     });
 
     it.each([
@@ -54,9 +52,7 @@ describe("useNormSeo", () => {
         validityInterval: { from, to },
       });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ title: `FooBar${expected}` }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ title: `FooBar${expected}` }));
     });
 
     it("appends validity status", () => {
@@ -94,9 +90,7 @@ describe("useNormSeo", () => {
         norm: { abbreviation: "FooBar" } as LegislationExpression,
       });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ description: "" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ description: "" }));
     });
 
     it("uses alternateName as description", () => {
@@ -153,9 +147,7 @@ describe("useNormSeo", () => {
         } as LegislationExpression,
       });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ ogTitle: "FooBar" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ ogTitle: "FooBar" }));
     });
 
     it("appends validFrom date", () => {
@@ -175,9 +167,7 @@ describe("useNormSeo", () => {
         validityInterval: { from: undefined, to: dayjs("01-01-2026") },
       });
 
-      expect(useSeo).toHaveBeenCalledWith(
-        expect.objectContaining({ ogTitle: "FooBar" }),
-      );
+      expect(useSeo).toHaveBeenCalledWith(expect.objectContaining({ ogTitle: "FooBar" }));
     });
 
     it("appends validity status label", () => {

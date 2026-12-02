@@ -12,10 +12,7 @@ const dateSortOptions: SortOption[] = [
   { label: "Datum: Neueste zuerst", value: reversedSortMode(sortMode.date) },
 ];
 
-const sharedSortOptions: SortOption[] = [
-  relevanceSortOption,
-  ...dateSortOptions,
-];
+const sharedSortOptions: SortOption[] = [relevanceSortOption, ...dateSortOptions];
 
 const caselawSortOptions: SortOption[] = [
   relevanceSortOption,

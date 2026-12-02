@@ -2,10 +2,7 @@ import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { screen } from "@testing-library/vue";
 import { describe } from "vitest";
 import AdministrativeDirectiveSearchResult from "~/components/search/AdministrativeDirectiveSearchResult.vue";
-import type {
-  AdministrativeDirectiveSearchSchema,
-  SearchResult,
-} from "~/types/api";
+import type { AdministrativeDirectiveSearchSchema, SearchResult } from "~/types/api";
 import type { SearchResultHeadingLevel } from "~/utils/search/searchResults";
 
 const searchResult: SearchResult<AdministrativeDirectiveSearchSchema> = {
@@ -156,9 +153,7 @@ describe("AdministrativeDirectiveSearchResult", () => {
         ],
       });
 
-      expect(
-        screen.getByRole("link", { name: "Kurzreferat:" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Kurzreferat:" })).toBeInTheDocument();
       const linkMark = screen.getByText("highlighted Text");
       expect(linkMark.tagName).toBe("MARK");
 
@@ -170,8 +165,7 @@ describe("AdministrativeDirectiveSearchResult", () => {
     it("filters HTML tags except mark, i, b", async () => {
       const text =
         '<mark>mark</mark> <i>i</i> <b>b</b> <img src="" alt="do not show"> <div>div</div> plain_text.';
-      const expectedSanitized =
-        "<mark>mark</mark> <i>i</i> <b>b</b>  div plain_text.";
+      const expectedSanitized = "<mark>mark</mark> <i>i</i> <b>b</b>  div plain_text.";
 
       await renderComponent({
         textMatches: [
@@ -253,12 +247,8 @@ describe("AdministrativeDirectiveSearchResult", () => {
 
       const heading = screen.getByRole("heading", { level: 3 });
       expect(heading).toBeInTheDocument();
-      expect(
-        screen.queryByRole("heading", { level: 2 }),
-      ).not.toBeInTheDocument();
-      expect(heading.closest("a")).toHaveClass(
-        "typo-headline-searchresult-compact",
-      );
+      expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
+      expect(heading.closest("a")).toHaveClass("typo-headline-searchresult-compact");
     });
   });
 });

@@ -5,10 +5,7 @@ import { ref } from "vue";
 import type { AnyDocument, SearchResult } from "~/types/api";
 import { DocumentKind } from "~/types/api";
 import { isLegislation } from "~/utils/anyDocument";
-import {
-  RECENT_UPDATES_DOCUMENT_KINDS,
-  useRecentUpdates,
-} from "./useRecentUpdates";
+import { RECENT_UPDATES_DOCUMENT_KINDS, useRecentUpdates } from "./useRecentUpdates";
 
 /** Fixed "today" so that the distance to the current date is deterministic. */
 const TODAY = "2026-08-28";
@@ -35,8 +32,8 @@ function result(name: string) {
 }
 
 /**
- * A legislation result entering into force on the given date, i.e. the date the
- * backend sorts norms by.
+ * A legislation result entering into force on the given date, i.e. the date the backend sorts norms
+ * by.
  */
 function norm(entryIntoForce: string) {
   return {
@@ -64,9 +61,8 @@ function mockRequest(
 }
 
 const { useRisBackendMock } = vi.hoisted(() => ({
-  useRisBackendMock: vi.fn(
-    (url: string, _options: MockedOptions): MockedRequest =>
-      mockRequest([result(url)]),
+  useRisBackendMock: vi.fn((url: string, _options: MockedOptions): MockedRequest =>
+    mockRequest([result(url)]),
   ),
 }));
 
@@ -78,10 +74,7 @@ function isPastNormCall(options: MockedOptions) {
 }
 
 /** Mocks the norms searches, leaving the other document kinds untouched. */
-function mockNorms(
-  past: SearchResult<AnyDocument>[],
-  future: SearchResult<AnyDocument>[],
-) {
+function mockNorms(past: SearchResult<AnyDocument>[], future: SearchResult<AnyDocument>[]) {
   useRisBackendMock.mockImplementation((url, options) => {
     if (!url.endsWith("/legislation")) return mockRequest([result(url)]);
     return mockRequest(isPastNormCall(options) ? past : future);
@@ -89,24 +82,17 @@ function mockNorms(
 }
 
 const normCalls = () =>
-  useRisBackendMock.mock.calls.filter((call) =>
-    call[0].endsWith("/legislation"),
-  );
+  useRisBackendMock.mock.calls.filter((call) => call[0].endsWith("/legislation"));
 
 const pastNormCall = () => normCalls().find((call) => isPastNormCall(call[1]))!;
-const futureNormCall = () =>
-  normCalls().find((call) => !isPastNormCall(call[1]))!;
+const futureNormCall = () => normCalls().find((call) => !isPastNormCall(call[1]))!;
 
 /** The entry-into-force dates of the norms shown, in the order they appear. */
 const normDates = (searches: Awaited<ReturnType<typeof useRecentUpdates>>) =>
-  searches[0]!.searchResults.value.map((r) =>
-    isLegislation(r.item) ? r.item.name : undefined,
-  );
+  searches[0]!.searchResults.value.map((r) => (isLegislation(r.item) ? r.item.name : undefined));
 
 const otherCalls = () =>
-  useRisBackendMock.mock.calls.filter(
-    (call) => !call[0].endsWith("/legislation"),
-  );
+  useRisBackendMock.mock.calls.filter((call) => !call[0].endsWith("/legislation"));
 
 describe("useRecentUpdates", () => {
   beforeEach(() => {
@@ -221,15 +207,11 @@ describe("useRecentUpdates", () => {
 
     const searches = await useRecentUpdates();
 
-    const caseLaw = searches.find(
-      (s) => s.documentKind === DocumentKind.CaseLaw,
-    );
+    const caseLaw = searches.find((s) => s.documentKind === DocumentKind.CaseLaw);
     expect(caseLaw!.searchError.value).toBe(failure);
     expect(caseLaw!.searchResults.value).toEqual([]);
 
-    for (const other of searches.filter(
-      (s) => s.documentKind !== DocumentKind.CaseLaw,
-    )) {
+    for (const other of searches.filter((s) => s.documentKind !== DocumentKind.CaseLaw)) {
       expect(other.searchError.value).toBeNull();
     }
   });
@@ -238,21 +220,9 @@ describe("useRecentUpdates", () => {
     it("keeps the norms closest to the current date", async () => {
       mockNorms(
         // Nearest past first, as returned by the descending search
-        [
-          "2026-08-27",
-          "2026-08-25",
-          "2026-08-22",
-          "2026-08-20",
-          "2026-08-18",
-        ].map(norm),
+        ["2026-08-27", "2026-08-25", "2026-08-22", "2026-08-20", "2026-08-18"].map(norm),
         // Nearest future first, as returned by the ascending search
-        [
-          "2026-08-29",
-          "2026-08-30",
-          "2026-09-01",
-          "2026-09-04",
-          "2026-09-07",
-        ].map(norm),
+        ["2026-08-29", "2026-08-30", "2026-09-01", "2026-09-04", "2026-09-07"].map(norm),
       );
 
       const searches = await useRecentUpdates();
@@ -305,13 +275,7 @@ describe("useRecentUpdates", () => {
 
     it("returns all norms in the past when there are no future ones", async () => {
       mockNorms(
-        [
-          "2026-08-27",
-          "2026-08-25",
-          "2026-08-22",
-          "2026-08-20",
-          "2026-08-18",
-        ].map(norm),
+        ["2026-08-27", "2026-08-25", "2026-08-22", "2026-08-20", "2026-08-18"].map(norm),
         [],
       );
 
@@ -329,13 +293,7 @@ describe("useRecentUpdates", () => {
     it("returns all norms in the future when there are no past ones", async () => {
       mockNorms(
         [],
-        [
-          "2026-08-29",
-          "2026-08-30",
-          "2026-09-01",
-          "2026-09-04",
-          "2026-09-07",
-        ].map(norm),
+        ["2026-08-29", "2026-08-30", "2026-09-01", "2026-09-04", "2026-09-07"].map(norm),
       );
 
       const searches = await useRecentUpdates();

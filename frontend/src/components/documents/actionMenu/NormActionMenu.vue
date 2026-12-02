@@ -28,13 +28,8 @@ const actions = computed(() => {
 
   const workEli = metadata.exampleOfWork.legislationIdentifier;
   const speakableUrlPath = normalizeRisAbbreviation(metadata.risAbbreviation);
-  const dynamicExpressionLink = href.replace(
-    /eli.+$/,
-    speakableUrlPath ?? workEli,
-  );
-  const xmlUrl = useBackendUrl(
-    getManifestationUrl(metadata, "application/xml"),
-  );
+  const dynamicExpressionLink = href.replace(/eli.+$/, speakableUrlPath ?? workEli);
+  const xmlUrl = useBackendUrl(getManifestationUrl(metadata, "application/xml"));
 
   const actionsList = [
     useCopyUrlActionItem(
@@ -49,13 +44,7 @@ const actions = computed(() => {
   ];
 
   if (translationUrl) {
-    actionsList.push(
-      useNavigateActionItem(
-        "Zur englischen Übersetzung",
-        EngIcon,
-        translationUrl,
-      ),
-    );
+    actionsList.push(useNavigateActionItem("Zur englischen Übersetzung", EngIcon, translationUrl));
   }
 
   return actionsList;

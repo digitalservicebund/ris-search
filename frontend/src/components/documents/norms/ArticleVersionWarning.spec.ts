@@ -64,12 +64,7 @@ const laterFutureFassung = {
   temporalCoverage: "2035-01-01/..",
 } as ArtikelFassung;
 
-const allFassungen = [
-  laterFutureFassung,
-  futureFassung,
-  inForceFassung,
-  historicFassung,
-];
+const allFassungen = [laterFutureFassung, futureFassung, inForceFassung, historicFassung];
 
 const articleFor = (fassung: ArtikelFassung) =>
   ({ temporalCoverage: fassung.temporalCoverage }) as Article;
@@ -101,10 +96,7 @@ describe("ArticleVersionWarning", () => {
       name: "Zur aktuell gültigen Fassung",
       description: "Sie lesen eine historische Fassung.",
     });
-    expect(link).toHaveAttribute(
-      "href",
-      `/gesetze/${expression("2022-01-01")}/art-z1`,
-    );
+    expect(link).toHaveAttribute("href", `/gesetze/${expression("2022-01-01")}/art-z1`);
   });
 
   it("falls back to the newest expression of the valid Fassung", async () => {
@@ -115,9 +107,10 @@ describe("ArticleVersionWarning", () => {
       },
     });
 
-    expect(
-      screen.getByRole("link", { name: "Zur aktuell gültigen Fassung" }),
-    ).toHaveAttribute("href", `/gesetze/${expression("2023-01-01")}/art-z1`);
+    expect(screen.getByRole("link", { name: "Zur aktuell gültigen Fassung" })).toHaveAttribute(
+      "href",
+      `/gesetze/${expression("2023-01-01")}/art-z1`,
+    );
   });
 
   it("picks the newest expression by validity period, not by the point in time of its ELI", async () => {
@@ -141,9 +134,10 @@ describe("ArticleVersionWarning", () => {
       },
     });
 
-    expect(
-      screen.getByRole("link", { name: "Zur aktuell gültigen Fassung" }),
-    ).toHaveAttribute("href", `/gesetze/${expression("2022-01-01")}/art-z1`);
+    expect(screen.getByRole("link", { name: "Zur aktuell gültigen Fassung" })).toHaveAttribute(
+      "href",
+      `/gesetze/${expression("2022-01-01")}/art-z1`,
+    );
   });
 
   it("shows a historic Fassung without link if there is no valid Fassung", async () => {
@@ -155,9 +149,7 @@ describe("ArticleVersionWarning", () => {
       },
     });
 
-    expect(
-      screen.getByText("Sie lesen eine historische Fassung."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Sie lesen eine historische Fassung.")).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
@@ -174,10 +166,7 @@ describe("ArticleVersionWarning", () => {
       name: "Zur zukünftigen Fassung",
       description: "Ab 01.01.2030 gilt eine neue Fassung.",
     });
-    expect(link).toHaveAttribute(
-      "href",
-      `/gesetze/${expression("2031-01-01")}/art-z1`,
-    );
+    expect(link).toHaveAttribute("href", `/gesetze/${expression("2031-01-01")}/art-z1`);
   });
 
   it("shows no message for a valid Fassung without future Fassung", async () => {
@@ -201,9 +190,7 @@ describe("ArticleVersionWarning", () => {
       },
     });
 
-    expect(mockFetch).not.toHaveBeenCalledWith(
-      "/v1/article/in-force/legislations",
-    );
+    expect(mockFetch).not.toHaveBeenCalledWith("/v1/article/in-force/legislations");
   });
 
   it("links a future Fassung to the valid Fassung", async () => {
@@ -219,10 +206,7 @@ describe("ArticleVersionWarning", () => {
       name: "Zur aktuell gültigen Fassung",
       description: "Sie lesen eine zukünftige Fassung.",
     });
-    expect(link).toHaveAttribute(
-      "href",
-      `/gesetze/${expression("2022-01-01")}/art-z1`,
-    );
+    expect(link).toHaveAttribute("href", `/gesetze/${expression("2022-01-01")}/art-z1`);
   });
 
   it("shows a future Fassung without link if there is no valid Fassung", async () => {
@@ -233,9 +217,7 @@ describe("ArticleVersionWarning", () => {
       },
     });
 
-    expect(
-      screen.getByText("Sie lesen eine zukünftige Fassung."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Sie lesen eine zukünftige Fassung.")).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 

@@ -60,9 +60,7 @@ describe("useDocumentHtml", () => {
   });
 
   it("keeps the sections in the body", async () => {
-    mockFetch.mockResolvedValueOnce(
-      page('<section id="a"><h2>Tenor</h2></section>'),
-    );
+    mockFetch.mockResolvedValueOnce(page('<section id="a"><h2>Tenor</h2></section>'));
 
     const { data } = await useDocumentHtml("/v1/literature/ABC.html");
 
@@ -72,9 +70,7 @@ describe("useDocumentHtml", () => {
   describe("first paragraph", () => {
     it("is the trimmed text of the first paragraph in a section", async () => {
       mockFetch.mockResolvedValueOnce(
-        page(
-          "<section><p>\n  Paragraph <b>text</b> here.  </p><p>Second</p></section>",
-        ),
+        page("<section><p>\n  Paragraph <b>text</b> here.  </p><p>Second</p></section>"),
       );
 
       const { data } = await useDocumentHtml("/v1/rechtsprechung/ABC.html");
@@ -83,9 +79,7 @@ describe("useDocumentHtml", () => {
     });
 
     it("ignores paragraphs outside of sections", async () => {
-      mockFetch.mockResolvedValueOnce(
-        page("<p>Outside</p><div>No section paragraph</div>"),
-      );
+      mockFetch.mockResolvedValueOnce(page("<p>Outside</p><div>No section paragraph</div>"));
 
       const { data } = await useDocumentHtml("/v1/rechtsprechung/ABC.html");
 
@@ -93,9 +87,7 @@ describe("useDocumentHtml", () => {
     });
 
     it("skips paragraphs that are completely empty", async () => {
-      mockFetch.mockResolvedValueOnce(
-        page("<section><p></p><p>Second</p></section>"),
-      );
+      mockFetch.mockResolvedValueOnce(page("<section><p></p><p>Second</p></section>"));
 
       const { data } = await useDocumentHtml("/v1/rechtsprechung/ABC.html");
 
@@ -103,9 +95,7 @@ describe("useDocumentHtml", () => {
     });
 
     it("skips paragraphs that contain only whitespace", async () => {
-      mockFetch.mockResolvedValueOnce(
-        page("<section><p> </p><p>Second</p></section>"),
-      );
+      mockFetch.mockResolvedValueOnce(page("<section><p> </p><p>Second</p></section>"));
 
       const { data } = await useDocumentHtml("/v1/rechtsprechung/ABC.html");
 
@@ -113,9 +103,7 @@ describe("useDocumentHtml", () => {
     });
 
     it("is missing if no paragraph has any text", async () => {
-      mockFetch.mockResolvedValueOnce(
-        page("<section><p> </p><p></p></section>"),
-      );
+      mockFetch.mockResolvedValueOnce(page("<section><p> </p><p></p></section>"));
 
       const { data } = await useDocumentHtml("/v1/rechtsprechung/ABC.html");
 
@@ -147,9 +135,7 @@ describe("useDocumentHtml", () => {
   });
 
   it("returns an error and no data if the request fails", async () => {
-    mockFetch.mockRejectedValueOnce(
-      Object.assign(new Error("Not found"), { statusCode: 404 }),
-    );
+    mockFetch.mockRejectedValueOnce(Object.assign(new Error("Not found"), { statusCode: 404 }));
 
     const { data, error } = await useDocumentHtml("/v1/literature/ABC.html");
 

@@ -1,8 +1,5 @@
 import { ref } from "vue";
-import {
-  useVersionDateFilter,
-  versionDateFilter,
-} from "./useVersionDateFilter";
+import { useVersionDateFilter, versionDateFilter } from "./useVersionDateFilter";
 
 function versionWithCoverage(temporalCoverage: string) {
   return { temporalCoverage };
@@ -41,14 +38,9 @@ describe("versionDateFilter", () => {
 
   it("matches when version has undefined out of force date", () => {
     const matchingVersion = versionWithCoverage("2020-01-04/..");
-    const versions = [
-      versionWithCoverage("2020-01-01/2020-01-03"),
-      matchingVersion,
-    ];
+    const versions = [versionWithCoverage("2020-01-01/2020-01-03"), matchingVersion];
 
-    expect(versionDateFilter(versions, "2021-01-01")).toEqual([
-      matchingVersion,
-    ]);
+    expect(versionDateFilter(versions, "2021-01-01")).toEqual([matchingVersion]);
   });
 
   it.each([["2019-12-31"], ["2021-01-01"]])(
@@ -73,9 +65,7 @@ describe("versionDateFilter", () => {
   });
 
   it("does not match if version has undefined in force and out of force date", () => {
-    expect(
-      versionDateFilter([versionWithCoverage("../..")], "2018-01-01"),
-    ).toEqual([]);
+    expect(versionDateFilter([versionWithCoverage("../..")], "2018-01-01")).toEqual([]);
   });
 });
 
@@ -92,9 +82,7 @@ describe("useVersionDateFilter", () => {
   });
 
   it("reacts to changes of the date filter value", () => {
-    const { dateFilterValue, filteredVersions } = useVersionDateFilter(
-      ref(versions),
-    );
+    const { dateFilterValue, filteredVersions } = useVersionDateFilter(ref(versions));
 
     dateFilterValue.value = "2022-06-01";
     expect(filteredVersions.value).toEqual([versions[1]]);
@@ -105,8 +93,7 @@ describe("useVersionDateFilter", () => {
 
   it("reacts to changes of the versions", () => {
     const versionsRef = ref([versions[0]!]);
-    const { dateFilterValue, filteredVersions } =
-      useVersionDateFilter(versionsRef);
+    const { dateFilterValue, filteredVersions } = useVersionDateFilter(versionsRef);
     dateFilterValue.value = "2022-06-01";
 
     expect(filteredVersions.value).toEqual([]);

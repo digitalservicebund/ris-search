@@ -19,15 +19,12 @@ vi.mock("~/composables/usePrivateFeaturesFlag", () => ({
 
 const mockBasicAuth = vi.hoisted(() => vi.fn(() => ""));
 
-mockNuxtImport<() => ReturnType<typeof useRuntimeConfig>>(
-  "useRuntimeConfig",
-  (original) => {
-    return () => ({
-      ...original(),
-      basicAuth: mockBasicAuth(),
-    });
-  },
-);
+mockNuxtImport<() => ReturnType<typeof useRuntimeConfig>>("useRuntimeConfig", (original) => {
+  return () => ({
+    ...original(),
+    basicAuth: mockBasicAuth(),
+  });
+});
 
 describe("robots txt route", () => {
   afterEach(() => {
@@ -53,15 +50,12 @@ describe("robots txt route", () => {
     } as unknown as H3Event<EventHandlerRequest>;
 
     await middleware(mockEvent);
-    expect(mockFetch).toHaveBeenCalledWith(
-      useBackendUrl("/v1/eclicrawler/robots.txt"),
-      {
-        headers: {
-          Authorization: "Basic ",
-        },
-        method: "GET",
+    expect(mockFetch).toHaveBeenCalledWith(useBackendUrl("/v1/eclicrawler/robots.txt"), {
+      headers: {
+        Authorization: "Basic ",
       },
-    );
+      method: "GET",
+    });
   });
 
   const testCases: [boolean, string][] = [

@@ -37,9 +37,9 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   /**
-   * Emitted when the user changes the value of the form field. Note that this
-   * is only emitted when the value is empty or a valid date. All other states
-   * (e.g. partial dates while typing) are handled internally and not emitted.
+   * Emitted when the user changes the value of the form field. Note that this is only emitted when
+   * the value is empty or a valid date. All other states (e.g. partial dates while typing) are
+   * handled internally and not emitted.
    */
   "update:modelValue": [value?: string];
 }>();
@@ -50,9 +50,7 @@ const MACHINE_FORMAT = "YYYY-MM-DD";
 dayjs.extend(customParseFormat);
 
 const inputValue = ref(
-  props.modelValue
-    ? dayjs(props.modelValue).format(HUMAN_READABLE_FORMAT)
-    : undefined,
+  props.modelValue ? dayjs(props.modelValue).format(HUMAN_READABLE_FORMAT) : undefined,
 );
 
 watch(
@@ -70,10 +68,7 @@ watch(inputValue, (is) => {
   if (is === "") {
     emit("update:modelValue", undefined);
   } else if (dayjs(is, HUMAN_READABLE_FORMAT, true).isValid()) {
-    emit(
-      "update:modelValue",
-      dayjs(is, HUMAN_READABLE_FORMAT, true).format(MACHINE_FORMAT),
-    );
+    emit("update:modelValue", dayjs(is, HUMAN_READABLE_FORMAT, true).format(MACHINE_FORMAT));
   } else if (inputCompleted.value) {
     errorMessage.value = "Kein valides Datum";
   }
@@ -123,11 +118,7 @@ defineExpose({ focus });
       @clear="onClear"
     />
 
-    <small
-      v-if="errorMessage"
-      class="mt-4 flex items-center gap-4 text-red-900"
-      :id="`${id}-hint`"
-    >
+    <small v-if="errorMessage" class="mt-4 flex items-center gap-4 text-red-900" :id="`${id}-hint`">
       <IconErrorOutline />
       {{ errorMessage }}
     </small>

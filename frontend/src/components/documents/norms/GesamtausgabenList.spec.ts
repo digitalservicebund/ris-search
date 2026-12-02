@@ -4,8 +4,7 @@ import { expect, vi } from "vitest";
 import type { LegislationExpression } from "~/types/api";
 import GesamtausgabenList from "./GesamtausgabenList.vue";
 
-const currentLegislationIdentifier =
-  "eli/bund/bgbl-1/2000/s001/2020-01-01/1/deu";
+const currentLegislationIdentifier = "eli/bund/bgbl-1/2000/s001/2020-01-01/1/deu";
 
 // deliberately unsorted, so the tests can check that the newest come first
 const gesamtausgaben = [
@@ -77,8 +76,7 @@ describe("GesamtausgabenList", () => {
           currentLegislationIdentifier,
           gesamtausgaben: [
             {
-              legislationIdentifier:
-                "eli/bund/bgbl-1/2000/s001/2040-01-01/1/deu",
+              legislationIdentifier: "eli/bund/bgbl-1/2000/s001/2040-01-01/1/deu",
               temporalCoverage,
             } as LegislationExpression,
           ],
@@ -115,9 +113,7 @@ describe("GesamtausgabenList", () => {
       props: { currentLegislationIdentifier, gesamtausgaben },
     });
 
-    const hrefs = screen
-      .getAllByRole("link")
-      .map((link) => link.getAttribute("href"));
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual([
       "/gesetze/eli/bund/bgbl-1/2000/s001/2031-01-01/1/deu",
       "/gesetze/eli/bund/bgbl-1/2000/s001/2020-01-01/1/deu#top",
@@ -128,23 +124,18 @@ describe("GesamtausgabenList", () => {
   it.each([
     ["an unencoded", "art-z§§ 1 bis 3"],
     ["an already encoded", "art-z%C2%A7%C2%A7%201%20bis%203"],
-  ])(
-    "links every gesamtausgabe to the article with %s eId",
-    async (_, articleEId) => {
-      await renderSuspended(GesamtausgabenList, {
-        props: { currentLegislationIdentifier, gesamtausgaben, articleEId },
-      });
+  ])("links every gesamtausgabe to the article with %s eId", async (_, articleEId) => {
+    await renderSuspended(GesamtausgabenList, {
+      props: { currentLegislationIdentifier, gesamtausgaben, articleEId },
+    });
 
-      const hrefs = screen
-        .getAllByRole("link")
-        .map((link) => link.getAttribute("href"));
-      expect(hrefs).toEqual([
-        "/gesetze/eli/bund/bgbl-1/2000/s001/2031-01-01/1/deu/art-z§§ 1 bis 3",
-        "/gesetze/eli/bund/bgbl-1/2000/s001/2020-01-01/1/deu/art-z§§ 1 bis 3#top",
-        "/gesetze/eli/bund/bgbl-1/2000/s001/2000-01-01/1/deu/art-z§§ 1 bis 3",
-      ]);
-    },
-  );
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(hrefs).toEqual([
+      "/gesetze/eli/bund/bgbl-1/2000/s001/2031-01-01/1/deu/art-z§§ 1 bis 3",
+      "/gesetze/eli/bund/bgbl-1/2000/s001/2020-01-01/1/deu/art-z§§ 1 bis 3#top",
+      "/gesetze/eli/bund/bgbl-1/2000/s001/2000-01-01/1/deu/art-z§§ 1 bis 3",
+    ]);
+  });
 
   it("keeps the from query parameter in the gesamtausgaben links", async () => {
     await renderSuspended(GesamtausgabenList, {
@@ -212,9 +203,7 @@ describe("GesamtausgabenList", () => {
 
     await rerender({ gesamtausgaben: [] });
 
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Keine Ergebnisse gefunden",
-    );
+    expect(screen.getByRole("status")).toHaveTextContent("Keine Ergebnisse gefunden");
   });
 
   it("announces how many gesamtausgaben there are once there are some again", async () => {

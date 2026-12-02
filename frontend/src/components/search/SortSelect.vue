@@ -23,10 +23,6 @@ const sortLabelId = useId();
 <template>
   <span class="flex w-auto items-center gap-8">
     <label :id="sortLabelId" class="typo-label2-regular">Sortieren nach</label>
-    <UiSelect
-      :aria-labelledby="sortLabelId"
-      v-model="model"
-      :options="options"
-    />
+    <UiSelect :aria-labelledby="sortLabelId" v-model="model" :options="options" />
   </span>
 </template>

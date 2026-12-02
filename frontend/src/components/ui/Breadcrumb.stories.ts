@@ -44,10 +44,7 @@ export const Default: Story = {
     template: html`
       <UiBreadcrumb v-bind="args">
         <template #item="{ item, index }">
-          <a
-            v-if="item.url && index !== args.model.length - 1"
-            :href="item.url"
-          >
+          <a v-if="item.url && index !== args.model.length - 1" :href="item.url">
             {{ item.label }}
           </a>
           <span v-else>{{ item.label }}</span>

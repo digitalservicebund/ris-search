@@ -84,10 +84,7 @@ describe("Accordion", () => {
       props: { ...headers, modelValue: false },
     });
 
-    expect(screen.getByRole("button")).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+    expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "false");
 
     await rerender({ modelValue: true });
 
@@ -100,9 +97,7 @@ describe("Accordion", () => {
       slots: { default: "<div>Slot Content</div>" },
     });
 
-    expect(
-      screen.getByRole("region", { name: "Show Less" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Show Less" })).toBeInTheDocument();
   });
 
   it("removes the content region from the accessibility tree while closed", () => {

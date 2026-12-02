@@ -42,9 +42,7 @@ describe("Zitierungen", () => {
     expect(
       screen.getByRole("heading", { level: 4, name: "Literaturnachweise" }),
     ).toBeInTheDocument();
-    expect(
-      screen.getAllByRole("listitem").map((item) => item.textContent?.trim()),
-    ).toEqual([
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent?.trim())).toEqual([
       "BGH — 1 ZR 1/24",
       "Müller; NJW 2024, 1",
       "BVerfG — 1 BvR 1/24",
@@ -61,9 +59,10 @@ describe("Zitierungen", () => {
       },
     });
 
-    expect(
-      screen.getAllByRole("listitem").map((item) => item.textContent?.trim()),
-    ).toEqual(["Erste", "Zweite"]);
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent?.trim())).toEqual([
+      "Erste",
+      "Zweite",
+    ]);
   });
 
   it("renders only the aktiv section when there are no passiv zitierungen", async () => {
@@ -87,9 +86,7 @@ describe("Zitierungen", () => {
         name: "Diese Entscheidung wird zitiert in",
       }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("listitem")).toHaveTextContent(
-      "BVerfG — 1 BvR 1/24",
-    );
+    expect(screen.getByRole("listitem")).toHaveTextContent("BVerfG — 1 BvR 1/24");
   });
 
   it("renders only the passiv section when there are no aktiv zitierungen", async () => {
@@ -111,9 +108,7 @@ describe("Zitierungen", () => {
     expect(
       screen.queryByRole("heading", { name: "Diese Entscheidung zitiert" }),
     ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { name: "Literaturnachweise" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Literaturnachweise" })).not.toBeInTheDocument();
   });
 
   it("renders passiv Literatur without a Gerichtsentscheidungen subheading", async () => {
@@ -156,9 +151,10 @@ describe("Zitierungen", () => {
       },
     });
 
-    expect(
-      screen.getByRole("link", { name: "BVerfG — 1 BvR 1/24" }),
-    ).toHaveAttribute("href", "/gerichtsentscheidungen/KORE1");
+    expect(screen.getByRole("link", { name: "BVerfG — 1 BvR 1/24" })).toHaveAttribute(
+      "href",
+      "/gerichtsentscheidungen/KORE1",
+    );
     expect(screen.getAllByRole("link")).toHaveLength(1);
     expect(screen.getByText("BGH — 1 ZR 1/24")).toBeInTheDocument();
   });

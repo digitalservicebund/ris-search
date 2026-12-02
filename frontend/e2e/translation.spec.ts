@@ -1,8 +1,4 @@
-import {
-  testCopyLinkButton,
-  testPdfButton,
-  testPrintButton,
-} from "./utils/actionMenuHelper";
+import { testCopyLinkButton, testPdfButton, testPrintButton } from "./utils/actionMenuHelper";
 import { expect, test, noJsTest, navigate } from "./utils/fixtures";
 
 test(
@@ -51,43 +47,35 @@ test("has text and detail tab", { tag: ["@RISDEV-8950"] }, async ({ page }) => {
   await expect(detailsTab).toBeVisible();
 });
 
-test(
-  "detail tab shows details",
-  { tag: ["@RISDEV-8950"] },
-  async ({ page }) => {
-    await navigate(page, "/translations/ABG");
+test("detail tab shows details", { tag: ["@RISDEV-8950"] }, async ({ page }) => {
+  await navigate(page, "/translations/ABG");
 
-    const heading = page.getByRole("heading", { name: " Details " });
-    const translator = page.getByText("someone and someone.");
-    const version = page.getByText(
-      "The translation includes the amendment(s) to the Act by Article 1 of the Act of 8 October 2021",
-    );
-    await expect(heading).not.toBeVisible();
-    await expect(translator).not.toBeVisible();
-    await expect(version).not.toBeVisible();
+  const heading = page.getByRole("heading", { name: " Details " });
+  const translator = page.getByText("someone and someone.");
+  const version = page.getByText(
+    "The translation includes the amendment(s) to the Act by Article 1 of the Act of 8 October 2021",
+  );
+  await expect(heading).not.toBeVisible();
+  await expect(translator).not.toBeVisible();
+  await expect(version).not.toBeVisible();
 
-    await page.getByRole("tab", { name: "Details" }).click();
+  await page.getByRole("tab", { name: "Details" }).click();
 
-    await expect(heading).toBeVisible();
-    await expect(translator).toBeVisible();
-    await expect(version).toBeVisible();
-  },
-);
+  await expect(heading).toBeVisible();
+  await expect(translator).toBeVisible();
+  await expect(version).toBeVisible();
+});
 
-test(
-  "text tab shows text of translated norm",
-  { tag: ["@RISDEV-8950"] },
-  async ({ page }) => {
-    await navigate(page, "/translations/ABG");
+test("text tab shows text of translated norm", { tag: ["@RISDEV-8950"] }, async ({ page }) => {
+  await navigate(page, "/translations/ABG");
 
-    const section = page.getByText("Section 1Dummy data");
+  const section = page.getByText("Section 1Dummy data");
 
-    await expect(section).toBeVisible();
+  await expect(section).toBeVisible();
 
-    await page.getByRole("tab", { name: "Details" }).click();
-    await expect(section).not.toBeVisible();
-  },
-);
+  await page.getByRole("tab", { name: "Details" }).click();
+  await expect(section).not.toBeVisible();
+});
 
 test(
   "German original and English version link to each other",
@@ -137,9 +125,7 @@ test.describe("responsive", () => {
           name: "Test Regulation for the Model Framework of the Public Service",
         }),
       ).toBeVisible();
-      await page
-        .getByRole("link", { name: "Go to the German version" })
-        .click();
+      await page.getByRole("link", { name: "Go to the German version" }).click();
       await page.waitForLoadState("networkidle");
       await expect(
         page.getByRole("heading", {
@@ -165,11 +151,7 @@ test.describe("responsive", () => {
 
 test.describe("actions menu", { tag: ["@RISDEV-8950"] }, () => {
   test.describe("can copy link to translation", () => {
-    testCopyLinkButton(
-      "/translations/ABG",
-      "Link to translation",
-      RegExp(".*/translations/ABG"),
-    );
+    testCopyLinkButton("/translations/ABG", "Link to translation", RegExp(".*/translations/ABG"));
   });
 
   test.describe("can use print action button to open print menu", () => {
@@ -181,28 +163,18 @@ test.describe("actions menu", { tag: ["@RISDEV-8950"] }, () => {
   });
 });
 
-noJsTest(
-  "tabs work without JavaScript",
-  { tag: ["@RISDEV-8979"] },
-  async ({ page }) => {
-    await navigate(page, "/translations/ABG");
+noJsTest("tabs work without JavaScript", { tag: ["@RISDEV-8979"] }, async ({ page }) => {
+  await navigate(page, "/translations/ABG");
 
-    await test.step("text", async () => {
-      await expect(
-        page.getByRole("tab", { name: "Text", selected: true }),
-      ).toBeVisible();
-    });
+  await test.step("text", async () => {
+    await expect(page.getByRole("tab", { name: "Text", selected: true })).toBeVisible();
+  });
 
-    await test.step("details", async () => {
-      await page.getByRole("tab", { name: "Details" }).click();
+  await test.step("details", async () => {
+    await page.getByRole("tab", { name: "Details" }).click();
 
-      await expect(
-        page.getByRole("heading", { name: "Details" }),
-      ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Details" })).toBeVisible();
 
-      await expect(
-        page.getByRole("tab", { name: "Details", selected: true }),
-      ).toBeVisible();
-    });
-  },
-);
+    await expect(page.getByRole("tab", { name: "Details", selected: true })).toBeVisible();
+  });
+});

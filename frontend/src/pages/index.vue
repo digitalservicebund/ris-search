@@ -46,25 +46,19 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
           Rechtsinformationen des Bundes
         </h1>
         <p class="typo-landingpage-lead-regular">
-          Schneller und direkter Zugang zu Gesetzen, Verordnungen,
-          Gerichtsentscheidungen und künftig auch Verwaltungsvorschriften des
-          Bundes – an einem zentralen Ort.
+          Schneller und direkter Zugang zu Gesetzen, Verordnungen, Gerichtsentscheidungen und
+          künftig auch Verwaltungsvorschriften des Bundes – an einem zentralen Ort.
         </p>
       </div>
     </div>
   </div>
 
-  <div
-    class="content-wrapper content-grid gap-y-16 pt-16 pb-32 sm:gap-y-24 sm:pt-24 md:pb-56"
-  >
+  <div class="content-wrapper content-grid gap-y-16 pt-16 pb-32 sm:gap-y-24 sm:pt-24 md:pb-56">
     <div class="feature-card">
       <div>
-        <h2 class="typo-headline2-bold wrap-break-word hyphens-auto">
-          Testen Sie die Suche
-        </h2>
+        <h2 class="typo-headline2-bold wrap-break-word hyphens-auto">Testen Sie die Suche</h2>
         <p class="mt-8">
-          Finden Sie Gesetze, Verordnungen und Gerichtsentscheidungen der
-          Bundesgerichte.
+          Finden Sie Gesetze, Verordnungen und Gerichtsentscheidungen der Bundesgerichte.
         </p>
       </div>
 
@@ -76,14 +70,11 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
       />
 
       <UiMessage severity="warn" role="status">
-        <p class="typo-label2-bold">
-          Dieser Service befindet sich in der Testphase.
-        </p>
+        <p class="typo-label2-bold">Dieser Service befindet sich in der Testphase.</p>
         <p>
-          Der Datenbestand ist noch nicht vollständig und der Service in
-          Entwicklung. Wir arbeiten an der Ergänzung und Darstellung aller
-          Inhalte. Für Recherchen nutzen Sie bitte weiterhin die bestehenden
-          Webseiten Gesetze-im-Internet und Rechtsprechung-im-Internet.
+          Der Datenbestand ist noch nicht vollständig und der Service in Entwicklung. Wir arbeiten
+          an der Ergänzung und Darstellung aller Inhalte. Für Recherchen nutzen Sie bitte weiterhin
+          die bestehenden Webseiten Gesetze-im-Internet und Rechtsprechung-im-Internet.
         </p>
       </UiMessage>
     </div>
@@ -91,12 +82,11 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
     <div class="feature-card">
       <div>
         <h2 class="typo-headline2-bold wrap-break-word hyphens-auto">
-          Testen Sie die Darstellung aktueller Gesetze, Verordnungen und
-          Gerichtsentscheidungen
+          Testen Sie die Darstellung aktueller Gesetze, Verordnungen und Gerichtsentscheidungen
         </h2>
         <p class="mt-8">
-          Prüfen Sie, wie Rechtsinformationen dargestellt werden und helfen Sie
-          uns, die Inhalte klarer und zugänglicher zu machen.
+          Prüfen Sie, wie Rechtsinformationen dargestellt werden und helfen Sie uns, die Inhalte
+          klarer und zugänglicher zu machen.
         </p>
       </div>
 
@@ -116,15 +106,13 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
           English translation of German laws and regulations
         </h2>
         <p class="mt-8">
-          We provide translations of our German content to help you. Please note
-          that the original German versions are the only authoritative source.
+          We provide translations of our German content to help you. Please note that the original
+          German versions are the only authoritative source.
         </p>
       </div>
 
       <div>
-        <UiButton :as="NuxtLink" :to="{ name: 'translations' }">
-          Go to translations
-        </UiButton>
+        <UiButton :as="NuxtLink" :to="{ name: 'translations' }"> Go to translations </UiButton>
       </div>
     </div>
 
@@ -135,17 +123,13 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
         </h2>
         <p class="mt-8">
           Rufen Sie Rechtsinformationen direkt ab und prüfen Sie, wie gut die
-          Programmierschnittstelle für Ihre Anwendung geeignet ist. Ihr Feedback
-          hilft uns bei der Optimierung. Die API-Dokumentation steht in
-          englischer Sprache zur Verfügung.
+          Programmierschnittstelle für Ihre Anwendung geeignet ist. Ihr Feedback hilft uns bei der
+          Optimierung. Die API-Dokumentation steht in englischer Sprache zur Verfügung.
         </p>
       </div>
 
       <div>
-        <UiButton
-          :as="ExternalLink"
-          url="https://docs.rechtsinformationen.bund.de"
-        >
+        <UiButton :as="ExternalLink" url="https://docs.rechtsinformationen.bund.de">
           Zur API-Dokumentation
         </UiButton>
       </div>
@@ -159,14 +143,12 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
       />
       <div class="space-y-8">
         <h3 class="typo-body-bold wrap-break-word hyphens-auto">
-          Ein Service im Auftrag des Bundesministeriums der Justiz und für
-          Verbraucherschutz
+          Ein Service im Auftrag des Bundesministeriums der Justiz und für Verbraucherschutz
         </h3>
         <p class="typo-body-regular">
-          Dieser Service befindet sich in der Testphase. Sie haben die
-          Möglichkeit, erste Funktionen frühzeitig zu testen und Feedback zu
-          geben. Die Funktionen und der Umfang der Daten werden schrittweise
-          erweitert.
+          Dieser Service befindet sich in der Testphase. Sie haben die Möglichkeit, erste Funktionen
+          frühzeitig zu testen und Feedback zu geben. Die Funktionen und der Umfang der Daten werden
+          schrittweise erweitert.
         </p>
         <NuxtLink class="typo-link1-regular" :to="{ name: 'ueber' }"
           >Weitere Informationen zur Testphase</NuxtLink

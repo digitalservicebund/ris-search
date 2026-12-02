@@ -1,8 +1,5 @@
 import { describe, expect } from "vitest";
-import {
-  getLiteratureDetailItems,
-  getLiteratureMetadataItems,
-} from "./literature";
+import { getLiteratureDetailItems, getLiteratureMetadataItems } from "./literature";
 
 const getTitleDataTestData = [
   ["headline1", undefined, undefined, "headline1"],
@@ -138,10 +135,7 @@ describe("getLiteratureDetailsItems", () => {
     [undefined, undefined],
     [[], undefined],
     [["Mustermann, Max"], "Max Mustermann"],
-    [
-      ["Mustermann, Max", "Musterfrau, Sabine"],
-      "Max Mustermann, Sabine Musterfrau",
-    ],
+    [["Mustermann, Max", "Musterfrau, Sabine"], "Max Mustermann, Sabine Musterfrau"],
   ])(
     "given collaborators '%o' creates \"Mitarbeiter\" item with value '%s'",
     (collaborators, expectedValue) => {
@@ -160,10 +154,7 @@ describe("getLiteratureDetailsItems", () => {
     [undefined, undefined],
     [[], undefined],
     [["Mustermann, Max"], "Max Mustermann"],
-    [
-      ["Mustermann, Max", "Musterfrau, Sabine"],
-      "Max Mustermann, Sabine Musterfrau",
-    ],
+    [["Mustermann, Max", "Musterfrau, Sabine"], "Max Mustermann, Sabine Musterfrau"],
   ])(
     "given originators '%o' creates \"Urheber\" item with value '%s'",
     (originators, expectedValue) => {
@@ -262,10 +253,7 @@ describe("getLiteratureDetailsItems", () => {
     const result = getLiteratureDetailItems({
       inLanguage: "de",
       documentNumber: "LIT-123",
-      normReferences: [
-        "GG, Art 6 Abs 2 S 1, 1949-05-23",
-        "GG, Art 4 Abs 3 S 1, 1949-05-23",
-      ],
+      normReferences: ["GG, Art 6 Abs 2 S 1, 1949-05-23", "GG, Art 4 Abs 3 S 1, 1949-05-23"],
       collaborators: ["Doe, John", "Doe, Jane"],
       founder: ["Doe, Founder"],
       editors: ["Doe, Editor"],
@@ -275,10 +263,7 @@ describe("getLiteratureDetailsItems", () => {
       publishingHouses: ["Nomos, Baden-Baden"],
       edition: "first edition",
       volumes: ["Teilband 1", "Teilband 2"],
-      conferenceNotes: [
-        "Internationaler Kongress 2025, Berlin, GER",
-        "Kongress 2",
-      ],
+      conferenceNotes: ["Internationaler Kongress 2025, Berlin, GER", "Kongress 2"],
       languages: ["deu", "eng"],
       universityNotes: ["University 1", "University 2"],
       literatureType: "sli",
@@ -290,10 +275,7 @@ describe("getLiteratureDetailsItems", () => {
         {
           type: "badge",
           label: "Normen:",
-          values: [
-            "GG, Art 6 Abs 2 S 1, 1949-05-23",
-            "GG, Art 4 Abs 3 S 1, 1949-05-23",
-          ],
+          values: ["GG, Art 6 Abs 2 S 1, 1949-05-23", "GG, Art 4 Abs 3 S 1, 1949-05-23"],
         },
         { type: "text", label: "Bearbeiter:", value: "Editor Doe" },
         { type: "text", label: "Mitarbeiter:", value: "John Doe, Jane Doe" },
@@ -358,9 +340,7 @@ describe("getLiteratureDetailsItems", () => {
       publisherOrganizations: ["Institution1", "Institution2"],
     });
 
-    const herausgeberItem = result.find(
-      (item) => item.label === "Herausgeber:",
-    );
+    const herausgeberItem = result.find((item) => item.label === "Herausgeber:");
     expect(herausgeberItem).toMatchObject({
       value: "Institution1, Institution2, Publisher1 Doe, Publisher2 Doe",
     });
@@ -373,9 +353,7 @@ describe("getLiteratureDetailsItems", () => {
       publisherOrganizations: [],
     });
 
-    const herausgeberItem = result.find(
-      (item) => item.label === "Herausgeber:",
-    );
+    const herausgeberItem = result.find((item) => item.label === "Herausgeber:");
     expect(herausgeberItem).toMatchObject({ value: "Publisher Doe" });
   });
 
@@ -386,9 +364,7 @@ describe("getLiteratureDetailsItems", () => {
       publisherOrganizations: ["Institution"],
     });
 
-    const herausgeberItem = result.find(
-      (item) => item.label === "Herausgeber:",
-    );
+    const herausgeberItem = result.find((item) => item.label === "Herausgeber:");
     expect(herausgeberItem).toMatchObject({ value: "Institution" });
   });
 });

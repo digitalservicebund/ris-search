@@ -20,17 +20,15 @@ const { useRisBackendMock, dataRef } = await vi.hoisted(async () => {
   const dataRefMock = ref(null) as Ref<unknown>;
 
   return {
-    useRisBackendMock: vi.fn(
-      (_url: Ref<string>, _opts?: Record<string, Ref<string>>) => ({
-        status: ref("success"),
-        data: dataRef,
-        error: ref(null),
-        pending: ref(false),
-        execute: vi.fn(),
-        refresh: vi.fn(),
-        clear: vi.fn(),
-      }),
-    ),
+    useRisBackendMock: vi.fn((_url: Ref<string>, _opts?: Record<string, Ref<string>>) => ({
+      status: ref("success"),
+      data: dataRef,
+      error: ref(null),
+      pending: ref(false),
+      execute: vi.fn(),
+      refresh: vi.fn(),
+      clear: vi.fn(),
+    })),
     dataRef: dataRefMock,
   };
 });
@@ -54,10 +52,7 @@ describe("fetchTranslationList", () => {
     dataRef.value = mockTranslationResponse;
     const { translations } = await fetchTranslationList();
 
-    expect(useRisBackendMock).toHaveBeenCalledWith(
-      "/v1/translatedLegislation",
-      expect.any(String),
-    );
+    expect(useRisBackendMock).toHaveBeenCalledWith("/v1/translatedLegislation", expect.any(String));
     expect(translations.value).toEqual(mockTranslationResponse);
   });
 });
@@ -90,8 +85,7 @@ describe("fetchTranslationAndHTML", () => {
       },
     ];
 
-    const mockHtmlResponse =
-      "<html><body><h1>Mock HTML Content</h1></body></html>";
+    const mockHtmlResponse = "<html><body><h1>Mock HTML Content</h1></body></html>";
     const expectedBody = "<h1>Mock HTML Content</h1>";
 
     mockFetch.mockResolvedValueOnce(mockTranslationResponse);
@@ -101,14 +95,11 @@ describe("fetchTranslationAndHTML", () => {
 
     expect(mockFetch).toHaveBeenCalledWith("/v1/translatedLegislation?id=AbC");
 
-    expect(mockFetch).toHaveBeenCalledWith(
-      "/v1/translatedLegislation/englisch_abc.html",
-      {
-        headers: {
-          Accept: "text/html",
-        },
+    expect(mockFetch).toHaveBeenCalledWith("/v1/translatedLegislation/englisch_abc.html", {
+      headers: {
+        Accept: "text/html",
       },
-    );
+    });
 
     expect(error.value).toBeUndefined();
 

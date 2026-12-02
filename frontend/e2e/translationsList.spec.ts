@@ -69,21 +69,17 @@ test(
   },
 );
 
-test(
-  "displays search bar and list",
-  { tag: ["@RISDEV-8949"] },
-  async ({ page }) => {
-    await navigate(page, "/translations");
-    const searchInput = page.getByRole("searchbox");
-    await expect(searchInput).toHaveCount(1);
+test("displays search bar and list", { tag: ["@RISDEV-8949"] }, async ({ page }) => {
+  await navigate(page, "/translations");
+  const searchInput = page.getByRole("searchbox");
+  await expect(searchInput).toHaveCount(1);
 
-    const resultsRegion = page.getByRole("region", {
-      name: "Translations List",
-    });
-    const items = resultsRegion.getByRole("listitem");
-    await expect(items).toHaveCount(3);
-  },
-);
+  const resultsRegion = page.getByRole("region", {
+    name: "Translations List",
+  });
+  const items = resultsRegion.getByRole("listitem");
+  await expect(items).toHaveCount(3);
+});
 
 test(
   "displays list sorted by title ascending by default",
@@ -95,44 +91,36 @@ test(
       name: "Translations List",
     });
 
-    const titlesLocator = resultsRegion
-      .getByRole("listitem")
-      .getByRole("heading");
+    const titlesLocator = resultsRegion.getByRole("listitem").getByRole("heading");
     const listItemTitles = await titlesLocator.allTextContents();
-    const sortedTitles = [...listItemTitles].toSorted((a, b) =>
-      a.localeCompare(b),
-    );
+    const sortedTitles = [...listItemTitles].toSorted((a, b) => a.localeCompare(b));
     expect(listItemTitles).toEqual(sortedTitles);
   },
 );
 
-test(
-  "filters translations correctly",
-  { tag: ["@RISDEV-8949"] },
-  async ({ page }) => {
-    await navigate(page, "/translations");
-    const searchTerm = "Dentist";
+test("filters translations correctly", { tag: ["@RISDEV-8949"] }, async ({ page }) => {
+  await navigate(page, "/translations");
+  const searchTerm = "Dentist";
 
-    const input = page.getByRole("searchbox", { name: "search term" });
-    await input.fill(searchTerm);
+  const input = page.getByRole("searchbox", { name: "search term" });
+  await input.fill(searchTerm);
 
-    await expect(input).toHaveValue(searchTerm);
+  await expect(input).toHaveValue(searchTerm);
 
-    await input.press("Enter");
+  await input.press("Enter");
 
-    const translationListRegion = page.getByRole("region", {
-      name: "Translations List",
-    });
-    const items = translationListRegion.getByRole("listitem");
-    await expect(items).toHaveCount(1);
+  const translationListRegion = page.getByRole("region", {
+    name: "Translations List",
+  });
+  const items = translationListRegion.getByRole("listitem");
+  await expect(items).toHaveCount(1);
 
-    await input.fill("not there");
-    await input.press("Enter");
-    await expect(translationListRegion.getByRole("listitem")).toHaveCount(0);
+  await input.fill("not there");
+  await input.press("Enter");
+  await expect(translationListRegion.getByRole("listitem")).toHaveCount(0);
 
-    await expect(page.getByText("We didn’t find anything.")).toBeVisible();
-  },
-);
+  await expect(page.getByText("We didn’t find anything.")).toBeVisible();
+});
 
 test("sorts translations by relevance after search", async ({ page }) => {
   await navigate(page, "/translations");
@@ -146,14 +134,10 @@ test("sorts translations by relevance after search", async ({ page }) => {
   });
 
   const items = resultsRegion.getByRole("listitem");
-  const titlesLocator = resultsRegion
-    .getByRole("listitem")
-    .getByRole("heading");
+  const titlesLocator = resultsRegion.getByRole("listitem").getByRole("heading");
   const listItemTitles = await titlesLocator.allTextContents();
 
-  const sortedTitles = [...listItemTitles].toSorted((a, b) =>
-    a.localeCompare(b),
-  );
+  const sortedTitles = [...listItemTitles].toSorted((a, b) => a.localeCompare(b));
   expect(listItemTitles).not.toEqual(sortedTitles);
 
   const allTexts = await items.allTextContents();

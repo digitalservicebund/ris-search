@@ -18,9 +18,8 @@ export function parseDocument(html: string): Document {
 }
 
 /**
- * Determines if the given html document is empty. A document is considered
- * empty if the html `<body>` is empty or contains only a single headline
- * (`<h1>`).
+ * Determines if the given html document is empty. A document is considered empty if the html
+ * `<body>` is empty or contains only a single headline (`<h1>`).
  */
 export function isDocumentEmpty(document?: Document): boolean {
   if (!document) {
@@ -29,9 +28,7 @@ export function isDocumentEmpty(document?: Document): boolean {
 
   const bodyElements = Array.from(document.body.children);
 
-  const isEmptyBody =
-    bodyElements.length === 0 && !document.body.textContent?.trim();
-  const hasSingleH1 =
-    bodyElements.length === 1 && bodyElements[0]?.tagName === "H1";
+  const isEmptyBody = bodyElements.length === 0 && !document.body.textContent?.trim();
+  const hasSingleH1 = bodyElements.length === 1 && bodyElements[0]?.tagName === "H1";
   return isEmptyBody || hasSingleH1;
 }

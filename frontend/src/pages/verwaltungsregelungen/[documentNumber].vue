@@ -20,11 +20,10 @@ if (!documentNumber) throw createPageError({ status: 404 });
 
 const documentMetadataUrl = `/v1/administrative-directive/${documentNumber}`;
 
-const [{ data, error: metadataError }, { data: html, error: contentError }] =
-  await Promise.all([
-    useRisBackend<AdministrativeDirective>(documentMetadataUrl),
-    useDocumentHtml(`${documentMetadataUrl}.html`),
-  ]);
+const [{ data, error: metadataError }, { data: html, error: contentError }] = await Promise.all([
+  useRisBackend<AdministrativeDirective>(documentMetadataUrl),
+  useDocumentHtml(`${documentMetadataUrl}.html`),
+]);
 
 if (metadataError?.value) throw createPageError(metadataError.value);
 if (contentError?.value) throw createPageError(contentError.value);
@@ -73,13 +72,9 @@ const breadcrumbs = computed(() => [
   { label: title.value ?? "Titelzeile nicht vorhanden" },
 ]);
 
-const metadata = computed(() =>
-  getAdministrativeDirectiveMetadataItems(data.value),
-);
+const metadata = computed(() => getAdministrativeDirectiveMetadataItems(data.value));
 
-const detailItems = computed(() =>
-  getAdministrativeDirectiveDetailItems(data.value),
-);
+const detailItems = computed(() => getAdministrativeDirectiveDetailItems(data.value));
 </script>
 
 <template>
@@ -113,10 +108,7 @@ const detailItems = computed(() =>
 
         <template #sidebar>
           <client-only>
-            <DocumentsTableOfContents
-              v-if="tocEntries.length"
-              :table-of-contents="tocEntries"
-            />
+            <DocumentsTableOfContents v-if="tocEntries.length" :table-of-contents="tocEntries" />
           </client-only>
         </template>
       </SidebarLayout>

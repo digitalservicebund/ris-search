@@ -6,25 +6,17 @@ import bmjvLogo from "../assets/images/bmjv_logo.svg";
   <footer>
     <div :class="$style.container">
       <div :class="$style.branding">
-        <img
-          :src="bmjvLogo"
-          alt="Bundesministerium der Justiz und für Verbraucherschutz"
-        />
+        <img :src="bmjvLogo" alt="Bundesministerium der Justiz und für Verbraucherschutz" />
         <div>
           <ul>
             <li>
-              <a href="https://testphase.rechtsinformationen.bund.de/kontakt"
-                >Kontakt</a
-              >
+              <a href="https://testphase.rechtsinformationen.bund.de/kontakt">Kontakt</a>
             </li>
             <li>
-              <a href="https://testphase.rechtsinformationen.bund.de/impressum"
-                >Impressum</a
-              >
+              <a href="https://testphase.rechtsinformationen.bund.de/impressum">Impressum</a>
             </li>
             <li>
-              <a
-                href="https://testphase.rechtsinformationen.bund.de/datenschutzerklaerung"
+              <a href="https://testphase.rechtsinformationen.bund.de/datenschutzerklaerung"
                 >Datenschutzerklärung</a
               >
             </li>

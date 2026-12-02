@@ -12,10 +12,7 @@ export const HIGHLIGHT_ONLY_ALLOWLIST: sanitizeHtml.IOptions = {
 };
 
 /** Sanitizes a short HTML snippet, such as a highlighted search result. */
-export function processSnippet(
-  html: string,
-  allowlist: sanitizeHtml.IOptions,
-): ProcessedHtml {
+export function processSnippet(html: string, allowlist: sanitizeHtml.IOptions): ProcessedHtml {
   return sanitizeHtml(html, allowlist) as ProcessedHtml;
 }
 

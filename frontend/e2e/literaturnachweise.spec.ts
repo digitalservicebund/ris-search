@@ -53,19 +53,13 @@ test(
       "Dieser Service befindet sich in der Testphase",
     );
 
-    await expect(
-      textSection.getByRole("heading", { level: 2, name: "Gliederung" }),
-    ).toBeVisible();
+    await expect(textSection.getByRole("heading", { level: 2, name: "Gliederung" })).toBeVisible();
     await expect(textSection.getByText("I. Problemstellung.")).toBeVisible();
     await expect(textSection.getByText("II. Lösung.")).toBeVisible();
     await expect(textSection.getByText("III. Zusammenfassung.")).toBeVisible();
 
-    await expect(
-      textSection.getByRole("heading", { level: 2, name: "Kurzreferat" }),
-    ).toBeVisible();
-    await expect(
-      textSection.getByText("Dies ist ein einfaches Test-Dokument."),
-    ).toBeVisible();
+    await expect(textSection.getByRole("heading", { level: 2, name: "Kurzreferat" })).toBeVisible();
+    await expect(textSection.getByText("Dies ist ein einfaches Test-Dokument.")).toBeVisible();
     await expect(textSection.getByText("In sem neque")).toBeVisible();
   },
 );
@@ -74,10 +68,7 @@ test("displays sli footnotes in text section", async ({ page }) => {
   await navigate(page, "/literaturnachweise/XXLS000000001");
 
   await expect(
-    page
-      .getByRole("main")
-      .getByRole("heading", { level: 1, name: "Test-Dokument SLI" })
-      .first(),
+    page.getByRole("main").getByRole("heading", { level: 1, name: "Test-Dokument SLI" }).first(),
   ).toBeVisible();
 
   const textSection = page.getByRole("tabpanel", { name: "Text" });
@@ -88,9 +79,7 @@ test("displays sli footnotes in text section", async ({ page }) => {
     }),
   ).toBeVisible();
   await expect(textSection.getByText("Eine Fußnote.")).toBeVisible();
-  await expect(
-    textSection.getByText("Dies ist eine andere längere Fußnote."),
-  ).toBeVisible();
+  await expect(textSection.getByText("Dies ist eine andere längere Fußnote.")).toBeVisible();
 });
 
 test("displays all titles", async ({ page }) => {
@@ -119,10 +108,7 @@ test("displays all sli titles", async ({ page }) => {
   await navigate(page, "/literaturnachweise/XXLS000000001");
 
   await expect(
-    page
-      .getByRole("main")
-      .getByRole("heading", { level: 1, name: "Test-Dokument SLI" })
-      .first(),
+    page.getByRole("main").getByRole("heading", { level: 1, name: "Test-Dokument SLI" }).first(),
   ).toBeVisible();
 
   const textSection = page.getByRole("tabpanel", { name: "Text" });
@@ -168,26 +154,18 @@ test("sidebar TOC is not shown when document has no text sections", async ({
 
   await navigate(page, "/literaturnachweise/XXLU000000005");
 
-  await expect(
-    page.getByRole("navigation", { name: "Inhalte" }),
-  ).not.toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Inhalte" })).not.toBeVisible();
 });
 
 test.describe("mobile table of contents", () => {
-  test("floating button for the TOC is visible", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("floating button for the TOC is visible", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
     await navigate(page, "/literaturnachweise/XXLU000000001");
 
     await expect(page.getByRole("button", { name: "Inhalte" })).toBeVisible();
   });
 
-  test("clicking the floating button opens the TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("clicking the floating button opens the TOC", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
     await navigate(page, "/literaturnachweise/XXLU000000001");
 
@@ -211,19 +189,14 @@ test.describe("mobile table of contents", () => {
     await dialog.getByRole("link", { name: "Kurzreferat" }).click();
     await expect(dialog).not.toBeVisible();
 
-    const targetHeading = page
-      .getByRole("main")
-      .getByRole("heading", { name: "Kurzreferat" });
+    const targetHeading = page.getByRole("main").getByRole("heading", { name: "Kurzreferat" });
 
     await expect(targetHeading).toBeInViewport();
   });
 });
 
 test("shows correct breadcrumbs for literature", async ({ page }) => {
-  await navigate(
-    page,
-    "/literaturnachweise/XXLU000000001?from=/suche?query=example",
-  );
+  await navigate(page, "/literaturnachweise/XXLU000000001?from=/suche?query=example");
 
   const breadcrumb = page.getByRole("navigation", { name: "Pfadnavigation" });
 
@@ -231,10 +204,7 @@ test("shows correct breadcrumbs for literature", async ({ page }) => {
 
   const searchBreadcrumb = breadcrumb.getByRole("link", { name: "Suche" });
   await expect(searchBreadcrumb).toBeVisible();
-  await expect(searchBreadcrumb).toHaveAttribute(
-    "href",
-    "/suche?query=example",
-  );
+  await expect(searchBreadcrumb).toHaveAttribute("href", "/suche?query=example");
 
   await expect(breadcrumb.getByText("Erstes Test-Dokument ULI")).toBeVisible();
 });
@@ -243,13 +213,9 @@ noJsTest("tabs work without JavaScript", async ({ page }) => {
   await navigate(page, "/literaturnachweise/XXLU000000001");
 
   await test.step("text", async () => {
-    await expect(
-      page.getByRole("heading", { name: "Kurzreferat" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Kurzreferat" })).toBeVisible();
 
-    await expect(
-      page.getByRole("tab", { name: "Text", selected: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Text", selected: true })).toBeVisible();
   });
 
   await test.step("details", async () => {
@@ -257,9 +223,7 @@ noJsTest("tabs work without JavaScript", async ({ page }) => {
 
     await expect(page.getByRole("heading", { name: "Details" })).toBeVisible();
 
-    await expect(
-      page.getByRole("tab", { name: "Details", selected: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Details", selected: true })).toBeVisible();
   });
 });
 
@@ -297,9 +261,7 @@ test(
     ]);
     await expect(defs.nth(1)).toHaveText("Peter Foo");
     await expect(defs.nth(2)).toHaveText("DGB");
-    await expect(defs.nth(3)).toHaveText(
-      "Internationaler Kongreß für das Recht, 1991, Athen, GRC",
-    );
+    await expect(defs.nth(3)).toHaveText("Internationaler Kongreß für das Recht, 1991, Athen, GRC");
   },
 );
 
@@ -347,9 +309,7 @@ test(
     await expect(defs.nth(2)).toHaveText("Peter Foo");
     await expect(defs.nth(3)).toHaveText("DGB");
     await expect(defs.nth(4)).toHaveText("Foo Begruender");
-    await expect(defs.nth(5)).toHaveText(
-      "herausgeber institution showAs, Mitarbeiter Eins",
-    );
+    await expect(defs.nth(5)).toHaveText("herausgeber institution showAs, Mitarbeiter Eins");
     await expect(defs.nth(6)).toHaveText("verlag, Berlin");
     await expect(defs.nth(7)).toHaveText("1. Auflage");
     await expect(defs.nth(8)).toHaveText("ISBN 3-XXXXX-XX-X");
@@ -371,9 +331,7 @@ test(
     await page.getByRole("tab", { name: "Details" }).click();
 
     const detailsList = page.getByTestId("details-list");
-    const detailsEntries = detailsList
-      .getByRole("term")
-      .or(detailsList.getByRole("definition"));
+    const detailsEntries = detailsList.getByRole("term").or(detailsList.getByRole("definition"));
 
     await expect(detailsEntries).toHaveCount(2);
     await expect(detailsEntries).toHaveText([
@@ -397,9 +355,7 @@ test(
 
     await expect(terms).toHaveText(["Norm:", "Mitarbeiter:", "Download:"]);
     // Norm is rendered as a badge (span)
-    await expect(defs.nth(0).locator("span")).toHaveText([
-      "GG, Art 3 Abs 1, 1949-05-23",
-    ]);
+    await expect(defs.nth(0).locator("span")).toHaveText(["GG, Art 3 Abs 1, 1949-05-23"]);
     await expect(defs.nth(1)).toHaveText("Max Mustermann");
   },
 );
@@ -441,18 +397,14 @@ test(
       }),
     ).not.toBeVisible();
 
-    await expect(
-      page.getByRole("heading", { level: 2, name: "Details" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Details" })).toBeVisible();
 
     await expect(page.getByRole("main").getByRole("status")).toContainText(
       "Dieser Service befindet sich in der Testphase",
     );
 
     const detailsList = page.getByTestId("details-list");
-    await expect(
-      detailsList.getByRole("term").or(detailsList.getByRole("definition")),
-    ).toHaveText([
+    await expect(detailsList.getByRole("term").or(detailsList.getByRole("definition"))).toHaveText([
       "Download:",
       " Diesen Literaturnachweis als ZIP herunterladen",
     ]);

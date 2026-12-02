@@ -7,9 +7,7 @@ import {
 import { expect, navigate, noJsTest, test } from "./utils/fixtures";
 
 test.describe("empty norm (no text content)", () => {
-  test("does not show the Text tab when the norm body is empty", async ({
-    page,
-  }) => {
+  test("does not show the Text tab when the norm body is empty", async ({ page }) => {
     await navigate(page, "/gesetze/eli/bund/bgbl-1/2025/999/2025-01-01/1/deu");
 
     await expect(page.getByRole("tab", { name: "Text" })).toHaveCount(0);
@@ -23,33 +21,23 @@ test.describe("view norm page", async () => {
     await navigate(page, "/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu");
 
     await test.step("text", async () => {
-      await expect(
-        page.getByRole("heading", { name: "Text", exact: false }),
-      ).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Text", exact: false })).toBeVisible();
 
-      await expect(
-        page.getByRole("tab", { name: "Text", selected: true }),
-      ).toBeVisible();
+      await expect(page.getByRole("tab", { name: "Text", selected: true })).toBeVisible();
     });
 
     await test.step("details", async () => {
       await page.getByRole("tab", { name: "Details" }).click();
 
-      await expect(
-        page.getByRole("heading", { name: "Details" }),
-      ).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Details" })).toBeVisible();
 
-      await expect(
-        page.getByRole("tab", { name: "Details", selected: true }),
-      ).toBeVisible();
+      await expect(page.getByRole("tab", { name: "Details", selected: true })).toBeVisible();
     });
 
     await test.step("gesamtausgaben", async () => {
       await page.getByRole("tab", { name: "Gesamtausgaben" }).click();
 
-      await expect(
-        page.getByRole("tab", { name: "Gesamtausgaben", selected: true }),
-      ).toBeVisible();
+      await expect(page.getByRole("tab", { name: "Gesamtausgaben", selected: true })).toBeVisible();
     });
   });
 
@@ -57,16 +45,11 @@ test.describe("view norm page", async () => {
     "shows detailed information in the Details tab",
     { tag: ["@RISDEV-12108", "@RISDEV-11107"] },
     async ({ page }) => {
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu");
 
       await page.getByRole("tab", { name: "Details" }).click();
 
-      await expect(
-        page.getByRole("heading", { name: "Details" }),
-      ).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Details" })).toBeVisible();
 
       const detailsList = page
         .getByTestId("details-list")
@@ -97,17 +80,12 @@ test.describe("view norm page", async () => {
     "hides empty detail fields and only shows populated ones",
     { tag: ["@RISDEV-12108"] },
     async ({ page }) => {
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2025/999/2025-01-01/1/deu",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/2025/999/2025-01-01/1/deu");
 
       await page.getByRole("tab", { name: "Details" }).click();
 
       const detailsList = page.getByTestId("details-list");
-      const detailsEntries = detailsList
-        .getByRole("term")
-        .or(detailsList.getByRole("definition"));
+      const detailsEntries = detailsList.getByRole("term").or(detailsList.getByRole("definition"));
 
       await expect(detailsEntries).toHaveCount(2);
       await expect(detailsEntries).toHaveText([
@@ -121,10 +99,7 @@ test.describe("view norm page", async () => {
     "doesn't show the document header in the text",
     { tag: ["@RISDEV-11107"] },
     async ({ page }) => {
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu");
 
       const text = page.getByRole("tabpanel");
       await expect(text).toContainText(
@@ -147,22 +122,15 @@ test.describe("view norm page", async () => {
     },
   );
 
-  test(
-    "shows the title of the norm once",
-    { tag: ["@RISDEV-11107"] },
-    async ({ page }) => {
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu",
-      );
+  test("shows the title of the norm once", { tag: ["@RISDEV-11107"] }, async ({ page }) => {
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu");
 
-      await expect(
-        page.getByRole("heading", {
-          name: "Fiktive Fruchtsaft- und Erfrischungsgetränkeverordnung zu Testzwecken",
-        }),
-      ).toHaveCount(1);
-    },
-  );
+    await expect(
+      page.getByRole("heading", {
+        name: "Fiktive Fruchtsaft- und Erfrischungsgetränkeverordnung zu Testzwecken",
+      }),
+    ).toHaveCount(1);
+  });
 
   test(
     "opens the single article page from a link in the text and keeps the search",
@@ -190,13 +158,8 @@ test.describe("view norm page", async () => {
     },
   );
 
-  test("official table of contents is visible and expandable", async ({
-    page,
-  }) => {
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu",
-    );
+  test("official table of contents is visible and expandable", async ({ page }) => {
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu");
 
     const button = page.getByRole("button", {
       name: "Amtliches Inhaltsverzeichnis einblenden",
@@ -214,10 +177,7 @@ test.describe("view norm page", async () => {
     "shows the footnote of the Eingangsformel in place, and the one of the official table of contents in its accordion",
     { tag: ["@RISDEV-12253"] },
     async ({ page }) => {
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu");
 
       await expect(
         page.getByText(
@@ -226,9 +186,7 @@ test.describe("view norm page", async () => {
       ).toBeVisible();
 
       await expect(
-        page
-          .getByText("Inhaltsübersicht: präambel Fußnote")
-          .filter({ visible: true }),
+        page.getByText("Inhaltsübersicht: präambel Fußnote").filter({ visible: true }),
       ).toHaveCount(0);
 
       await page
@@ -240,49 +198,32 @@ test.describe("view norm page", async () => {
       const toc = page.getByRole("region", {
         name: "Amtliches Inhaltsverzeichnis ausblenden",
       });
-      await expect(
-        toc.getByText("Inhaltsübersicht: präambel Fußnote"),
-      ).toBeVisible();
+      await expect(toc.getByText("Inhaltsübersicht: präambel Fußnote")).toBeVisible();
     },
   );
 
-  test(
-    "shows the footnote of the Schlussformel",
-    { tag: ["@RISDEV-12253"] },
-    async ({ page }) => {
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu",
-      );
+  test("shows the footnote of the Schlussformel", { tag: ["@RISDEV-12253"] }, async ({ page }) => {
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu");
 
-      await expect(
-        page.getByText(
-          "Schlussformel: Diese Fußnote an der Schlussformel wurde im End-to-end-Datenbestand ergänzt",
-        ),
-      ).toBeVisible();
-    },
-  );
+    await expect(
+      page.getByText(
+        "Schlussformel: Diese Fußnote an der Schlussformel wurde im End-to-end-Datenbestand ergänzt",
+      ),
+    ).toBeVisible();
+  });
 
-  test(
-    "view footnotes in title",
-    { tag: ["@RISDEV-12253"] },
-    async ({ page }) => {
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu",
-      );
+  test("view footnotes in title", { tag: ["@RISDEV-12253"] }, async ({ page }) => {
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu");
 
-      const marker = await page.getByRole("superscript").innerText();
-      expect(marker).toBe("❃");
+    const marker = await page.getByRole("superscript").innerText();
+    expect(marker).toBe("❃");
 
-      await expect(
-        page.getByRole("listitem").filter({
-          hasText:
-            "(Diese Fußnote im Titel wurde im End-to-end-Datenbestand ergänzt",
-        }),
-      ).toBeVisible();
-    },
-  );
+    await expect(
+      page.getByRole("listitem").filter({
+        hasText: "(Diese Fußnote im Titel wurde im End-to-end-Datenbestand ergänzt",
+      }),
+    ).toBeVisible();
+  });
 
   test("table of contents renders and clicking a link scrolls to the article", async ({
     page,
@@ -308,10 +249,7 @@ test.describe("view norm page", async () => {
     await expect(targetHeading).toBeInViewport();
   });
 
-  test("scrolls to an article with encoded hash in URL", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("scrolls to an article with encoded hash in URL", async ({ page, isMobileTest }) => {
     test.skip(isMobileTest);
     const normUrl = "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu";
 
@@ -340,10 +278,7 @@ test.describe("view norm page", async () => {
     isMobileTest,
   }) => {
     test.skip(isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/2020/s1126/2022-08-04/1/deu",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/2020/s1126/2022-08-04/1/deu");
 
     const sidebar = page.getByRole("navigation", { name: "Inhalte" });
     await sidebar.getByRole("link", { name: "Eingangsformel" }).click();
@@ -376,17 +311,13 @@ test.describe("actions menu", () => {
     );
   });
 
-  test.describe(
-    "can copy link to currently viewed expression",
-    { tag: ["@RISDEV-11118"] },
-    () => {
-      testCopyLinkButton(
-        "/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu",
-        "Link zu dieser Fassung kopieren",
-        RegExp(".*/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu"),
-      );
-    },
-  );
+  test.describe("can copy link to currently viewed expression", { tag: ["@RISDEV-11118"] }, () => {
+    testCopyLinkButton(
+      "/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu",
+      "Link zu dieser Fassung kopieren",
+      RegExp(".*/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu"),
+    );
+  });
 
   test.describe("can use print action button to open print menu", () => {
     testPrintButton("/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu");
@@ -406,10 +337,7 @@ test.describe("actions menu", () => {
   test.describe("can navigate to english translation if available", () => {
     test("desktop", async ({ page, isMobileTest }) => {
       test.skip(isMobileTest);
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu");
 
       const button = page.getByRole("menuitem", {
         name: "Zur englischen Übersetzung",
@@ -433,10 +361,7 @@ test.describe("actions menu", () => {
 
     test("mobile", async ({ page, isMobileTest }) => {
       test.skip(!isMobileTest);
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/1964/s902/2009-02-05/19/deu");
 
       await page.getByLabel("Aktionen anzeigen").click();
 
@@ -454,10 +379,7 @@ test.describe("actions menu", () => {
   test.describe("does not show english translation link if no translation exists", () => {
     test("desktop", async ({ page, isMobileTest }) => {
       test.skip(isMobileTest);
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu");
 
       await expect(
         page.getByRole("menuitem", {
@@ -468,10 +390,7 @@ test.describe("actions menu", () => {
 
     test("mobile", async ({ page, isMobileTest }) => {
       test.skip(!isMobileTest);
-      await navigate(
-        page,
-        "/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu",
-      );
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/2024/383/2024-12-19/1/deu");
 
       await page.getByLabel("Aktionen anzeigen").click();
 
@@ -535,54 +454,31 @@ test("shows correct breadcrumbs for a norm", async ({ page }) => {
 
   const searchBreadcrumb = breadcrumb.getByRole("link", { name: "Suche" });
   await expect(searchBreadcrumb).toBeVisible();
-  await expect(searchBreadcrumb).toHaveAttribute(
-    "href",
-    "/suche?query=example",
-  );
+  await expect(searchBreadcrumb).toHaveAttribute("href", "/suche?query=example");
 
   await expect(breadcrumb.getByText("BWahlGV")).toBeVisible();
 });
 
 test.describe("mobile table of contents", () => {
-  test("floating button for the TOC is visible", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("floating button for the TOC is visible", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu");
 
-    await expect(
-      page.getByRole("button", { name: "Inhalte BWahlGV" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Inhalte BWahlGV" })).toBeVisible();
   });
 
-  test("clicking the floating button opens the TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("clicking the floating button opens the TOC", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu");
 
     await page.getByRole("button", { name: "Inhalte BWahlGV" }).click();
 
     await expect(page.getByRole("dialog", { name: "Inhalte" })).toBeVisible();
   });
 
-  test("expanding a TOC item does not close the TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("expanding a TOC item does not close the TOC", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu");
 
     await page.getByRole("button", { name: "Inhalte BWahlGV" }).click();
 
@@ -600,10 +496,7 @@ test.describe("mobile table of contents", () => {
     isMobileTest,
   }) => {
     test.skip(!isMobileTest);
-    await navigate(
-      page,
-      "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu",
-    );
+    await navigate(page, "/gesetze/eli/bund/bgbl-1/1972/s2459/1999-04-20/4/deu");
 
     await page.getByRole("button", { name: "Inhalte BWahlGV" }).click();
 

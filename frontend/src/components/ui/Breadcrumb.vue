@@ -11,16 +11,12 @@ const { model = [] } = defineProps<{
 
 <template>
   <nav>
-    <ol
-      class="m-0 flex flex-wrap items-center gap-x-2 gap-y-4 p-0 md:flex-nowrap"
-    >
+    <ol class="m-0 flex flex-wrap items-center gap-x-2 gap-y-4 p-0 md:flex-nowrap">
       <template v-for="(breadcrumbItem, index) in model" :key="index">
         <li
           class="ris-label2-regular [&>a]:ris-link2-regular flex flex-nowrap items-center text-gray-900 *:line-clamp-1 md:flex-none md:last:flex-auto [&>a]:not-hover:no-underline"
         >
-          <slot name="item" :item="breadcrumbItem" :index="index">{{
-            breadcrumbItem.label
-          }}</slot>
+          <slot name="item" :item="breadcrumbItem" :index="index">{{ breadcrumbItem.label }}</slot>
         </li>
 
         <li

@@ -10,10 +10,7 @@ const { severity = "info", hideIcon = false } = defineProps<{
   hideIcon?: boolean;
 }>();
 
-const variants: Record<
-  Severity,
-  { icon: Component; root: string; iconColor: string }
-> = {
+const variants: Record<Severity, { icon: Component; root: string; iconColor: string }> = {
   success: {
     icon: IcBaselineCheck,
     root: tw`border-l-green-800 bg-green-200`,

@@ -99,8 +99,7 @@ const testPages: TestPage[] = [
     tabs: [
       {
         name: "Fassungen",
-        heading:
-          /^(Weitere Fassungen dieser Einzelnorm|Fassungen sind noch nicht verfügbar)$/,
+        heading: /^(Weitere Fassungen dieser Einzelnorm|Fassungen sind noch nicht verfügbar)$/,
       },
     ],
   },
@@ -130,9 +129,7 @@ const testPages: TestPage[] = [
 ];
 
 testPages.forEach(({ name, url, tabs, disabledRules = [] }) => {
-  test(`"${name}" page should not have accessibility issues`, async ({
-    page,
-  }) => {
+  test(`"${name}" page should not have accessibility issues`, async ({ page }) => {
     await navigate(page, url);
     const tabsAnalysisResults = [];
     tabsAnalysisResults.push(

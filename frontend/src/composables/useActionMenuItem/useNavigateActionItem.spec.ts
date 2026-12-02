@@ -4,11 +4,7 @@ import { useNavigateActionItem } from "~/composables/useActionMenuItem/useNaviga
 
 describe("useNavigateActionItem", () => {
   it("creates an ActionMenuItem with the given values", async () => {
-    const item = useNavigateActionItem(
-      "Some label",
-      PdfIcon,
-      "https://example.com",
-    );
+    const item = useNavigateActionItem("Some label", PdfIcon, "https://example.com");
 
     expect(item.label).toEqual("Some label");
     expect(item.iconComponent).toEqual(PdfIcon);

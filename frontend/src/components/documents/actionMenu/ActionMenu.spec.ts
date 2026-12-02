@@ -2,9 +2,7 @@ import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { userEvent } from "@testing-library/user-event";
 import { screen, waitFor } from "@testing-library/vue";
 import { vi } from "vitest";
-import ActionMenu, {
-  type ActionMenuItem,
-} from "~/components/documents/actionMenu/ActionMenu.vue";
+import ActionMenu, { type ActionMenuItem } from "~/components/documents/actionMenu/ActionMenu.vue";
 
 const mockCommand = vi.fn();
 const actions: ActionMenuItem[] = [
@@ -62,9 +60,9 @@ describe("ActionMenu (desktop)", () => {
 
     // Shows tooltip when hovered
     await user.hover(commandActionButton);
-    expect(
-      await screen.findByRole("tooltip", { hidden: true }),
-    ).toHaveTextContent("Command Action");
+    expect(await screen.findByRole("tooltip", { hidden: true })).toHaveTextContent(
+      "Command Action",
+    );
 
     // Executes provided command when clicked
     expect(mockCommand).not.toHaveBeenCalled();
@@ -84,9 +82,9 @@ describe("ActionMenu (desktop)", () => {
 
     // Shows tooltip when hovered
     await user.hover(navigateActionLink);
-    expect(
-      await screen.findByRole("tooltip", { hidden: true }),
-    ).toHaveTextContent("Navigate Action");
+    expect(await screen.findByRole("tooltip", { hidden: true })).toHaveTextContent(
+      "Navigate Action",
+    );
   });
 
   it("renders disabled action items", async () => {
@@ -140,14 +138,12 @@ describe("ActionMenu (desktop)", () => {
     });
 
     await user.hover(screen.getByRole("menuitem", { name: "Disabled Action" }));
-    expect(
-      screen.queryByRole("tooltip", { hidden: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("tooltip", { hidden: true })).not.toBeInTheDocument();
 
     await user.hover(screen.getByRole("menuitem", { name: "Enabled Action" }));
-    expect(
-      await screen.findByRole("tooltip", { hidden: true }),
-    ).toHaveTextContent("Enabled Action");
+    expect(await screen.findByRole("tooltip", { hidden: true })).toHaveTextContent(
+      "Enabled Action",
+    );
     expect(screen.getAllByRole("tooltip", { hidden: true })).toHaveLength(1);
   });
 });
@@ -161,9 +157,7 @@ describe("ActionMenu (mobile)", () => {
     const user = userEvent.setup();
     await renderDrawer([]);
 
-    expect(
-      screen.queryByRole("dialog", { name: "Aktionen" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Aktionen" })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Aktionen anzeigen" }));
 
@@ -172,18 +166,14 @@ describe("ActionMenu (mobile)", () => {
 
   it("closes after a command item is clicked", async () => {
     const user = userEvent.setup();
-    await renderDrawer([
-      { label: "Do Something", iconComponent: h("span"), command: mockCommand },
-    ]);
+    await renderDrawer([{ label: "Do Something", iconComponent: h("span"), command: mockCommand }]);
 
     await user.click(screen.getByRole("button", { name: "Aktionen anzeigen" }));
     await user.click(screen.getByRole("button", { name: "Do Something" }));
 
     expect(mockCommand).toHaveBeenCalledOnce();
     await waitFor(() =>
-      expect(
-        screen.queryByRole("dialog", { name: "Aktionen" }),
-      ).not.toBeInTheDocument(),
+      expect(screen.queryByRole("dialog", { name: "Aktionen" })).not.toBeInTheDocument(),
     );
   });
 

@@ -113,9 +113,9 @@ describe("takeElements", () => {
 
     expect(toc.querySelector(".official-toc")).not.toBeNull();
     expect(toc.querySelector(".fussnote")).not.toBeNull();
-    expect(
-      toc.querySelector("#meta-n1_editfnote-n2_text-n1")?.textContent,
-    ).toBe("Inhaltsübersicht: präambel Fußnote");
+    expect(toc.querySelector("#meta-n1_editfnote-n2_text-n1")?.textContent).toBe(
+      "Inhaltsübersicht: präambel Fußnote",
+    );
   });
 
   it("keeps footnotes of the preamble in the body, out of the table of contents", () => {
@@ -124,9 +124,7 @@ describe("takeElements", () => {
     const toc = takeElements(document, inhaltsuebersichtSelector);
 
     expect(toc).not.toContain("Eingangsformel: Eingangsformel Fußnote");
-    expect(document.body.innerHTML).toContain(
-      "Eingangsformel: Eingangsformel Fußnote",
-    );
+    expect(document.body.innerHTML).toContain("Eingangsformel: Eingangsformel Fußnote");
   });
 
   it("returns undefined for a document without a table of contents", () => {
@@ -160,9 +158,7 @@ describe("getText", () => {
   });
 
   it("only searches inside the given element", () => {
-    const document = parse(
-      '<div id="a"><p>One</p></div><div id="b"><p>Two</p></div>',
-    );
+    const document = parse('<div id="a"><p>One</p></div><div id="b"><p>Two</p></div>');
 
     expect(getText(document.querySelector("#b")!, "p")).toEqual(["Two"]);
   });
@@ -195,13 +191,9 @@ describe("getSections", () => {
   });
 
   it("uses the first heading that has text as the title", () => {
-    const document = parse(
-      '<section id="a"><h2></h2><h2>Second</h2></section>',
-    );
+    const document = parse('<section id="a"><h2></h2><h2>Second</h2></section>');
 
-    expect(getSections(document, "section")).toEqual([
-      { id: "a", title: "Second" },
-    ]);
+    expect(getSections(document, "section")).toEqual([{ id: "a", title: "Second" }]);
   });
 
   it("returns an empty list without sections", () => {

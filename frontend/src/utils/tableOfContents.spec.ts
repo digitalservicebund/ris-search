@@ -27,11 +27,7 @@ describe("tableOfContents", () => {
         },
       ];
 
-      const result = tocItemsToTreeViewItems(
-        items,
-        getHeadingTarget,
-        getLeafTarget,
-      );
+      const result = tocItemsToTreeViewItems(items, getHeadingTarget, getLeafTarget);
 
       expect(result).toHaveLength(1);
       expect(result[0]?.key).toBe("art-1");
@@ -64,11 +60,7 @@ describe("tableOfContents", () => {
         },
       ];
 
-      const result = tocItemsToTreeViewItems(
-        items,
-        getHeadingTarget,
-        getLeafTarget,
-      );
+      const result = tocItemsToTreeViewItems(items, getHeadingTarget, getLeafTarget);
 
       expect(result).toHaveLength(1);
       expect(result[0]?.key).toBe("chapter-1");
@@ -92,11 +84,7 @@ describe("tableOfContents", () => {
         },
       ];
 
-      const result = tocItemsToTreeViewItems(
-        items,
-        getHeadingTarget,
-        getLeafTarget,
-      );
+      const result = tocItemsToTreeViewItems(items, getHeadingTarget, getLeafTarget);
 
       expect(result).toHaveLength(1);
       expect(result[0]?.to).toEqual({ path: "/leaf/Präöü ÄÖÜ §1" });
@@ -115,11 +103,7 @@ describe("tableOfContents", () => {
         },
       ];
 
-      const result = tocItemsToTreeViewItems(
-        items,
-        getHeadingTarget,
-        getLeafTarget,
-      );
+      const result = tocItemsToTreeViewItems(items, getHeadingTarget, getLeafTarget);
 
       // key must be decoded so it can be compared to route.params.eId (always decoded by Vue Router)
       expect(result[0]?.key).toBe("art-z§§ 18 bis 21");

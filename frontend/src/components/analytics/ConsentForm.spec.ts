@@ -39,17 +39,14 @@ describe("ConsentForm", () => {
   it.each([
     [true, "granted"],
     [false, "denied"],
-  ])(
-    "sends the consent decision for isGranted=%s",
-    async (isGranted, value) => {
-      const { container } = await renderSuspended(ConsentForm, {
-        props: { isGranted, label: "Label" },
-      });
+  ])("sends the consent decision for isGranted=%s", async (isGranted, value) => {
+    const { container } = await renderSuspended(ConsentForm, {
+      props: { isGranted, label: "Label" },
+    });
 
-      const input = container.querySelector('input[name="consent"]');
-      expect(input).toHaveValue(value);
-    },
-  );
+    const input = container.querySelector('input[name="consent"]');
+    expect(input).toHaveValue(value);
+  });
 
   it("sends the current page as redirect target", async () => {
     const { container } = await renderSuspended(ConsentForm, {
@@ -66,9 +63,7 @@ describe("ConsentForm", () => {
       attrs: { "data-testid": "accept" },
     });
 
-    expect(screen.getByTestId("accept")).toBe(
-      screen.getByRole("button", { name: "Akzeptieren" }),
-    );
+    expect(screen.getByTestId("accept")).toBe(screen.getByRole("button", { name: "Akzeptieren" }));
   });
 
   it.each([true, false])(

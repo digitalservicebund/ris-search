@@ -29,12 +29,8 @@ describe("Select", () => {
       },
     });
 
-    expect(screen.getByRole("option", { name: "Relevanz" })).toHaveValue(
-      "default",
-    );
-    expect(
-      screen.getByRole("option", { name: "Datum: Älteste zuerst" }),
-    ).toHaveValue("date");
+    expect(screen.getByRole("option", { name: "Relevanz" })).toHaveValue("default");
+    expect(screen.getByRole("option", { name: "Datum: Älteste zuerst" })).toHaveValue("date");
   });
 
   it("marks the option matching the model as selected", () => {
@@ -103,9 +99,7 @@ describe("Select", () => {
       `,
     });
 
-    expect(
-      screen.getByRole("combobox", { name: "Sortieren nach" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Sortieren nach" })).toBeInTheDocument();
   });
 
   it("forwards id to the select so an external label can target it", () => {
@@ -119,9 +113,7 @@ describe("Select", () => {
       `,
     });
 
-    expect(
-      screen.getByRole("combobox", { name: "Sortieren nach" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Sortieren nach" })).toBeInTheDocument();
   });
 
   it("forwards aria-invalid to the select", () => {
@@ -130,10 +122,7 @@ describe("Select", () => {
       attrs: { "aria-invalid": "true" },
     });
 
-    expect(screen.getByRole("combobox")).toHaveAttribute(
-      "aria-invalid",
-      "true",
-    );
+    expect(screen.getByRole("combobox")).toHaveAttribute("aria-invalid", "true");
   });
 
   it("is not marked invalid by default", () => {

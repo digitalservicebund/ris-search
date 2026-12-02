@@ -18,10 +18,7 @@ type SimpleSearchOptions = {
   sort: MaybeRefOrGetter<string>;
 };
 
-export type SimpleSearchEndpointParams = Omit<
-  DocumentSearchParams,
-  "size" | "typeGroup"
-> & {
+export type SimpleSearchEndpointParams = Omit<DocumentSearchParams, "size" | "typeGroup"> & {
   searchTerm: string;
   size: string;
   pageIndex: number;
@@ -83,10 +80,7 @@ export async function useSimpleSearch(
     // Date filter
     const dateFilterVal = toValue(dateFilter);
     if (dateFilterVal) {
-      const filter = dateFilterToSimpleSearchParams(
-        dateFilterVal,
-        documentKind,
-      );
+      const filter = dateFilterToSimpleSearchParams(dateFilterVal, documentKind);
       if (filter?.dateTo) result.dateTo = filter.dateTo;
       if (filter?.dateFrom) result.dateFrom = filter.dateFrom;
     }
@@ -102,30 +96,24 @@ export async function useSimpleSearch(
     }
 
     // Norm-specific parameters
-    if (
-      documentKind === DocumentKind.All ||
-      documentKind === DocumentKind.Norm
-    ) {
+    if (documentKind === DocumentKind.All || documentKind === DocumentKind.Norm) {
       result.mostRelevantOn = getCurrentDateInGermanyFormatted();
     }
 
     return result;
   });
 
-  const { data, error, status, execute } = await useRisBackend<Page>(
-    searchEndpointUrl,
-    {
-      query: combinedQuery,
+  const { data, error, status, execute } = await useRisBackend<Page>(searchEndpointUrl, {
+    query: combinedQuery,
 
-      // The page decides when to search, both for the initial load and for
-      // every later change, so neither the eager initial fetch nor refetching
-      // on the reactive sources is wanted here.
-      watch: false,
-      immediate: false,
+    // The page decides when to search, both for the initial load and for
+    // every later change, so neither the eager initial fetch nor refetching
+    // on the reactive sources is wanted here.
+    watch: false,
+    immediate: false,
 
-      dedupe: "defer",
-    },
-  );
+    dedupe: "defer",
+  });
 
   return {
     searchError: error,

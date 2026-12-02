@@ -8,17 +8,15 @@ const { useRisBackendMock, executeMock } = vi.hoisted(() => {
   const executeMockFn = vi.fn();
 
   return {
-    useRisBackendMock: vi.fn(
-      (_url: Ref<string>, _opts: Record<string, Ref<string>>) => ({
-        status: ref("success"),
-        data: computed(() => ref({ content: [], totalItems: 0 })),
-        error: ref(null),
-        pending: ref(false),
-        execute: executeMock,
-        refresh: vi.fn(),
-        clear: vi.fn(),
-      }),
-    ),
+    useRisBackendMock: vi.fn((_url: Ref<string>, _opts: Record<string, Ref<string>>) => ({
+      status: ref("success"),
+      data: computed(() => ref({ content: [], totalItems: 0 })),
+      error: ref(null),
+      pending: ref(false),
+      execute: executeMock,
+      refresh: vi.fn(),
+      clear: vi.fn(),
+    })),
     executeMock: executeMockFn,
   };
 });
@@ -81,9 +79,7 @@ describe("useAdvancedSearch", () => {
 
     expect(useRisBackendMock).toHaveBeenCalled();
     const url = useRisBackendMock.mock.calls[0]![0];
-    expect(url.value).toBe(
-      "/v1/document/lucene-search/administrative-directive",
-    );
+    expect(url.value).toBe("/v1/document/lucene-search/administrative-directive");
   });
 
   it("defaults to document search for other document kinds", async () => {

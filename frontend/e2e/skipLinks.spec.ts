@@ -1,8 +1,5 @@
 import { expect, navigate, noJsTest, test } from "./utils/fixtures";
-import {
-  expectPageSkipLinks,
-  type SkipLinkExpectation,
-} from "./utils/skipLinks";
+import { expectPageSkipLinks, type SkipLinkExpectation } from "./utils/skipLinks";
 
 type Scenario = {
   name: string;
@@ -128,10 +125,7 @@ const scenarios: Scenario[] = [
   },
 ];
 
-test("skip links are focused after client-side navigation", async ({
-  page,
-  isMobileTest,
-}) => {
+test("skip links are focused after client-side navigation", async ({ page, isMobileTest }) => {
   test.skip(isMobileTest);
 
   await navigate(page, "/");
@@ -143,22 +137,15 @@ test("skip links are focused after client-side navigation", async ({
     }),
   ).toBeFocused();
 
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Suche", exact: true })
-    .click();
+  await page.getByRole("navigation").getByRole("link", { name: "Suche", exact: true }).click();
 
-  await expect(
-    page.getByRole("heading", { name: "Suche", level: 1, exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Suche", level: 1, exact: true })).toBeVisible();
 
   const skipLinks = page.getByRole("navigation", { name: "Sprunglinks" });
   skipLinks.waitFor({ state: "attached" });
 
   await page.keyboard.press("Tab");
-  await expect(
-    skipLinks.getByRole("link", { name: "Zur Suche" }),
-  ).toBeFocused();
+  await expect(skipLinks.getByRole("link", { name: "Zur Suche" })).toBeFocused();
 });
 
 test.describe("mobile", () => {
@@ -166,9 +153,7 @@ test.describe("mobile", () => {
     test.skip(!isMobileTest);
   });
 
-  test("skip links are focused after client-side navigation", async ({
-    page,
-  }) => {
+  test("skip links are focused after client-side navigation", async ({ page }) => {
     await navigate(page, "/");
 
     await page.keyboard.press("Tab");
@@ -180,30 +165,20 @@ test.describe("mobile", () => {
 
     await page.getByRole("button", { name: "Menü" }).click();
 
-    await page
-      .getByRole("navigation")
-      .getByRole("link", { name: "Suche", exact: true })
-      .click();
+    await page.getByRole("navigation").getByRole("link", { name: "Suche", exact: true }).click();
 
-    await expect(
-      page.getByRole("heading", { name: "Suche", level: 1, exact: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Suche", level: 1, exact: true })).toBeVisible();
 
     const skipLinks = page.getByRole("navigation", { name: "Sprunglinks" });
     skipLinks.waitFor({ state: "attached" });
 
     await page.keyboard.press("Tab");
-    await expect(
-      skipLinks.getByRole("link", { name: "Zur Suche" }),
-    ).toBeFocused();
+    await expect(skipLinks.getByRole("link", { name: "Zur Suche" })).toBeFocused();
   });
 });
 
 for (const { name, url, skipLinks, requiresPrivateFeatures } of scenarios) {
-  test(`skip links work on the ${name}`, async ({
-    page,
-    privateFeaturesEnabled,
-  }) => {
+  test(`skip links work on the ${name}`, async ({ page, privateFeaturesEnabled }) => {
     test.skip(requiresPrivateFeatures === true && !privateFeaturesEnabled);
     await navigate(page, url);
     await expectPageSkipLinks(page, skipLinks);
@@ -212,7 +187,5 @@ for (const { name, url, skipLinks, requiresPrivateFeatures } of scenarios) {
 
 noJsTest("skip links exist without JavaScript", async ({ page }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("navigation", { name: "Sprunglinks" }),
-  ).toBeAttached();
+  await expect(page.getByRole("navigation", { name: "Sprunglinks" })).toBeAttached();
 });

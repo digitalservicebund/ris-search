@@ -46,9 +46,7 @@ describe("FassungDetails", () => {
       },
     });
 
-    expect(
-      screen.queryByRole("status", { name: "Ladestatus" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("status", { name: "Ladestatus" })).not.toBeInTheDocument();
     expect(screen.getByText("Norm content")).toBeVisible();
   });
 
@@ -62,9 +60,7 @@ describe("FassungDetails", () => {
       },
     });
 
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Es ist ein Fehler aufgetreten.",
-    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Es ist ein Fehler aufgetreten.");
   });
 
   it("shows the Gesamtausgaben of the current Fassung, even without content", async () => {
@@ -81,9 +77,7 @@ describe("FassungDetails", () => {
       },
     });
 
-    expect(
-      screen.queryByRole("status", { name: "Ladestatus" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("status", { name: "Ladestatus" })).not.toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Gesamtausgaben" })).toBeVisible();
   });
 
@@ -108,35 +102,30 @@ describe("FassungDetails", () => {
     ["both dates", "2020-01-01/2030-12-31", "vom 01.01.2020 - 31.12.2030"],
     ["only a from date", "2020-01-01/..", "vom 01.01.2020"],
     ["only a to date", "../2030-12-31", "vom 31.12.2030"],
-  ])(
-    "links the only Gesamtausgabe with %s",
-    async (_, temporalCoverage, validity) => {
-      await renderSuspended(FassungDetails, {
-        props: {
-          currentLegislationIdentifier: "eli/bund/2031",
-          current: false,
-          fassungEId: "art-1",
-          detailsContent: {
-            gesamtausgaben: [
-              {
-                legislationIdentifier: "eli/bund/2020",
-                temporalCoverage,
-              } as LegislationExpression,
-            ],
-            html: "<p>Norm content</p>" as ProcessedHtml,
-            error: false,
-          },
+  ])("links the only Gesamtausgabe with %s", async (_, temporalCoverage, validity) => {
+    await renderSuspended(FassungDetails, {
+      props: {
+        currentLegislationIdentifier: "eli/bund/2031",
+        current: false,
+        fassungEId: "art-1",
+        detailsContent: {
+          gesamtausgaben: [
+            {
+              legislationIdentifier: "eli/bund/2020",
+              temporalCoverage,
+            } as LegislationExpression,
+          ],
+          html: "<p>Norm content</p>" as ProcessedHtml,
+          error: false,
         },
-      });
+      },
+    });
 
-      expect(
-        screen.getByRole("link", { name: `Gesamtausgabe ${validity} öffnen` }),
-      ).toBeVisible();
-      expect(
-        screen.queryByRole("button", { name: "Gesamtausgabe auswählen" }),
-      ).not.toBeInTheDocument();
-    },
-  );
+    expect(screen.getByRole("link", { name: `Gesamtausgabe ${validity} öffnen` })).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Gesamtausgabe auswählen" }),
+    ).not.toBeInTheDocument();
+  });
 
   it("links the only Gesamtausgabe without dates when it has no validity", async () => {
     await renderSuspended(FassungDetails, {
@@ -157,9 +146,7 @@ describe("FassungDetails", () => {
       },
     });
 
-    expect(
-      screen.getByRole("link", { name: "Gesamtausgabe öffnen" }),
-    ).toBeVisible();
+    expect(screen.getByRole("link", { name: "Gesamtausgabe öffnen" })).toBeVisible();
   });
 
   it("links to the text tab when the only Gesamtausgabe is already open", async () => {
@@ -211,9 +198,7 @@ describe("FassungDetails", () => {
         },
       });
 
-      expect(
-        screen.getByRole("link", { name: /^Gesamtausgabe/ }),
-      ).toHaveAttribute(
+      expect(screen.getByRole("link", { name: /^Gesamtausgabe/ })).toHaveAttribute(
         "href",
         "/gesetze/eli/bund/2020/art-z§§ 1 bis 3?from=/suche?q=test",
       );
@@ -237,10 +222,7 @@ describe("FassungDetails", () => {
     const hrefs = within(list)
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
-    expect(hrefs).toEqual([
-      "/gesetze/eli/bund/2031/art-1#top",
-      "/gesetze/eli/bund/2026/art-1",
-    ]);
+    expect(hrefs).toEqual(["/gesetze/eli/bund/2031/art-1#top", "/gesetze/eli/bund/2026/art-1"]);
   });
 
   describe("desktop accordion", () => {
@@ -263,9 +245,7 @@ describe("FassungDetails", () => {
         },
       });
 
-      expect(
-        screen.queryByRole("list", { name: "Gesamtausgaben" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("list", { name: "Gesamtausgaben" })).not.toBeInTheDocument();
     });
 
     it("is expanded for the current Fassung", async () => {
@@ -278,9 +258,7 @@ describe("FassungDetails", () => {
         },
       });
 
-      expect(
-        screen.getByRole("list", { name: "Gesamtausgaben" }),
-      ).toBeVisible();
+      expect(screen.getByRole("list", { name: "Gesamtausgaben" })).toBeVisible();
     });
 
     it("shows the 5 newest Gesamtausgaben until the user asks for all", async () => {
@@ -311,9 +289,7 @@ describe("FassungDetails", () => {
       expect(within(list).getAllByRole("link")).toHaveLength(6);
       expect(within(list).getByText("01.01.2026")).toBeVisible();
 
-      await user.click(
-        screen.getByRole("button", { name: "Weniger anzeigen" }),
-      );
+      await user.click(screen.getByRole("button", { name: "Weniger anzeigen" }));
 
       expect(within(list).getAllByRole("link")).toHaveLength(5);
       expect(within(list).queryByText("01.01.2026")).not.toBeInTheDocument();
@@ -349,9 +325,7 @@ describe("FassungDetails", () => {
         },
       });
 
-      expect(
-        screen.queryByRole("button", { name: "Alles anzeigen" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Alles anzeigen" })).not.toBeInTheDocument();
     });
   });
 
@@ -379,9 +353,7 @@ describe("FassungDetails", () => {
       expect(links[0]).toHaveTextContent("01.01.2031");
       expect(links[2]).toHaveTextContent("01.01.2029");
 
-      await user.click(
-        within(drawer).getByRole("button", { name: "Alles anzeigen" }),
-      );
+      await user.click(within(drawer).getByRole("button", { name: "Alles anzeigen" }));
 
       expect(within(drawer).getAllByRole("link")).toHaveLength(6);
     });
@@ -403,9 +375,7 @@ describe("FassungDetails", () => {
       await user.click(drawerButton);
 
       const drawer = screen.getByRole("dialog", { name: "Gesamtausgaben" });
-      await user.click(
-        within(drawer).getByRole("button", { name: "Alles anzeigen" }),
-      );
+      await user.click(within(drawer).getByRole("button", { name: "Alles anzeigen" }));
 
       expect(within(drawer).getAllByRole("link")[3]).toHaveFocus();
     });

@@ -34,9 +34,9 @@ describe("normsAbbreviationRedirect middleware", () => {
   it("calls the backend with the ris-abbreviation and current date", async () => {
     useRisBackendMock.mockReturnValue(makeBackendResult([]));
 
-    await Promise.resolve(
-      normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute),
-    ).catch(() => {});
+    await Promise.resolve(normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute)).catch(
+      () => {},
+    );
 
     expect(useRisBackendMock).toHaveBeenCalledWith(
       "/v1/legislation",
@@ -55,10 +55,7 @@ describe("normsAbbreviationRedirect middleware", () => {
       ]),
     );
 
-    const result = await normRisAbbreviationRedirect(
-      makeRoute("BGB"),
-      emptyRoute,
-    );
+    const result = await normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute);
 
     expect(result).toBe("/gesetze/eliIdentifier");
   });
@@ -66,9 +63,9 @@ describe("normsAbbreviationRedirect middleware", () => {
   it("throws 404 when no expression is found for the ris-abbreviation", async () => {
     useRisBackendMock.mockReturnValue(makeBackendResult([]));
 
-    await expect(
-      normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute),
-    ).rejects.toMatchObject({ status: 404 });
+    await expect(normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute)).rejects.toMatchObject({
+      status: 404,
+    });
   });
 
   it("throws 404 when multiple expressions are found for the ris-abbreviation", async () => {
@@ -85,9 +82,9 @@ describe("normsAbbreviationRedirect middleware", () => {
       ]),
     );
 
-    await expect(
-      normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute),
-    ).rejects.toMatchObject({ status: 404 });
+    await expect(normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute)).rejects.toMatchObject({
+      status: 404,
+    });
   });
 
   it("throws the backend error when the backend request fails", async () => {
@@ -96,8 +93,8 @@ describe("normsAbbreviationRedirect middleware", () => {
       error: ref({ status: 503 }),
     });
 
-    await expect(
-      normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute),
-    ).rejects.toMatchObject({ status: 503 });
+    await expect(normRisAbbreviationRedirect(makeRoute("BGB"), emptyRoute)).rejects.toMatchObject({
+      status: 503,
+    });
   });
 });

@@ -26,9 +26,7 @@ const inForceVersionLink = computed<RouteLocationRaw | undefined>(() => {
   return getVersionRoute(inForceVersion.legislationIdentifier);
 });
 
-const currentVersionValidityStatus = computed(() =>
-  getVersionValidityStatus(props.currentVersion),
-);
+const currentVersionValidityStatus = computed(() => getVersionValidityStatus(props.currentVersion));
 
 const futureVersion = computed<FutureVersionTarget | undefined>(() => {
   if (currentVersionValidityStatus.value !== "InForce") return undefined;

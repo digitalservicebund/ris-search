@@ -8,17 +8,13 @@ describe("Button", () => {
   it("renders the label prop as its accessible name", () => {
     render(Button, { props: { label: "Speichern" } });
 
-    expect(
-      screen.getByRole("button", { name: "Speichern" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Speichern" })).toBeInTheDocument();
   });
 
   it("renders default slot content", () => {
     render(Button, { slots: { default: () => "Abbrechen" } });
 
-    expect(
-      screen.getByRole("button", { name: "Abbrechen" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Abbrechen" })).toBeInTheDocument();
   });
 
   it("renders as a native button with type=button by default", () => {
@@ -71,9 +67,7 @@ describe("Button", () => {
   it("passes through native attributes", () => {
     render(Button, { attrs: { "aria-label": "Nur Icon" } });
 
-    expect(
-      screen.getByRole("button", { name: "Nur Icon" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Nur Icon" })).toBeInTheDocument();
   });
 
   it("renders as a different element via the as prop", () => {

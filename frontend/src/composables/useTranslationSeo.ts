@@ -5,10 +5,7 @@ export type UseTranslationSeoInput = {
   translationOfWork?: string;
 };
 
-export function useTranslationSeo({
-  name,
-  translationOfWork,
-}: UseTranslationSeoInput) {
+export function useTranslationSeo({ name, translationOfWork }: UseTranslationSeoInput) {
   const titlePrefix = name || undefined ? `${name}, ` : "";
   const title = `${titlePrefix}English translation`;
 
@@ -21,9 +18,7 @@ export function useTranslationSeo({
       )
     : "";
 
-  const ogTitle = base
-    ? truncateAtWord(`${base} – English Translation`, 55)
-    : "";
+  const ogTitle = base ? truncateAtWord(`${base} – English Translation`, 55) : "";
 
   useSeo({
     title,

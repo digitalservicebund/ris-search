@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import {
-  HIGHLIGHT_ONLY_ALLOWLIST,
-  processSnippet,
-} from "../../utils/html/processSnippet";
+import { HIGHLIGHT_ONLY_ALLOWLIST, processSnippet } from "../../utils/html/processSnippet";
 import { tw } from "../../utils/tags";
 import UiHtmlContent from "./HtmlContent.vue";
 
@@ -70,12 +67,7 @@ const sanitizedLabel = computed(() => {
 </script>
 
 <template>
-  <UiHtmlContent
-    v-if="isMarkup"
-    as="span"
-    :class="rootClass"
-    :html="sanitizedLabel"
-  />
+  <UiHtmlContent v-if="isMarkup" as="span" :class="rootClass" :html="sanitizedLabel" />
   <span v-else :class="rootClass">
     {{ label }}
   </span>

@@ -18,12 +18,8 @@ describe("useSearchBackLink", () => {
 
   describe("when 'from' is a valid simple search URL", () => {
     it("returns route pointing to the 'from' URL", async () => {
-      const backLink = await setup(
-        "/suche?query=test&documentKind=R&pageIndex=2",
-      );
-      expect(backLink.value.route).toBe(
-        "/suche?query=test&documentKind=R&pageIndex=2",
-      );
+      const backLink = await setup("/suche?query=test&documentKind=R&pageIndex=2");
+      expect(backLink.value.route).toBe("/suche?query=test&documentKind=R&pageIndex=2");
     });
 
     it("returns label 'Suche'", async () => {
@@ -34,12 +30,8 @@ describe("useSearchBackLink", () => {
 
   describe("when 'from' is a valid advanced search URL", () => {
     it("returns route pointing to the 'from' URL", async () => {
-      const backLink = await setup(
-        "/erweiterte-suche?q=BGB&documentKind=N&pageIndex=1",
-      );
-      expect(backLink.value.route).toBe(
-        "/erweiterte-suche?q=BGB&documentKind=N&pageIndex=1",
-      );
+      const backLink = await setup("/erweiterte-suche?q=BGB&documentKind=N&pageIndex=1");
+      expect(backLink.value.route).toBe("/erweiterte-suche?q=BGB&documentKind=N&pageIndex=1");
     });
 
     it("returns label 'Erweiterte Suche'", async () => {
@@ -51,9 +43,7 @@ describe("useSearchBackLink", () => {
   describe("fallback when no valid 'from' param is present", () => {
     it("uses the fallback route when 'from' is absent", async () => {
       const backLink = await setup(undefined);
-      expect(backLink.value.route).toBe(
-        `/suche?documentKind=${DocumentKind.CaseLaw}`,
-      );
+      expect(backLink.value.route).toBe(`/suche?documentKind=${DocumentKind.CaseLaw}`);
     });
 
     it("uses label 'Suche' when 'from' is absent", async () => {
@@ -63,16 +53,12 @@ describe("useSearchBackLink", () => {
 
     it("uses the fallback route when 'from' is not a search path", async () => {
       const backLink = await setup("/search-other?query=test");
-      expect(backLink.value.route).toBe(
-        `/suche?documentKind=${DocumentKind.CaseLaw}`,
-      );
+      expect(backLink.value.route).toBe(`/suche?documentKind=${DocumentKind.CaseLaw}`);
     });
 
     it("uses the fallback when 'from' is an empty string", async () => {
       const backLink = await setup("");
-      expect(backLink.value.route).toBe(
-        `/suche?documentKind=${DocumentKind.CaseLaw}`,
-      );
+      expect(backLink.value.route).toBe(`/suche?documentKind=${DocumentKind.CaseLaw}`);
     });
   });
 });

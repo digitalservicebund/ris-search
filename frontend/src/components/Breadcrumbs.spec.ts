@@ -27,9 +27,7 @@ describe("Breadcrumbs", () => {
     expect(fooLink).toHaveAttribute("href", "/foo");
 
     expect(screen.getByText("LastItem")).toBeVisible();
-    expect(
-      screen.queryByRole("link", { name: "LastItem" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "LastItem" })).not.toBeInTheDocument();
   });
 
   it("uses a custom aria-label on the navigation landmark", async () => {
@@ -37,17 +35,13 @@ describe("Breadcrumbs", () => {
       props: { label: "Navigation" },
     });
 
-    expect(
-      screen.getByRole("navigation", { name: "Navigation" }),
-    ).toBeVisible();
+    expect(screen.getByRole("navigation", { name: "Navigation" })).toBeVisible();
   });
 
   it("uses 'Pfadnavigation' as the default aria-label on the navigation landmark", async () => {
     await renderSuspended(RisBreadcrumb);
 
-    expect(
-      screen.getByRole("navigation", { name: "Pfadnavigation" }),
-    ).toBeVisible();
+    expect(screen.getByRole("navigation", { name: "Pfadnavigation" })).toBeVisible();
   });
 
   describe("collapsing", () => {
@@ -64,9 +58,7 @@ describe("Breadcrumbs", () => {
         global: { stubs: { NuxtLink: nuxtLinkStub } },
       });
 
-      expect(
-        screen.queryByRole("button", { name: "Navigiere zu" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Navigiere zu" })).not.toBeInTheDocument();
       expect(screen.getByRole("link", { name: "A" })).toBeVisible();
       expect(screen.getByRole("link", { name: "B" })).toBeVisible();
       expect(screen.getByRole("link", { name: "C" })).toBeVisible();
@@ -81,9 +73,7 @@ describe("Breadcrumbs", () => {
         global: { stubs: { NuxtLink: nuxtLinkStub } },
       });
 
-      expect(
-        screen.queryByRole("button", { name: "Navigiere zu" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Navigiere zu" })).not.toBeInTheDocument();
       expect(screen.getByRole("link", { name: "A" })).toBeVisible();
     });
 
@@ -91,18 +81,12 @@ describe("Breadcrumbs", () => {
       await renderSuspended(RisBreadcrumb, {
         props: {
           collapse: true,
-          items: [
-            { label: "A", route: "/a" },
-            { label: "B", route: "/b" },
-            { label: "Last" },
-          ],
+          items: [{ label: "A", route: "/a" }, { label: "B", route: "/b" }, { label: "Last" }],
         },
         global: { stubs: { NuxtLink: nuxtLinkStub } },
       });
 
-      expect(
-        screen.getByRole("button", { name: "Navigiere zu" }),
-      ).toBeVisible();
+      expect(screen.getByRole("button", { name: "Navigiere zu" })).toBeVisible();
       expect(screen.getByRole("link", { name: "Start" })).toBeVisible();
       expect(screen.getByText("Last")).toBeVisible();
       expect(screen.queryByRole("link", { name: "A" })).not.toBeInTheDocument();
@@ -114,11 +98,7 @@ describe("Breadcrumbs", () => {
       await renderSuspended(RisBreadcrumb, {
         props: {
           collapse: true,
-          items: [
-            { label: "A", route: "/a" },
-            { label: "B", route: "/b" },
-            { label: "Last" },
-          ],
+          items: [{ label: "A", route: "/a" }, { label: "B", route: "/b" }, { label: "Last" }],
         },
         global: { stubs: { NuxtLink: nuxtLinkStub } },
       });
@@ -128,18 +108,10 @@ describe("Breadcrumbs", () => {
       const dialog = screen.getByRole("dialog");
       expect(dialog).toBeVisible();
       expect(within(dialog).getByRole("link", { name: "Start" })).toBeVisible();
-      expect(within(dialog).getByRole("link", { name: "A" })).toHaveAttribute(
-        "href",
-        "/a",
-      );
-      expect(within(dialog).getByRole("link", { name: "B" })).toHaveAttribute(
-        "href",
-        "/b",
-      );
+      expect(within(dialog).getByRole("link", { name: "A" })).toHaveAttribute("href", "/a");
+      expect(within(dialog).getByRole("link", { name: "B" })).toHaveAttribute("href", "/b");
       expect(within(dialog).getByText("Last")).toBeVisible();
-      expect(
-        within(dialog).queryByRole("link", { name: "Last" }),
-      ).not.toBeInTheDocument();
+      expect(within(dialog).queryByRole("link", { name: "Last" })).not.toBeInTheDocument();
     });
 
     it("shows extended label instead of label for links in the drawer", async () => {
@@ -159,12 +131,8 @@ describe("Breadcrumbs", () => {
       await user.click(screen.getByRole("button", { name: "Navigiere zu" }));
 
       const dialog = screen.getByRole("dialog");
-      expect(
-        within(dialog).getByRole("link", { name: "A extended" }),
-      ).toBeVisible();
-      expect(
-        within(dialog).queryByRole("link", { name: "A" }),
-      ).not.toBeInTheDocument();
+      expect(within(dialog).getByRole("link", { name: "A extended" })).toBeVisible();
+      expect(within(dialog).queryByRole("link", { name: "A" })).not.toBeInTheDocument();
     });
   });
 });

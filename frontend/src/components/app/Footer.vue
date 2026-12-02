@@ -21,47 +21,34 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
     <div class="border-t border-t-gray-400 py-40 md:py-64">
       <div class="content-wrapper content-grid gap-y-40">
         <div class="col-span-12 space-y-16 lg:col-span-6">
-          <img
-            :src="bmjvLogo"
-            alt="Bundesministerium der Justiz und für Verbraucherschutz"
-          />
+          <img :src="bmjvLogo" alt="Bundesministerium der Justiz und für Verbraucherschutz" />
           <div>
             <p class="typo-body-regular">
               Ein Service im Auftrag des
               <ExternalLink class="typo-link1-regular" url="https://www.bmj.de"
-                >Bundesministeriums der Justiz und für
-                Verbraucherschutz</ExternalLink
+                >Bundesministeriums der Justiz und für Verbraucherschutz</ExternalLink
               >
             </p>
             <p class="typo-body-regular">
               Umsetzung und Betrieb durch
-              <ExternalLink
-                class="typo-link1-regular"
-                url="https://digitalservice.bund.de"
+              <ExternalLink class="typo-link1-regular" url="https://digitalservice.bund.de"
                 >DigitalService GmbH des Bundes</ExternalLink
               >
             </p>
           </div>
         </div>
 
-        <nav
-          aria-label="Weitere Informationen"
-          class="col-span-12 lg:col-span-6"
-        >
+        <nav aria-label="Weitere Informationen" class="col-span-12 lg:col-span-6">
           <ul
             class="grid gap-x-8 gap-y-8 wrap-break-word sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-5 md:gap-x-16 lg:gap-x-24"
           >
             <li>
-              <NuxtLink
-                class="typo-link1-regular link-hover"
-                :to="{ name: 'kontakt' }"
+              <NuxtLink class="typo-link1-regular link-hover" :to="{ name: 'kontakt' }"
                 >Kontakt</NuxtLink
               >
             </li>
             <li>
-              <NuxtLink
-                class="typo-link1-regular link-hover"
-                :to="{ name: 'impressum' }"
+              <NuxtLink class="typo-link1-regular link-hover" :to="{ name: 'impressum' }"
                 >Impressum</NuxtLink
               >
             </li>
@@ -73,30 +60,22 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
               >
             </li>
             <li>
-              <NuxtLink
-                class="typo-link1-regular link-hover"
-                :to="{ name: 'barrierefreiheit' }"
+              <NuxtLink class="typo-link1-regular link-hover" :to="{ name: 'barrierefreiheit' }"
                 >Barrierefreiheit</NuxtLink
               >
             </li>
             <li>
-              <NuxtLink
-                class="typo-link1-regular link-hover"
-                :to="{ name: 'cookie-einstellungen' }"
+              <NuxtLink class="typo-link1-regular link-hover" :to="{ name: 'cookie-einstellungen' }"
                 >Cookie-Einstellungen</NuxtLink
               >
             </li>
             <li v-if="privateFeaturesEnabled">
-              <NuxtLink
-                class="typo-link1-regular link-hover"
-                :to="{ name: 'translations' }"
+              <NuxtLink class="typo-link1-regular link-hover" :to="{ name: 'translations' }"
                 >English translations</NuxtLink
               >
             </li>
             <li>
-              <NuxtLink
-                class="typo-link1-regular link-hover"
-                :to="{ name: 'open-source' }"
+              <NuxtLink class="typo-link1-regular link-hover" :to="{ name: 'open-source' }"
                 >Open Source</NuxtLink
               >
             </li>
@@ -108,9 +87,7 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
               >
             </li>
             <li>
-              <NuxtLink
-                class="typo-link1-regular link-hover"
-                :to="{ name: 'nutzungstests' }"
+              <NuxtLink class="typo-link1-regular link-hover" :to="{ name: 'nutzungstests' }"
                 >Nutzungstests</NuxtLink
               >
             </li>

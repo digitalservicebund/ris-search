@@ -54,33 +54,23 @@ test(
     );
 
     // Short report
-    await expect(
-      textSection.getByRole("heading", { level: 2, name: "Kurzreferat" }),
-    ).toBeVisible();
+    await expect(textSection.getByRole("heading", { level: 2, name: "Kurzreferat" })).toBeVisible();
     await expect(
       textSection.getByText("Dies ist ein Testdokument. Katze und Maus. "),
     ).toBeVisible();
-    await expect(
-      textSection.getByText("Lorem ipsum dolor sit amet"),
-    ).toBeVisible();
+    await expect(textSection.getByText("Lorem ipsum dolor sit amet")).toBeVisible();
 
     // Outline
-    await expect(
-      textSection.getByRole("heading", { level: 2, name: "Inhalt" }),
-    ).toBeVisible();
+    await expect(textSection.getByRole("heading", { level: 2, name: "Inhalt" })).toBeVisible();
     await expect(textSection.getByText("1. Allgemeines")).toBeVisible();
     await expect(textSection.getByText("2. Genaues")).toBeVisible();
     await expect(textSection.getByText("3. Unwichtiges")).toBeVisible();
     await expect(textSection.getByText("4. Sonstiges")).toBeVisible();
 
     // References
-    await expect(
-      textSection.getByRole("heading", { level: 2, name: "Verweise" }),
-    ).toBeVisible();
+    await expect(textSection.getByRole("heading", { level: 2, name: "Verweise" })).toBeVisible();
     await expect(textSection.getByText("BVG § 16c Abs 2")).toBeVisible();
-    await expect(
-      textSection.getByText("Verweis 890C Section B § 4 Abs. 1 8"),
-    ).toBeVisible();
+    await expect(textSection.getByText("Verweis 890C Section B § 4 Abs. 1 8")).toBeVisible();
 
     // Citations
     await expect(
@@ -92,12 +82,8 @@ test(
     await expect(
       textSection.getByRole("heading", { level: 3, name: "Rechtsprechung" }),
     ).toBeVisible();
-    await expect(
-      textSection.getByText("FOO BAR RefNr 123 2025-07-01"),
-    ).toBeVisible();
-    await expect(
-      textSection.getByText("ABC BAZ RefNr 456 2023-01-01"),
-    ).toBeVisible();
+    await expect(textSection.getByText("FOO BAR RefNr 123 2025-07-01")).toBeVisible();
+    await expect(textSection.getByText("ABC BAZ RefNr 456 2023-01-01")).toBeVisible();
   },
 );
 
@@ -128,26 +114,18 @@ test("sidebar TOC is not shown when document has no text sections", async ({
 
   await navigate(page, "/verwaltungsregelungen/KSNR000000004");
 
-  await expect(
-    page.getByRole("navigation", { name: "Inhalte" }),
-  ).not.toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Inhalte" })).not.toBeVisible();
 });
 
 test.describe("mobile table of contents", () => {
-  test("floating button for the TOC is visible", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("floating button for the TOC is visible", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
     await navigate(page, "/verwaltungsregelungen/KSNR000000001");
 
     await expect(page.getByRole("button", { name: "Inhalte" })).toBeVisible();
   });
 
-  test("clicking the floating button opens the TOC", async ({
-    page,
-    isMobileTest,
-  }) => {
+  test("clicking the floating button opens the TOC", async ({ page, isMobileTest }) => {
     test.skip(!isMobileTest);
     await navigate(page, "/verwaltungsregelungen/KSNR000000001");
 
@@ -171,21 +149,14 @@ test.describe("mobile table of contents", () => {
     await dialog.getByRole("link", { name: "Verweise" }).click();
     await expect(dialog).not.toBeVisible();
 
-    const targetHeading = page
-      .getByRole("main")
-      .getByRole("heading", { name: "Verweise" });
+    const targetHeading = page.getByRole("main").getByRole("heading", { name: "Verweise" });
 
     await expect(targetHeading).toBeInViewport();
   });
 });
 
-test("shows correct breadcrumbs for administrative diectives", async ({
-  page,
-}) => {
-  await navigate(
-    page,
-    "/verwaltungsregelungen/KSNR000000001?from=/suche?query=example",
-  );
+test("shows correct breadcrumbs for administrative diectives", async ({ page }) => {
+  await navigate(page, "/verwaltungsregelungen/KSNR000000001?from=/suche?query=example");
 
   const breadcrumb = page.getByRole("navigation", { name: "Pfadnavigation" });
 
@@ -193,10 +164,7 @@ test("shows correct breadcrumbs for administrative diectives", async ({
 
   const searchBreadcrumb = breadcrumb.getByRole("link", { name: "Suche" });
   await expect(searchBreadcrumb).toBeVisible();
-  await expect(searchBreadcrumb).toHaveAttribute(
-    "href",
-    "/suche?query=example",
-  );
+  await expect(searchBreadcrumb).toHaveAttribute("href", "/suche?query=example");
 
   await expect(
     breadcrumb.getByText(
@@ -209,13 +177,9 @@ noJsTest("tabs work without JavaScript", async ({ page }) => {
   await navigate(page, "/verwaltungsregelungen/KSNR000000001");
 
   await test.step("text", async () => {
-    await expect(
-      page.getByRole("heading", { name: "Kurzreferat" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Kurzreferat" })).toBeVisible();
 
-    await expect(
-      page.getByRole("tab", { name: "Text", selected: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Text", selected: true })).toBeVisible();
   });
 
   await test.step("details", async () => {
@@ -223,9 +187,7 @@ noJsTest("tabs work without JavaScript", async ({ page }) => {
 
     await expect(page.getByRole("heading", { name: "Details" })).toBeVisible();
 
-    await expect(
-      page.getByRole("tab", { name: "Details", selected: true }),
-    ).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Details", selected: true })).toBeVisible();
   });
 });
 
@@ -257,19 +219,12 @@ test(
       "Download:",
     ]);
     // Fundstelle and Normen are rendered as badges (spans)
-    await expect(defs.nth(0).locator("span")).toHaveText([
-      "FooBar 2025, Nr 1, 123",
-    ]);
+    await expect(defs.nth(0).locator("span")).toHaveText(["FooBar 2025, Nr 1, 123"]);
     await expect(defs.nth(1)).toHaveText("01.06.2025");
     await expect(defs.nth(2)).toHaveText("01.07.2030");
     await expect(defs.nth(3)).toHaveText("Bekanntmachung");
-    await expect(defs.nth(4).locator("span")).toHaveText([
-      "Baz § 16c Abs 2",
-      "Lol § 15 Abs 2",
-    ]);
-    await expect(defs.nth(5)).toHaveText(
-      " Diese Verwaltungsregelung als ZIP herunterladen",
-    );
+    await expect(defs.nth(4).locator("span")).toHaveText(["Baz § 16c Abs 2", "Lol § 15 Abs 2"]);
+    await expect(defs.nth(5)).toHaveText(" Diese Verwaltungsregelung als ZIP herunterladen");
   },
 );
 
@@ -283,19 +238,11 @@ test(
     const terms = detailsList.getByRole("term");
     const defs = detailsList.getByRole("definition");
 
-    await expect(terms).toHaveText([
-      "Fundstelle:",
-      "Zitierdaten:",
-      "Download:",
-    ]);
+    await expect(terms).toHaveText(["Fundstelle:", "Zitierdaten:", "Download:"]);
     // Fundstelle is rendered as a badge (span)
-    await expect(defs.nth(0).locator("span")).toHaveText([
-      "BazAbCd 2002, Nr 1",
-    ]);
+    await expect(defs.nth(0).locator("span")).toHaveText(["BazAbCd 2002, Nr 1"]);
     await expect(defs.nth(1)).toHaveText("24.12.2012, 28.06.2013");
-    await expect(defs.nth(2)).toHaveText(
-      " Diese Verwaltungsregelung als ZIP herunterladen",
-    );
+    await expect(defs.nth(2)).toHaveText(" Diese Verwaltungsregelung als ZIP herunterladen");
   },
 );
 
@@ -311,9 +258,7 @@ test(
       }),
     ).not.toBeVisible();
 
-    await expect(
-      page.getByRole("heading", { level: 2, name: "Details" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Details" })).toBeVisible();
 
     await expect(page.getByRole("main").getByRole("status")).toContainText(
       "Dieser Service befindet sich in der Testphase",
@@ -323,19 +268,11 @@ test(
     const terms = detailsList.getByRole("term");
     const defs = detailsList.getByRole("definition");
 
-    await expect(terms).toHaveText([
-      "Fundstelle:",
-      "Zitierdaten:",
-      "Download:",
-    ]);
+    await expect(terms).toHaveText(["Fundstelle:", "Zitierdaten:", "Download:"]);
     // Fundstelle is rendered as a badge (span)
-    await expect(defs.nth(0).locator("span")).toHaveText([
-      "BazAbCd 2002, Nr 1",
-    ]);
+    await expect(defs.nth(0).locator("span")).toHaveText(["BazAbCd 2002, Nr 1"]);
     await expect(defs.nth(1)).toHaveText("24.12.2012, 28.06.2013");
-    await expect(defs.nth(2)).toHaveText(
-      " Diese Verwaltungsregelung als ZIP herunterladen",
-    );
+    await expect(defs.nth(2)).toHaveText(" Diese Verwaltungsregelung als ZIP herunterladen");
   },
 );
 
@@ -388,7 +325,5 @@ test("displays references", async ({ page }) => {
   await expect(
     textSection.getByRole("heading", { level: 3, name: "Rechtsprechung" }),
   ).toBeVisible();
-  await expect(
-    textSection.getByText("FOO BAR RefNr 123 2025-07-01"),
-  ).toBeVisible();
+  await expect(textSection.getByText("FOO BAR RefNr 123 2025-07-01")).toBeVisible();
 });

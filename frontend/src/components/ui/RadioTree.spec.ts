@@ -35,21 +35,15 @@ describe("RadioTree", () => {
   it("checks the radio matching the model", () => {
     render(RadioTree, { props: { items, modelValue: "N" } });
 
-    expect(
-      screen.getByRole("radio", { name: "Gesetze & Verordnungen" }),
-    ).toBeChecked();
-    expect(
-      screen.getByRole("radio", { name: "Alle Dokumentarten" }),
-    ).not.toBeChecked();
+    expect(screen.getByRole("radio", { name: "Gesetze & Verordnungen" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Alle Dokumentarten" })).not.toBeChecked();
   });
 
   it("groups all radios under one name so only one can be checked", async () => {
     const user = userEvent.setup();
     render(RadioTree, { props: { items, modelValue: "R.urteil" } });
 
-    const names = screen
-      .getAllByRole("radio")
-      .map((radio) => radio.getAttribute("name"));
+    const names = screen.getAllByRole("radio").map((radio) => radio.getAttribute("name"));
     expect(new Set(names).size).toBe(1);
 
     await user.click(screen.getByRole("radio", { name: "Literaturnachweise" }));
@@ -61,9 +55,7 @@ describe("RadioTree", () => {
     render(RadioTree, { props: { items, modelValue: "N" } });
 
     expect(screen.queryByText("Urteil")).not.toBeInTheDocument();
-    expect(
-      screen.queryByText("Alle Gerichtsentscheidungen"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Alle Gerichtsentscheidungen")).not.toBeInTheDocument();
   });
 
   it("expands the branch while the item itself is selected", () => {
@@ -76,9 +68,7 @@ describe("RadioTree", () => {
     render(RadioTree, { props: { items, modelValue: "R.urteil" } });
 
     expect(screen.getByRole("radio", { name: "Urteil" })).toBeChecked();
-    expect(
-      screen.getByRole("radio", { name: "Alle Gerichtsentscheidungen" }),
-    ).not.toBeChecked();
+    expect(screen.getByRole("radio", { name: "Alle Gerichtsentscheidungen" })).not.toBeChecked();
   });
 
   it("collapses the branch again when the selection moves away", async () => {
@@ -90,9 +80,7 @@ describe("RadioTree", () => {
 
     await rerender({ modelValue: "L" });
 
-    expect(
-      screen.queryByRole("radio", { name: "Urteil" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: "Urteil" })).not.toBeInTheDocument();
   });
 
   it("emits the value of a selected item", async () => {
@@ -101,9 +89,7 @@ describe("RadioTree", () => {
       props: { items, modelValue: "A" },
     });
 
-    await user.click(
-      screen.getByRole("radio", { name: "Gesetze & Verordnungen" }),
-    );
+    await user.click(screen.getByRole("radio", { name: "Gesetze & Verordnungen" }));
 
     expect(emitted("update:modelValue")).toContainEqual(["N"]);
   });
@@ -125,9 +111,7 @@ describe("RadioTree", () => {
       props: { items, modelValue: "A" },
     });
 
-    await user.click(
-      screen.getByRole("radio", { name: "Gerichtsentscheidungen" }),
-    );
+    await user.click(screen.getByRole("radio", { name: "Gerichtsentscheidungen" }));
 
     expect(emitted("update:modelValue")).toContainEqual(["R"]);
   });
@@ -136,9 +120,7 @@ describe("RadioTree", () => {
     it("repeats the item at the top of its children while expanded", () => {
       render(RadioTree, { props: { items, modelValue: "R.urteil" } });
 
-      expect(
-        screen.getByText("Alle Gerichtsentscheidungen"),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Alle Gerichtsentscheidungen")).toBeInTheDocument();
     });
 
     it("selects the item it belongs to when clicked", async () => {
@@ -155,20 +137,14 @@ describe("RadioTree", () => {
     it("names the radio it labels, rather than being announced separately", () => {
       render(RadioTree, { props: { items, modelValue: "R" } });
 
-      expect(
-        screen.getByRole("radio", { name: "Alle Gerichtsentscheidungen" }),
-      ).toBeChecked();
-      expect(
-        screen.getAllByRole("radio", { name: /Gerichtsentscheidungen/ }),
-      ).toHaveLength(1);
+      expect(screen.getByRole("radio", { name: "Alle Gerichtsentscheidungen" })).toBeChecked();
+      expect(screen.getAllByRole("radio", { name: /Gerichtsentscheidungen/ })).toHaveLength(1);
     });
 
     it("leaves the item named after its own row while collapsed", () => {
       render(RadioTree, { props: { items, modelValue: "A" } });
 
-      expect(
-        screen.getByRole("radio", { name: "Gerichtsentscheidungen" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Gerichtsentscheidungen" })).toBeInTheDocument();
     });
 
     it("is omitted for items without a selfLabel", () => {
@@ -184,9 +160,7 @@ describe("RadioTree", () => {
         props: { items: withoutSelfLabel, modelValue: "R" },
       });
 
-      expect(
-        screen.getByRole("radio", { name: "Gerichtsentscheidungen" }),
-      ).toBeChecked();
+      expect(screen.getByRole("radio", { name: "Gerichtsentscheidungen" })).toBeChecked();
       expect(screen.getByRole("radio", { name: "Urteil" })).toBeInTheDocument();
     });
   });
@@ -196,18 +170,12 @@ describe("RadioTree", () => {
       props: { items, modelValue: "A" },
     });
 
-    expect(
-      screen.getByRole("radio", { name: "Alle Dokumentarten" }),
-    ).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Alle Dokumentarten" })).toBeChecked();
 
     await rerender({ modelValue: "L" });
 
-    expect(
-      screen.getByRole("radio", { name: "Literaturnachweise" }),
-    ).toBeChecked();
-    expect(
-      screen.getByRole("radio", { name: "Alle Dokumentarten" }),
-    ).not.toBeChecked();
+    expect(screen.getByRole("radio", { name: "Literaturnachweise" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Alle Dokumentarten" })).not.toBeChecked();
   });
 
   it("checks nothing when the model matches no item", () => {

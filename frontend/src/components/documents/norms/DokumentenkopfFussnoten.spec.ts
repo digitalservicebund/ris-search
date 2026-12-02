@@ -32,9 +32,7 @@ describe("DokumentenkopfFussnoten", () => {
 
     expect(screen.getAllByText("longer content")[0]).toBeVisible();
 
-    await user.click(
-      screen.getByRole("button", { name: "Fußnote ausblenden" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Fußnote ausblenden" }));
 
     expect(screen.queryAllByText("longer content")[0]).not.toBeVisible();
   });

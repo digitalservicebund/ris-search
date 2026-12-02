@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { DocumentKind } from "~/types/api";
-import type {
-  DateFilterValue,
-  FilterType,
-} from "~/utils/search/dateFilterType";
+import type { DateFilterValue, FilterType } from "~/utils/search/dateFilterType";
 
 const { documentKind } = defineProps<{
   /* Document kind for which the filter should be used */
@@ -40,9 +37,7 @@ const filterLabel = computed(() => {
 });
 
 const specificDateLabel = computed(() =>
-  documentKind === DocumentKind.Literature
-    ? "Bestimmtes Jahr"
-    : "Bestimmtes Datum",
+  documentKind === DocumentKind.Literature ? "Bestimmtes Jahr" : "Bestimmtes Datum",
 );
 
 const visibleFilters = computed(() => {
@@ -125,10 +120,7 @@ function setPeriodTo(value: string | undefined) {
           <label :for="specificDateId"> {{ specificDateLabel }} </label>
         </div>
 
-        <div
-          v-if="filter.type === 'specificDate'"
-          class="flex flex-col pt-8 pl-40"
-        >
+        <div v-if="filter.type === 'specificDate'" class="flex flex-col pt-8 pl-40">
           <template v-if="documentKind === DocumentKind.Literature">
             <label :for="specificDateInputId" class="sr-only">Jahr</label>
             <UiYearInput
@@ -175,9 +167,7 @@ function setPeriodTo(value: string | undefined) {
               @update:model-value="setPeriodFrom($event)"
             />
 
-            <label :for="periodToYearInputId" class="typo-label2-regular mt-8">
-              bis
-            </label>
+            <label :for="periodToYearInputId" class="typo-label2-regular mt-8"> bis </label>
             <UiYearInput
               :id="periodToYearInputId"
               :model-value="filter.to"
@@ -193,9 +183,7 @@ function setPeriodTo(value: string | undefined) {
               @update:model-value="setPeriodFrom($event)"
             />
 
-            <label :for="periodToDateInputId" class="typo-label2-regular mt-8">
-              bis
-            </label>
+            <label :for="periodToDateInputId" class="typo-label2-regular mt-8"> bis </label>
             <UiDateInput
               :id="periodToDateInputId"
               :model-value="filter.to"

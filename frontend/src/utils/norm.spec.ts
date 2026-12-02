@@ -61,9 +61,7 @@ describe("temporalCoverageToValidityInterval", () => {
 });
 
 function setCurrentDate(dateTimeString: string) {
-  const currentDate = dayjs
-    .tz(dateTimeString, "YYYY-MM-DD HH:mm", "Europe/Berlin")
-    .toDate();
+  const currentDate = dayjs.tz(dateTimeString, "YYYY-MM-DD HH:mm", "Europe/Berlin").toDate();
   vi.setSystemTime(currentDate);
 }
 
@@ -83,16 +81,10 @@ describe("getValidityStatus", () => {
     vi.useRealTimers();
   });
 
-  for (const currentDate of [
-    "2025-01-01 00:00",
-    "2025-01-03 00:00",
-    "2025-01-05 00:00",
-  ]) {
+  for (const currentDate of ["2025-01-01 00:00", "2025-01-03 00:00", "2025-01-05 00:00"]) {
     it(`returns InForce for current date ${currentDate} and interval 2025-01-01-2025-01-05`, () => {
       setCurrentDate(currentDate);
-      const result = getValidityStatus(
-        createInterval("2025-01-01", "2025-01-05"),
-      );
+      const result = getValidityStatus(createInterval("2025-01-01", "2025-01-05"));
       expect(result).toBe("InForce");
     });
   }
@@ -141,12 +133,9 @@ describe("getVersionValidityStatus", () => {
     { temporalCoverage: "1990-01-01/..", expected: "InForce" },
     { temporalCoverage: "2010-01-01/..", expected: "FutureInForce" },
     { temporalCoverage: undefined, expected: undefined },
-  ])(
-    "returns $expected for $temporalCoverage",
-    ({ temporalCoverage, expected }) => {
-      expect(getVersionValidityStatus({ temporalCoverage })).toBe(expected);
-    },
-  );
+  ])("returns $expected for $temporalCoverage", ({ temporalCoverage, expected }) => {
+    expect(getVersionValidityStatus({ temporalCoverage })).toBe(expected);
+  });
 });
 
 describe("findNextFutureVersion", () => {
@@ -215,9 +204,9 @@ describe("getManifestationUrl", () => {
       ],
     };
 
-    expect(
-      getManifestationUrl(metadata as LegislationExpression, "application/xml"),
-    ).toBe("xml-url");
+    expect(getManifestationUrl(metadata as LegislationExpression, "application/xml")).toBe(
+      "xml-url",
+    );
   });
 });
 
@@ -262,19 +251,12 @@ const farFutureExpression: PartialExpression = {
   legislationIdentifier: "farFutureExpression",
 };
 
-function transform(
-  partialExpressions: PartialExpression[],
-): LegislationExpression[] {
-  return partialExpressions.map(
-    (partialExpression) => partialExpression as LegislationExpression,
-  );
+function transform(partialExpressions: PartialExpression[]): LegislationExpression[] {
+  return partialExpressions.map((partialExpression) => partialExpression as LegislationExpression);
 }
 
 describe("getNormTitle", () => {
-  type TitleExpression = Pick<
-    LegislationExpression,
-    "name" | "alternateName" | "abbreviation"
-  >;
+  type TitleExpression = Pick<LegislationExpression, "name" | "alternateName" | "abbreviation">;
 
   it("uses name if present", () => {
     const norm: TitleExpression = {
@@ -283,9 +265,7 @@ describe("getNormTitle", () => {
       abbreviation: "FooBar",
     };
 
-    expect(getNormTitle(norm as LegislationExpression)).toBe(
-      "Gesetz über Foo und Bar",
-    );
+    expect(getNormTitle(norm as LegislationExpression)).toBe("Gesetz über Foo und Bar");
   });
 
   it("falls back to alternateName if name is empty", () => {
@@ -420,18 +400,12 @@ describe("isNormBodyEmpty", () => {
   });
 
   it("returns true if the akn-body div is empty", () => {
-    const doc = new DOMParser().parseFromString(
-      '<div class="akn-body"></div>',
-      "text/html",
-    );
+    const doc = new DOMParser().parseFromString('<div class="akn-body"></div>', "text/html");
     expect(isNormBodyEmpty(doc)).toBe(true);
   });
 
   it("returns true if the akn-body div contains only whitespaces", () => {
-    const doc = new DOMParser().parseFromString(
-      '<div class="akn-body">   </div>',
-      "text/html",
-    );
+    const doc = new DOMParser().parseFromString('<div class="akn-body">   </div>', "text/html");
     expect(isNormBodyEmpty(doc)).toBe(true);
   });
 
@@ -446,25 +420,19 @@ describe("isNormBodyEmpty", () => {
 
 describe("getEinzelnormEIdFromHref", () => {
   it("extracts the bare eId from an einzelnorm link", () => {
-    expect(getEinzelnormEIdFromHref("regelungstext-1/art-z1.html")).toBe(
-      "art-z1",
-    );
+    expect(getEinzelnormEIdFromHref("regelungstext-1/art-z1.html")).toBe("art-z1");
   });
 
   it("extracts hierarchical eIds", () => {
-    expect(
-      getEinzelnormEIdFromHref(
-        "regelungstext-1/hauptteil-n1_abschnitt-n1_art-z1.html",
-      ),
-    ).toBe("hauptteil-n1_abschnitt-n1_art-z1");
+    expect(getEinzelnormEIdFromHref("regelungstext-1/hauptteil-n1_abschnitt-n1_art-z1.html")).toBe(
+      "hauptteil-n1_abschnitt-n1_art-z1",
+    );
   });
 
   it("keeps the eId segment percent-encoded as emitted by the backend", () => {
-    expect(
-      getEinzelnormEIdFromHref(
-        "regelungstext-1/pr%C3%A4ambel-n1_formel-n1.html",
-      ),
-    ).toBe("pr%C3%A4ambel-n1_formel-n1");
+    expect(getEinzelnormEIdFromHref("regelungstext-1/pr%C3%A4ambel-n1_formel-n1.html")).toBe(
+      "pr%C3%A4ambel-n1_formel-n1",
+    );
   });
 
   it("returns null for hash-only links", () => {
@@ -481,12 +449,8 @@ describe("getEinzelnormEIdFromHref", () => {
   });
 
   it("returns null for links with a query or hash", () => {
-    expect(
-      getEinzelnormEIdFromHref("regelungstext-1/art-z1.html?foo=bar"),
-    ).toBeNull();
-    expect(
-      getEinzelnormEIdFromHref("regelungstext-1/art-z1.html#frag"),
-    ).toBeNull();
+    expect(getEinzelnormEIdFromHref("regelungstext-1/art-z1.html?foo=bar")).toBeNull();
+    expect(getEinzelnormEIdFromHref("regelungstext-1/art-z1.html#frag")).toBeNull();
   });
 });
 
@@ -496,9 +460,7 @@ describe("decodeEId", () => {
   });
 
   it("decodes an already encoded eId", () => {
-    expect(decodeEId("art-z%C2%A7%C2%A7%201%20bis%203")).toBe(
-      "art-z§§ 1 bis 3",
-    );
+    expect(decodeEId("art-z%C2%A7%C2%A7%201%20bis%203")).toBe("art-z§§ 1 bis 3");
   });
 
   it("keeps an eId that is not validly encoded as it is", () => {
@@ -508,18 +470,13 @@ describe("decodeEId", () => {
 
 describe("legislationArticlePath", () => {
   it("returns the legislation path without an eId", () => {
-    expect(legislationArticlePath("eli/bund/2020")).toBe(
-      "/gesetze/eli/bund/2020",
-    );
+    expect(legislationArticlePath("eli/bund/2020")).toBe("/gesetze/eli/bund/2020");
   });
 
   it("appends the decoded eId, so the router doesn't encode it twice", () => {
-    expect(
-      legislationArticlePath(
-        "eli/bund/2020",
-        "art-z%C2%A7%C2%A7%201%20bis%203",
-      ),
-    ).toBe("/gesetze/eli/bund/2020/art-z§§ 1 bis 3");
+    expect(legislationArticlePath("eli/bund/2020", "art-z%C2%A7%C2%A7%201%20bis%203")).toBe(
+      "/gesetze/eli/bund/2020/art-z§§ 1 bis 3",
+    );
   });
 });
 

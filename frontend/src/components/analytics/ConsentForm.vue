@@ -19,11 +19,7 @@ const route = useRoute();
     class="contents"
     @submit.prevent="setConsent(isGranted)"
   >
-    <input
-      type="hidden"
-      name="consent"
-      :value="isGranted ? 'granted' : 'denied'"
-    />
+    <input type="hidden" name="consent" :value="isGranted ? 'granted' : 'denied'" />
     <input type="hidden" name="redirect" :value="route.fullPath" />
     <UiButton v-bind="$attrs" :label="label" type="submit" />
   </form>

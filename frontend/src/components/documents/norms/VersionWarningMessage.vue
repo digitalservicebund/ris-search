@@ -1,16 +1,12 @@
 <script setup lang="ts">
-const {
-  currentVersionValidityStatus,
-  documentTerm,
-  futureVersion,
-  inForceVersionLink,
-} = defineProps<{
-  currentVersionValidityStatus?: ValidityStatus;
-  /** Noun used in the message */
-  documentTerm: "Fassung" | "Gesamtausgabe";
-  futureVersion?: FutureVersionTarget;
-  inForceVersionLink?: RouteLocationRaw;
-}>();
+const { currentVersionValidityStatus, documentTerm, futureVersion, inForceVersionLink } =
+  defineProps<{
+    currentVersionValidityStatus?: ValidityStatus;
+    /** Noun used in the message */
+    documentTerm: "Fassung" | "Gesamtausgabe";
+    futureVersion?: FutureVersionTarget;
+    inForceVersionLink?: RouteLocationRaw;
+  }>();
 
 const hasFutureVersion = computed(
   () => currentVersionValidityStatus === "InForce" && !!futureVersion,
@@ -38,9 +34,7 @@ const versionText = computed(() => {
   return `Sie lesen eine zukünftige ${documentTerm}.`;
 });
 
-const versionLink = computed<
-  { to: RouteLocationRaw; label: string } | undefined
->(() => {
+const versionLink = computed<{ to: RouteLocationRaw; label: string } | undefined>(() => {
   if (futureVersion && hasFutureVersion.value) {
     return { to: futureVersion.to, label: `Zur zukünftigen ${documentTerm}` };
   }

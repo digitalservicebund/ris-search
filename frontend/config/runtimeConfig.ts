@@ -4,9 +4,8 @@ import { isDevelopment } from "./shared";
 const secureCookie = !isDevelopment;
 
 /**
- * Configuration for the runtimeConfig section of Nuxt config. These should be
- * set in the environment variables. Please refer to the README for more
- * information on configuration.
+ * Configuration for the runtimeConfig section of Nuxt config. These should be set in the
+ * environment variables. Please refer to the README for more information on configuration.
  */
 export const runtimeConfig: NuxtConfig["runtimeConfig"] = {
   basicAuth: "",

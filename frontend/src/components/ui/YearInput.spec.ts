@@ -5,11 +5,11 @@ import { nextTick } from "vue";
 import YearInput from "./YearInput.vue";
 
 beforeEach(() => {
-  vi.spyOn(HTMLElement.prototype, "offsetParent", "get").mockImplementation(
-    function (this: HTMLElement) {
-      return this.parentNode as Element;
-    },
-  );
+  vi.spyOn(HTMLElement.prototype, "offsetParent", "get").mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return this.parentNode as Element;
+  });
 });
 
 afterEach(() => {
@@ -138,23 +138,17 @@ describe("YearInput", () => {
   describe("clear button", () => {
     it("is not shown when showClear is false", () => {
       renderComponent({ modelValue: "2024", showClear: false });
-      expect(
-        screen.queryByRole("button", { name: "Entfernen" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Entfernen" })).not.toBeInTheDocument();
     });
 
     it("is not shown when the input is empty", () => {
       renderComponent();
-      expect(
-        screen.queryByRole("button", { name: "Entfernen" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Entfernen" })).not.toBeInTheDocument();
     });
 
     it("is shown by default when the input has a value", () => {
       renderComponent({ modelValue: "2024" });
-      expect(
-        screen.getByRole("button", { name: "Entfernen" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Entfernen" })).toBeInTheDocument();
     });
 
     it("clears the input when clicked", async () => {

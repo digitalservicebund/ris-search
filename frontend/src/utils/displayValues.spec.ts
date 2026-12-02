@@ -5,21 +5,15 @@ import { formatDocumentKind, formatNormValidity } from "./displayValues";
 describe("displayValues", () => {
   describe("formatDocumentKind", () => {
     it("formats caselaw", () => {
-      expect(formatDocumentKind(DocumentKind.CaseLaw)).toBe(
-        "Gerichtsentscheidungen",
-      );
+      expect(formatDocumentKind(DocumentKind.CaseLaw)).toBe("Gerichtsentscheidungen");
     });
 
     it("formats norms", () => {
-      expect(formatDocumentKind(DocumentKind.Norm)).toBe(
-        "Gesetze & Verordnungen",
-      );
+      expect(formatDocumentKind(DocumentKind.Norm)).toBe("Gesetze & Verordnungen");
     });
 
     it("formats literature", () => {
-      expect(formatDocumentKind(DocumentKind.Literature)).toBe(
-        "Literaturnachweise",
-      );
+      expect(formatDocumentKind(DocumentKind.Literature)).toBe("Literaturnachweise");
     });
 
     it("formats all", () => {

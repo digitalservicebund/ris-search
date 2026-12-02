@@ -40,12 +40,7 @@ export type LinkEntry = {
   text: string;
 };
 
-export type DetailsListItem =
-  | TextEntry
-  | ListEntry
-  | BadgeEntry
-  | HtmlEntry
-  | LinkEntry;
+export type DetailsListItem = TextEntry | ListEntry | BadgeEntry | HtmlEntry | LinkEntry;
 
 type DisplayItem =
   | Exclude<DetailsListItem, ListEntry>
@@ -77,9 +72,7 @@ const visibleItems = computed<DisplayItem[]>(() =>
 function normalizeListEntry(entry: ListEntry) {
   return {
     ...entry,
-    values: entry.values.map((value) =>
-      typeof value === "string" ? { text: value } : value,
-    ),
+    values: entry.values.map((value) => (typeof value === "string" ? { text: value } : value)),
   };
 }
 
@@ -116,11 +109,7 @@ function labelRowSpan(item: DisplayItem): number {
           :key="value.text"
           class="typo-label1-regular col-span-12 md:col-span-9 md:col-start-4 lg:col-span-6 lg:col-start-4"
         >
-          <NuxtLink
-            v-if="value.to"
-            class="typo-link1-regular link-hover"
-            :to="value.to"
-          >
+          <NuxtLink v-if="value.to" class="typo-link1-regular link-hover" :to="value.to">
             {{ value.text }}
           </NuxtLink>
           <template v-else>{{ value.text }}</template>
@@ -128,9 +117,7 @@ function labelRowSpan(item: DisplayItem): number {
       </template>
 
       <template v-else-if="item.type === 'badge'">
-        <dd
-          class="col-span-12 md:col-span-9 md:col-start-4 lg:col-span-6 lg:col-start-4"
-        >
+        <dd class="col-span-12 md:col-span-9 md:col-start-4 lg:col-span-6 lg:col-start-4">
           <div class="mt-4 flex flex-wrap gap-4 md:mt-0">
             <UiBadge
               v-for="value in item.values"

@@ -119,8 +119,7 @@
   --font-serif: BundesSerifWeb, Georgia, "Times New Roman", serif;
   --font-condensed: BundesSansCondWeb, Arial Narrow, Arial, sans-serif;
   --font-mono:
-    ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas,
-    "DejaVu Sans Mono", monospace;
+    ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 
   /* explicitly define breakpoints to align with the design */
   --breakpoint-sm: 24rem; /* 384 */

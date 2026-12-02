@@ -38,10 +38,7 @@ const emptyValuePlaceholder = "—"; // Note: this is an 'em dash'
           ></UiBadge>
         </div>
       </dd>
-      <dd
-        v-else-if="item.type === 'text' && item.value"
-        class="typo-label1-bold mt-4"
-      >
+      <dd v-else-if="item.type === 'text' && item.value" class="typo-label1-bold mt-4">
         {{ item.value }}
       </dd>
       <dd v-else class="typo-label1-bold mt-4">

@@ -8,8 +8,7 @@ import { useSearchBackLink } from "~/composables/useSearchBackLink";
 import { DocumentKind } from "~/types/api";
 
 definePageMeta({
-  alias:
-    "/eli/:jurisdiction/:agent/:year/:naturalIdentifier/:pointInTime/:version/:language",
+  alias: "/eli/:jurisdiction/:agent/:year/:naturalIdentifier/:pointInTime/:version/:language",
   layout: false,
   skipLinks: [
     { label: "Zum Inhalt", to: "#main" },
@@ -55,11 +54,10 @@ async function fetchTranslationUrl() {
   return translations.value?.length ? `/translations/${abbreviation}` : "";
 }
 
-const [translationUrl, { sortedGesamtausgaben, error: gesamtausgabenError }] =
-  await Promise.all([
-    fetchTranslationUrl(),
-    useNormGesamtausgaben(metadata.exampleOfWork.legislationIdentifier),
-  ]);
+const [translationUrl, { sortedGesamtausgaben, error: gesamtausgabenError }] = await Promise.all([
+  fetchTranslationUrl(),
+  useNormGesamtausgaben(metadata.exampleOfWork.legislationIdentifier),
+]);
 
 if (gesamtausgabenError.value) {
   throw createPageError(gesamtausgabenError.value);
@@ -133,9 +131,7 @@ const validityInterval = computed(() =>
 );
 
 const validityStatus = computed(() =>
-  metadata && validityInterval
-    ? getValidityStatus(validityInterval.value)
-    : undefined,
+  metadata && validityInterval ? getValidityStatus(validityInterval.value) : undefined,
 );
 
 useNormSeo({
@@ -198,10 +194,8 @@ const views = computed<OneOrMore<TabView>>(() => {
   return html.isEmpty ? baseViews : [textTab, ...baseViews];
 });
 
-const {
-  dateFilterValue: gesamtausgabenDateFilterValue,
-  filteredVersions: filteredGesamtausgaben,
-} = useVersionDateFilter(sortedGesamtausgaben);
+const { dateFilterValue: gesamtausgabenDateFilterValue, filteredVersions: filteredGesamtausgaben } =
+  useVersionDateFilter(sortedGesamtausgaben);
 
 const textTabPanelTitleId = useId();
 const detailsTabPanelTitleId = useId();
@@ -214,23 +208,14 @@ const gesamtausgabenDateFilterInputId = useId();
     <template #breadcrumb>
       <div class="flex items-center gap-4 md:gap-16 print:hidden">
         <Breadcrumbs :items="breadcrumbItems" class="grow" />
-        <DocumentsActionMenuNormActionMenu
-          :metadata
-          :translation-url
-          class="mb-auto"
-        />
+        <DocumentsActionMenuNormActionMenu :metadata :translation-url class="mb-auto" />
       </div>
     </template>
 
-    <div
-      class="content-wrapper mb-24 space-y-24 sm:mb-32 sm:space-y-32 md:mb-40 md:space-y-40"
-    >
+    <div class="content-wrapper mb-24 space-y-24 sm:mb-32 sm:space-y-32 md:mb-40 md:space-y-40">
       <DocumentsNormsDokumentenkopf :metadata="metadata" :html="html" />
 
-      <DocumentsNormsVersionWarning
-        :versions="sortedGesamtausgaben"
-        :current-version="metadata"
-      />
+      <DocumentsNormsVersionWarning :versions="sortedGesamtausgaben" :current-version="metadata" />
 
       <DocumentsMetadata :items="metadataItems" />
     </div>
@@ -241,9 +226,7 @@ const gesamtausgabenDateFilterInputId = useId();
           <SidebarLayout>
             <h2 :id="textTabPanelTitleId" class="sr-only">Text</h2>
             <DocumentsIncompleteDataMessage />
-            <DocumentsNormsLegislationContent
-              :inhaltsuebersicht="html.parts.inhaltsuebersicht"
-            >
+            <DocumentsNormsLegislationContent :inhaltsuebersicht="html.parts.inhaltsuebersicht">
               <UiHtmlContent :html="html.body" />
             </DocumentsNormsLegislationContent>
 
@@ -262,9 +245,7 @@ const gesamtausgabenDateFilterInputId = useId();
       <template #details>
         <section role="tabpanel" :aria-labelledby="detailsTabPanelTitleId">
           <div class="pt-32 pb-32 md:pb-56">
-            <h2 :id="detailsTabPanelTitleId" class="typo-headline3-bold">
-              Details
-            </h2>
+            <h2 :id="detailsTabPanelTitleId" class="typo-headline3-bold">Details</h2>
 
             <DocumentsIncompleteDataMessage class="my-24" />
 
@@ -274,25 +255,17 @@ const gesamtausgabenDateFilterInputId = useId();
       </template>
 
       <template #gesamtausgaben>
-        <section
-          role="tabpanel"
-          :aria-labelledby="gesamtausgabenTabPanelTitleId"
-        >
+        <section role="tabpanel" :aria-labelledby="gesamtausgabenTabPanelTitleId">
           <div class="pt-32 pb-32 md:pb-56">
             <template v-if="privateFeaturesEnabled">
-              <h2
-                :id="gesamtausgabenTabPanelTitleId"
-                class="typo-headline3-bold"
-              >
+              <h2 :id="gesamtausgabenTabPanelTitleId" class="typo-headline3-bold">
                 Gesamtausgaben
               </h2>
 
               <DocumentsIncompleteDataMessage class="my-24" />
 
               <div class="my-16 md:my-24">
-                <label
-                  :for="gesamtausgabenDateFilterInputId"
-                  class="typo-label2-regular"
+                <label :for="gesamtausgabenDateFilterInputId" class="typo-label2-regular"
                   >Gültig am</label
                 >
                 <UiDateInput
@@ -309,17 +282,13 @@ const gesamtausgabenDateFilterInputId = useId();
 
             <div class="content-grid" v-else>
               <div class="content-grid-textblock">
-                <h2
-                  :id="gesamtausgabenTabPanelTitleId"
-                  class="typo-headline3-bold mb-24"
-                >
+                <h2 :id="gesamtausgabenTabPanelTitleId" class="typo-headline3-bold mb-24">
                   Gesamtausgaben sind noch nicht verfügbar
                 </h2>
                 <p>
-                  Mit dem Livegang des neuen Rechtsinformationsportals werden
-                  auch außer Kraft getretene und zukünftig in Kraft tretende
-                  Gesamtausgaben der Gesetze und Verordnungen zur Verfügung
-                  gestellt.
+                  Mit dem Livegang des neuen Rechtsinformationsportals werden auch außer Kraft
+                  getretene und zukünftig in Kraft tretende Gesamtausgaben der Gesetze und
+                  Verordnungen zur Verfügung gestellt.
                 </p>
 
                 <h3 class="typo-headline3-bold mt-48 mb-24">
@@ -327,17 +296,12 @@ const gesamtausgabenDateFilterInputId = useId();
                 </h3>
 
                 <p>
-                  Unser Ziel ist es, Rechtsinformationen für Bürgerinnen und
-                  Bürger leichter zugänglich zu machen. Deshalb suchen wir
-                  Menschen, die ihre Erfahrungen mit uns teilen und unseren
-                  Service testen.
+                  Unser Ziel ist es, Rechtsinformationen für Bürgerinnen und Bürger leichter
+                  zugänglich zu machen. Deshalb suchen wir Menschen, die ihre Erfahrungen mit uns
+                  teilen und unseren Service testen.
                 </p>
 
-                <UiButton
-                  :as="NuxtLink"
-                  class="mt-16"
-                  :to="{ name: 'nutzungstests' }"
-                >
+                <UiButton :as="NuxtLink" class="mt-16" :to="{ name: 'nutzungstests' }">
                   Mehr über Nutzungstest erfahren
                 </UiButton>
               </div>
@@ -380,9 +344,7 @@ const gesamtausgabenDateFilterInputId = useId();
   @apply typo-mono overflow-auto border border-gray-400 p-8;
 }
 
-:deep(
-  .nichtamtliche-fussnoten .nichtamtliche-fussnoten .fussnote:first-child pre
-) {
+:deep(.nichtamtliche-fussnoten .nichtamtliche-fussnoten .fussnote:first-child pre) {
   @apply md:-mt-8;
 }
 </style>

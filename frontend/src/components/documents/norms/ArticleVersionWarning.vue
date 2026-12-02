@@ -24,29 +24,22 @@ function getArticleRoute(
   };
 }
 
-const currentArticleStatus = computed(() =>
-  getVersionValidityStatus(currentArticle),
-);
+const currentArticleStatus = computed(() => getVersionValidityStatus(currentArticle));
 
 const inForceFassung = computed(() =>
   currentArticleStatus.value === "InForce"
     ? undefined
-    : fassungen.find(
-        (fassung) => getVersionValidityStatus(fassung) === "InForce",
-      ),
+    : fassungen.find((fassung) => getVersionValidityStatus(fassung) === "InForce"),
 );
 
 const nextFutureFassung = computed(() =>
-  currentArticleStatus.value === "InForce"
-    ? findNextFutureVersion(fassungen)
-    : undefined,
+  currentArticleStatus.value === "InForce" ? findNextFutureVersion(fassungen) : undefined,
 );
 
-const [{ data: inForceExpressions }, { data: futureExpressions }] =
-  await Promise.all([
-    useFassungsGesamtausgaben(() => inForceFassung.value?.revision),
-    useFassungsGesamtausgaben(() => nextFutureFassung.value?.revision),
-  ]);
+const [{ data: inForceExpressions }, { data: futureExpressions }] = await Promise.all([
+  useFassungsGesamtausgaben(() => inForceFassung.value?.revision),
+  useFassungsGesamtausgaben(() => nextFutureFassung.value?.revision),
+]);
 
 const inForceVersionLink = computed(() => {
   if (!inForceFassung.value) return undefined;
@@ -61,20 +54,14 @@ const inForceVersionLink = computed(() => {
   }
 
   const newestExpression = getNewestExpression(inForceExpressions.value);
-  return getArticleRoute(
-    newestExpression?.legislationIdentifier,
-    inForceFassung.value.eId,
-  );
+  return getArticleRoute(newestExpression?.legislationIdentifier, inForceFassung.value.eId);
 });
 
 const futureVersion = computed<FutureVersionTarget | undefined>(() => {
   if (!nextFutureFassung.value) return undefined;
 
   const newestExpression = getNewestExpression(futureExpressions.value);
-  const to = getArticleRoute(
-    newestExpression?.legislationIdentifier,
-    nextFutureFassung.value.eId,
-  );
+  const to = getArticleRoute(newestExpression?.legislationIdentifier, nextFutureFassung.value.eId);
   if (!to) return undefined;
 
   return { to, validFrom: getVersionValidFrom(nextFutureFassung.value) };

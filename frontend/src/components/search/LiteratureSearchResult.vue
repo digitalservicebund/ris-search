@@ -42,8 +42,7 @@ const headerItems = computed(() => {
   const item = searchResult.item;
   const items: SearchResultHeaderItem[] = [];
 
-  const reference =
-    item.dependentReferences?.[0] ?? item.independentReferences?.[0];
+  const reference = item.dependentReferences?.[0] ?? item.independentReferences?.[0];
 
   if (reference) {
     items.push({ type: "badge", value: reference, color: "gray" });
@@ -71,23 +70,13 @@ const detailPageRoute = computed(() => ({
   query: { from: route.fullPath },
 }));
 
-const previewSections = useSearchResultSections(
-  () => searchResult.textMatches,
-  fields,
-);
+const previewSections = useSearchResultSections(() => searchResult.textMatches, fields);
 </script>
 
 <template>
   <div class="flex flex-col gap-8 hyphens-auto">
-    <SearchResultHeader
-      :document-type="headerItems.documentType"
-      :items="headerItems.otherItems"
-    />
-    <NuxtLink
-      :to="detailPageRoute"
-      :aria-describedby="resultTypeId"
-      :class="headlineStyle.class"
-    >
+    <SearchResultHeader :document-type="headerItems.documentType" :items="headerItems.otherItems" />
+    <NuxtLink :to="detailPageRoute" :aria-describedby="resultTypeId" :class="headlineStyle.class">
       <UiHtmlContent :as="headlineStyle.tag" :html="headline" />
     </NuxtLink>
 

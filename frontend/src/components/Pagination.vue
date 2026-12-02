@@ -102,9 +102,7 @@ const itemsOnPage = computed(() => buildItemsOnPageString(page));
     }"
   >
     <div class="flex w-full items-center">
-      <div
-        class="relative flex grow flex-wrap items-center justify-between gap-8"
-      >
+      <div class="relative flex grow flex-wrap items-center justify-between gap-8">
         <UiButton
           v-if="!isOnlyPage"
           :to="previousPageRoute"
@@ -119,10 +117,7 @@ const itemsOnPage = computed(() => buildItemsOnPageString(page));
         </UiButton>
 
         <span class="typo-label1-regular only:m-auto">
-          <span
-            v-if="!isOnlyPage && currentPageIndex !== undefined"
-            class="typo-label1-bold"
-          >
+          <span v-if="!isOnlyPage && currentPageIndex !== undefined" class="typo-label1-bold">
             Seite {{ currentPageIndex + 1 }}:
           </span>
           <span>{{ itemsOnPage }}</span>

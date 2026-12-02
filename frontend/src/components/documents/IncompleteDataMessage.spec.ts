@@ -6,8 +6,6 @@ import IncompleteDataMessage from "./IncompleteDataMessage.vue";
 describe("IncompleteDataMessage", () => {
   it("shows the trial notice", async () => {
     await renderSuspended(IncompleteDataMessage);
-    expect(
-      screen.getByText(/Dieser Service befindet sich in der Testphase/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Dieser Service befindet sich in der Testphase/i)).toBeInTheDocument();
   });
 });

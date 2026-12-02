@@ -40,9 +40,7 @@ describe("useCopyUrlActionItem", () => {
 
     await item.command?.();
 
-    expect(navigator.clipboard.writeText).toHaveBeenCalledExactlyOnceWith(
-      "https://example.com",
-    );
+    expect(navigator.clipboard.writeText).toHaveBeenCalledExactlyOnceWith("https://example.com");
   });
 
   it("reactively switches label and icon to confirmation state after copying", async () => {

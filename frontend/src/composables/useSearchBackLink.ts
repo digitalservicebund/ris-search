@@ -10,17 +10,13 @@ export type SearchBackLink = {
 const ALLOWED_PREFIXES = ["/suche", "/erweiterte-suche"] as const;
 
 /**
- * Returns the label and route for the "back to search" breadcrumb on document
- * detail pages.
+ * Returns the label and route for the "back to search" breadcrumb on document detail pages.
  *
- * If the `from` query parameter is present and points to one of the search
- * pages, it is used as the breadcrumb target so that the full search state
- * (query, filters, pagination, etc.) is restored. Otherwise the breadcrumb
- * falls back to a clean search filtered by `fallbackDocumentKind`.
+ * If the `from` query parameter is present and points to one of the search pages, it is used as the
+ * breadcrumb target so that the full search state (query, filters, pagination, etc.) is restored.
+ * Otherwise the breadcrumb falls back to a clean search filtered by `fallbackDocumentKind`.
  */
-export function useSearchBackLink(
-  fallbackDocumentKind: DocumentKind,
-): ComputedRef<SearchBackLink> {
+export function useSearchBackLink(fallbackDocumentKind: DocumentKind): ComputedRef<SearchBackLink> {
   const route = useRoute();
 
   return computed(() => {

@@ -28,12 +28,7 @@ export const Default: StoryObj<typeof meta> = {
     },
     template: html`<div :class="wrapper">
       <UiTabs aria-label="Beispiel">
-        <UiTab
-          v-for="tab in tabs"
-          :key="tab"
-          :active="tab === selected"
-          @click="selected = tab"
-        >
+        <UiTab v-for="tab in tabs" :key="tab" :active="tab === selected" @click="selected = tab">
           {{ tab }}
         </UiTab>
       </UiTabs>
@@ -43,8 +38,8 @@ export const Default: StoryObj<typeof meta> = {
 };
 
 /**
- * Tabs that navigate instead of toggling in place render as links. The active
- * tab is derived from the current location by the consumer.
+ * Tabs that navigate instead of toggling in place render as links. The active tab is derived from
+ * the current location by the consumer.
  */
 export const AsLinks: StoryObj<typeof meta> = {
   render: () => ({
@@ -63,10 +58,9 @@ export const AsLinks: StoryObj<typeof meta> = {
 };
 
 /**
- * When the tabs are wider than the available space, the tab list scrolls
- * horizontally. Gutters belong on the tab list — a class passed to `UiTabs`
- * lands there — so that they scroll along with the tabs instead of clipping
- * them.
+ * When the tabs are wider than the available space, the tab list scrolls horizontally. Gutters
+ * belong on the tab list — a class passed to `UiTabs` lands there — so that they scroll along with
+ * the tabs instead of clipping them.
  */
 export const Overflowing: StoryObj<typeof meta> = {
   render: () => ({
@@ -86,12 +80,7 @@ export const Overflowing: StoryObj<typeof meta> = {
     },
     template: html`<div :class="[wrapper, 'max-w-sm']">
       <UiTabs aria-label="Beispiel" class="px-16">
-        <UiTab
-          v-for="tab in tabs"
-          :key="tab"
-          :active="tab === selected"
-          @click="selected = tab"
-        >
+        <UiTab v-for="tab in tabs" :key="tab" :active="tab === selected" @click="selected = tab">
           {{ tab }}
         </UiTab>
       </UiTabs>

@@ -48,10 +48,7 @@ describe("ServiceMenu", () => {
       name: /API-Dokumentation/,
     });
     expect(apiDocsLink).toBeVisible();
-    expect(apiDocsLink).toHaveAttribute(
-      "href",
-      "https://docs.rechtsinformationen.bund.de",
-    );
+    expect(apiDocsLink).toHaveAttribute("href", "https://docs.rechtsinformationen.bund.de");
 
     const signLanguageLink = screen.getByRole("link", {
       name: "Gebärdensprache",
@@ -84,10 +81,7 @@ describe("ServiceMenu", () => {
       name: /API-Dokumentation/,
     });
     expect(apiDocsLink).toBeVisible();
-    expect(apiDocsLink).toHaveAttribute(
-      "href",
-      "https://docs.rechtsinformationen.bund.de",
-    );
+    expect(apiDocsLink).toHaveAttribute("href", "https://docs.rechtsinformationen.bund.de");
 
     const contactLink = screen.getByRole("link", { name: "Kontakt" });
     expect(contactLink).toBeVisible();

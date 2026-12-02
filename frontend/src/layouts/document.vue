@@ -26,16 +26,10 @@ const { titlePlaceholder = "Titelzeile nicht vorhanden", views } = defineProps<{
     <div>
       <!-- Header -->
       <div class="content-wrapper text-left">
-        <p
-          v-if="secondaryTitle"
-          class="typo-headline3-regular mb-8 wrap-break-word hyphens-auto"
-        >
+        <p v-if="secondaryTitle" class="typo-headline3-regular mb-8 wrap-break-word hyphens-auto">
           {{ secondaryTitle }}
         </p>
-        <DocumentsDocumentTitle
-          :title="title"
-          :placeholder="titlePlaceholder"
-        />
+        <DocumentsDocumentTitle :title="title" :placeholder="titlePlaceholder" />
 
         <slot name="message" />
 

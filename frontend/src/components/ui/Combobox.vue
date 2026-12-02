@@ -34,9 +34,8 @@ const {
   /** Display text for a preselected value, used before `options` contains it. */
   initialLabel?: string;
   /**
-   * Where to portal the suggestion panel. Defaults to `document.body`. Pass a
-   * Drawer's `append-target` when rendering inside one to guarantee correct
-   * placement of the overlay.
+   * Where to portal the suggestion panel. Defaults to `document.body`. Pass a Drawer's
+   * `append-target` when rendering inside one to guarantee correct placement of the overlay.
    */
   appendTo?: HTMLElement;
 }>();
@@ -74,8 +73,7 @@ const selectedOption = computed<ComboboxOption | undefined>({
   },
 });
 
-const displayValue = (option: ComboboxOption | undefined) =>
-  option?.label ?? "";
+const displayValue = (option: ComboboxOption | undefined) => option?.label ?? "";
 
 defineOptions({ inheritAttrs: false });
 
@@ -101,10 +99,7 @@ const buttonClass = tw`flex size-36 shrink-0 cursor-pointer items-center justify
         :display-value="displayValue"
       />
 
-      <ProgressSpinner
-        v-if="loading"
-        class="mr-4 !h-24 !w-24 shrink-0 self-center"
-      />
+      <ProgressSpinner v-if="loading" class="mr-4 !h-24 !w-24 shrink-0 self-center" />
 
       <ComboboxCancel
         v-if="searchTerm || modelValue"
@@ -140,9 +135,7 @@ const buttonClass = tw`flex size-36 shrink-0 cursor-pointer items-center justify
         position="popper"
       >
         <ComboboxViewport>
-          <ComboboxEmpty
-            class="typo-label2-regular flex min-h-48 items-center p-8 text-gray-900"
-          >
+          <ComboboxEmpty class="typo-label2-regular flex min-h-48 items-center p-8 text-gray-900">
             Keine Ergebnisse gefunden
           </ComboboxEmpty>
 
@@ -154,10 +147,7 @@ const buttonClass = tw`flex size-36 shrink-0 cursor-pointer items-center justify
             :value="option"
           >
             <div class="typo-label1-regular">{{ option.label }}</div>
-            <div
-              v-if="option.secondaryLabel"
-              class="typo-label2-regular text-gray-900"
-            >
+            <div v-if="option.secondaryLabel" class="typo-label2-regular text-gray-900">
               {{ option.secondaryLabel }}
             </div>
           </ComboboxItem>

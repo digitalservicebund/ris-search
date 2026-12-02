@@ -28,18 +28,14 @@ describe("Footer", () => {
   it("renders the footer navigation", () => {
     mockedPrivateFeaturesEnabled.mockReturnValue(false);
     render(AppFooter, { global: { stubs: globalStubs } });
-    expect(
-      screen.getByRole("navigation", { name: "Weitere Informationen" }),
-    ).toBeVisible();
+    expect(screen.getByRole("navigation", { name: "Weitere Informationen" })).toBeVisible();
   });
 
   it("renders the feedback form section", () => {
     useRouteMock.mockReturnValue({ path: "/" });
     mockedPrivateFeaturesEnabled.mockReturnValue(false);
     render(AppFooter, { global: { stubs: globalStubs } });
-    expect(
-      screen.getByRole("region", { name: "Geben Sie uns Feedback" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Geben Sie uns Feedback" })).toBeInTheDocument();
   });
 
   it("does not render the feedback form on the feedback page", () => {
@@ -54,9 +50,7 @@ describe("Footer", () => {
   it("does not render 'English translations' when privateFeatureEnabled is false", () => {
     mockedPrivateFeaturesEnabled.mockReturnValue(false);
     render(AppFooter, { global: { stubs: globalStubs } });
-    expect(
-      screen.queryByRole("link", { name: "English translations" }),
-    ).toBeNull();
+    expect(screen.queryByRole("link", { name: "English translations" })).toBeNull();
   });
 
   it("renders 'English translations' when privateFeatureEnabled is true", () => {

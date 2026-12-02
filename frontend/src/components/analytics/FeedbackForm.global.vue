@@ -46,20 +46,13 @@ watch(
 
 <template>
   <div class="flex flex-col">
-    <div
-      v-if="isSent"
-      class="space-y-24"
-      data-test-id="feedback-sent-confirmation"
-    >
+    <div v-if="isSent" class="space-y-24" data-test-id="feedback-sent-confirmation">
       <div class="typo-headline3-bold">Vielen Dank für Ihr Feedback!</div>
       <p>
-        Möchten Sie unseren Service auch darüber hinaus mitgestalten? Nehmen Sie
-        an einer Nutzungsstudie teil und helfen Sie uns, Rechtsinformationen
-        leichter zugänglich zu machen.
+        Möchten Sie unseren Service auch darüber hinaus mitgestalten? Nehmen Sie an einer
+        Nutzungsstudie teil und helfen Sie uns, Rechtsinformationen leichter zugänglich zu machen.
       </p>
-      <UiButton :as="NuxtLink" :to="{ name: 'nutzungstests' }">
-        Zur Registrierungsseite
-      </UiButton>
+      <UiButton :as="NuxtLink" :to="{ name: 'nutzungstests' }"> Zur Registrierungsseite </UiButton>
     </div>
 
     <form
@@ -72,9 +65,9 @@ watch(
       <div v-if="!hideIntro" class="flex flex-col space-y-8">
         <h2 class="typo-headline2-bold">Geben Sie uns Feedback</h2>
         <p class="">
-          Ihr Feedback hilft uns, den Service an den Bedürfnissen der
-          Nutzerinnen und Nutzer auszurichten. Beschreiben Sie Ihr Anliegen so
-          detailliert wie möglich. Geben Sie keine persönlichen Daten ein.
+          Ihr Feedback hilft uns, den Service an den Bedürfnissen der Nutzerinnen und Nutzer
+          auszurichten. Beschreiben Sie Ihr Anliegen so detailliert wie möglich. Geben Sie keine
+          persönlichen Daten ein.
         </p>
       </div>
       <div class="flex flex-col space-y-2">
@@ -91,9 +84,7 @@ watch(
         </div>
 
         <div class="text-field">
-          <label :for="feedbackMessageId" class="typo-label2-regular">
-            Feedback
-          </label>
+          <label :for="feedbackMessageId" class="typo-label2-regular"> Feedback </label>
           <UiTextarea
             :id="feedbackMessageId"
             v-model="feedback"
@@ -115,10 +106,7 @@ watch(
       </div>
 
       <div class="flex flex-row">
-        <UiButton
-          data-test-id="submit-feedback-button"
-          class="w-auto"
-          type="submit"
+        <UiButton data-test-id="submit-feedback-button" class="w-auto" type="submit"
           >Feedback senden</UiButton
         >
       </div>

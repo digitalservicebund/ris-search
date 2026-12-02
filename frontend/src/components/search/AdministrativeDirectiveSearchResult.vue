@@ -3,10 +3,7 @@ import type {
   SearchResultHeaderItem,
   TextHeaderItem,
 } from "~/components/search/SearchResultHeader.vue";
-import type {
-  AdministrativeDirectiveSearchSchema,
-  SearchResult,
-} from "~/types/api";
+import type { AdministrativeDirectiveSearchSchema, SearchResult } from "~/types/api";
 import type { SearchResultHeadingLevel } from "~/utils/search/searchResults";
 import {
   getMatch,
@@ -31,10 +28,7 @@ const fields = new Map([
 ]);
 
 const headline = computed(() =>
-  getTitleWithFallback(
-    getMatch("headline", searchResult.textMatches),
-    searchResult.item.headline,
-  ),
+  getTitleWithFallback(getMatch("headline", searchResult.textMatches), searchResult.item.headline),
 );
 
 const resultTypeId = useId();
@@ -56,9 +50,7 @@ const headerItems = computed(() => {
     });
   }
 
-  const formattedEntryIntoForce = dateFormattedDDMMYYYY(
-    item.entryIntoForceDate,
-  );
+  const formattedEntryIntoForce = dateFormattedDDMMYYYY(item.entryIntoForceDate);
   if (formattedEntryIntoForce) {
     items.push({ type: "text", value: formattedEntryIntoForce });
   }
@@ -83,23 +75,13 @@ const detailPageRoute = computed(() => ({
   query: { from: route.fullPath },
 }));
 
-const previewSections = useSearchResultSections(
-  () => searchResult.textMatches,
-  fields,
-);
+const previewSections = useSearchResultSections(() => searchResult.textMatches, fields);
 </script>
 
 <template>
   <div class="flex flex-col gap-8 hyphens-auto">
-    <SearchResultHeader
-      :document-type="headerItems.documentType"
-      :items="headerItems.otherItems"
-    />
-    <NuxtLink
-      :to="detailPageRoute"
-      :aria-describedby="resultTypeId"
-      :class="headlineStyle.class"
-    >
+    <SearchResultHeader :document-type="headerItems.documentType" :items="headerItems.otherItems" />
+    <NuxtLink :to="detailPageRoute" :aria-describedby="resultTypeId" :class="headlineStyle.class">
       <UiHtmlContent :as="headlineStyle.tag" :html="headline" />
     </NuxtLink>
 

@@ -8,23 +8,16 @@ async function clickSubmit(user: UserEvent) {
   await waitFor(() => {}); // flush microtasks
 }
 
-async function fillFeedbackForm(
-  user: UserEvent,
-  feedback: string = "Some feedback",
-) {
+async function fillFeedbackForm(user: UserEvent, feedback: string = "Some feedback") {
   await user.clear(screen.getByRole("textbox"));
   await user.type(screen.getByRole("textbox"), feedback);
 }
 
 function getErrorMessage() {
-  return document
-    .querySelector('[data-test-id="feedback-error-message"]')!
-    .textContent?.trim();
+  return document.querySelector('[data-test-id="feedback-error-message"]')!.textContent?.trim();
 }
 
-function mockSendFeedback(
-  mockedSend: (text: string, honeypot: string) => Promise<void>,
-) {
+function mockSendFeedback(mockedSend: (text: string, honeypot: string) => Promise<void>) {
   vi.doMock("~/composables/useFeedback", () => ({
     useFeedback: () => ({
       sendFeedback: mockedSend,
@@ -56,9 +49,7 @@ describe("FeedbackForm", () => {
     await factory();
     await clickSubmit(user);
     await waitFor(() =>
-      expect(getErrorMessage()).toBe(
-        "Geben Sie Ihr Feedback in das obere Textfeld ein.",
-      ),
+      expect(getErrorMessage()).toBe("Geben Sie Ihr Feedback in das obere Textfeld ein."),
     );
 
     await fillFeedbackForm(user, "A new message to clear the error");
@@ -96,9 +87,7 @@ describe("FeedbackForm", () => {
         '[data-test-id="feedback-sent-confirmation"]',
       );
       expect(confirmationMessage).toBeInTheDocument();
-      expect(confirmationMessage!.textContent).toContain(
-        "Vielen Dank für Ihr Feedback!",
-      );
+      expect(confirmationMessage!.textContent).toContain("Vielen Dank für Ihr Feedback!");
     });
   });
 
@@ -125,9 +114,7 @@ describe("FeedbackForm", () => {
     });
 
     expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
-    expect(
-      screen.queryByText("Geben Sie uns Feedback"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Geben Sie uns Feedback")).not.toBeInTheDocument();
   });
 
   it("clears error message when user types in textarea", async () => {
@@ -147,8 +134,7 @@ describe("FeedbackForm", () => {
   it("renders the honeypot field hidden from users", async () => {
     await factory();
     const honeypotContainer = document.querySelector(".name-field")!;
-    const honeypotInput =
-      document.querySelector<HTMLInputElement>('input[name="name"]')!;
+    const honeypotInput = document.querySelector<HTMLInputElement>('input[name="name"]')!;
 
     expect(honeypotContainer.getAttribute("aria-hidden")).toBe("true");
     expect(honeypotInput.getAttribute("tabindex")).toBe("-1");
@@ -165,13 +151,10 @@ describe("FeedbackForm", () => {
 
     await fillFeedbackForm(user, "Real feedback");
 
-    const honeypotInput =
-      document.querySelector<HTMLInputElement>('input[name="name"]')!;
+    const honeypotInput = document.querySelector<HTMLInputElement>('input[name="name"]')!;
     await user.type(honeypotInput, "I am a bot");
 
     await clickSubmit(user);
-    await waitFor(() =>
-      expect(mockedSend).toHaveBeenCalledWith("Real feedback", "I am a bot"),
-    );
+    await waitFor(() => expect(mockedSend).toHaveBeenCalledWith("Real feedback", "I am a bot"));
   });
 });

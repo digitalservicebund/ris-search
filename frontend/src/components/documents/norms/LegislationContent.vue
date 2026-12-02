@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ProcessedHtml } from "~/utils/html/processHtml";
 /**
- * Wrapper component for legislation content that provides scoped styling for
- * server-rendered AKN (Akoma Ntoso) HTML content.
+ * Wrapper component for legislation content that provides scoped styling for server-rendered AKN
+ * (Akoma Ntoso) HTML content.
  */
 defineProps<{
   /** When true, applies single-article view styling (hides section headings) */
@@ -24,10 +24,7 @@ useClientSideLinks(contentElement);
   >
     <UiHtmlContent :html="inhaltsuebersicht" />
   </UiAccordion>
-  <div
-    ref="contentElement"
-    :class="['legislation', { 'single-article': singleArticle }]"
-  >
+  <div ref="contentElement" :class="['legislation', { 'single-article': singleArticle }]">
     <slot />
   </div>
 </template>

@@ -13,8 +13,8 @@ const actions = computed(() => {
   const permalink = requestUrl.href;
 
   const xmlUrl = useBackendUrl(
-    literature?.encoding?.find((e) => e.encodingFormat === "application/xml")
-      ?.contentUrl ?? undefined,
+    literature?.encoding?.find((e) => e.encodingFormat === "application/xml")?.contentUrl ??
+      undefined,
   );
 
   return [

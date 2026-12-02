@@ -1,19 +1,13 @@
 <script setup lang="ts">
 import { NuxtLink } from "#components";
 import type { BadgeColor } from "~/components/ui/Badge.vue";
-import type {
-  DataTableColumn,
-  DataTableRow,
-} from "~/components/ui/DataTable.vue";
+import type { DataTableColumn, DataTableRow } from "~/components/ui/DataTable.vue";
 import type { LegislationExpression } from "~/types/api";
 
 const props = defineProps<{
   currentLegislationIdentifier: string;
   gesamtausgaben: LegislationExpression[];
-  /**
-   * Links to this article in each gesamtausgabe instead of the whole
-   * gesamtausgabe
-   */
+  /** Links to this article in each gesamtausgabe instead of the whole gesamtausgabe */
   articleEId?: string;
   hideHeader?: boolean;
   reducedFirstColumnPadding?: boolean;
@@ -46,19 +40,12 @@ const rows = computed<GesamtausgabeRow[]>(() => {
   );
 
   return gesamtausgabenSorted.map((gesamtausgabe) => {
-    const validityInterval = temporalCoverageToValidityInterval(
-      gesamtausgabe.temporalCoverage,
-    );
+    const validityInterval = temporalCoverageToValidityInterval(gesamtausgabe.temporalCoverage);
 
-    const current =
-      gesamtausgabe.legislationIdentifier ===
-      props.currentLegislationIdentifier;
+    const current = gesamtausgabe.legislationIdentifier === props.currentLegislationIdentifier;
 
     const to = {
-      path: legislationArticlePath(
-        gesamtausgabe.legislationIdentifier,
-        props.articleEId,
-      ),
+      path: legislationArticlePath(gesamtausgabe.legislationIdentifier, props.articleEId),
       query: { from: route.query.from },
       hash: current ? "#top" : undefined,
     };
@@ -123,9 +110,7 @@ defineExpose({ focusRow: (index: number) => table.value?.focusRow(index) });
            boundary to the next column. Screen readers already get the labels,
            so the dash would only add noise. -->
         <span class="relative grow">
-          <span :class="{ 'md:hidden': row.fromDate === missingDate }">{{
-            row.fromDate
-          }}</span
+          <span :class="{ 'md:hidden': row.fromDate === missingDate }">{{ row.fromDate }}</span
           ><span
             v-if="hasBothDates(row)"
             aria-hidden="true"

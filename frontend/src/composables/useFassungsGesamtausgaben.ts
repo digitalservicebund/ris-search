@@ -1,12 +1,10 @@
 import type { JSONLDList, LegislationExpression } from "~/types/api";
 
 /**
- * Fetches all Gesamtausgaben the Fassung with the given revision is part of.
- * Skips the request and returns an empty list while there is no revision.
+ * Fetches all Gesamtausgaben the Fassung with the given revision is part of. Skips the request and
+ * returns an empty list while there is no revision.
  */
-export function useFassungsGesamtausgaben(
-  revision: MaybeRefOrGetter<string | undefined>,
-) {
+export function useFassungsGesamtausgaben(revision: MaybeRefOrGetter<string | undefined>) {
   const { $risBackend } = useNuxtApp();
 
   return useAsyncData(

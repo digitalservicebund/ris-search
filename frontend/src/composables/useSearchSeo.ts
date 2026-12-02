@@ -20,12 +20,7 @@ export function useSearchSeo({
 }: UseSearchSeoInput) {
   useSeo({
     title: computed(() =>
-      buildSearchTitle(
-        query.value,
-        documentKind.value,
-        pageIndex.value,
-        searchType,
-      ),
+      buildSearchTitle(query.value, documentKind.value, pageIndex.value, searchType),
     ),
     description,
     ogTitle,

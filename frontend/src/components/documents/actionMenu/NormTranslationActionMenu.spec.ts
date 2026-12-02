@@ -51,9 +51,7 @@ describe("NormTranslationActionMenu", () => {
 
     await user.click(copyButton);
 
-    expect(await navigator.clipboard.readText()).toEqual(
-      "https://example.com/translations",
-    );
+    expect(await navigator.clipboard.readText()).toEqual("https://example.com/translations");
   });
 
   it("can open the print dialog", async () => {

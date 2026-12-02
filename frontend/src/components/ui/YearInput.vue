@@ -34,10 +34,9 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   /**
-   * Emitted when the user changes the value of the form field. Note that this
-   * is only emitted when the value is empty or a complete 4-digit year. All
-   * other states (e.g. partial input while typing) are handled internally and
-   * not emitted.
+   * Emitted when the user changes the value of the form field. Note that this is only emitted when
+   * the value is empty or a complete 4-digit year. All other states (e.g. partial input while
+   * typing) are handled internally and not emitted.
    */
   "update:modelValue": [value?: string];
 }>();

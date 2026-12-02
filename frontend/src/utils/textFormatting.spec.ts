@@ -69,12 +69,8 @@ describe("addEllipsis heuristics", () => {
   });
   it("treats <mark> tags correctly", () => {
     expect(addEllipsis("<mark>Start</mark>.")).toBe("<mark>Start</mark>.");
-    expect(addEllipsis("Something <mark>marked</mark>.")).toBe(
-      "Something <mark>marked</mark>.",
-    );
-    expect(addEllipsis("Something <mark>marked</mark>")).toBe(
-      "Something <mark>marked</mark> …",
-    );
+    expect(addEllipsis("Something <mark>marked</mark>.")).toBe("Something <mark>marked</mark>.");
+    expect(addEllipsis("Something <mark>marked</mark>")).toBe("Something <mark>marked</mark> …");
   });
   it("prepends ellipses to lowercase-starting strings", () => {
     expect(addEllipsis("urlaub.")).toBe("… urlaub.");
@@ -150,9 +146,7 @@ describe("truncateAtWord", () => {
 
   describe("with ellipsis", () => {
     it("appends ellipsis when truncated", () => {
-      expect(truncateAtWord("Hello brave world", 13, true)).toBe(
-        "Hello brave…",
-      );
+      expect(truncateAtWord("Hello brave world", 13, true)).toBe("Hello brave…");
     });
 
     it("does not append ellipsis when not truncated", () => {
@@ -205,9 +199,7 @@ describe("formatNames", () => {
   });
 
   it("keeps name unchanged if it contains more than one comma", () => {
-    expect(formatNames(["Mustermann, Max, Augustus"])).toEqual([
-      "Mustermann, Max, Augustus",
-    ]);
+    expect(formatNames(["Mustermann, Max, Augustus"])).toEqual(["Mustermann, Max, Augustus"]);
   });
 });
 
@@ -241,9 +233,7 @@ describe("joinNonBlank", () => {
   });
 
   it("leaves out blank parts", () => {
-    expect(joinNonBlank(["a", "", " ", undefined, null, "b"], ", ")).toBe(
-      "a, b",
-    );
+    expect(joinNonBlank(["a", "", " ", undefined, null, "b"], ", ")).toBe("a, b");
   });
 
   it("returns an empty string if all parts are blank", () => {

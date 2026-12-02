@@ -12,9 +12,7 @@ describe("HtmlContent", () => {
       props: { html },
     });
 
-    expect(container.innerHTML).toContain(
-      "<div><p>Text with <b>markup</b></p></div>",
-    );
+    expect(container.innerHTML).toContain("<div><p>Text with <b>markup</b></p></div>");
   });
 
   it("renders the HTML inside the given element", async () => {
@@ -22,9 +20,7 @@ describe("HtmlContent", () => {
       props: { html: "Heading" as ProcessedHtml, as: "h1" },
     });
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Heading",
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Heading");
   });
 
   it("passes attributes on to the element", async () => {

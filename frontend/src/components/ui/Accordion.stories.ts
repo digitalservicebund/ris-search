@@ -49,9 +49,8 @@ export const Expanded: Story = {
 };
 
 /**
- * The header can describe the action rather than the content, in which case
- * both labels differ. The expanded label also names the content region for
- * assistive technology.
+ * The header can describe the action rather than the content, in which case both labels differ. The
+ * expanded label also names the content region for assistive technology.
  */
 export const WithRichContent: Story = {
   args: {

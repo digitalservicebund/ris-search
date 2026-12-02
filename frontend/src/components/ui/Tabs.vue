@@ -7,9 +7,7 @@ defineProps<{ scrollerClass?: ClassValue }>();
 
 const list = useTemplateRef<HTMLElement>("list");
 
-const tabs = () => [
-  ...(list.value?.querySelectorAll<HTMLElement>('[role="tab"]') ?? []),
-];
+const tabs = () => [...(list.value?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])];
 
 const focusTab = (tab: HTMLElement | undefined) => {
   tab?.focus();

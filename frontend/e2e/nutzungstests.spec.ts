@@ -14,8 +14,5 @@ test("opens the page via URL", async ({ page }) => {
 
   await expect(formbricksLink).toBeVisible();
   // Make sure the link points to the DS formbricks instance
-  await expect(formbricksLink).toHaveAttribute(
-    "href",
-    /^https:\/\/surveys.digitalservice.dev.*/,
-  );
+  await expect(formbricksLink).toHaveAttribute("href", /^https:\/\/surveys.digitalservice.dev.*/);
 });

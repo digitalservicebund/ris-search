@@ -22,8 +22,7 @@ import {
 } from "~/types/api";
 
 definePageMeta({
-  alias:
-    "/eli/:jurisdiction/:agent/:year/:naturalIdentifier/:pointInTime/:version/:language/:eId",
+  alias: "/eli/:jurisdiction/:agent/:year/:naturalIdentifier/:pointInTime/:version/:language/:eId",
   layout: false,
   skipLinks: [
     { label: "Zum Gesetzestext", to: "#content" },
@@ -37,9 +36,7 @@ const privateFeaturesEnabled = usePrivateFeaturesFlag();
 
 const expressionEli = Object.values(route.params).slice(0, -1).join("/");
 const eId = computed(() => {
-  const eIdParam = Array.isArray(route.params.eId)
-    ? route.params.eId[0]
-    : route.params.eId;
+  const eIdParam = Array.isArray(route.params.eId) ? route.params.eId[0] : route.params.eId;
   if (!eIdParam) {
     throw createPageError({ status: 404 });
   }
@@ -47,18 +44,13 @@ const eId = computed(() => {
   return eIdParam.endsWith(".html") ? eIdParam.slice(0, -5) : eIdParam;
 });
 
-const { data, error } = await useFetchNormArticleContent(
-  expressionEli,
-  eId.value,
-);
+const { data, error } = await useFetchNormArticleContent(expressionEli, eId.value);
 
 if (error.value) throw createPageError(error.value);
 
 const norm = computed(() => data.value?.legislation);
 
-const singleViewParts = computed(() =>
-  getPartsLeafNodes(norm.value?.hasPart ?? []),
-);
+const singleViewParts = computed(() => getPartsLeafNodes(norm.value?.hasPart ?? []));
 
 const article: Ref<Article | undefined> = computed(() =>
   singleViewParts.value?.find((part) => decodeEId(part.eId) === eId.value),
@@ -80,14 +72,11 @@ function fetchValidGesamtausgaben() {
   return useValidNormVersions(workEli);
 }
 
-const [fassungenResult, validVersions, { data: fassungGesamtausgaben }] =
-  await Promise.all([
-    fetchFassungen(),
-    fetchValidGesamtausgaben(),
-    useFassungsGesamtausgaben(() =>
-      isArticle.value ? article.value?.revision : undefined,
-    ),
-  ]);
+const [fassungenResult, validVersions, { data: fassungGesamtausgaben }] = await Promise.all([
+  fetchFassungen(),
+  fetchValidGesamtausgaben(),
+  useFassungsGesamtausgaben(() => (isArticle.value ? article.value?.revision : undefined)),
+]);
 
 if (fassungenResult?.error.value) {
   throw createPageError(fassungenResult.error.value);
@@ -199,19 +188,11 @@ const NORM_INFO_MAX_LENGTH = 23;
 const searchBackLink = useSearchBackLink(DocumentKind.Norm);
 
 const breadcrumbItems: Ref<BreadcrumbItem[]> = computed(() => {
-  const currentNodePath = eId.value
-    ? (findNodePath(tableOfContents.value, eId.value) ?? [])
-    : [];
+  const currentNodePath = eId.value ? (findNodePath(tableOfContents.value, eId.value) ?? []) : [];
 
-  const title = truncateAtWord(
-    normAbbreviation.value ?? "",
-    NORM_INFO_MAX_LENGTH,
-    true,
-  );
+  const title = truncateAtWord(normAbbreviation.value ?? "", NORM_INFO_MAX_LENGTH, true);
 
-  const fromQuery = route.query.from
-    ? { from: route.query.from as string }
-    : {};
+  const fromQuery = route.query.from ? { from: route.query.from as string } : {};
 
   const list: BreadcrumbItem[] = [
     {
@@ -228,10 +209,8 @@ const breadcrumbItems: Ref<BreadcrumbItem[]> = computed(() => {
   currentNodePath.forEach((node) => {
     // Normalize a route location (which can be a string or undefined into a
     // object describing a path so we can append the query later
-    const base:
-      | RouteLocationAsPath
-      | RouteLocationAsRelativeGeneric
-      | undefined = typeof node.to === "string" ? { path: node.to } : node.to;
+    const base: RouteLocationAsPath | RouteLocationAsRelativeGeneric | undefined =
+      typeof node.to === "string" ? { path: node.to } : node.to;
 
     list.push({
       label: node.title || node.subtitle || "",
@@ -242,9 +221,7 @@ const breadcrumbItems: Ref<BreadcrumbItem[]> = computed(() => {
   return list;
 });
 
-const shortOrLongTitle = computed(
-  () => norm.value?.alternateName ?? norm.value?.name,
-);
+const shortOrLongTitle = computed(() => norm.value?.alternateName ?? norm.value?.name);
 
 const views = computed<OneOrMore<TabView>>(() => {
   const tabViews: OneOrMore<TabView> = [
@@ -265,9 +242,7 @@ const views = computed<OneOrMore<TabView>>(() => {
 });
 
 const metadataItems = computed<MetadataItem[]>(() => {
-  const interval = temporalCoverageToValidityInterval(
-    article.value?.temporalCoverage,
-  );
+  const interval = temporalCoverageToValidityInterval(article.value?.temporalCoverage);
   return [
     {
       type: "text",
@@ -302,13 +277,8 @@ const fassungenDateFilterInputId = useId();
       </div>
     </template>
 
-    <div
-      class="content-wrapper mb-24 space-y-24 sm:mb-32 sm:space-y-32 md:mb-40 md:space-y-40"
-    >
-      <p
-        v-if="shortOrLongTitle"
-        class="typo-headline3-regular mb-8 wrap-break-word hyphens-auto"
-      >
+    <div class="content-wrapper mb-24 space-y-24 sm:mb-32 sm:space-y-32 md:mb-40 md:space-y-40">
+      <p v-if="shortOrLongTitle" class="typo-headline3-regular mb-8 wrap-break-word hyphens-auto">
         {{ shortOrLongTitle }}
       </p>
       <UiHtmlContent
@@ -337,10 +307,7 @@ const fassungenDateFilterInputId = useId();
                 <UiHtmlContent class="akn-act" :html="html?.body" />
               </DocumentsNormsLegislationContent>
 
-              <nav
-                class="flex flex-row justify-between"
-                aria-label="Paragrafen"
-              >
+              <nav class="flex flex-row justify-between" aria-label="Paragrafen">
                 <div class="flex flex-col">
                   <NuxtLink
                     v-if="previousArticleUrl"
@@ -383,24 +350,16 @@ const fassungenDateFilterInputId = useId();
         </section>
       </template>
 
-      <template
-        v-if="displayFassungenTab && article?.revision && norm"
-        #fassungen
-      >
+      <template v-if="displayFassungenTab && article?.revision && norm" #fassungen>
         <section role="tabpanel" :aria-labelledby="fassungenTabPanelTitleId">
           <div class="content-grid pt-32 pb-32 md:pb-56">
-            <div
-              class="col-span-12 md:col-span-8 xl:col-span-7"
-              v-if="privateFeaturesEnabled"
-            >
+            <div class="col-span-12 md:col-span-8 xl:col-span-7" v-if="privateFeaturesEnabled">
               <h2 :id="fassungenTabPanelTitleId" class="typo-headline3-bold">
                 Weitere Fassungen dieser Einzelnorm
               </h2>
 
               <div class="my-16 md:my-24">
-                <label
-                  :for="fassungenDateFilterInputId"
-                  class="typo-label2-regular"
+                <label :for="fassungenDateFilterInputId" class="typo-label2-regular"
                   >Gültig am</label
                 >
                 <UiDateInput
@@ -419,16 +378,13 @@ const fassungenDateFilterInputId = useId();
             </div>
 
             <div class="content-grid-textblock" v-else>
-              <h2
-                :id="fassungenTabPanelTitleId"
-                class="typo-headline3-bold mb-24"
-              >
+              <h2 :id="fassungenTabPanelTitleId" class="typo-headline3-bold mb-24">
                 Fassungen sind noch nicht verfügbar
               </h2>
               <p>
-                Mit dem Livegang des neuen Rechtsinformationsportals werden auch
-                außer Kraft getretene und zukünftig in Kraft tretende Fassungen
-                der Einzelnormen zur Verfügung gestellt.
+                Mit dem Livegang des neuen Rechtsinformationsportals werden auch außer Kraft
+                getretene und zukünftig in Kraft tretende Fassungen der Einzelnormen zur Verfügung
+                gestellt.
               </p>
 
               <h3 class="typo-headline3-bold mt-48 mb-24">
@@ -436,17 +392,12 @@ const fassungenDateFilterInputId = useId();
               </h3>
 
               <p>
-                Unser Ziel ist es, Rechtsinformationen für Bürgerinnen und
-                Bürger leichter zugänglich zu machen. Deshalb suchen wir
-                Menschen, die ihre Erfahrungen mit uns teilen und unseren
-                Service testen.
+                Unser Ziel ist es, Rechtsinformationen für Bürgerinnen und Bürger leichter
+                zugänglich zu machen. Deshalb suchen wir Menschen, die ihre Erfahrungen mit uns
+                teilen und unseren Service testen.
               </p>
 
-              <UiButton
-                :as="NuxtLink"
-                class="mt-16"
-                :to="{ name: 'nutzungstests' }"
-              >
+              <UiButton :as="NuxtLink" class="mt-16" :to="{ name: 'nutzungstests' }">
                 Mehr über Nutzungstest erfahren
               </UiButton>
             </div>

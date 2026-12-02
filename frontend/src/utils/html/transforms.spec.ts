@@ -1,9 +1,6 @@
 import { takeElements } from "./extract";
 import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "./processHtml";
-import {
-  insertLineBreaksBetweenBracketedBlocks,
-  rewriteLinks,
-} from "./transforms";
+import { insertLineBreaksBetweenBracketedBlocks, rewriteLinks } from "./transforms";
 
 function parse(html: string) {
   return new DOMParser().parseFromString(html, "text/html");
@@ -15,9 +12,7 @@ describe("rewriteLinks", () => {
 
     rewriteLinks((href) => `/new${href}`)(document, undefined);
 
-    expect(document.body.innerHTML).toBe(
-      '<a href="/new/a">A</a><p><a href="/new/b">B</a></p>',
-    );
+    expect(document.body.innerHTML).toBe('<a href="/new/a">A</a><p><a href="/new/b">B</a></p>');
   });
 
   it("removes the href when the rewrite returns null", () => {
@@ -39,10 +34,9 @@ describe("rewriteLinks", () => {
   it("passes the context", () => {
     const document = parse('<a href="/a">A</a>');
 
-    rewriteLinks<{ prefix: string }>((href, { prefix }) => prefix + href)(
-      document,
-      { prefix: "/p" },
-    );
+    rewriteLinks<{ prefix: string }>((href, { prefix }) => prefix + href)(document, {
+      prefix: "/p",
+    });
 
     expect(document.body.innerHTML).toBe('<a href="/p/a">A</a>');
   });
@@ -56,15 +50,10 @@ describe("rewriteLinks", () => {
   });
 
   it("rewrites links in a whole document", () => {
-    const { body } = processHtml(
-      `<html><body><a href="/original/path">link</a></body></html>`,
-      {
-        allowlist: DANGEROUSLY_SKIP_SANITIZATION,
-        transforms: [
-          rewriteLinks((href) => (href ? `/rewritten${href}` : null)),
-        ],
-      },
-    );
+    const { body } = processHtml(`<html><body><a href="/original/path">link</a></body></html>`, {
+      allowlist: DANGEROUSLY_SKIP_SANITIZATION,
+      transforms: [rewriteLinks((href) => (href ? `/rewritten${href}` : null))],
+    });
 
     expect(body).toContain(`href="/rewritten/original/path"`);
   });
@@ -74,9 +63,7 @@ describe("insertLineBreaksBetweenBracketedBlocks", () => {
   const transform = insertLineBreaksBetweenBracketedBlocks(".notes");
 
   it("inserts a line break between two blocks", () => {
-    const document = parse(
-      '<div class="notes"><p>(+++ one +++) (+++ two +++)</p></div>',
-    );
+    const document = parse('<div class="notes"><p>(+++ one +++) (+++ two +++)</p></div>');
 
     transform(document, undefined);
 
@@ -86,9 +73,7 @@ describe("insertLineBreaksBetweenBracketedBlocks", () => {
   });
 
   it("works without the DOM globals of a browser, like on the server", () => {
-    const document = parse(
-      '<div class="notes"><p>(+++ one +++) (+++ two +++)</p></div>',
-    );
+    const document = parse('<div class="notes"><p>(+++ one +++) (+++ two +++)</p></div>');
     vi.stubGlobal("NodeFilter", undefined);
 
     try {
@@ -103,9 +88,7 @@ describe("insertLineBreaksBetweenBracketedBlocks", () => {
   });
 
   it("handles more than two blocks and any whitespace between them", () => {
-    const document = parse(
-      '<div class="notes">(+++ a +++)\n  (+++ b +++) (+++ c +++)</div>',
-    );
+    const document = parse('<div class="notes">(+++ a +++)\n  (+++ b +++) (+++ c +++)</div>');
 
     transform(document, undefined);
 
@@ -119,9 +102,7 @@ describe("insertLineBreaksBetweenBracketedBlocks", () => {
 
     transform(document, undefined);
 
-    expect(document.body.innerHTML).toBe(
-      '<div class="notes">(+++ one +++)</div>',
-    );
+    expect(document.body.innerHTML).toBe('<div class="notes">(+++ one +++)</div>');
   });
 
   it("only changes elements matching the selector", () => {
@@ -134,23 +115,15 @@ describe("insertLineBreaksBetweenBracketedBlocks", () => {
   });
 
   describe("for heading notes", () => {
-    const nichtamtlicheFussnotenSelector =
-      ".dokumentenkopf .nichtamtliche-fussnoten";
+    const nichtamtlicheFussnotenSelector = ".dokumentenkopf .nichtamtliche-fussnoten";
 
     function process(html: string) {
       return processHtml(html, {
         allowlist: DANGEROUSLY_SKIP_SANITIZATION,
-        transforms: [
-          insertLineBreaksBetweenBracketedBlocks(
-            nichtamtlicheFussnotenSelector,
-          ),
-        ],
+        transforms: [insertLineBreaksBetweenBracketedBlocks(nichtamtlicheFussnotenSelector)],
         extract: (document) => ({
           parts: {
-            nichtamtlicheFussnoten: takeElements(
-              document,
-              nichtamtlicheFussnotenSelector,
-            ),
+            nichtamtlicheFussnoten: takeElements(document, nichtamtlicheFussnotenSelector),
           },
           text: {},
         }),

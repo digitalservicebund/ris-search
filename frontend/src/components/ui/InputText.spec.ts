@@ -109,17 +109,13 @@ describe("InputText", () => {
     it("is not rendered when clearable but empty", () => {
       render(InputText, { props: { clearable: true, modelValue: "" } });
 
-      expect(
-        screen.queryByRole("button", { name: "Entfernen" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Entfernen" })).not.toBeInTheDocument();
     });
 
     it("is rendered when clearable and holding a value", () => {
       render(InputText, { props: { clearable: true, modelValue: "text" } });
 
-      expect(
-        screen.getByRole("button", { name: "Entfernen" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Entfernen" })).toBeInTheDocument();
     });
 
     it("is not rendered when the input is disabled", () => {
@@ -128,9 +124,7 @@ describe("InputText", () => {
         attrs: { disabled: true },
       });
 
-      expect(
-        screen.queryByRole("button", { name: "Entfernen" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Entfernen" })).not.toBeInTheDocument();
     });
 
     it("is not rendered when the input is read-only", () => {
@@ -139,9 +133,7 @@ describe("InputText", () => {
         attrs: { readonly: true },
       });
 
-      expect(
-        screen.queryByRole("button", { name: "Entfernen" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Entfernen" })).not.toBeInTheDocument();
     });
 
     it("is not rendered for a valueless disabled attribute", () => {
@@ -150,9 +142,7 @@ describe("InputText", () => {
         template: `<InputText clearable disabled model-value="text" />`,
       });
 
-      expect(
-        screen.queryByRole("button", { name: "Entfernen" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Entfernen" })).not.toBeInTheDocument();
     });
 
     it("is rendered when disabled is explicitly false", () => {
@@ -161,9 +151,7 @@ describe("InputText", () => {
         attrs: { disabled: false, readonly: false },
       });
 
-      expect(
-        screen.getByRole("button", { name: "Entfernen" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Entfernen" })).toBeInTheDocument();
     });
 
     it("clears the value and emits clear when clicked", async () => {

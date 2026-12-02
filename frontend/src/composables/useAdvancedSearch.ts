@@ -3,10 +3,7 @@ import type { Page } from "~/components/Pagination.vue";
 import type { DocumentKind, LuceneSearchParams } from "~/types/api";
 import type { StrictDateFilterValue } from "~/utils/search/dateFilterType";
 import { itemsPerPageDefault } from "~/utils/search/itemsPerPageOptions";
-import {
-  buildLuceneQuery,
-  getLuceneSearchPath,
-} from "~/utils/search/luceneSearch";
+import { buildLuceneQuery, getLuceneSearchPath } from "~/utils/search/luceneSearch";
 
 /** Additional configuration for search API calls */
 type AdvancedSearchOptions = {
@@ -42,35 +39,26 @@ export async function useAdvancedSearch(
     sort = "default",
   }: Partial<AdvancedSearchOptions>,
 ) {
-  const searchEndpointUrl = computed(() =>
-    getLuceneSearchPath(toValue(documentKind)),
-  );
+  const searchEndpointUrl = computed(() => getLuceneSearchPath(toValue(documentKind)));
 
   const combinedQuery = computed<AdvancedSearchEndpointParams>(() => ({
-    query: buildLuceneQuery(
-      toValue(query),
-      toValue(dateFilter),
-      toValue(documentKind),
-    ),
+    query: buildLuceneQuery(toValue(query), toValue(dateFilter), toValue(documentKind)),
     size: toValue(itemsPerPage),
     sort: toValue(sort),
     pageIndex: toValue(pageIndex),
   }));
 
-  const { data, error, status, execute } = await useRisBackend<Page>(
-    searchEndpointUrl,
-    {
-      query: combinedQuery,
+  const { data, error, status, execute } = await useRisBackend<Page>(searchEndpointUrl, {
+    query: combinedQuery,
 
-      // default watch + immediate is too eager to reload even when manually
-      // specifying watch sources, so disabling it and leaving it at the
-      // discretion of the component to decide when to reload.
-      watch: false,
-      immediate: false,
+    // default watch + immediate is too eager to reload even when manually
+    // specifying watch sources, so disabling it and leaving it at the
+    // discretion of the component to decide when to reload.
+    watch: false,
+    immediate: false,
 
-      dedupe: "defer",
-    },
-  );
+    dedupe: "defer",
+  });
 
   return {
     searchError: error,

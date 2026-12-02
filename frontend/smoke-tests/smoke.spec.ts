@@ -28,9 +28,7 @@ test("search from homepage", async ({ page }) => {
 });
 
 test.describe("find and display norms", () => {
-  test("open norm from search results (client side rendered)", async ({
-    page,
-  }) => {
+  test("open norm from search results (client side rendered)", async ({ page }) => {
     await page.goto("/");
 
     const searchInput = page.getByRole("searchbox");
@@ -68,9 +66,7 @@ test.describe("find and display norms", () => {
       .getByRole("listitem")
       .first();
 
-    const title = (
-      await firstResult.getByRole("heading", { level: 2 }).textContent()
-    )?.trim();
+    const title = (await firstResult.getByRole("heading", { level: 2 }).textContent())?.trim();
     expect(title).toBeTruthy();
 
     const href = await firstResult
@@ -90,15 +86,11 @@ test.describe("find and display norms", () => {
 });
 
 test.describe("find and display caselaws", () => {
-  test("open caselaw from search results (client side rendered)", async ({
-    page,
-  }) => {
+  test("open caselaw from search results (client side rendered)", async ({ page }) => {
     await page.goto("/");
 
     const searchInput = page.getByRole("searchbox");
-    await searchInput.fill(
-      '"BVerwG, Beschluss vom 7. Januar 2010 - 20 F 5/09"',
-    );
+    await searchInput.fill('"BVerwG, Beschluss vom 7. Januar 2010 - 20 F 5/09"');
 
     const searchButton = page.getByRole("button", { name: "Suchen" });
     await searchButton.click();
@@ -132,9 +124,7 @@ test.describe("find and display caselaws", () => {
 });
 
 test.describe("find and display literature", () => {
-  test("open literature from search results (client side rendered)", async ({
-    page,
-  }) => {
+  test("open literature from search results (client side rendered)", async ({ page }) => {
     await page.goto("/");
 
     const searchInput = page.getByRole("searchbox");
@@ -172,9 +162,7 @@ test.describe("find and display literature", () => {
 });
 
 test.describe("serve document sitemaps", () => {
-  test("verify sitemap index referenced in robots.txt is reachable", async ({
-    request,
-  }) => {
+  test("verify sitemap index referenced in robots.txt is reachable", async ({ request }) => {
     const response = await request.get("/robots.txt");
 
     expect(response.ok()).toBeTruthy();
@@ -195,16 +183,12 @@ test.describe("serve document sitemaps", () => {
     expect(sitemapIndexResponse.ok()).toBeTruthy();
 
     const sitemapIndexContent = await sitemapIndexResponse.text();
-    expect(sitemapIndexContent).toContain(
-      "http://www.sitemaps.org/schemas/sitemap/0.9",
-    );
+    expect(sitemapIndexContent).toContain("http://www.sitemaps.org/schemas/sitemap/0.9");
   });
 });
 
 test.describe("serve ecli sitemaps", () => {
-  test("verify correct robots.txt is served for user-agent", async ({
-    request,
-  }) => {
+  test("verify correct robots.txt is served for user-agent", async ({ request }) => {
     const response = await request.get("/robots.txt", {
       headers: {
         "User-Agent": "DG_JUSTICE_CRAWLER",
@@ -217,9 +201,7 @@ test.describe("serve ecli sitemaps", () => {
   });
 
   test("verify sitemap route returns content", async ({ request }) => {
-    const response = await request.get(
-      "/v1/eclicrawler/2026/08/20/sitemap_1.xml",
-    );
+    const response = await request.get("/v1/eclicrawler/2026/08/20/sitemap_1.xml");
 
     expect(response.ok()).toBeTruthy();
     const body = await response.text();
@@ -255,9 +237,7 @@ test.describe("find and display administrative directives", () => {
     ).toBeVisible();
   });
 
-  test("open administrative directives directly (server side rendered)", async ({
-    page,
-  }) => {
+  test("open administrative directives directly (server side rendered)", async ({ page }) => {
     await page.goto("/verwaltungsregelungen/KSNR132460020");
 
     await expect(

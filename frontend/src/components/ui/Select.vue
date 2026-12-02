@@ -6,19 +6,17 @@ defineProps<{
   /** The selectable options. */
   options: readonly SelectOption[];
   /**
-   * Text shown while nothing is selected. Rendered as a disabled option so it
-   * can never end up being submitted as a value.
+   * Text shown while nothing is selected. Rendered as a disabled option so it can never end up
+   * being submitted as a value.
    */
   placeholder?: string;
 }>();
 
 const model = defineModel<string>();
 
-const labelOf = (option: SelectOption) =>
-  typeof option === "string" ? option : option.label;
+const labelOf = (option: SelectOption) => (typeof option === "string" ? option : option.label);
 
-const valueOf = (option: SelectOption) =>
-  typeof option === "string" ? option : option.value;
+const valueOf = (option: SelectOption) => (typeof option === "string" ? option : option.value);
 
 defineOptions({ inheritAttrs: false });
 
@@ -42,16 +40,11 @@ const selectAttrs = computed(() => {
 
 // There is no `invalid` prop: the state is read back from the fallthrough
 // `aria-invalid`, so the accessible state and the styling can never disagree.
-const invalid = computed(
-  () => attrs["aria-invalid"] === "true" || attrs["aria-invalid"] === true,
-);
+const invalid = computed(() => attrs["aria-invalid"] === "true" || attrs["aria-invalid"] === true);
 </script>
 
 <script lang="ts">
-/**
- * A plain string is used as both the label and the value. Pass an object to
- * have them differ.
- */
+/** A plain string is used as both the label and the value. Pass an object to have them differ. */
 export type SelectOption = string | { label: string; value: string };
 </script>
 
@@ -75,11 +68,7 @@ export type SelectOption = string | { label: string; value: string };
       v-bind="selectAttrs"
     >
       <option v-if="placeholder" disabled value="">{{ placeholder }}</option>
-      <option
-        v-for="option in options"
-        :key="valueOf(option)"
-        :value="valueOf(option)"
-      >
+      <option v-for="option in options" :key="valueOf(option)" :value="valueOf(option)">
         {{ labelOf(option) }}
       </option>
     </select>

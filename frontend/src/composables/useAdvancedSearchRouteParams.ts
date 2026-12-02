@@ -3,10 +3,7 @@ import { navigateTo, useRoute } from "#app";
 import type { LocationQueryRaw } from "#vue-router";
 import { DocumentKind } from "~/types/api";
 import { isDocumentKind } from "~/utils/documentKind";
-import {
-  type DateFilterValue,
-  isFilterType,
-} from "~/utils/search/dateFilterType";
+import { type DateFilterValue, isFilterType } from "~/utils/search/dateFilterType";
 import { itemsPerPageDefault } from "~/utils/search/itemsPerPageOptions";
 import { searchParamToNumber, searchParamToString } from "~/utils/searchParams";
 
@@ -26,9 +23,7 @@ export const ADVANCED_SEARCH_DEFAULTS = {
   pageIndex: 0,
 } as const;
 
-export function getDefaultDateFilterType(
-  documentKind: DocumentKind,
-): DateFilterValue["type"] {
+export function getDefaultDateFilterType(documentKind: DocumentKind): DateFilterValue["type"] {
   return documentKind === DocumentKind.Norm ? "currentlyInForce" : "allTime";
 }
 
@@ -39,9 +34,7 @@ export function useAdvancedSearchRouteParams() {
 
   const documentKind = computed(() => {
     const param = searchParamToString(route.query.documentKind);
-    return param && isDocumentKind(param)
-      ? param
-      : ADVANCED_SEARCH_DEFAULTS.documentKind;
+    return param && isDocumentKind(param) ? param : ADVANCED_SEARCH_DEFAULTS.documentKind;
   });
 
   const query = computed(() => {
@@ -59,10 +52,7 @@ export function useAdvancedSearchRouteParams() {
 
     if (typeof typeParam === "string" && isFilterType(typeParam)) {
       // If the current filter is not valid for the current document kind
-      if (
-        typeParam === "currentlyInForce" &&
-        documentKind.value !== DocumentKind.Norm
-      ) {
+      if (typeParam === "currentlyInForce" && documentKind.value !== DocumentKind.Norm) {
         type = "allTime";
       } else {
         type = typeParam;
@@ -79,29 +69,20 @@ export function useAdvancedSearchRouteParams() {
   });
 
   const sort = computed(
-    () =>
-      searchParamToString(route.query.sort) ?? ADVANCED_SEARCH_DEFAULTS.sort,
+    () => searchParamToString(route.query.sort) ?? ADVANCED_SEARCH_DEFAULTS.sort,
   );
 
   const itemsPerPage = computed(
-    () =>
-      searchParamToString(route.query.itemsPerPage) ??
-      ADVANCED_SEARCH_DEFAULTS.itemsPerPage,
+    () => searchParamToString(route.query.itemsPerPage) ?? ADVANCED_SEARCH_DEFAULTS.itemsPerPage,
   );
 
   const pageIndex = computed(() =>
-    searchParamToNumber(
-      route.query.pageIndex,
-      ADVANCED_SEARCH_DEFAULTS.pageIndex,
-    ),
+    searchParamToNumber(route.query.pageIndex, ADVANCED_SEARCH_DEFAULTS.pageIndex),
   );
 
   // Navigation helper --------------------------------------
 
-  function navigateToSearch(
-    params: AdvancedSearchRouteParams,
-    options?: { replace?: boolean },
-  ) {
+  function navigateToSearch(params: AdvancedSearchRouteParams, options?: { replace?: boolean }) {
     const merged: AdvancedSearchRouteParams = {
       query: query.value,
       documentKind: documentKind.value,
@@ -113,10 +94,7 @@ export function useAdvancedSearchRouteParams() {
     };
 
     // When documentKind changes, reset query and date filter
-    if (
-      params.documentKind !== undefined &&
-      params.documentKind !== documentKind.value
-    ) {
+    if (params.documentKind !== undefined && params.documentKind !== documentKind.value) {
       if (params.query === undefined) merged.query = "";
       if (!params.dateFilter) {
         merged.dateFilter = {
@@ -133,9 +111,7 @@ export function useAdvancedSearchRouteParams() {
       dateFilterType: merged.dateFilter?.type,
       dateFilterFrom: merged.dateFilter?.from ?? "",
       dateFilterTo: merged.dateFilter?.to ?? "",
-      pageIndex: (
-        merged.pageIndex ?? ADVANCED_SEARCH_DEFAULTS.pageIndex
-      ).toString(),
+      pageIndex: (merged.pageIndex ?? ADVANCED_SEARCH_DEFAULTS.pageIndex).toString(),
       sort: merged.sort,
       itemsPerPage: merged.itemsPerPage,
     };

@@ -16,8 +16,7 @@ mockNuxtImport("useRequestURL", () => {
 const mockedAdministrativeDirective = {
   encoding: [
     {
-      contentUrl:
-        "https://example.com/v1/administrative-directive/XXAD000000001.xml",
+      contentUrl: "https://example.com/v1/administrative-directive/XXAD000000001.xml",
       encodingFormat: "application/xml",
     },
   ],

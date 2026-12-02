@@ -8,11 +8,7 @@ import {
   setCookie,
 } from "h3";
 import { getSameOriginUrl } from "~/server/utils/sameOriginUrl";
-import {
-  CONSENT_COOKIE_MAX_AGE,
-  CONSENT_COOKIE_NAME,
-  formatConsentCookie,
-} from "~/utils/postHog";
+import { CONSENT_COOKIE_MAX_AGE, CONSENT_COOKIE_NAME, formatConsentCookie } from "~/utils/postHog";
 
 interface ConsentBody {
   consent?: string;
@@ -21,8 +17,8 @@ interface ConsentBody {
 }
 
 /**
- * Returns the redirect target if it points to the same origin, or the home page
- * otherwise. Prevents the endpoint from being used as an open redirect.
+ * Returns the redirect target if it points to the same origin, or the home page otherwise. Prevents
+ * the endpoint from being used as an open redirect.
  */
 function getSafeRedirectPath(redirect: unknown, origin: string) {
   if (typeof redirect !== "string") return "/";
@@ -34,8 +30,8 @@ function getSafeRedirectPath(redirect: unknown, origin: string) {
 }
 
 /**
- * Sets the consent cookie when JavaScript is disabled. Writes the same cookie
- * PostHog writes on the client, so both stay interchangeable.
+ * Sets the consent cookie when JavaScript is disabled. Writes the same cookie PostHog writes on the
+ * client, so both stay interchangeable.
  */
 export default defineEventHandler(async (event) => {
   // Without this, other sites could submit a form that grants consent on the

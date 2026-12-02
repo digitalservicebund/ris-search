@@ -3,10 +3,7 @@ import { navigateTo, useRoute } from "#app";
 import type { LocationQueryRaw } from "#vue-router";
 import { DocumentKind } from "~/types/api";
 import { isDocumentKind } from "~/utils/documentKind";
-import {
-  isFilterType,
-  type DateFilterValue,
-} from "~/utils/search/dateFilterType";
+import { isFilterType, type DateFilterValue } from "~/utils/search/dateFilterType";
 import { itemsPerPageDefault } from "~/utils/search/itemsPerPageOptions";
 import { searchParamToNumber, searchParamToString } from "~/utils/searchParams";
 
@@ -45,18 +42,12 @@ export function useSimpleSearchRouteParams() {
 
   const documentKind = computed(() => {
     const param = searchParamToString(route.query.documentKind);
-    return param && isDocumentKind(param)
-      ? param
-      : SIMPLE_SEARCH_DEFAULTS.documentKind;
+    return param && isDocumentKind(param) ? param : SIMPLE_SEARCH_DEFAULTS.documentKind;
   });
 
-  const typeGroup = computed(
-    () => searchParamToString(route.query.typeGroup) || undefined,
-  );
+  const typeGroup = computed(() => searchParamToString(route.query.typeGroup) || undefined);
 
-  const court = computed(
-    () => searchParamToString(route.query.court) || undefined,
-  );
+  const court = computed(() => searchParamToString(route.query.court) || undefined);
 
   const dateFilter = computed<DateFilterValue>(() => {
     const typeParam = searchParamToString(route.query.dateFilterType);
@@ -71,29 +62,19 @@ export function useSimpleSearchRouteParams() {
     };
   });
 
-  const sort = computed(
-    () => searchParamToString(route.query.sort) ?? SIMPLE_SEARCH_DEFAULTS.sort,
-  );
+  const sort = computed(() => searchParamToString(route.query.sort) ?? SIMPLE_SEARCH_DEFAULTS.sort);
 
   const itemsPerPage = computed(
-    () =>
-      searchParamToString(route.query.itemsPerPage) ??
-      SIMPLE_SEARCH_DEFAULTS.itemsPerPage,
+    () => searchParamToString(route.query.itemsPerPage) ?? SIMPLE_SEARCH_DEFAULTS.itemsPerPage,
   );
 
   const pageIndex = computed(() =>
-    searchParamToNumber(
-      route.query.pageIndex,
-      SIMPLE_SEARCH_DEFAULTS.pageIndex,
-    ),
+    searchParamToNumber(route.query.pageIndex, SIMPLE_SEARCH_DEFAULTS.pageIndex),
   );
 
   // Navigation helper --------------------------------------
 
-  function navigateToSearch(
-    params: SearchRouteParams,
-    options?: { replace?: boolean },
-  ) {
+  function navigateToSearch(params: SearchRouteParams, options?: { replace?: boolean }) {
     const merged: SearchRouteParams = {
       query: query.value,
       documentKind: documentKind.value,
@@ -107,12 +88,8 @@ export function useSimpleSearchRouteParams() {
     };
 
     // When documentKind changes, reset dependent filters
-    if (
-      params.documentKind !== undefined &&
-      params.documentKind !== documentKind.value
-    ) {
-      if (!params.dateFilter)
-        merged.dateFilter = { type: SIMPLE_SEARCH_DEFAULTS.dateFilterType };
+    if (params.documentKind !== undefined && params.documentKind !== documentKind.value) {
+      if (!params.dateFilter) merged.dateFilter = { type: SIMPLE_SEARCH_DEFAULTS.dateFilterType };
       if (params.documentKind !== DocumentKind.CaseLaw) {
         if (!params.typeGroup) merged.typeGroup = undefined;
         if (!params.court) merged.court = undefined;
@@ -129,9 +106,7 @@ export function useSimpleSearchRouteParams() {
       dateFilterType: merged.dateFilter?.type,
       dateFilterFrom: merged.dateFilter?.from ?? "",
       dateFilterTo: merged.dateFilter?.to ?? "",
-      pageIndex: (
-        merged.pageIndex ?? SIMPLE_SEARCH_DEFAULTS.pageIndex
-      ).toString(),
+      pageIndex: (merged.pageIndex ?? SIMPLE_SEARCH_DEFAULTS.pageIndex).toString(),
       sort: merged.sort,
       itemsPerPage: merged.itemsPerPage,
     };

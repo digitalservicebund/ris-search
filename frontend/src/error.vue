@@ -5,9 +5,7 @@ import { DocumentKind } from "~/types/api";
 
 useHead({
   titleTemplate: (pageTitle) =>
-    pageTitle
-      ? `${pageTitle} — Rechtsinformationen des Bundes`
-      : "Rechtsinformationen des Bundes",
+    pageTitle ? `${pageTitle} — Rechtsinformationen des Bundes` : "Rechtsinformationen des Bundes",
 });
 
 const { trackSearch } = useSearchTracking();
@@ -27,9 +25,7 @@ const props = defineProps({
   },
 });
 
-const isNotFoundError = computed(
-  () => props.error?.statusCode === HttpStatusCodes.NotFound,
-);
+const isNotFoundError = computed(() => props.error?.statusCode === HttpStatusCodes.NotFound);
 
 const isInternalServerError = computed(
   () => props.error?.statusCode === HttpStatusCodes.InternalServerError,
@@ -38,9 +34,7 @@ const isInternalServerError = computed(
 const locationClientOnly = computed(() => location.href);
 
 const pageTitle = computed(() => {
-  return isNotFoundError.value
-    ? "Diese Seite existiert nicht"
-    : "Es gab leider einen Fehler";
+  return isNotFoundError.value ? "Diese Seite existiert nicht" : "Es gab leider einen Fehler";
 });
 
 useHead({ title: pageTitle });
@@ -57,13 +51,9 @@ useHead({ title: pageTitle });
   <NuxtLayout name="default">
     <div class="content-wrapper pt-48 pb-24" data-testid="error-message">
       <template v-if="isNotFoundError">
-        <h1 class="typo-headline2-bold inline-block">
-          Diese Seite existiert nicht
-        </h1>
+        <h1 class="typo-headline2-bold inline-block">Diese Seite existiert nicht</h1>
         <p class="mt-8">
-          Überprüfen Sie den eingegebenen Link<ClientOnly
-            >: {{ locationClientOnly }}</ClientOnly
-          >
+          Überprüfen Sie den eingegebenen Link<ClientOnly>: {{ locationClientOnly }}</ClientOnly>
         </p>
         <SimpleSearchInput
           class="mt-48"
@@ -73,12 +63,10 @@ useHead({ title: pageTitle });
         />
       </template>
       <template v-else>
-        <h1 class="typo-headline2-bold inline-block">
-          Es gab leider einen Fehler
-        </h1>
+        <h1 class="typo-headline2-bold inline-block">Es gab leider einen Fehler</h1>
         <p v-if="isInternalServerError" class="mt-24">
-          Probieren Sie es zu einem späteren Moment noch einmal.<br />Wir haben
-          den Fehler dokumentiert und an unsere Entwickler:innen weitergeleitet.
+          Probieren Sie es zu einem späteren Moment noch einmal.<br />Wir haben den Fehler
+          dokumentiert und an unsere Entwickler:innen weitergeleitet.
         </p>
         <p v-else class="mt-24">
           Ein unbekannter Fehler ist aufgetreten: {{ error?.statusCode }}

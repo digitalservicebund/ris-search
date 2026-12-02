@@ -20,13 +20,11 @@ const route = useRoute();
 const documentNumber = route.params.documentNumber?.toString();
 if (!documentNumber) throw createPageError({ status: 404 });
 
-const [
-  { data: rechtsprechung, error: metadataError },
-  { data: html, error: contentError },
-] = await Promise.all([
-  useRisBackend<Rechtsprechung>(`/v1/rechtsprechung/${documentNumber}`),
-  useDocumentHtml(`/v1/rechtsprechung/${documentNumber}.html`),
-]);
+const [{ data: rechtsprechung, error: metadataError }, { data: html, error: contentError }] =
+  await Promise.all([
+    useRisBackend<Rechtsprechung>(`/v1/rechtsprechung/${documentNumber}`),
+    useDocumentHtml(`/v1/rechtsprechung/${documentNumber}.html`),
+  ]);
 
 if (metadataError?.value) throw createPageError(metadataError.value);
 if (contentError?.value) throw createPageError(contentError.value);
@@ -44,9 +42,7 @@ const zitierungen = computed(() => {
   return getZitierungen(rechtsprechung.value, fromQueryString);
 });
 
-const shouldRenderZitierungen = computed(
-  () => usePrivateFeaturesFlag() && zitierungen.value,
-);
+const shouldRenderZitierungen = computed(() => usePrivateFeaturesFlag() && zitierungen.value);
 
 // Page contents ------------------------------------------
 
@@ -170,8 +166,7 @@ const detailItems = computed<DetailsListItem[]>(() => {
         rechtsprechung.value?.vorgehendeEntscheidungen?.length,
       ),
       values: (rechtsprechung.value?.vorgehendeEntscheidungen ?? []).flatMap(
-        (entscheidung) =>
-          toVerknuepfteEntscheidungLink(entscheidung, fromQueryString) ?? [],
+        (entscheidung) => toVerknuepfteEntscheidungLink(entscheidung, fromQueryString) ?? [],
       ),
     },
     {
@@ -182,8 +177,7 @@ const detailItems = computed<DetailsListItem[]>(() => {
         rechtsprechung.value?.nachgehendeEntscheidungen?.length,
       ),
       values: (rechtsprechung.value?.nachgehendeEntscheidungen ?? []).flatMap(
-        (entscheidung) =>
-          toVerknuepfteEntscheidungLink(entscheidung, fromQueryString) ?? [],
+        (entscheidung) => toVerknuepfteEntscheidungLink(entscheidung, fromQueryString) ?? [],
       ),
     },
 
@@ -215,24 +209,16 @@ const zitierungenSectionId = useId();
     </template>
 
     <template #message>
-      <UiMessage
-        v-if="rechtsprechung?.vorabdokument"
-        class="my-24 sm:my-32 md:my-40"
-      >
+      <UiMessage v-if="rechtsprechung?.vorabdokument" class="my-24 sm:my-32 md:my-40">
         <p>
-          Die Metadaten dieser Gerichtsentscheidung wurden bereits
-          veröffentlicht. Der Entscheidungstext ist derzeit noch nicht
-          verfügbar, wird aber in Kürze ergänzt.
+          Die Metadaten dieser Gerichtsentscheidung wurden bereits veröffentlicht. Der
+          Entscheidungstext ist derzeit noch nicht verfügbar, wird aber in Kürze ergänzt.
         </p>
       </UiMessage>
     </template>
 
     <template #details>
-      <section
-        role="tabpanel"
-        :aria-labelledby="detailsSectionId"
-        class="pt-32 pb-32 md:pb-56"
-      >
+      <section role="tabpanel" :aria-labelledby="detailsSectionId" class="pt-32 pb-32 md:pb-56">
         <h2 :id="detailsSectionId" class="typo-headline3-bold">Details</h2>
         <DocumentsIncompleteDataMessage class="my-24" />
         <DocumentsDetailsList :items="detailItems" />
@@ -262,12 +248,7 @@ const zitierungenSectionId = useId();
         :aria-labelledby="zitierungenSectionId"
         class="pt-32 pb-32 md:pb-56"
       >
-        <h2
-          :id="zitierungenSectionId"
-          class="typo-headline2-bold pb-24 2xl:pb-40"
-        >
-          Zitierungen
-        </h2>
+        <h2 :id="zitierungenSectionId" class="typo-headline2-bold pb-24 2xl:pb-40">Zitierungen</h2>
         <DocumentsZitierungen v-if="zitierungen" :zitierungen />
       </section>
     </template>

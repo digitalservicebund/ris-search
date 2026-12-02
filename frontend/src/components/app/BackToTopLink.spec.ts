@@ -8,9 +8,10 @@ describe("BackToTopLink", () => {
   it("renders the link with correct attributes", async () => {
     await renderSuspended(BackToTopLink);
 
-    expect(
-      screen.getByRole("link", { name: "Zum Seitenanfang" }),
-    ).toHaveAttribute("href", expect.stringContaining("#top"));
+    expect(screen.getByRole("link", { name: "Zum Seitenanfang" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("#top"),
+    );
   });
 
   it("scrolls to the top element when clicked", async () => {

@@ -27,8 +27,6 @@ describe("markdownPage", () => {
       },
     });
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Hello World" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Hello World" })).toBeInTheDocument();
   });
 });

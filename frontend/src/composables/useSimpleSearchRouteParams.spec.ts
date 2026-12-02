@@ -14,8 +14,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { documentKind } = useSimpleSearchRouteParams();
 
@@ -29,8 +28,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { documentKind } = useSimpleSearchRouteParams();
 
@@ -44,8 +42,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { documentKind } = useSimpleSearchRouteParams();
 
@@ -61,8 +58,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { query } = useSimpleSearchRouteParams();
 
@@ -76,8 +72,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { query } = useSimpleSearchRouteParams();
 
@@ -91,8 +86,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { query } = useSimpleSearchRouteParams();
 
@@ -108,8 +102,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { dateFilter } = useSimpleSearchRouteParams();
 
@@ -123,8 +116,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { dateFilter } = useSimpleSearchRouteParams();
 
@@ -138,8 +130,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { dateFilter } = useSimpleSearchRouteParams();
 
@@ -153,8 +144,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { dateFilter } = useSimpleSearchRouteParams();
 
@@ -168,8 +158,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { dateFilter } = useSimpleSearchRouteParams();
 
@@ -183,8 +172,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { dateFilter } = useSimpleSearchRouteParams();
 
@@ -198,8 +186,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { dateFilter } = useSimpleSearchRouteParams();
 
@@ -215,8 +202,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { court } = useSimpleSearchRouteParams();
 
@@ -230,8 +216,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { court } = useSimpleSearchRouteParams();
 
@@ -247,8 +232,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { typeGroup } = useSimpleSearchRouteParams();
 
@@ -262,8 +246,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { typeGroup } = useSimpleSearchRouteParams();
 
@@ -279,8 +262,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { sort } = useSimpleSearchRouteParams();
 
@@ -294,8 +276,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { sort } = useSimpleSearchRouteParams();
 
@@ -311,8 +292,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { itemsPerPage } = useSimpleSearchRouteParams();
 
@@ -326,8 +306,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { itemsPerPage } = useSimpleSearchRouteParams();
 
@@ -343,8 +322,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { pageIndex } = useSimpleSearchRouteParams();
 
@@ -358,8 +336,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { pageIndex } = useSimpleSearchRouteParams();
 
@@ -373,8 +350,7 @@ describe("useSimpleSearchRouteParams", () => {
         }),
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { pageIndex } = useSimpleSearchRouteParams();
 
@@ -404,8 +380,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -425,8 +400,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -449,8 +423,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -473,8 +446,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -523,8 +495,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -550,8 +521,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -580,8 +550,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -607,8 +576,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -640,8 +608,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -672,8 +639,7 @@ describe("useSimpleSearchRouteParams", () => {
         navigateTo: navigateToMock,
       }));
 
-      const { useSimpleSearchRouteParams } =
-        await import("./useSimpleSearchRouteParams");
+      const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
       const { navigateToSearch } = useSimpleSearchRouteParams();
 
@@ -698,8 +664,7 @@ describe("useSimpleSearchRouteParams", () => {
       useRoute: vi.fn().mockReturnValue(routeQuery),
     }));
 
-    const { useSimpleSearchRouteParams } =
-      await import("./useSimpleSearchRouteParams");
+    const { useSimpleSearchRouteParams } = await import("./useSimpleSearchRouteParams");
 
     const { query } = useSimpleSearchRouteParams();
 

@@ -20,13 +20,11 @@ if (!documentNumber) throw createPageError({ status: 404 });
 
 const documentMetadataUrl = `/v1/literature/${documentNumber}`;
 
-const [
-  { data: literature, error: metadataError },
-  { data: html, error: contentError },
-] = await Promise.all([
-  useRisBackend<Literature>(documentMetadataUrl),
-  useDocumentHtml(`${documentMetadataUrl}.html`),
-]);
+const [{ data: literature, error: metadataError }, { data: html, error: contentError }] =
+  await Promise.all([
+    useRisBackend<Literature>(documentMetadataUrl),
+    useDocumentHtml(`${documentMetadataUrl}.html`),
+  ]);
 
 if (metadataError?.value) throw createPageError(metadataError.value);
 if (contentError?.value) throw createPageError(contentError.value);
@@ -87,10 +85,7 @@ const detailItems = computed(() => getLiteratureDetailItems(literature.value));
 <template>
   <NuxtLayout name="document" :breadcrumbs :metadata :title :views>
     <template #actionMenu>
-      <DocumentsActionMenuLiteratureActionMenu
-        :literature="literature"
-        class="mb-auto"
-      />
+      <DocumentsActionMenuLiteratureActionMenu :literature="literature" class="mb-auto" />
     </template>
 
     <template #details>
@@ -115,10 +110,7 @@ const detailItems = computed(() => getLiteratureDetailItems(literature.value));
 
         <template #sidebar>
           <client-only>
-            <DocumentsTableOfContents
-              v-if="tocEntries.length"
-              :table-of-contents="tocEntries"
-            />
+            <DocumentsTableOfContents v-if="tocEntries.length" :table-of-contents="tocEntries" />
           </client-only>
         </template>
       </SidebarLayout>

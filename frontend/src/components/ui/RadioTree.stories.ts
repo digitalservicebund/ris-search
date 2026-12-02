@@ -68,9 +68,8 @@ export const Nested: Story = {
 };
 
 /**
- * Selecting an item with children opens its branch. The item's own row marks
- * the open branch while its `selfLabel` row carries the selection — both are
- * labels of the same radio.
+ * Selecting an item with children opens its branch. The item's own row marks the open branch while
+ * its `selfLabel` row carries the selection — both are labels of the same radio.
  */
 export const ParentSelected: Story = {
   args: { items: nestedItems },

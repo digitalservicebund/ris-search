@@ -36,9 +36,7 @@ const { headingLevel = "2" } = defineProps<{
 
   <SearchAdministrativeDirectiveSearchResult
     v-else-if="isAdministrativeDirective(searchResult.item)"
-    :search-result="
-      searchResult as SearchResult<AdministrativeDirectiveSearchSchema>
-    "
+    :search-result="searchResult as SearchResult<AdministrativeDirectiveSearchSchema>"
     :heading-level="headingLevel"
   />
 </template>

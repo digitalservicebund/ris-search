@@ -32,9 +32,7 @@ for (const { kind, category, link, html } of documentPages) {
     `shows the error page when the ${kind} text is missing after opening it from the search`,
     { tag: ["@RISDEV-11107"] },
     async ({ page }) => {
-      await page.route(html, (route) =>
-        route.fulfill({ status: 404, body: "Not found" }),
-      );
+      await page.route(html, (route) => route.fulfill({ status: 404, body: "Not found" }));
 
       await navigate(page, `/suche?category=${category}`);
       await page.locator(link).first().click();

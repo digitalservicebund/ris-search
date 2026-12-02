@@ -1,11 +1,7 @@
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import type {
-  LegislationExpression,
-  SearchResult,
-  TextMatch,
-} from "~/types/api";
+import type { LegislationExpression, SearchResult, TextMatch } from "~/types/api";
 import type { SearchResultHeadingLevel } from "~/utils/search/searchResults";
 import NormSearchResult from "./NormSearchResult.vue";
 
@@ -27,8 +23,7 @@ const mockSearchResult: SearchResult<LegislationExpression> = {
     "@id": "eli/bund/bgbl-0/1999/ab/regelungstext-1",
     alternateName: "Alternate",
     hasPart: [],
-    legislationIdentifier:
-      "eli/bund/bgbl-0/1999/abc/1999-12-31/1/deu/regelungstext-1",
+    legislationIdentifier: "eli/bund/bgbl-0/1999/abc/1999-12-31/1/deu/regelungstext-1",
     exampleOfWork: {
       "@id": "/v1/legislation/eli/bund/bgbl-0/1999/abc",
       "@type": "Legislation",
@@ -121,9 +116,7 @@ describe("NormSearchResult", () => {
     expect(heading).toContainHTML("Highlighted <mark>Test Title</mark>");
 
     expect(screen.getByText("Article 1")).toBeInTheDocument();
-    expect(
-      screen.getByText((_, el) => el?.textContent === "Example Text 1 …"),
-    ).toBeInTheDocument();
+    expect(screen.getByText((_, el) => el?.textContent === "Example Text 1 …")).toBeInTheDocument();
 
     const highlightSection = screen.getAllByTestId("highlighted-field");
     expect(highlightSection).toHaveLength(4);
@@ -156,9 +149,7 @@ describe("NormSearchResult", () => {
   it("uses item name when official title is not available", () => {
     const modifiedSearchResult = {
       ...mockSearchResult,
-      textMatches: mockSearchResult.textMatches.filter(
-        (match) => match.name !== "name",
-      ),
+      textMatches: mockSearchResult.textMatches.filter((match) => match.name !== "name"),
     };
 
     renderComponent(modifiedSearchResult);
@@ -170,16 +161,12 @@ describe("NormSearchResult", () => {
     const modifiedSearchResult = {
       ...mockSearchResult,
       item: { ...mockSearchResult.item, name: "" },
-      textMatches: mockSearchResult.textMatches.filter(
-        (match) => match.name !== "name",
-      ),
+      textMatches: mockSearchResult.textMatches.filter((match) => match.name !== "name"),
     };
 
     renderComponent(modifiedSearchResult);
 
-    expect(
-      screen.getByRole("link", { name: "Titelzeile nicht vorhanden" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Titelzeile nicht vorhanden" })).toBeInTheDocument();
   });
 
   it("does not display the secondary header row without an official short title", () => {
@@ -214,9 +201,7 @@ describe("NormSearchResult", () => {
 
     const link = screen.getByRole("link", { name: /Test Title/i });
     const href = new URL(link.getAttribute("href")!, "http://localhost");
-    expect(href.pathname).toBe(
-      `/gesetze/${mockSearchResult.item.legislationIdentifier}`,
-    );
+    expect(href.pathname).toBe(`/gesetze/${mockSearchResult.item.legislationIdentifier}`);
   });
 
   it("has accessible description linking to result type", () => {
@@ -331,9 +316,7 @@ describe("NormSearchResult", () => {
     });
 
     it("displays green badge for currently valid norm", () => {
-      const { container } = renderComponent(
-        withTemporalCoverage("2024-01-01/2025-12-31"),
-      );
+      const { container } = renderComponent(withTemporalCoverage("2024-01-01/2025-12-31"));
 
       expect(screen.getByText("Aktuell gültig")).toBeInTheDocument();
       const badge = container.querySelector(".border-green-400");
@@ -341,9 +324,7 @@ describe("NormSearchResult", () => {
     });
 
     it("displays yellow badge for future norm", () => {
-      const { container } = renderComponent(
-        withTemporalCoverage("2025-02-01/2025-12-31"),
-      );
+      const { container } = renderComponent(withTemporalCoverage("2025-02-01/2025-12-31"));
 
       expect(screen.getByText("Zukünftig in Kraft")).toBeInTheDocument();
       const badge = container.querySelector(".border-yellow-600");
@@ -351,9 +332,7 @@ describe("NormSearchResult", () => {
     });
 
     it("displays red badge for expired norm", () => {
-      const { container } = renderComponent(
-        withTemporalCoverage("2020-01-01/2024-12-31"),
-      );
+      const { container } = renderComponent(withTemporalCoverage("2020-01-01/2024-12-31"));
 
       expect(screen.getByText("Außer Kraft")).toBeInTheDocument();
       const badge = container.querySelector(".border-red-400");
@@ -386,9 +365,7 @@ describe("NormSearchResult", () => {
 
     const link = screen.getByRole("link", { name: /Test Title/i });
     const href = new URL(link.getAttribute("href")!, "http://localhost");
-    expect(href.searchParams.get("from")).toBe(
-      "/suche?query=BGB&documentKind=N&pageIndex=1",
-    );
+    expect(href.searchParams.get("from")).toBe("/suche?query=BGB&documentKind=N&pageIndex=1");
   });
 
   it("includes the current search URL as query param in the article detail page link", () => {
@@ -400,9 +377,7 @@ describe("NormSearchResult", () => {
 
     const link = screen.getByRole("link", { name: /Article 2/i });
     const href = new URL(link.getAttribute("href")!, "http://localhost");
-    expect(href.searchParams.get("from")).toBe(
-      "/suche?query=BGB&documentKind=N&pageIndex=1",
-    );
+    expect(href.searchParams.get("from")).toBe("/suche?query=BGB&documentKind=N&pageIndex=1");
   });
 
   describe("heading level", () => {
@@ -419,9 +394,7 @@ describe("NormSearchResult", () => {
       renderComponent(mockSearchResult, "3");
 
       expect(screen.getByRole("heading", { level: 3 })).toBeInTheDocument();
-      expect(
-        screen.queryByRole("heading", { level: 2 }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
       expect(screen.getByRole("link", { name: /Test Title/i })).toHaveClass(
         "typo-headline-searchresult-compact",
       );

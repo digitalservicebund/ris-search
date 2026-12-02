@@ -42,22 +42,19 @@ describe("CategoryFilter", () => {
       rows: ["Gerichtsentscheidungen", "Urteil"],
       expected: "R.urteil",
     },
-  ])(
-    "emits $expected when selecting $selects",
-    async ({ modelValue, rows, expected }) => {
-      const user = userEvent.setup();
+  ])("emits $expected when selecting $selects", async ({ modelValue, rows, expected }) => {
+    const user = userEvent.setup();
 
-      const { emitted } = await renderSuspended(CategoryFilter, {
-        props: { modelValue },
-      });
+    const { emitted } = await renderSuspended(CategoryFilter, {
+      props: { modelValue },
+    });
 
-      for (const row of rows) {
-        await user.click(screen.getByText(row));
-      }
+    for (const row of rows) {
+      await user.click(screen.getByText(row));
+    }
 
-      expect(emitted("update:modelValue")).toContainEqual([expected]);
-    },
-  );
+    expect(emitted("update:modelValue")).toContainEqual([expected]);
+  });
 
   it("hides the subcategories while another category is selected", async () => {
     await renderSuspended(CategoryFilter, { props: { modelValue: "N" } });
@@ -68,9 +65,7 @@ describe("CategoryFilter", () => {
   it("shows the subcategories while case law is selected", async () => {
     await renderSuspended(CategoryFilter, { props: { modelValue: "R" } });
 
-    expect(
-      screen.getByRole("radio", { name: "Alle Gerichtsentscheidungen" }),
-    ).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Alle Gerichtsentscheidungen" })).toBeChecked();
     expect(screen.getByRole("radio", { name: "Urteil" })).toBeInTheDocument();
   });
 });

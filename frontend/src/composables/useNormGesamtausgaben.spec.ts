@@ -39,12 +39,8 @@ describe("useNormGesamtausgaben", () => {
       expect.any(String),
     );
     expect(sortedGesamtausgaben.value).toHaveLength(2);
-    expect(sortedGesamtausgaben.value[0]?.temporalCoverage).toBe(
-      "2023-12-01/2300-10-01",
-    );
-    expect(sortedGesamtausgaben.value[1]?.temporalCoverage).toBe(
-      "2021-12-01/2023-11-30",
-    );
+    expect(sortedGesamtausgaben.value[0]?.temporalCoverage).toBe("2023-12-01/2300-10-01");
+    expect(sortedGesamtausgaben.value[1]?.temporalCoverage).toBe("2021-12-01/2023-11-30");
   });
 
   it("exposes the error without throwing when an error occurs", async () => {
@@ -53,8 +49,7 @@ describe("useNormGesamtausgaben", () => {
       data: computed(() => undefined),
       error: ref("Error occurred"),
     } as unknown as ReturnType<typeof useRisBackendMock>);
-    const { error, sortedGesamtausgaben } =
-      await useNormGesamtausgaben("dummy-eli");
+    const { error, sortedGesamtausgaben } = await useNormGesamtausgaben("dummy-eli");
     expect(error.value).toBe("Error occurred");
     expect(sortedGesamtausgaben.value).toEqual([]);
   });

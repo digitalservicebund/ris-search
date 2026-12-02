@@ -43,11 +43,7 @@ export function normalizeSpaces(text: string): string {
   return text.trim().replaceAll(/\s+/g, " ");
 }
 
-export function truncateAtWord(
-  text: string,
-  maxLength: number,
-  ellipsis = false,
-): string {
+export function truncateAtWord(text: string, maxLength: number, ellipsis = false): string {
   const cleanText = normalizeSpaces(text);
   if (cleanText.length <= maxLength) return cleanText;
 
@@ -74,9 +70,8 @@ export function removePrefix(str: string | undefined, prefix: string) {
 }
 
 /**
- * Returns a string constructed by joining the array elements with ', '. If the
- * array only contains one element, the element is returned. Returns undefined
- * if the array is empty
+ * Returns a string constructed by joining the array elements with ', '. If the array only contains
+ * one element, the element is returned. Returns undefined if the array is empty
  *
  * @param array
  */
@@ -89,9 +84,9 @@ export function formatArray(array: string[]): string | undefined {
 }
 
 /**
- * Expects an array of strings where each element is a name in the format
- * "Lastname, Firstname". The names are converted to "Firstname Lastname". If an
- * element contains no or more than one comma, it is kept unchanged.
+ * Expects an array of strings where each element is a name in the format "Lastname, Firstname". The
+ * names are converted to "Firstname Lastname". If an element contains no or more than one comma, it
+ * is kept unchanged.
  *
  * @param names
  */
@@ -109,25 +104,19 @@ export function formatNames(names: string[]): string[] {
 }
 
 /**
- * Given a noun in singular and plural form, choses the correct one based on the
- * provided count.
+ * Given a noun in singular and plural form, choses the correct one based on the provided count.
  *
  * @param singular
  * @param plural
  * @param count
  */
-export function getSingularOrPlural(
-  singular: string,
-  plural: string,
-  count?: number,
-) {
+export function getSingularOrPlural(singular: string, plural: string, count?: number) {
   if ((count ?? 0) > 1) return plural;
   return singular;
 }
 
 /**
- * Type guard that is true if the value is a string with at least one
- * non-whitespace character.
+ * Type guard that is true if the value is a string with at least one non-whitespace character.
  *
  * @param value
  */
@@ -141,9 +130,6 @@ export function isNotBlank(value: string | undefined | null): value is string {
  * @param parts
  * @param separator
  */
-export function joinNonBlank(
-  parts: (string | undefined | null)[],
-  separator: string,
-): string {
+export function joinNonBlank(parts: (string | undefined | null)[], separator: string): string {
   return parts.filter(isNotBlank).join(separator);
 }

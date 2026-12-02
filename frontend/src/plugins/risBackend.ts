@@ -16,9 +16,9 @@ function addServerAuthentication(basicAuth: string): FetchHook {
 }
 
 /**
- * Allows you to register onRequest handlers for fetch calls while preserving
- * the default application-wide handlers. If you use the onRequest option
- * without this, any application-wide handlers will be replaced.
+ * Allows you to register onRequest handlers for fetch calls while preserving the default
+ * application-wide handlers. If you use the onRequest option without this, any application-wide
+ * handlers will be replaced.
  *
  * Usage with useRisBackend:
  *
@@ -30,8 +30,8 @@ function addServerAuthentication(basicAuth: string): FetchHook {
  * });
  * ```
  *
- * This is currently only required for onRequest since our custom $fetch doesn't
- * use any other interceptors.
+ * This is currently only required for onRequest since our custom $fetch doesn't use any other
+ * interceptors.
  *
  * @param cb - Interceptor(s) to add to the default ones
  * @returns Interceptor list to provide to

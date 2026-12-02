@@ -17,10 +17,7 @@ vi.mock("~/plugins/risBackend", () => ({
   extendOnRequest: (...cbs: FetchHook[]) => cbs,
 }));
 
-function createFassung(
-  identifier: string,
-  temporalCoverage: string,
-): ArtikelFassung {
+function createFassung(identifier: string, temporalCoverage: string): ArtikelFassung {
   return {
     "@id": identifier,
     eId: "art-1",
@@ -38,8 +35,7 @@ function createFassung(
   };
 }
 
-const currentLegislationIdentifier =
-  "eli/bund/bgbl-1/2000/s001/2020-01-01/1/deu";
+const currentLegislationIdentifier = "eli/bund/bgbl-1/2000/s001/2020-01-01/1/deu";
 
 const futureFassung = createFassung(
   "eli/bund/bgbl-1/2000/s001/2031-01-01/1/deu#art-1",
@@ -54,10 +50,7 @@ const pastFassung = createFassung(
   "2000-01-05/2019-12-31",
 );
 
-function createGesamtausgabe(
-  legislationIdentifier: string,
-  temporalCoverage: string,
-) {
+function createGesamtausgabe(legislationIdentifier: string, temporalCoverage: string) {
   return {
     "@id": `/v1/legislation/${legislationIdentifier}`,
     legislationIdentifier,
@@ -81,9 +74,7 @@ function mockBackend({
   );
 }
 
-function props(
-  fassungen: ArtikelFassung[] = [pastFassung, currentFassung, futureFassung],
-) {
+function props(fassungen: ArtikelFassung[] = [pastFassung, currentFassung, futureFassung]) {
   return {
     currentLegislationIdentifier,
     currentFassungId: currentFassung.revision!,
@@ -169,9 +160,7 @@ describe("ArtikelFassungenList", () => {
 
     await user.click(screen.getByText("01.01.2020"));
 
-    expect(
-      await screen.findByRole("link", { name: /^Gesamtausgabe/ }),
-    ).toBeVisible();
+    expect(await screen.findByRole("link", { name: /^Gesamtausgabe/ })).toBeVisible();
     expect(screen.queryByText("Norm content")).not.toBeInTheDocument();
   });
 
@@ -197,9 +186,7 @@ describe("ArtikelFassungenList", () => {
       props: { ...props(), currentFassungId: "eli/bund/other#art-1" },
     });
 
-    expect(
-      screen.queryByRole("listitem", { current: true }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("listitem", { current: true })).not.toBeInTheDocument();
 
     await user.click(screen.getByText("01.01.2020"));
 
@@ -213,12 +200,8 @@ describe("ArtikelFassungenList", () => {
     const futureFassungRow = rows[0]!;
     const pastFassungRow = rows[2]!;
 
-    expect(
-      within(futureFassungRow).queryByRole("status"),
-    ).not.toBeInTheDocument();
-    expect(
-      within(pastFassungRow).queryByRole("status"),
-    ).not.toBeInTheDocument();
+    expect(within(futureFassungRow).queryByRole("status")).not.toBeInTheDocument();
+    expect(within(pastFassungRow).queryByRole("status")).not.toBeInTheDocument();
   });
 
   it("shows a loading spinner while the content is being fetched", async () => {
@@ -264,12 +247,8 @@ describe("ArtikelFassungenList", () => {
 
     await user.click(screen.getByText("01.01.2031"));
 
-    expect(
-      screen.queryByRole("link", { name: /öffnen$/ }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("list", { name: "Gesamtausgaben" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /öffnen$/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Gesamtausgaben" })).not.toBeInTheDocument();
 
     // The mobile drawer trigger has the same name but opens a dialog
     const accordionButton = screen
@@ -403,9 +382,7 @@ describe("ArtikelFassungenList", () => {
 
     await user.click(toggle);
 
-    expect(
-      within(futureFassungRow).queryByLabelText("Ladestatus"),
-    ).not.toBeInTheDocument();
+    expect(within(futureFassungRow).queryByLabelText("Ladestatus")).not.toBeInTheDocument();
   });
 
   it("shows a placeholder when there are no fassungen", async () => {
@@ -428,9 +405,7 @@ describe("ArtikelFassungenList", () => {
 
     await rerender(props([]));
 
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Keine Ergebnisse gefunden",
-    );
+    expect(screen.getByRole("status")).toHaveTextContent("Keine Ergebnisse gefunden");
   });
 
   it("announces how many fassungen there are once there are some again", async () => {
@@ -495,9 +470,7 @@ describe("ArtikelFassungenList", () => {
 
   it("expands the current fassung when it is the only remaining row", async () => {
     mockBackend({
-      gesamtausgaben: [
-        createGesamtausgabe(currentLegislationIdentifier, "2020-01-01/.."),
-      ],
+      gesamtausgaben: [createGesamtausgabe(currentLegislationIdentifier, "2020-01-01/..")],
     });
     const { rerender } = await renderSuspended(ArtikelFassungenList, {
       props: props(),
@@ -505,8 +478,6 @@ describe("ArtikelFassungenList", () => {
 
     await rerender({ ...props(), dateFilter: "2025-06-01" });
 
-    expect(
-      await screen.findByRole("link", { name: /^Zum Text-Tab/ }),
-    ).toBeVisible();
+    expect(await screen.findByRole("link", { name: /^Zum Text-Tab/ })).toBeVisible();
   });
 });

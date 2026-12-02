@@ -6,11 +6,10 @@ export type DataField = {
   label: string;
 
   /**
-   * The pattern to be inserted when the field is added by the user. The pattern
-   * can include a $ sign to indicate where the cursor should be positioned when
-   * the pattern is inserted. The $ sign will be removed from the string. If no
-   * $ is included, the cursor will be positioned at the end. If more than one
-   * is included, only the first is considered.
+   * The pattern to be inserted when the field is added by the user. The pattern can include a $
+   * sign to indicate where the cursor should be positioned when the pattern is inserted. The $ sign
+   * will be removed from the string. If no $ is included, the cursor will be positioned at the end.
+   * If more than one is included, only the first is considered.
    */
   pattern: string;
 };
