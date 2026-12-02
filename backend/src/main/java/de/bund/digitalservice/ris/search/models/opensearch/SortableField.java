@@ -17,5 +17,5 @@ public interface SortableField {
   /**
    * @return the field name in the OpenSearch index
    */
-  String fieldName();
+  String getFieldName();
 }

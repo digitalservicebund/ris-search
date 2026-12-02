@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.DateFormat;
@@ -95,19 +96,12 @@ public record AdministrativeDirective(
   }
 
   /** Fields of this index that search results can be sorted by. */
+  @Getter
+  @RequiredArgsConstructor
   public enum SortableFields implements SortableField {
     DATUM(DATE_ALIAS_FIELD),
     DOCUMENT_NUMBER(Fields.DOCUMENT_NUMBER_KEYWORD);
 
     private final String fieldName;
-
-    SortableFields(String fieldName) {
-      this.fieldName = fieldName;
-    }
-
-    @Override
-    public String fieldName() {
-      return fieldName;
-    }
   }
 }

@@ -47,7 +47,7 @@ public class SortParamsConverter {
       throw new IllegalArgumentException("Unsupported sort field: " + sortName);
     }
 
-    Sort.Order order = new Sort.Order(direction, field.fieldName()).nullsLast();
+    Sort.Order order = new Sort.Order(direction, field.getFieldName()).nullsLast();
 
     return Sort.by(order).and(relevance);
   }
