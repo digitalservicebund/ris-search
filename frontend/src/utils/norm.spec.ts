@@ -394,27 +394,26 @@ describe("isNormBodyEmpty", () => {
     expect(isNormBodyEmpty(undefined)).toBe(true);
   });
 
-  it("returns true if the document has no akn-body div", () => {
-    const doc = new DOMParser().parseFromString("<div></div>", "text/html");
-    expect(isNormBodyEmpty(doc)).toBe(true);
-  });
-
-  it("returns true if the akn-body div is empty", () => {
-    const doc = new DOMParser().parseFromString('<div class="akn-body"></div>', "text/html");
-    expect(isNormBodyEmpty(doc)).toBe(true);
-  });
-
-  it("returns true if the akn-body div contains only whitespaces", () => {
-    const doc = new DOMParser().parseFromString('<div class="akn-body">   </div>', "text/html");
-    expect(isNormBodyEmpty(doc)).toBe(true);
-  });
-
-  it("returns false if the akn-body div has content", () => {
-    const doc = new DOMParser().parseFromString(
-      '<div class="akn-body"><p>Content</p></div>',
-      "text/html",
-    );
-    expect(isNormBodyEmpty(doc)).toBe(false);
+  it.each([
+    { description: "has no akn-body div", html: "<div></div>", expected: true },
+    {
+      description: "has an empty akn-body div",
+      html: '<div class="akn-body"></div>',
+      expected: true,
+    },
+    {
+      description: "has an akn-body div containing only whitespace",
+      html: '<div class="akn-body">   </div>',
+      expected: true,
+    },
+    {
+      description: "has an akn-body div with content",
+      html: '<div class="akn-body"><p>Content</p></div>',
+      expected: false,
+    },
+  ])("returns $expected if the document $description", ({ html, expected }) => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(isNormBodyEmpty(doc)).toBe(expected);
   });
 });
 

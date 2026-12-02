@@ -83,37 +83,29 @@ describe("RadioTree", () => {
     expect(screen.queryByRole("radio", { name: "Urteil" })).not.toBeInTheDocument();
   });
 
-  it("emits the value of a selected item", async () => {
+  it.each([
+    {
+      description: "a selected item",
+      modelValue: "A",
+      clicked: "Gesetze & Verordnungen",
+      expected: "N",
+    },
+    { description: "a selected child", modelValue: "R", clicked: "Urteil", expected: "R.urteil" },
+    {
+      description: "an item with children, like any other item",
+      modelValue: "A",
+      clicked: "Gerichtsentscheidungen",
+      expected: "R",
+    },
+  ])("emits the value of $description", async ({ modelValue, clicked, expected }) => {
     const user = userEvent.setup();
     const { emitted } = render(RadioTree, {
-      props: { items, modelValue: "A" },
+      props: { items, modelValue },
     });
 
-    await user.click(screen.getByRole("radio", { name: "Gesetze & Verordnungen" }));
+    await user.click(screen.getByRole("radio", { name: clicked }));
 
-    expect(emitted("update:modelValue")).toContainEqual(["N"]);
-  });
-
-  it("emits the value of a selected child", async () => {
-    const user = userEvent.setup();
-    const { emitted } = render(RadioTree, {
-      props: { items, modelValue: "R" },
-    });
-
-    await user.click(screen.getByRole("radio", { name: "Urteil" }));
-
-    expect(emitted("update:modelValue")).toContainEqual(["R.urteil"]);
-  });
-
-  it("selects an item with children like any other item", async () => {
-    const user = userEvent.setup();
-    const { emitted } = render(RadioTree, {
-      props: { items, modelValue: "A" },
-    });
-
-    await user.click(screen.getByRole("radio", { name: "Gerichtsentscheidungen" }));
-
-    expect(emitted("update:modelValue")).toContainEqual(["R"]);
+    expect(emitted("update:modelValue")).toContainEqual([expected]);
   });
 
   describe("self row", () => {

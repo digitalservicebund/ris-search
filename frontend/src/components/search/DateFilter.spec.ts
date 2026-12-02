@@ -154,56 +154,37 @@ describe("DateFilter", () => {
       expect(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" })).toBeInTheDocument();
     });
 
-    it("filters by 'Aktuell gültig'", async () => {
-      const user = userEvent.setup();
+    it.each([
+      {
+        label: "Aktuell gültig",
+        initial: { type: "specificDate", from: "2025-09-26" },
+        expected: "currentlyInForce",
+      },
+      {
+        label: "Keine zeitliche Begrenzung",
+        initial: { type: "currentlyInForce" },
+        expected: "allTime",
+      },
+      { label: "Bestimmtes Datum", initial: { type: "allTime" }, expected: "specificDate" },
+    ] satisfies { label: string; initial: DateFilterValue; expected: DateFilterValue["type"] }[])(
+      "filters by '$label'",
+      async ({ label, initial, expected }) => {
+        const user = userEvent.setup();
 
-      const { emitted } = render(DateFilter, {
-        props: {
-          documentKind: DocumentKind.Norm,
-          modelValue: { type: "specificDate", from: "2025-09-26" },
-        },
-      });
+        const { emitted } = render(DateFilter, {
+          props: {
+            documentKind: DocumentKind.Norm,
+            modelValue: initial,
+          },
+        });
 
-      await user.click(screen.getByRole("radio", { name: "Aktuell gültig" }));
+        await user.click(screen.getByRole("radio", { name: label }));
 
-      expect(emitted("update:modelValue")).toContainEqual([
-        { type: "currentlyInForce", form: undefined, to: undefined },
-      ]);
-    });
-
-    it("filters by 'Keine zeitliche Begrenzung'", async () => {
-      const user = userEvent.setup();
-
-      const { emitted } = render(DateFilter, {
-        props: {
-          documentKind: DocumentKind.Norm,
-          modelValue: { type: "currentlyInForce" },
-        },
-      });
-
-      await user.click(screen.getByRole("radio", { name: "Keine zeitliche Begrenzung" }));
-
-      expect(emitted("update:modelValue")).toContainEqual([
-        { type: "allTime", form: undefined, to: undefined },
-      ]);
-    });
-
-    it("filters by 'Bestimmtes Datum'", async () => {
-      const user = userEvent.setup();
-
-      const { emitted } = render(DateFilter, {
-        props: {
-          documentKind: DocumentKind.Norm,
-          modelValue: { type: "allTime" },
-        },
-      });
-
-      await user.click(screen.getByRole("radio", { name: "Bestimmtes Datum" }));
-
-      expect(emitted("update:modelValue")).toContainEqual([
-        { type: "specificDate", form: undefined, to: undefined },
-      ]);
-    });
+        expect(emitted("update:modelValue")).toContainEqual([
+          { type: expected, form: undefined, to: undefined },
+        ]);
+      },
+    );
 
     it("sets a specific date", async () => {
       const user = userEvent.setup();
