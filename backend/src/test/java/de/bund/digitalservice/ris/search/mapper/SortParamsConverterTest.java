@@ -1,9 +1,10 @@
 package de.bund.digitalservice.ris.search.mapper;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import de.bund.digitalservice.ris.search.models.api.parameters.UniversalSortParam;
 import de.bund.digitalservice.ris.search.models.opensearch.Norm;
 import de.bund.digitalservice.ris.search.models.opensearch.SortableField;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -31,7 +32,7 @@ class SortParamsConverterTest {
 
     Sort expected =
         RELEVANCE.and(Sort.by(Sort.Order.desc(SortableField.DATE_ALIAS_FIELD).nullsLast()));
-    Assertions.assertEquals(expected, result);
+    assertThat(result).isEqualTo(expected);
   }
 
   @Test
@@ -40,7 +41,7 @@ class SortParamsConverterTest {
 
     Sort expected =
         Sort.by(Sort.Order.asc(SortableField.DATE_ALIAS_FIELD).nullsLast()).and(RELEVANCE);
-    Assertions.assertEquals(expected, result);
+    assertThat(result).isEqualTo(expected);
   }
 
   @Test
@@ -49,7 +50,7 @@ class SortParamsConverterTest {
 
     Sort expected =
         Sort.by(Sort.Order.desc(SortableField.DATE_ALIAS_FIELD).nullsLast()).and(RELEVANCE);
-    Assertions.assertEquals(expected, result);
+    assertThat(result).isEqualTo(expected);
   }
 
   @Test
@@ -58,6 +59,6 @@ class SortParamsConverterTest {
 
     Sort expected =
         Sort.by(Sort.Order.desc(Norm.Fields.ENTRY_INTO_FORCE_DATE).nullsLast()).and(RELEVANCE);
-    Assertions.assertEquals(expected, result);
+    assertThat(result).isEqualTo(expected);
   }
 }
