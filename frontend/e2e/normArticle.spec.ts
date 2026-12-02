@@ -26,6 +26,35 @@ test.describe("view norm article page", () => {
     },
   );
 
+  test(
+    "shows the Vollzitat in a collapsed accordion",
+    { tag: ["@RISDEV-12769"] },
+    async ({ page }) => {
+      await navigate(page, "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu/art-z1");
+
+      const citationText =
+        "Fiktive Fruchtsaft- und Erfrischungsgetränkeverordnung vom 27. Mai 2000 (BGBl. I S. 1016)";
+      const toggle = page.getByRole("button", { name: "Vollzitat" });
+      const citation = page.getByRole("region", { name: "Vollzitat" }).getByText(citationText);
+
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await expect(citation).toBeHidden();
+
+      await toggle.click();
+
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+      await expect(citation).toBeVisible();
+
+      await test.step("prints the Vollzitat without the accordion", async () => {
+        await toggle.click();
+        await page.emulateMedia({ media: "print" });
+
+        await expect(toggle).toBeHidden();
+        await expect(page.getByText(citationText).filter({ visible: true })).toBeVisible();
+      });
+    },
+  );
+
   test("can navigate to a single norm article and between articles", async ({ page }) => {
     const mainExpressionEliUrl = "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
     await navigate(page, mainExpressionEliUrl);
