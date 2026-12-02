@@ -26,7 +26,7 @@ describe("MainMenu", () => {
     expect(emitted("selectItem")?.length).toBe(searchLinks.length);
   });
 
-  it("displays links 'Suche', 'Erweiterte Suche' and 'Über den Service' when private features enabled", async () => {
+  it("displays links 'Suche', 'Erweiterte Suche', 'Feedback geben' and 'Über den Service' when private features enabled", async () => {
     mockPrivateFeaturesEnabled.mockReturnValue(true);
     await renderSuspended(AppMainMenu, {
       props: {
@@ -43,6 +43,10 @@ describe("MainMenu", () => {
     });
     expect(advancedSearchLink).toBeVisible();
     expect(advancedSearchLink).toHaveAttribute("href", "/erweiterte-suche");
+
+    const feedbackLink = screen.getByRole("link", { name: "Feedback geben" });
+    expect(feedbackLink).toBeVisible();
+    expect(feedbackLink).toHaveAttribute("href", "/feedback");
 
     const aboutLink = screen.getByRole("link", { name: "Über den Service" });
     expect(aboutLink).toBeVisible();
@@ -61,11 +65,11 @@ describe("MainMenu", () => {
     expect(searchLink).toBeVisible();
     expect(searchLink).toHaveAttribute("href", "/suche");
 
-    const advancedSearchLink = screen.getByRole("link", {
-      name: "Feedback geben",
-    });
-    expect(advancedSearchLink).toBeVisible();
-    expect(advancedSearchLink).toHaveAttribute("href", "/feedback");
+    const feedbackLink = screen.getByRole("link", { name: "Feedback geben" });
+    expect(feedbackLink).toBeVisible();
+    expect(feedbackLink).toHaveAttribute("href", "/feedback");
+
+    expect(screen.queryByRole("link", { name: "Erweiterte Suche" })).not.toBeInTheDocument();
 
     const aboutLink = screen.getByRole("link", { name: "Über den Service" });
     expect(aboutLink).toBeVisible();
