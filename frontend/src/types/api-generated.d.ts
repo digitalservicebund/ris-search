@@ -688,7 +688,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/document/lucene-search/case-law": {
+    "/v1/document/lucene-search/rechtsprechung": {
         parameters: {
             query?: never;
             header?: never;

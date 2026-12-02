@@ -40,7 +40,7 @@ describe("useAdvancedSearch", () => {
 
     expect(useRisBackendMock).toHaveBeenCalled();
     const url = useRisBackendMock.mock.calls[0]![0];
-    expect(url.value).toBe("/v1/document/lucene-search/case-law");
+    expect(url.value).toBe("/v1/document/lucene-search/rechtsprechung");
   });
 
   it("calls the endpoint for legislation with correct URL", async () => {
