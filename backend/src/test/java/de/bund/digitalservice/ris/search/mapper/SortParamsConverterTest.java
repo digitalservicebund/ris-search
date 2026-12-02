@@ -1,55 +1,63 @@
 package de.bund.digitalservice.ris.search.mapper;
 
+import de.bund.digitalservice.ris.search.models.api.parameters.UniversalSortParam;
+import de.bund.digitalservice.ris.search.models.opensearch.Norm;
+import de.bund.digitalservice.ris.search.models.opensearch.SortableField;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Sort;
 
-@ExtendWith(MockitoExtension.class)
 // For all sort requests we expect all parameters to have nulls last
 class SortParamsConverterTest {
+
+  private static final Sort RELEVANCE = Sort.by(Sort.Order.desc("_score").nullsLast());
+
+  private static UniversalSortParam universal(String sort) {
+    UniversalSortParam param = new UniversalSortParam();
+    param.setSort(sort);
+    return param;
+  }
 
   @ParameterizedTest
   @ValueSource(strings = {"default", "", "null"})
   void defaultSortUsesScoreThenDatumField(String value) {
-
     if (value.equals("null")) {
       value = null;
     }
-    // Act
-    Sort result = SortParamsConverter.buildSort(value);
 
-    // Assert
+    Sort result = SortParamsConverter.buildSort(universal(value));
+
     Sort expected =
-        Sort.by(Sort.Order.desc("_score").nullsLast())
-            .and(Sort.by(Sort.Order.desc(MappingDefinitions.DATUM_FIELD).nullsLast()));
+        RELEVANCE.and(Sort.by(Sort.Order.desc(SortableField.DATE_ALIAS_FIELD).nullsLast()));
     Assertions.assertEquals(expected, result);
   }
 
   @Test
   void dateSortUsesDatumFieldThenScore() {
-    // Act
-    Sort result = SortParamsConverter.buildSort("date");
+    Sort result = SortParamsConverter.buildSort(universal("date"));
 
-    // Assert
     Sort expected =
-        Sort.by(Sort.Order.asc(MappingDefinitions.DATUM_FIELD).nullsLast())
-            .and(Sort.by(Sort.Order.desc("_score").nullsLast()));
+        Sort.by(Sort.Order.asc(SortableField.DATE_ALIAS_FIELD).nullsLast()).and(RELEVANCE);
     Assertions.assertEquals(expected, result);
   }
 
   @Test
   void reverseDateSortUsesDatumFieldThenScore() {
-    // Act
-    Sort result = SortParamsConverter.buildSort("-date");
+    Sort result = SortParamsConverter.buildSort(universal("-date"));
 
-    // Assert
     Sort expected =
-        Sort.by(Sort.Order.desc(MappingDefinitions.DATUM_FIELD).nullsLast())
-            .and(Sort.by(Sort.Order.desc("_score").nullsLast()));
+        Sort.by(Sort.Order.desc(SortableField.DATE_ALIAS_FIELD).nullsLast()).and(RELEVANCE);
+    Assertions.assertEquals(expected, result);
+  }
+
+  @Test
+  void usesTranslationOfSortParam() {
+    Sort result = SortParamsConverter.buildSort(universal("-temporalCoverageFrom"));
+
+    Sort expected =
+        Sort.by(Sort.Order.desc(Norm.Fields.ENTRY_INTO_FORCE_DATE).nullsLast()).and(RELEVANCE);
     Assertions.assertEquals(expected, result);
   }
 }

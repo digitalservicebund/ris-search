@@ -218,4 +218,22 @@ public record CaseLawDocumentationUnit(
     public static final String VORABDOKUMENT = "vorabdokument";
     public static final String UNINDEXED = "unindexed";
   }
+
+  /** Fields of this index that search results can be sorted by. */
+  public enum SortableFields implements SortableField {
+    DATUM(DATE_ALIAS_FIELD),
+    COURT_NAME(Fields.COURT_KEYWORD_KEYWORD),
+    DOCUMENT_NUMBER(Fields.DOCUMENT_NUMBER_KEYWORD);
+
+    private final String fieldName;
+
+    SortableFields(String fieldName) {
+      this.fieldName = fieldName;
+    }
+
+    @Override
+    public String fieldName() {
+      return fieldName;
+    }
+  }
 }

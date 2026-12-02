@@ -1,7 +1,10 @@
 package de.bund.digitalservice.ris.search.models.api.parameters;
 
+import de.bund.digitalservice.ris.search.models.opensearch.AdministrativeDirective;
+import de.bund.digitalservice.ris.search.models.opensearch.SortableField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
+import java.util.Map;
 import lombok.Data;
 import org.jetbrains.annotations.Nullable;
 
@@ -20,7 +23,14 @@ import org.jetbrains.annotations.Nullable;
  * instance, a value of `-date` specifies sorting by date in descending order.
  */
 @Data
-public class AdministrativeDirectiveSortParam {
+public class AdministrativeDirectiveSortParam implements SortParam {
+
+  private static final Map<String, AdministrativeDirective.SortableFields> SORT_FIELDS =
+      Map.ofEntries(
+          Map.entry("date", AdministrativeDirective.SortableFields.DATUM),
+          Map.entry(SortableField.DATE_ALIAS_FIELD, AdministrativeDirective.SortableFields.DATUM),
+          Map.entry("documentNumber", AdministrativeDirective.SortableFields.DOCUMENT_NUMBER));
+
   @Schema(
       description =
           "The field to sort the results by. Default is the relevance score calculated by OpenSearch. Valid usage of the sort field are : date and documentNumber and not setting the sort field (sort by relevance descending)."
@@ -28,4 +38,9 @@ public class AdministrativeDirectiveSortParam {
   @Pattern(regexp = "^-?(|default|date|DATUM|documentNumber)$")
   @Nullable
   String sort = null;
+
+  @Override
+  public Map<String, AdministrativeDirective.SortableFields> sortFields() {
+    return SORT_FIELDS;
+  }
 }

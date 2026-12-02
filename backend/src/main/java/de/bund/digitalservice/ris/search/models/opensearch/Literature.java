@@ -223,4 +223,21 @@ public record Literature(
     public static final String AKTIVZITIERUNGEN_VERWALTUNGSVORSCHRIFTEN =
         "aktivzitierungen_verwaltungsvorschriften";
   }
+
+  /** Fields of this index that search results can be sorted by. */
+  public enum SortableFields implements SortableField {
+    DATUM(DATE_ALIAS_FIELD),
+    DOCUMENT_NUMBER(Fields.DOCUMENT_NUMBER_KEYWORD);
+
+    private final String fieldName;
+
+    SortableFields(String fieldName) {
+      this.fieldName = fieldName;
+    }
+
+    @Override
+    public String fieldName() {
+      return fieldName;
+    }
+  }
 }

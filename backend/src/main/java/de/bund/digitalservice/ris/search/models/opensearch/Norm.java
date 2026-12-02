@@ -181,4 +181,22 @@ public final class Norm implements AbstractSearchEntity {
     public static final String WORK_ELI = "work_eli";
     public static final String WORK_ELI_KEYWORD = "work_eli.keyword";
   }
+
+  /** Fields of this index that search results can be sorted by. */
+  public enum SortableFields implements SortableField {
+    DATUM(DATE_ALIAS_FIELD),
+    ENTRY_INTO_FORCE_DATE(Fields.ENTRY_INTO_FORCE_DATE),
+    WORK_ELI(Fields.WORK_ELI_KEYWORD);
+
+    private final String fieldName;
+
+    SortableFields(String fieldName) {
+      this.fieldName = fieldName;
+    }
+
+    @Override
+    public String fieldName() {
+      return fieldName;
+    }
+  }
 }
