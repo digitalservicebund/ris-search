@@ -278,14 +278,32 @@ const fassungenDateFilterInputId = useId();
     </template>
 
     <div class="content-wrapper mb-24 space-y-24 sm:mb-32 sm:space-y-32 md:mb-40 md:space-y-40">
-      <p v-if="shortOrLongTitle" class="typo-headline3-regular mb-8 wrap-break-word hyphens-auto">
-        {{ shortOrLongTitle }}
-      </p>
-      <UiHtmlContent
-        as="h1"
-        class="typo-headline1-bold wrap-break-word hyphens-auto"
-        :html="html?.parts.ueberschrift"
-      />
+      <div>
+        <p v-if="shortOrLongTitle" class="typo-headline3-regular mb-8 wrap-break-word hyphens-auto">
+          {{ shortOrLongTitle }}
+        </p>
+        <UiHtmlContent
+          as="h1"
+          class="typo-headline1-bold wrap-break-word hyphens-auto"
+          :html="html?.parts.ueberschrift"
+        />
+
+        <template v-if="norm?.fullCitation">
+          <UiAccordion
+            class="mt-16 print:hidden"
+            header-collapsed="Vollzitat"
+            header-expanded="Vollzitat"
+          >
+            <p class="typo-label2-regular max-w-prose pl-32 text-gray-900 2xl:pl-36">
+              {{ norm.fullCitation }}
+            </p>
+          </UiAccordion>
+
+          <p class="typo-label2-regular mt-16 hidden text-gray-900 print:block">
+            {{ norm.fullCitation }}
+          </p>
+        </template>
+      </div>
 
       <DocumentsNormsArticleVersionWarning
         v-if="article"
