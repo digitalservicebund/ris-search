@@ -6,6 +6,11 @@ spring:
     # Set the default spring profile to dev. dev is used for local development. All other
     # environments explicitly set a profile and therefore don't use the default.
     default: dev
+  servlet:
+    multipart:
+      # The API has no upload endpoints. Disabled to not parse multipart bodies at all, which
+      # reduces the attack surface and avoids errors on malformed multipart requests.
+      enabled: false
 
 server:
   port: 8080
