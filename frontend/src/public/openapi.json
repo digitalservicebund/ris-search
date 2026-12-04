@@ -2153,7 +2153,7 @@
         }
       }
     },
-    "/v1/document/lucene-search/case-law" : {
+    "/v1/document/lucene-search/rechtsprechung" : {
       "get" : {
         "tags" : [ "Case Law" ],
         "summary" : "Advanced search using Lucene query syntax",

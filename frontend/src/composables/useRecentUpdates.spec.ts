@@ -125,7 +125,7 @@ describe("useRecentUpdates", () => {
     expect(useRisBackendMock.mock.calls.map((call) => call[0])).toEqual([
       "/v1/document/lucene-search/legislation",
       "/v1/document/lucene-search/legislation",
-      "/v1/document/lucene-search/case-law",
+      "/v1/document/lucene-search/rechtsprechung",
       "/v1/document/lucene-search/administrative-directive",
       "/v1/document/lucene-search/literature",
     ]);
@@ -184,7 +184,7 @@ describe("useRecentUpdates", () => {
     const searches = await useRecentUpdates();
 
     expect(searches[1]!.searchResults.value).toEqual([
-      result("/v1/document/lucene-search/case-law"),
+      result("/v1/document/lucene-search/rechtsprechung"),
     ]);
   });
 
@@ -200,7 +200,7 @@ describe("useRecentUpdates", () => {
     const failure = new Error("Search failed");
 
     useRisBackendMock.mockImplementation((url) =>
-      url.endsWith("/case-law")
+      url.endsWith("/rechtsprechung")
         ? mockRequest(null, failure)
         : mockRequest([result("Some document")]),
     );

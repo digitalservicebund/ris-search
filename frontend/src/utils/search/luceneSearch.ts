@@ -11,7 +11,7 @@ export function getLuceneSearchPath(documentKind: DocumentKind): string {
   const baseUrl = "/v1/document/lucene-search";
 
   if (documentKind === DocumentKind.CaseLaw) {
-    return baseUrl + "/case-law";
+    return baseUrl + "/rechtsprechung";
   } else if (documentKind === DocumentKind.Norm) {
     return baseUrl + "/legislation";
   } else if (documentKind === DocumentKind.Literature) {

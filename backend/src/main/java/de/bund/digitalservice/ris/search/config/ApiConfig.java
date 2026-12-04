@@ -45,7 +45,7 @@ public class ApiConfig {
     public static final String LEGISLATION_TRANSLATION = BASE + "/translatedLegislation";
 
     public static final String DOCUMENT_ADVANCED_SEARCH = DOCUMENT + "/lucene-search";
-    public static final String CASELAW_ADVANCED_SEARCH = DOCUMENT + "/lucene-search/case-law";
+    public static final String CASELAW_ADVANCED_SEARCH = DOCUMENT + "/lucene-search/rechtsprechung";
     public static final String LEGISLATION_ADVANCED_SEARCH =
         DOCUMENT + "/lucene-search/legislation";
     public static final String LITERATURE_ADVANCED_SEARCH = DOCUMENT + "/lucene-search/literature";
