@@ -256,7 +256,7 @@ jobs:
         if: ${{ github.ref == 'refs/heads/main' }}
         run: |
           sentry release create "$SENTRY_RELEASE"
-          sentry release set-commits "$SENTRY_RELEASE" --auto
+          sentry release set-commits "$SENTRY_RELEASE" --local
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
