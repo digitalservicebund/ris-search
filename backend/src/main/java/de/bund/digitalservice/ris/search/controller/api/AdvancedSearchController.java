@@ -93,8 +93,7 @@ public class AdvancedSearchController {
 
     LuceneQueryTools.validateLuceneQuery(query);
     PageRequest pageable = PageRequest.of(pagination.getPageIndex(), pagination.getSize());
-    PageRequest sortedPageable =
-        pageable.withSort(SortParamsConverter.buildSort(sortParams.getSort()));
+    PageRequest sortedPageable = pageable.withSort(SortParamsConverter.buildSort(sortParams));
 
     try {
       SearchPage<AbstractSearchEntity> page =
@@ -135,8 +134,7 @@ public class AdvancedSearchController {
 
     LuceneQueryTools.validateLuceneQuery(query);
     PageRequest pageable = PageRequest.of(pagination.getPageIndex(), pagination.getSize());
-    PageRequest sortedPageable =
-        pageable.withSort(SortParamsConverter.buildSort(sortParams.getSort()));
+    PageRequest sortedPageable = pageable.withSort(SortParamsConverter.buildSort(sortParams));
 
     try {
       SearchPage<Norm> page = advancedSearchService.searchNorm(query, sortedPageable);
@@ -176,8 +174,7 @@ public class AdvancedSearchController {
 
     LuceneQueryTools.validateLuceneQuery(query);
     PageRequest pageable = PageRequest.of(pagination.getPageIndex(), pagination.getSize());
-    PageRequest sortedPageable =
-        pageable.withSort(SortParamsConverter.buildSort(sortParams.getSort()));
+    PageRequest sortedPageable = pageable.withSort(SortParamsConverter.buildSort(sortParams));
 
     try {
       SearchPage<CaseLawDocumentationUnit> page =
@@ -217,8 +214,7 @@ public class AdvancedSearchController {
 
     LuceneQueryTools.validateLuceneQuery(query);
     PageRequest pageable = PageRequest.of(pagination.getPageIndex(), pagination.getSize());
-    PageRequest sortedPageable =
-        pageable.withSort(SortParamsConverter.buildSort(sortParams.getSort()));
+    PageRequest sortedPageable = pageable.withSort(SortParamsConverter.buildSort(sortParams));
 
     try {
       SearchPage<Literature> page = advancedSearchService.searchLiterature(query, sortedPageable);
@@ -259,8 +255,7 @@ public class AdvancedSearchController {
 
     LuceneQueryTools.validateLuceneQuery(query);
     PageRequest pageable = PageRequest.of(pagination.getPageIndex(), pagination.getSize());
-    PageRequest sortedPageable =
-        pageable.withSort(SortParamsConverter.buildSort(sortParams.getSort()));
+    PageRequest sortedPageable = pageable.withSort(SortParamsConverter.buildSort(sortParams));
 
     try {
       SearchPage<AdministrativeDirective> page =

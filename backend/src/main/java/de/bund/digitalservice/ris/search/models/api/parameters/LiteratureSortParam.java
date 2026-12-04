@@ -1,7 +1,9 @@
 package de.bund.digitalservice.ris.search.models.api.parameters;
 
+import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
+import java.util.Map;
 import lombok.Data;
 import org.jetbrains.annotations.Nullable;
 
@@ -18,7 +20,14 @@ import org.jetbrains.annotations.Nullable;
  * <p>To sort in descending order, prepend a `-` to the field name (e.g., `-date`).
  */
 @Data
-public class LiteratureSortParam {
+public class LiteratureSortParam implements SortParam {
+
+  private static final Map<String, Literature.SortableFields> SORT_FIELDS =
+      Map.ofEntries(
+          Map.entry("date", Literature.SortableFields.DATUM),
+          Map.entry("DATUM", Literature.SortableFields.DATUM),
+          Map.entry("documentNumber", Literature.SortableFields.DOCUMENT_NUMBER));
+
   @Schema(
       description =
           "The field to sort the results by. Default is the relevance score calculated by OpenSearch. Valid usage of the sort field are : date and documentNumber and not setting the sort field (sort by relevance descending)."
@@ -26,4 +35,9 @@ public class LiteratureSortParam {
   @Pattern(regexp = "^-?(|default|date|DATUM|documentNumber)$")
   @Nullable
   String sort = null;
+
+  @Override
+  public @Nullable Literature.SortableFields sortField(String sortName) {
+    return SORT_FIELDS.get(sortName);
+  }
 }

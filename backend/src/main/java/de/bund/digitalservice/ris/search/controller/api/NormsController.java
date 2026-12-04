@@ -166,8 +166,7 @@ public class NormsController {
     normsSearchParams.validate();
 
     var pageRequest = PageRequest.of(pagination.getPageIndex(), pagination.getSize());
-    var sortedPageRequest =
-        pageRequest.withSort(SortParamsConverter.buildSort(sortParams.getSort()));
+    var sortedPageRequest = pageRequest.withSort(SortParamsConverter.buildSort(sortParams));
 
     try {
       SearchPage<Norm> resultPage =

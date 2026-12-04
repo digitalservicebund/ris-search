@@ -6,7 +6,9 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
 import org.springframework.data.elasticsearch.annotations.DateFormat;
@@ -180,5 +182,16 @@ public final class Norm implements AbstractSearchEntity {
     public static final String TIME_RELEVANCE_START_DATE = "time_relevance_start_date";
     public static final String WORK_ELI = "work_eli";
     public static final String WORK_ELI_KEYWORD = "work_eli.keyword";
+  }
+
+  /** Fields of this index that search results can be sorted by. */
+  @Getter
+  @RequiredArgsConstructor
+  public enum SortableFields implements SortableField {
+    DATUM(DATE_ALIAS_FIELD),
+    ENTRY_INTO_FORCE_DATE(Fields.ENTRY_INTO_FORCE_DATE),
+    WORK_ELI(Fields.WORK_ELI_KEYWORD);
+
+    private final String fieldName;
   }
 }

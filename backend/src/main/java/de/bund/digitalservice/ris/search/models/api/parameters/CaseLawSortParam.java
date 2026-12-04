@@ -1,7 +1,9 @@
 package de.bund.digitalservice.ris.search.models.api.parameters;
 
+import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
+import java.util.Map;
 import lombok.Data;
 import org.jetbrains.annotations.Nullable;
 
@@ -19,7 +21,15 @@ import org.jetbrains.annotations.Nullable;
  * <p>To sort in descending order for any field, prepend a `-
  */
 @Data
-public class CaseLawSortParam {
+public class CaseLawSortParam implements SortParam {
+
+  private static final Map<String, CaseLawDocumentationUnit.SortableFields> SORT_FIELDS =
+      Map.ofEntries(
+          Map.entry("date", CaseLawDocumentationUnit.SortableFields.DATUM),
+          Map.entry("DATUM", CaseLawDocumentationUnit.SortableFields.DATUM),
+          Map.entry("courtName", CaseLawDocumentationUnit.SortableFields.COURT_NAME),
+          Map.entry("documentNumber", CaseLawDocumentationUnit.SortableFields.DOCUMENT_NUMBER));
+
   @Schema(
       description =
           "The field to sort the results by. Default is the relevance score calculated by OpenSearch. Valid usage of the sort field are : date, courtName, documentNumber and not setting the sort field (sort by relevance descending)."
@@ -27,4 +37,9 @@ public class CaseLawSortParam {
   @Pattern(regexp = "^-?(|default|date|DATUM|courtName|documentNumber)$")
   @Nullable
   String sort = null;
+
+  @Override
+  public @Nullable CaseLawDocumentationUnit.SortableFields sortField(String sortName) {
+    return SORT_FIELDS.get(sortName);
+  }
 }

@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.util.List;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.DateFormat;
 import org.springframework.data.elasticsearch.annotations.Document;
@@ -217,5 +218,16 @@ public record CaseLawDocumentationUnit(
     public static final String TITLE_LINE = "title_line";
     public static final String VORABDOKUMENT = "vorabdokument";
     public static final String UNINDEXED = "unindexed";
+  }
+
+  /** Fields of this index that search results can be sorted by. */
+  @Getter
+  @RequiredArgsConstructor
+  public enum SortableFields implements SortableField {
+    DATUM(DATE_ALIAS_FIELD),
+    COURT_NAME(Fields.COURT_KEYWORD_KEYWORD),
+    DOCUMENT_NUMBER(Fields.DOCUMENT_NUMBER_KEYWORD);
+
+    private final String fieldName;
   }
 }

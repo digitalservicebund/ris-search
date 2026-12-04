@@ -196,7 +196,7 @@ public class LiteraturnachweiseController {
           throws CustomValidationException {
     var pageRequest =
         PageRequest.of(paginationParams.getPageIndex(), paginationParams.getSize())
-            .withSort(SortParamsConverter.buildSort(sortParams.getSort()));
+            .withSort(SortParamsConverter.buildSort(sortParams));
 
     try {
       SearchPage<Literature> page =

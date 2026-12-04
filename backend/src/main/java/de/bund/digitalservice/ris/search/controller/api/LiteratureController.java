@@ -207,8 +207,7 @@ public class LiteratureController {
 
     var pageRequest = PageRequest.of(paginationParams.getPageIndex(), paginationParams.getSize());
 
-    var sortedPageRequest =
-        pageRequest.withSort(SortParamsConverter.buildSort(sortParams.getSort()));
+    var sortedPageRequest = pageRequest.withSort(SortParamsConverter.buildSort(sortParams));
 
     try {
       SearchPage<Literature> page =

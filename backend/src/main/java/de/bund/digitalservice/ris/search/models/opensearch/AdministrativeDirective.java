@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.DateFormat;
@@ -34,7 +35,7 @@ import org.springframework.data.elasticsearch.annotations.FieldType;
 public record AdministrativeDirective(
     @Getter @Id @Field(name = Fields.ID) String id,
     @Field(name = Fields.DOCUMENT_NUMBER) String documentNumber,
-    @Field(name = Literature.Fields.DOCUMENT_NUMBER_KEYWORD) String documentNumberKeyword,
+    @Field(name = Fields.DOCUMENT_NUMBER_KEYWORD) String documentNumberKeyword,
     @Nullable @Field(name = Fields.HEADLINE) String headline,
     @Field(name = Fields.DOCUMENT_TYPE) String documentType,
     @Nullable @Field(name = Fields.DOCUMENT_TYPE_DETAIL) String documentTypeDetail,
@@ -76,6 +77,7 @@ public record AdministrativeDirective(
     public static final String CASELAW_REFERENCES = "caselaw_references";
     public static final String CITATION_DATES = "citation_dates";
     public static final String DOCUMENT_NUMBER = "document_number";
+    public static final String DOCUMENT_NUMBER_KEYWORD = "document_number.keyword";
     public static final String DOCUMENT_TYPE = "document_type";
     public static final String DOCUMENT_TYPE_DETAIL = "document_type_detail";
     public static final String ENTRY_INTO_EFFECT_DATE = "entry_into_effect_date";
@@ -91,5 +93,15 @@ public record AdministrativeDirective(
     public static final String REFERENCES = "references";
     public static final String REFERENCE_NUMBERS = "reference_numbers";
     public static final String SHORT_REPORT = "short_report";
+  }
+
+  /** Fields of this index that search results can be sorted by. */
+  @Getter
+  @RequiredArgsConstructor
+  public enum SortableFields implements SortableField {
+    DATUM(DATE_ALIAS_FIELD),
+    DOCUMENT_NUMBER(Fields.DOCUMENT_NUMBER_KEYWORD);
+
+    private final String fieldName;
   }
 }
