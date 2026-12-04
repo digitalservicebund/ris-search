@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       commit-sha:
-        description: 'The commit SHA of the repository to be run'
+        description: "The commit SHA of the repository to be run"
         required: false
         type: string
       image-reference:
@@ -244,6 +244,8 @@ jobs:
 
       - name: Install Sentry CLI using official script
         if: ${{ github.ref == 'refs/heads/main' }}
+        env:
+          SENTRY_CLI_VERSION: 4.0.0
         run: |
           curl -sL https://sentry.io/get-cli/ | bash
 
@@ -253,8 +255,8 @@ jobs:
         # NOTE: only create releases on main!
         if: ${{ github.ref == 'refs/heads/main' }}
         run: |
-          sentry-cli releases new "$SENTRY_RELEASE"
-          sentry-cli releases set-commits --auto "$SENTRY_RELEASE"
+          sentry release create "$SENTRY_RELEASE"
+          sentry release set-commits "$SENTRY_RELEASE" --local
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
@@ -288,7 +290,7 @@ jobs:
       - name: Finalize Sentry release
         # NOTE: only on main!
         if: ${{ github.ref == 'refs/heads/main' }}
-        run: sentry-cli releases finalize "$SENTRY_RELEASE"
+        run: sentry release finalize "$SENTRY_RELEASE"
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
