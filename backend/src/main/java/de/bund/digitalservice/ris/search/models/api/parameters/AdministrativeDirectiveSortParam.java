@@ -1,7 +1,6 @@
 package de.bund.digitalservice.ris.search.models.api.parameters;
 
 import de.bund.digitalservice.ris.search.models.opensearch.AdministrativeDirective;
-import de.bund.digitalservice.ris.search.models.opensearch.SortableField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
 import java.util.Map;
@@ -28,7 +27,7 @@ public class AdministrativeDirectiveSortParam implements SortParam {
   private static final Map<String, AdministrativeDirective.SortableFields> SORT_FIELDS =
       Map.ofEntries(
           Map.entry("date", AdministrativeDirective.SortableFields.DATUM),
-          Map.entry(SortableField.DATE_ALIAS_FIELD, AdministrativeDirective.SortableFields.DATUM),
+          Map.entry("DATUM", AdministrativeDirective.SortableFields.DATUM),
           Map.entry("documentNumber", AdministrativeDirective.SortableFields.DOCUMENT_NUMBER));
 
   @Schema(

@@ -1,7 +1,6 @@
 package de.bund.digitalservice.ris.search.models.api.parameters;
 
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
-import de.bund.digitalservice.ris.search.models.opensearch.SortableField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
 import java.util.Map;
@@ -26,7 +25,7 @@ public class LiteratureSortParam implements SortParam {
   private static final Map<String, Literature.SortableFields> SORT_FIELDS =
       Map.ofEntries(
           Map.entry("date", Literature.SortableFields.DATUM),
-          Map.entry(SortableField.DATE_ALIAS_FIELD, Literature.SortableFields.DATUM),
+          Map.entry("DATUM", Literature.SortableFields.DATUM),
           Map.entry("documentNumber", Literature.SortableFields.DOCUMENT_NUMBER));
 
   @Schema(

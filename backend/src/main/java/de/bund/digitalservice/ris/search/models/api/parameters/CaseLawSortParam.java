@@ -1,7 +1,6 @@
 package de.bund.digitalservice.ris.search.models.api.parameters;
 
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
-import de.bund.digitalservice.ris.search.models.opensearch.SortableField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
 import java.util.Map;
@@ -27,7 +26,7 @@ public class CaseLawSortParam implements SortParam {
   private static final Map<String, CaseLawDocumentationUnit.SortableFields> SORT_FIELDS =
       Map.ofEntries(
           Map.entry("date", CaseLawDocumentationUnit.SortableFields.DATUM),
-          Map.entry(SortableField.DATE_ALIAS_FIELD, CaseLawDocumentationUnit.SortableFields.DATUM),
+          Map.entry("DATUM", CaseLawDocumentationUnit.SortableFields.DATUM),
           Map.entry("courtName", CaseLawDocumentationUnit.SortableFields.COURT_NAME),
           Map.entry("documentNumber", CaseLawDocumentationUnit.SortableFields.DOCUMENT_NUMBER));
 

@@ -29,7 +29,7 @@ public class UniversalSortParam implements SortParam {
   private static final Map<String, SortableField> SORT_FIELDS =
       Map.ofEntries(
           Map.entry("date", CaseLawDocumentationUnit.SortableFields.DATUM),
-          Map.entry(SortableField.DATE_ALIAS_FIELD, CaseLawDocumentationUnit.SortableFields.DATUM),
+          Map.entry("DATUM", CaseLawDocumentationUnit.SortableFields.DATUM),
           Map.entry("courtName", CaseLawDocumentationUnit.SortableFields.COURT_NAME),
           Map.entry("documentNumber", CaseLawDocumentationUnit.SortableFields.DOCUMENT_NUMBER),
           Map.entry("temporalCoverageFrom", Norm.SortableFields.ENTRY_INTO_FORCE_DATE),
