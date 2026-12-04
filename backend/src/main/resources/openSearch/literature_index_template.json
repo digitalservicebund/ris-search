@@ -459,13 +459,7 @@
         },
         "years_of_publication": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "first_publication_date": {
           "type": "date"
@@ -476,63 +470,27 @@
         },
         "dependent_references": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "independent_references": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "norm_references": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "main_title": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "main_title_additions": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "documentary_title": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "authors": {
           "type": "text",
@@ -668,33 +626,15 @@
         },
         "short_titles": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "additional_titles": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "full_title_additions": {
           "type": "text",
-          "analyzer": "custom_german_analyzer",
-          "fields": {
-            "keyword": {
-              "type": "keyword",
-              "normalizer": "normalized_keyword"
-            }
-          }
+          "analyzer": "custom_german_analyzer"
         },
         "footnotes": {
           "type": "text",
