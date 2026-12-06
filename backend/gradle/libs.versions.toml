@@ -36,7 +36,7 @@ rest-assured = "6.3.0"
 commons-io = "2.22.0"
 ris-html-transformation="0.0.25"
 ris-xml-schema="0.3.54"
-titanium-json="1.7.0"
+titanium-json="2.0.0"
 jakarta-json="2.0.1"
 reflections = "0.10.2"
 # CVE-2026-68497, CVE-2026-89407: overrides Spring Boot's managed Jackson BOM versions
