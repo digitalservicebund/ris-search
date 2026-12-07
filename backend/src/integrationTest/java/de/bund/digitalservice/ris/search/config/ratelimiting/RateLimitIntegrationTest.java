@@ -89,6 +89,24 @@ class RateLimitIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
+  void rateLimitedResponseHasRetryAfterHeader() {
+    exhaustDefaultLimit();
+
+    var response = request().get(ApiConfig.Paths.LEGISLATION);
+
+    assertThat(response.statusCode()).isEqualTo(429);
+    assertThat(Integer.parseInt(response.header("Retry-After"))).isBetween(1, 60);
+  }
+
+  @Test
+  void allowedResponseHasNoRetryAfterHeader() {
+    var response = request().get(ApiConfig.Paths.LEGISLATION);
+
+    assertThat(response.statusCode()).isEqualTo(200);
+    assertThat(response.header("Retry-After")).isNull();
+  }
+
+  @Test
   void feedbackLimitAppliesOnlyToFeedbackEndpoint() throws Exception {
     for (int i = 0; i < FEEDBACK_LIMIT; i++) {
       assertThat(postFeedbackStatus()).isEqualTo(200);
