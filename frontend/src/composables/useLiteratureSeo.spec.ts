@@ -16,10 +16,10 @@ describe("useLiteratureSeo", () => {
   describe("buildTitle", () => {
     it("builds title from documentType, year, and headline", () => {
       useLiteratureSeo({
-        documentTypes: ["Aufsatz"],
-        yearsOfPublication: ["2023"],
-        headline: "Grundrechte im digitalen Raum",
-        alternativeHeadline: "Alternative Überschrift",
+        dokumenttypen: ["Aufsatz"],
+        veroeffentlichungsJahre: ["2023"],
+        haupttitel: "Grundrechte im digitalen Raum",
+        dokumentarischerTitel: "Alternative Überschrift",
       });
 
       expect(useSeo).toHaveBeenCalledWith(
@@ -29,11 +29,11 @@ describe("useLiteratureSeo", () => {
       );
     });
 
-    it("falls back to alternativeHeadline when headline is missing", () => {
+    it("falls back to the documentary title when the headline is missing", () => {
       useLiteratureSeo({
-        documentTypes: ["Aufsatz"],
-        yearsOfPublication: ["2023"],
-        alternativeHeadline: "Alternative Überschrift",
+        dokumenttypen: ["Aufsatz"],
+        veroeffentlichungsJahre: ["2023"],
+        dokumentarischerTitel: "Alternative Überschrift",
       });
 
       expect(useSeo).toHaveBeenCalledWith(
@@ -45,9 +45,9 @@ describe("useLiteratureSeo", () => {
 
     it("uses fallback when documentTypes is empty", () => {
       useLiteratureSeo({
-        documentTypes: [],
-        yearsOfPublication: ["2023"],
-        headline: "Grundrechte im digitalen Raum",
+        dokumenttypen: [],
+        veroeffentlichungsJahre: ["2023"],
+        haupttitel: "Grundrechte im digitalen Raum",
       });
 
       expect(useSeo).toHaveBeenCalledWith(
@@ -59,9 +59,9 @@ describe("useLiteratureSeo", () => {
 
     it("omits year when yearsOfPublication is empty", () => {
       useLiteratureSeo({
-        documentTypes: ["Aufsatz"],
-        yearsOfPublication: [],
-        headline: "Grundrechte im digitalen Raum",
+        dokumenttypen: ["Aufsatz"],
+        veroeffentlichungsJahre: [],
+        haupttitel: "Grundrechte im digitalen Raum",
       });
 
       expect(useSeo).toHaveBeenCalledWith(
@@ -71,10 +71,10 @@ describe("useLiteratureSeo", () => {
       );
     });
 
-    it("omits headline when both headline and alternativeHeadline are missing", () => {
+    it("omits the headline when both headline and documentary title are missing", () => {
       useLiteratureSeo({
-        documentTypes: ["Aufsatz"],
-        yearsOfPublication: ["2023"],
+        dokumenttypen: ["Aufsatz"],
+        veroeffentlichungsJahre: ["2023"],
       });
 
       expect(useSeo).toHaveBeenCalledWith(
@@ -86,9 +86,9 @@ describe("useLiteratureSeo", () => {
 
     it("uses only first documentType and first year when multiple are present", () => {
       useLiteratureSeo({
-        documentTypes: ["Aufsatz", "Monografie"],
-        yearsOfPublication: ["2023", "2024"],
-        headline: "Ein Titel",
+        dokumenttypen: ["Aufsatz", "Monografie"],
+        veroeffentlichungsJahre: ["2023", "2024"],
+        haupttitel: "Ein Titel",
       });
 
       expect(useSeo).toHaveBeenCalledWith(
@@ -100,8 +100,8 @@ describe("useLiteratureSeo", () => {
 
     it("uses fallback when all fields are missing", () => {
       useLiteratureSeo({
-        documentTypes: [],
-        yearsOfPublication: [],
+        dokumenttypen: [],
+        veroeffentlichungsJahre: [],
       });
 
       expect(useSeo).toHaveBeenCalledWith(

@@ -5,7 +5,7 @@ import type {
   AnyDocument,
   CaseLawSearchSchema,
   LegislationExpression,
-  Literature,
+  LiteratureSearchSchema,
   SearchResult,
 } from "~/types/api";
 import SearchResultComponent from "./SearchResult.vue";
@@ -50,7 +50,7 @@ describe("SearchResult", () => {
       props: {
         searchResult: {
           item: { "@type": "Literature" },
-        } as SearchResult<Literature>,
+        } as SearchResult<LiteratureSearchSchema>,
       },
       global: {
         stubs: {

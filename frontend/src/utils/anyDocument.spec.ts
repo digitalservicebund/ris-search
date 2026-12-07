@@ -5,7 +5,7 @@ import type {
   CaseLawSearchSchema,
   DocumentEncodingSchema,
   LegislationExpression,
-  Literature,
+  LiteratureSearchSchema,
 } from "~/types/api";
 import {
   getIdentifier,
@@ -110,8 +110,7 @@ describe("anyDocument", () => {
 
   describe("isLiterature", () => {
     it("returns true if the document is a literature document", () => {
-      const doc: Literature = {
-        "@context": "http://localhost:8080/v1/context.jsonld",
+      const doc: LiteratureSearchSchema = {
         "@id": "4711",
         "@type": "Literature",
         inLanguage: "",
@@ -127,21 +126,7 @@ describe("anyDocument", () => {
         outline: undefined,
         encoding: [],
         alternativeHeadline: "",
-        conferenceNotes: [],
-        headlineAdditions: "",
-        languages: [],
-        normReferences: [],
-        originators: [],
-        universityNotes: [],
         literatureType: "uli",
-        editors: [],
-        founder: [],
-        publishers: [],
-        publisherOrganizations: [],
-        publishingHouses: [],
-        edition: undefined,
-        volumes: [],
-        internationalIdentifiers: [],
       };
 
       expect(isLiterature(doc)).toBe(true);
@@ -268,8 +253,7 @@ describe("anyDocument", () => {
     });
 
     it("identifies a literature document", () => {
-      const doc: Literature = {
-        "@context": "http://backend/v1/context.jsonld",
+      const doc: LiteratureSearchSchema = {
         "@id": "",
         "@type": "Literature",
         inLanguage: "",
@@ -285,29 +269,14 @@ describe("anyDocument", () => {
         outline: undefined,
         encoding: [],
         alternativeHeadline: "",
-        conferenceNotes: [],
-        headlineAdditions: "",
-        languages: [],
-        normReferences: [],
-        originators: [],
-        universityNotes: [],
         literatureType: "uli",
-        editors: [],
-        founder: [],
-        publishers: [],
-        publisherOrganizations: [],
-        publishingHouses: [],
-        edition: undefined,
-        volumes: [],
-        internationalIdentifiers: [],
       };
 
       expect(getIdentifier(doc)).toBe("4711");
     });
 
     it("throws if the identifier is falsy", () => {
-      const doc: Literature = {
-        "@context": "http://localhost:8080/v1/context.jsonld",
+      const doc: LiteratureSearchSchema = {
         "@id": "",
         "@type": "Literature",
         inLanguage: "",
@@ -323,21 +292,7 @@ describe("anyDocument", () => {
         outline: undefined,
         encoding: [],
         alternativeHeadline: "",
-        conferenceNotes: [],
-        headlineAdditions: "",
-        languages: [],
-        normReferences: [],
-        originators: [],
-        universityNotes: [],
         literatureType: "uli",
-        editors: [],
-        founder: [],
-        publishers: [],
-        publisherOrganizations: [],
-        publishingHouses: [],
-        edition: undefined,
-        volumes: [],
-        internationalIdentifiers: [],
       };
 
       expect(() => getIdentifier(doc)).toThrow("Failed to identify document");

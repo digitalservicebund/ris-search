@@ -1,41 +1,41 @@
 export type UseLiteratureSeoInput = {
-  documentTypes: string[];
-  yearsOfPublication: string[];
-  headline?: string;
-  alternativeHeadline?: string;
+  dokumenttypen: string[];
+  veroeffentlichungsJahre: string[];
+  haupttitel?: string;
+  dokumentarischerTitel?: string;
 };
 
 export function useLiteratureSeo({
-  documentTypes,
-  yearsOfPublication,
-  headline,
-  alternativeHeadline,
+  dokumenttypen,
+  veroeffentlichungsJahre,
+  haupttitel,
+  dokumentarischerTitel,
 }: UseLiteratureSeoInput) {
   useSeo({
     title: buildTitle({
-      documentTypes,
-      yearsOfPublication,
-      headline,
-      alternativeHeadline,
+      dokumenttypen,
+      veroeffentlichungsJahre,
+      haupttitel,
+      dokumentarischerTitel,
     }),
   });
 }
 
 function buildTitle({
-  documentTypes,
-  yearsOfPublication,
-  headline,
-  alternativeHeadline,
+  dokumenttypen,
+  veroeffentlichungsJahre,
+  haupttitel,
+  dokumentarischerTitel,
 }: {
-  documentTypes: string[];
-  yearsOfPublication: string[];
-  headline?: string;
-  alternativeHeadline?: string;
+  dokumenttypen: string[];
+  veroeffentlichungsJahre: string[];
+  haupttitel?: string;
+  dokumentarischerTitel?: string;
 }) {
   const parts = [
-    documentTypes[0] ?? "Literaturnachweis",
-    yearsOfPublication[0] ?? "",
-    (headline || alternativeHeadline) ?? "",
+    dokumenttypen[0] ?? "Literaturnachweis",
+    veroeffentlichungsJahre[0] ?? "",
+    (haupttitel || dokumentarischerTitel) ?? "",
   ].filter((it) => !isStringEmpty(it));
 
   return parts.join(", ");

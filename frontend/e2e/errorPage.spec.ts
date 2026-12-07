@@ -17,7 +17,7 @@ const documentPages = [
     kind: "literature",
     category: "L",
     link: 'a[href^="/literaturnachweise/"]',
-    html: /\/v1\/literature\/.+\.html$/,
+    html: /\/v1\/literaturnachweise\/.+\.html$/,
   },
   {
     kind: "administrative directive",

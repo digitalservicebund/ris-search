@@ -86,7 +86,7 @@ describe("useSimpleSearch", () => {
 
       expect(useRisBackendMock).toHaveBeenCalled();
       const url = useRisBackendMock.mock.calls[0]![0];
-      expect(url.value).toBe("/v1/literature");
+      expect(url.value).toBe("/v1/literaturnachweise");
     });
 
     it("calls the endpoint for administrative directive with correct URL", async () => {

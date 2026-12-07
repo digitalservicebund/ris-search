@@ -2,7 +2,7 @@
 import type { TabView } from "~/components/documents/TabsLayout.vue";
 import type { TreeItem } from "~/components/TreeView.vue";
 import { useSearchBackLink } from "~/composables/useSearchBackLink";
-import { DocumentKind, type Literature } from "~/types/api";
+import { DocumentKind, type Literaturnachweis } from "~/types/api";
 
 definePageMeta({
   layout: false,
@@ -18,11 +18,11 @@ const route = useRoute();
 const documentNumber = route.params.documentNumber?.toString();
 if (!documentNumber) throw createPageError({ status: 404 });
 
-const documentMetadataUrl = `/v1/literature/${documentNumber}`;
+const documentMetadataUrl = `/v1/literaturnachweise/${documentNumber}`;
 
 const [{ data: literature, error: metadataError }, { data: html, error: contentError }] =
   await Promise.all([
-    useRisBackend<Literature>(documentMetadataUrl),
+    useRisBackend<Literaturnachweis>(documentMetadataUrl),
     useDocumentHtml(`${documentMetadataUrl}.html`),
   ]);
 
@@ -30,10 +30,10 @@ if (metadataError?.value) throw createPageError(metadataError.value);
 if (contentError?.value) throw createPageError(contentError.value);
 
 useLiteratureSeo({
-  documentTypes: literature.value?.documentTypes ?? [],
-  yearsOfPublication: literature.value?.yearsOfPublication ?? [],
-  headline: literature.value?.headline,
-  alternativeHeadline: literature.value?.alternativeHeadline,
+  dokumenttypen: literature.value?.dokumenttypen ?? [],
+  veroeffentlichungsJahre: literature.value?.veroeffentlichungsJahre ?? [],
+  haupttitel: literature.value?.haupttitel,
+  dokumentarischerTitel: literature.value?.dokumentarischerTitel,
 });
 
 // Page contents ------------------------------------------

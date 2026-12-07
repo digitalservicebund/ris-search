@@ -4,7 +4,7 @@ import type {
   CaseLawSearchSchema,
   DocumentEncodingSchema,
   LegislationExpression,
-  Literature,
+  LiteratureSearchSchema,
 } from "~/types/api";
 
 /**
@@ -33,7 +33,7 @@ export function isLegislation(candidate: AnyDocument): candidate is LegislationE
  * @param candidate Document to check
  * @returns True if the document is a literature document.
  */
-export function isLiterature(candidate: AnyDocument): candidate is Literature {
+export function isLiterature(candidate: AnyDocument): candidate is LiteratureSearchSchema {
   return candidate["@type"] === "Literature";
 }
 

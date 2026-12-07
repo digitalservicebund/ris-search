@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event/dist/cjs/index.js";
 import { screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import LiteratureActionMenu from "~/components/documents/actionMenu/LiteratureActionMenu.vue";
-import type { Literature } from "~/types/api";
+import type { Literaturnachweis } from "~/types/api";
 
 vi.mock("~/composables/useBackendUrl", () => ({
   default: vi.fn((url?: string) => url),
@@ -16,11 +16,11 @@ mockNuxtImport("useRequestURL", () => {
 const mockedLiterature = {
   encoding: [
     {
-      contentUrl: "https://example.com/v1/literature/XXLU000000001.xml",
+      contentUrl: "https://example.com/v1/literaturnachweise/XXLU000000001.xml",
       encodingFormat: "application/xml",
     },
   ],
-} as Literature;
+} as Literaturnachweis;
 
 function renderLiteratureActionMenu() {
   return renderSuspended(LiteratureActionMenu, {
@@ -106,6 +106,9 @@ describe("LiteratureActionMenu", () => {
     });
     expect(xmlLink).toBeVisible();
     expect(xmlLink).toBeEnabled();
-    expect(xmlLink).toHaveAttribute("href", "https://example.com/v1/literature/XXLU000000001.xml");
+    expect(xmlLink).toHaveAttribute(
+      "href",
+      "https://example.com/v1/literaturnachweise/XXLU000000001.xml",
+    );
   });
 });

@@ -28,9 +28,9 @@ describe("getTitle", () => {
     "given headlines: '%s', '%s', '%s' returns title '%s'",
     (headline, alternativeHeadline, headlineAdditions, expectedTitle) => {
       const result = getTitle({
-        headline,
-        alternativeHeadline,
-        headlineAdditions,
+        haupttitel: headline,
+        dokumentarischerTitel: alternativeHeadline,
+        haupttitelzusatz: headlineAdditions,
       });
 
       expect(result).toEqual(expectedTitle);
@@ -52,10 +52,10 @@ describe("getLiteratureMetadataItems", () => {
 
   it("converts empty properties to undefined values", () => {
     const result = getLiteratureMetadataItems({
-      documentTypes: [],
-      dependentReferences: [],
-      authors: [],
-      yearsOfPublication: [],
+      dokumenttypen: [],
+      fundstellenUnselbstaendig: [],
+      verfasser: [],
+      veroeffentlichungsJahre: [],
     });
 
     expect(result[0]).toMatchObject({ type: "text", value: undefined });
@@ -66,10 +66,10 @@ describe("getLiteratureMetadataItems", () => {
 
   it("converts properties with one value", () => {
     const result = getLiteratureMetadataItems({
-      documentTypes: ["Foo"],
-      dependentReferences: ["Ref"],
-      authors: ["Mustermann, Max"],
-      yearsOfPublication: ["2015"],
+      dokumenttypen: ["Foo"],
+      fundstellenUnselbstaendig: ["Ref"],
+      verfasser: ["Mustermann, Max"],
+      veroeffentlichungsJahre: ["2015"],
     });
 
     expect(result[0]).toMatchObject({ type: "text", value: "Foo" });
@@ -80,10 +80,10 @@ describe("getLiteratureMetadataItems", () => {
 
   it("converts properties with multiple values", () => {
     const result = getLiteratureMetadataItems({
-      documentTypes: ["Foo", "Bar"],
-      dependentReferences: ["Ref1", "Ref2"],
-      authors: ["Mustermann, Max", "Musterfrau, Sabine"],
-      yearsOfPublication: ["2015", "2016"],
+      dokumenttypen: ["Foo", "Bar"],
+      fundstellenUnselbstaendig: ["Ref1", "Ref2"],
+      verfasser: ["Mustermann, Max", "Musterfrau, Sabine"],
+      veroeffentlichungsJahre: ["2015", "2016"],
     });
 
     expect(result[0]).toMatchObject({ type: "text", value: "Foo, Bar" });
@@ -100,8 +100,8 @@ describe("getLiteratureMetadataItems", () => {
 
   it("concatenates dependent and independent references if they exist", () => {
     const result = getLiteratureMetadataItems({
-      dependentReferences: ["Dep Ref"],
-      independentReferences: ["Indep Ref"],
+      fundstellenUnselbstaendig: ["Dep Ref"],
+      fundstellenSelbstaendig: ["Indep Ref"],
     });
 
     expect(result[1]).toMatchObject({
@@ -118,10 +118,10 @@ describe("getLiteratureDetailsItems", () => {
     [["Ref 1"], ["Ref 1"], "Norm:"],
     [["Ref 1", "Ref 2"], ["Ref 1", "Ref 2"], "Normen:"],
   ])(
-    "given normReferences '%o' creates item with value '%s' labeled '%s'",
+    "given norm references '%o' creates item with value '%s' labeled '%s'",
     (normReferences, expectedValue, expectedLabel) => {
       const result = getLiteratureDetailItems({
-        normReferences: normReferences,
+        referenzenNorm: normReferences,
       });
       expect(result[0]).toEqual({
         type: "badge",
@@ -140,7 +140,7 @@ describe("getLiteratureDetailsItems", () => {
     "given collaborators '%o' creates \"Mitarbeiter\" item with value '%s'",
     (collaborators, expectedValue) => {
       const result = getLiteratureDetailItems({
-        collaborators: collaborators,
+        mitarbeiter: collaborators,
       });
       expect(result[1]).toEqual({
         type: "text",
@@ -159,7 +159,7 @@ describe("getLiteratureDetailsItems", () => {
     "given originators '%o' creates \"Urheber\" item with value '%s'",
     (originators, expectedValue) => {
       const result = getLiteratureDetailItems({
-        originators: originators,
+        urheber: originators,
       });
       expect(result[2]).toEqual({
         type: "text",
@@ -178,7 +178,7 @@ describe("getLiteratureDetailsItems", () => {
     "given conferenceNotes '%o' creates item with value '%s' labeled '%s'",
     (conferenceNotes, expectedValue, expectedLabel) => {
       const result = getLiteratureDetailItems({
-        conferenceNotes: conferenceNotes,
+        kongressvermerke: conferenceNotes,
       });
       expect(result[3]).toEqual({
         type: "text",
@@ -190,23 +190,21 @@ describe("getLiteratureDetailsItems", () => {
 
   it("returns sli details for sli documents with singular properties", () => {
     const result = getLiteratureDetailItems({
-      inLanguage: "de",
-      documentNumber: "LIT-123",
-      normReferences: ["GG, Art 6 Abs 2 S 1, 1949-05-23"],
-      collaborators: ["Doe, John", "Doe, Jane"],
-      founder: ["Doe, Founder"],
-      editors: ["Doe, Editor"],
-      originators: ["FOO"],
-      publishers: ["Doe, Publisher"],
-      publisherOrganizations: ["Institution"],
-      publishingHouses: ["Nomos, Baden-Baden"],
-      edition: "first edition",
-      volumes: ["Teilband 1"],
-      conferenceNotes: ["Internationaler Kongress 2025, Berlin, GER"],
-      languages: ["deu"],
-      universityNotes: ["University"],
-      literatureType: "sli",
-      internationalIdentifiers: ["ISBN-XXXX"],
+      dokumentnummer: "LIT-123",
+      referenzenNorm: ["GG, Art 6 Abs 2 S 1, 1949-05-23"],
+      mitarbeiter: ["Doe, John", "Doe, Jane"],
+      begruender: ["Doe, Founder"],
+      bearbeiter: ["Doe, Editor"],
+      urheber: ["FOO"],
+      herausgeberPersonen: ["Doe, Publisher"],
+      herausgeberInstitutionen: ["Institution"],
+      verlagsangaben: ["Nomos, Baden-Baden"],
+      ausgabe: "first edition",
+      teilbaende: ["Teilband 1"],
+      kongressvermerke: ["Internationaler Kongress 2025, Berlin, GER"],
+      hochschulschriftenvermerke: ["University"],
+      literaturtyp: "sli",
+      bestellnummern: ["ISBN-XXXX"],
       encoding: [
         {
           "@id": "id",
@@ -251,23 +249,21 @@ describe("getLiteratureDetailsItems", () => {
 
   it("returns sli details for sli documents and transforms plural properties", () => {
     const result = getLiteratureDetailItems({
-      inLanguage: "de",
-      documentNumber: "LIT-123",
-      normReferences: ["GG, Art 6 Abs 2 S 1, 1949-05-23", "GG, Art 4 Abs 3 S 1, 1949-05-23"],
-      collaborators: ["Doe, John", "Doe, Jane"],
-      founder: ["Doe, Founder"],
-      editors: ["Doe, Editor"],
-      originators: ["FOO"],
-      publishers: ["Doe, Publisher"],
-      publisherOrganizations: ["Institution"],
-      publishingHouses: ["Nomos, Baden-Baden"],
-      edition: "first edition",
-      volumes: ["Teilband 1", "Teilband 2"],
-      conferenceNotes: ["Internationaler Kongress 2025, Berlin, GER", "Kongress 2"],
-      languages: ["deu", "eng"],
-      universityNotes: ["University 1", "University 2"],
-      literatureType: "sli",
-      internationalIdentifiers: ["ISBN-XXXX"],
+      dokumentnummer: "LIT-123",
+      referenzenNorm: ["GG, Art 6 Abs 2 S 1, 1949-05-23", "GG, Art 4 Abs 3 S 1, 1949-05-23"],
+      mitarbeiter: ["Doe, John", "Doe, Jane"],
+      begruender: ["Doe, Founder"],
+      bearbeiter: ["Doe, Editor"],
+      urheber: ["FOO"],
+      herausgeberPersonen: ["Doe, Publisher"],
+      herausgeberInstitutionen: ["Institution"],
+      verlagsangaben: ["Nomos, Baden-Baden"],
+      ausgabe: "first edition",
+      teilbaende: ["Teilband 1", "Teilband 2"],
+      kongressvermerke: ["Internationaler Kongress 2025, Berlin, GER", "Kongress 2"],
+      hochschulschriftenvermerke: ["University 1", "University 2"],
+      literaturtyp: "sli",
+      bestellnummern: ["ISBN-XXXX"],
     });
 
     expect(new Set(result)).toEqual(
@@ -311,7 +307,7 @@ describe("getLiteratureDetailsItems", () => {
 
   it("handles empty values in sli details", () => {
     const result = getLiteratureDetailItems({
-      literatureType: "sli",
+      literaturtyp: "sli",
     });
 
     expect(new Set(result)).toEqual(
@@ -335,9 +331,9 @@ describe("getLiteratureDetailsItems", () => {
 
   it("merges publishers and publisherOrganizations", () => {
     const result = getLiteratureDetailItems({
-      literatureType: "sli",
-      publishers: ["Doe, Publisher1", "Doe, Publisher2"],
-      publisherOrganizations: ["Institution1", "Institution2"],
+      literaturtyp: "sli",
+      herausgeberPersonen: ["Doe, Publisher1", "Doe, Publisher2"],
+      herausgeberInstitutionen: ["Institution1", "Institution2"],
     });
 
     const herausgeberItem = result.find((item) => item.label === "Herausgeber:");
@@ -348,9 +344,9 @@ describe("getLiteratureDetailsItems", () => {
 
   it("handles only publishers when publisherOrganizations is empty", () => {
     const result = getLiteratureDetailItems({
-      literatureType: "sli",
-      publishers: ["Doe, Publisher"],
-      publisherOrganizations: [],
+      literaturtyp: "sli",
+      herausgeberPersonen: ["Doe, Publisher"],
+      herausgeberInstitutionen: [],
     });
 
     const herausgeberItem = result.find((item) => item.label === "Herausgeber:");
@@ -359,9 +355,9 @@ describe("getLiteratureDetailsItems", () => {
 
   it("handles only publisherOrganizations when publishers is empty", () => {
     const result = getLiteratureDetailItems({
-      literatureType: "sli",
-      publishers: [],
-      publisherOrganizations: ["Institution"],
+      literaturtyp: "sli",
+      herausgeberPersonen: [],
+      herausgeberInstitutionen: ["Institution"],
     });
 
     const herausgeberItem = result.find((item) => item.label === "Herausgeber:");
