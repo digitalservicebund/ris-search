@@ -89,6 +89,25 @@ Content-Type: application/json
 }
 ```
 
+### 429 Too Many Requests
+
+```http
+HTTP/2 429
+Content-Type: application/json
+
+{
+  "errors": [
+    {
+      "code": "too_many_requests",
+      "message": "Too many requests. Please try again later",
+      "parameter": ""
+    }
+  ]
+}
+```
+
+You made too many requests in a short time. Wait before sending the next request. See [Rate limiting](/guides/rate-limiting/) for more information.
+
 ### 500 Internal Server Error
 
 ```http
