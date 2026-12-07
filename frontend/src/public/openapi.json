@@ -4068,6 +4068,34 @@
             "description" : "Literaturtyp",
             "example" : "uli"
           },
+          "zitierungenLiteraturSelbststaendig" : {
+            "type" : "array",
+            "description" : "Referenz auf ein selbstständiges Literaturdokument",
+            "items" : {
+              "$ref" : "#/components/schemas/ZitierungLiteraturSelbststaendigSchema"
+            }
+          },
+          "zitierungenLiteraturUnselbststaendig" : {
+            "type" : "array",
+            "description" : "Referenz auf ein unselbstständiges Literaturdokument",
+            "items" : {
+              "$ref" : "#/components/schemas/ZitierungLiteraturUnselbststaendigSchema"
+            }
+          },
+          "zitierungenRechtsprechung" : {
+            "type" : "array",
+            "description" : "Referenz auf ein Rechtsprechungsdokument",
+            "items" : {
+              "$ref" : "#/components/schemas/ZitierungRechtsprechungSchema"
+            }
+          },
+          "zitierungenVerwaltungsvorschriften" : {
+            "type" : "array",
+            "description" : "Referenz auf eine Verwaltungsvorschrift",
+            "items" : {
+              "$ref" : "#/components/schemas/ZitierungVerwaltungsvorschriftSchema"
+            }
+          },
           "encoding" : {
             "type" : "array",
             "items" : {
