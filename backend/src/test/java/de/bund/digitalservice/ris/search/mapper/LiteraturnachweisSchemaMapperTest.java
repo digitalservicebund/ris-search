@@ -3,7 +3,18 @@ package de.bund.digitalservice.ris.search.mapper;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
+import de.bund.digitalservice.ris.search.models.opensearch.LiteratureUnindexed;
+import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.Richtung;
+import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungLiteraturSelbststaendig;
+import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungLiteraturUnselbststaendig;
+import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungRechtsprechung;
+import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungVerwaltungsvorschrift;
 import de.bund.digitalservice.ris.search.schema.LiteraturnachweisSchema;
+import de.bund.digitalservice.ris.search.schema.ZitierungLiteraturSelbststaendigSchema;
+import de.bund.digitalservice.ris.search.schema.ZitierungLiteraturUnselbststaendigSchema;
+import de.bund.digitalservice.ris.search.schema.ZitierungRechtsprechungSchema;
+import de.bund.digitalservice.ris.search.schema.ZitierungRichtung;
+import de.bund.digitalservice.ris.search.schema.ZitierungVerwaltungsvorschriftSchema;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -75,5 +86,84 @@ class LiteraturnachweisSchemaMapperTest {
     LiteraturnachweisSchema literaturnachweisSchema =
         LiteraturnachweisSchemaMapper.fromDomain(literature, "jsonLdContext");
     assertThat(literaturnachweisSchema).isEqualTo(expected);
+  }
+
+  @Test
+  @DisplayName("Maps Zitierungen to schema objects")
+  void fromDomainMapsZitierungen() {
+    LiteraturnachweisSchema literaturnachweisSchema =
+        LiteraturnachweisSchemaMapper.fromDomain(buildLiterature(), "jsonLdContext");
+
+    assertThat(literaturnachweisSchema.zitierungenLiteraturSelbststaendig())
+        .containsExactly(
+            ZitierungLiteraturSelbststaendigSchema.builder()
+                .richtung(ZitierungRichtung.AKTIV)
+                .dokumentnummer("KSLS071671727")
+                .build());
+    assertThat(literaturnachweisSchema.zitierungenLiteraturUnselbststaendig())
+        .containsExactly(
+            ZitierungLiteraturUnselbststaendigSchema.builder()
+                .richtung(ZitierungRichtung.PASSIV)
+                .dokumentnummer("STLU991393280")
+                .build());
+    assertThat(literaturnachweisSchema.zitierungenRechtsprechung())
+        .containsExactly(
+            ZitierungRechtsprechungSchema.builder()
+                .richtung(ZitierungRichtung.AKTIV)
+                .dokumentnummer("BVRE100338409")
+                .build());
+    assertThat(literaturnachweisSchema.zitierungenVerwaltungsvorschriften())
+        .containsExactly(
+            ZitierungVerwaltungsvorschriftSchema.builder()
+                .richtung(ZitierungRichtung.PASSIV)
+                .dokumentnummer("KSNR008561615")
+                .build());
+  }
+
+  @Test
+  @DisplayName("Returns no Zitierungen when none are stored")
+  void fromDomainWithoutZitierungen() {
+    var literature = Literature.builder().documentNumber("XXLU000000001").build();
+
+    LiteraturnachweisSchema literaturnachweisSchema =
+        LiteraturnachweisSchemaMapper.fromDomain(literature, "jsonLdContext");
+
+    assertThat(literaturnachweisSchema.zitierungenLiteraturSelbststaendig()).isNull();
+    assertThat(literaturnachweisSchema.zitierungenLiteraturUnselbststaendig()).isNull();
+    assertThat(literaturnachweisSchema.zitierungenRechtsprechung()).isNull();
+    assertThat(literaturnachweisSchema.zitierungenVerwaltungsvorschriften()).isNull();
+  }
+
+  private static Literature buildLiterature() {
+    return Literature.builder()
+        .documentNumber("XXLU000000001")
+        .unindexed(
+            LiteratureUnindexed.builder()
+                .zitierungenLiteraturSelbststaendig(
+                    List.of(
+                        ZitierungLiteraturSelbststaendig.builder()
+                            .richtung(Richtung.AKTIV)
+                            .dokumentnummer("KSLS071671727")
+                            .build()))
+                .zitierungenLiteraturUnselbststaendig(
+                    List.of(
+                        ZitierungLiteraturUnselbststaendig.builder()
+                            .richtung(Richtung.PASSIV)
+                            .dokumentnummer("STLU991393280")
+                            .build()))
+                .zitierungenRechtsprechung(
+                    List.of(
+                        ZitierungRechtsprechung.builder()
+                            .richtung(Richtung.AKTIV)
+                            .dokumentnummer("BVRE100338409")
+                            .build()))
+                .zitierungenVerwaltungsvorschriften(
+                    List.of(
+                        ZitierungVerwaltungsvorschrift.builder()
+                            .richtung(Richtung.PASSIV)
+                            .dokumentnummer("KSNR008561615")
+                            .build()))
+                .build())
+        .build();
   }
 }

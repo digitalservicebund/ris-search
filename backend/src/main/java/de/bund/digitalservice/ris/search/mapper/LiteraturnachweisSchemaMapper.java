@@ -1,7 +1,10 @@
 package de.bund.digitalservice.ris.search.mapper;
 
+import static de.bund.digitalservice.ris.search.utils.MappingUtils.mapList;
+
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
+import de.bund.digitalservice.ris.search.models.opensearch.LiteratureUnindexed;
 import de.bund.digitalservice.ris.search.schema.LiteraturnachweisSchema;
 
 /**
@@ -27,6 +30,8 @@ public class LiteraturnachweisSchemaMapper {
   public static LiteraturnachweisSchema fromDomain(Literature entity, String remoteJsonContext) {
     var entityURI = ApiConfig.Paths.LITERATURNACHWEISE + "/" + entity.documentNumber();
     var encodings = EncodingSchemaFactory.documentEncodingSchemas(entityURI);
+    LiteratureUnindexed unindexed =
+        entity.unindexed() != null ? entity.unindexed() : LiteratureUnindexed.builder().build();
 
     return LiteraturnachweisSchema.builder()
         .id(entityURI)
@@ -54,6 +59,20 @@ public class LiteraturnachweisSchemaMapper {
         .hochschulschriftenvermerke(entity.universityNotes())
         .teilbaende(entity.volumes())
         .literaturtyp(LiteratureTypeMapper.mapLiteratureType(entity.documentNumber()))
+        .zitierungenLiteraturSelbststaendig(
+            mapList(
+                unindexed.zitierungenLiteraturSelbststaendig(),
+                ZitierungenSchemaMapper::fromDomain))
+        .zitierungenLiteraturUnselbststaendig(
+            mapList(
+                unindexed.zitierungenLiteraturUnselbststaendig(),
+                ZitierungenSchemaMapper::fromDomain))
+        .zitierungenRechtsprechung(
+            mapList(unindexed.zitierungenRechtsprechung(), ZitierungenSchemaMapper::fromDomain))
+        .zitierungenVerwaltungsvorschriften(
+            mapList(
+                unindexed.zitierungenVerwaltungsvorschriften(),
+                ZitierungenSchemaMapper::fromDomain))
         .encoding(encodings)
         .build();
   }

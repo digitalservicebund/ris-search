@@ -94,6 +94,14 @@ public record LiteraturnachweisSchema(
             example = "uli",
             requiredMode = Schema.RequiredMode.REQUIRED)
         String literaturtyp,
+    @RISSchema(name = "ris:referenzSelbststaendigeLiteratur")
+        List<ZitierungLiteraturSelbststaendigSchema> zitierungenLiteraturSelbststaendig,
+    @RISSchema(name = "ris:referenzUnselbststaendigeLiteratur")
+        List<ZitierungLiteraturUnselbststaendigSchema> zitierungenLiteraturUnselbststaendig,
+    @RISSchema(name = "ris:referenzRechtsprechung")
+        List<ZitierungRechtsprechungSchema> zitierungenRechtsprechung,
+    @RISSchema(name = "ris:referenzVerwaltungsvorschrift")
+        List<ZitierungVerwaltungsvorschriftSchema> zitierungenVerwaltungsvorschriften,
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED) List<DocumentEncodingSchema> encoding)
     implements JsonldResource {
 

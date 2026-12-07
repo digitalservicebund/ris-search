@@ -14,7 +14,7 @@ import de.bund.digitalservice.ris.search.schema.ZitierungRechtsprechungSchema;
 import de.bund.digitalservice.ris.search.schema.ZitierungRichtung;
 import de.bund.digitalservice.ris.search.schema.ZitierungVerwaltungsvorschriftSchema;
 
-/** Maps the stored case law citations (Zitierungen) to their API schema representation. */
+/** Maps the stored citations (Zitierungen) to their API schema representation. */
 final class ZitierungenSchemaMapper {
 
   private ZitierungenSchemaMapper() {}
