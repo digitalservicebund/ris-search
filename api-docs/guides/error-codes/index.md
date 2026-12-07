@@ -94,6 +94,7 @@ Content-Type: application/json
 ```http
 HTTP/2 429
 Content-Type: application/json
+Retry-After: 30
 
 {
   "errors": [
@@ -106,7 +107,7 @@ Content-Type: application/json
 }
 ```
 
-You made too many requests in a short time. Wait before sending the next request. See [Rate limiting](/guides/rate-limiting/) for more information.
+You made too many requests in a short time. The `Retry-After` header contains the number of seconds to wait before sending the next request. See [Rate limiting](/guides/rate-limiting/) for more information.
 
 ### 500 Internal Server Error
 

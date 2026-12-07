@@ -10,7 +10,7 @@ title: Download documents in bulk
 
 ## Why not page through the search?
 
-Search results are limited to 10,000 per query, and requests are limited to 600 per minute (see [Rate limiting](/guides/rate-limiting/)). For complete datasets, use the bulk ZIP files.
+Search results are limited to 10,000 per query, and requests are limited to about 600 per minute (see [Rate limiting](/guides/rate-limiting/)). For complete datasets, use the bulk ZIP files.
 
 ## 1. Get the download links
 

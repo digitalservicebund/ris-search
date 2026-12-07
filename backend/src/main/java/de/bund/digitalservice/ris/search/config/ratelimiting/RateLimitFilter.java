@@ -110,14 +110,14 @@ public class RateLimitFilter extends OncePerRequestFilter {
    * 1, so that a client retrying after that time is not limited again.
    */
   private long secondsUntilWindowEnds(String clientIpAddress) {
-    long nanos =
+    Duration remaining =
         requestCountPerIpAddress
             .policy()
             .expireVariably()
             .flatMap(policy -> policy.getExpiresAfter(clientIpAddress))
-            .map(Duration::toNanos)
-            .orElse(0L);
-    return Math.max(1, (nanos + TimeUnit.SECONDS.toNanos(1) - 1) / TimeUnit.SECONDS.toNanos(1));
+            .orElse(Duration.ZERO);
+    long seconds = remaining.toSeconds() + (remaining.toNanosPart() > 0 ? 1 : 0);
+    return Math.max(1, seconds);
   }
 
   @Override
