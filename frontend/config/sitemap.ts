@@ -17,7 +17,7 @@ export const sitemap: Partial<ModuleOptions> = {
   },
   appendSitemaps: [
     "/v1/sitemaps/administrative-directives/index.xml",
-    "/v1/sitemaps/case-law/index.xml",
+    "/v1/sitemaps/rechtsprechung/index.xml",
     "/v1/sitemaps/literature/index.xml",
     "/v1/sitemaps/norms/index.xml",
   ],

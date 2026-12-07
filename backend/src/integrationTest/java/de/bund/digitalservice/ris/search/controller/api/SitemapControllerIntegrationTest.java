@@ -37,8 +37,8 @@ class SitemapControllerIntegrationTest extends ContainersIntegrationBase {
 
   static Stream<Arguments> sitemapTestCases() {
     return Stream.of(
-        Arguments.of(Paths.SITEMAP + "/case-law/index.xml", "<sitemapindex></sitemapindex>"),
-        Arguments.of(Paths.SITEMAP + "/case-law/1.xml", "<urlset></urlset>"),
+        Arguments.of(Paths.SITEMAP + "/rechtsprechung/index.xml", "<sitemapindex></sitemapindex>"),
+        Arguments.of(Paths.SITEMAP + "/rechtsprechung/1.xml", "<urlset></urlset>"),
         Arguments.of(Paths.SITEMAP + "/literature/index.xml", "<sitemapindex></sitemapindex>"),
         Arguments.of(Paths.SITEMAP + "/literature/1.xml", "<urlset></urlset>"),
         Arguments.of(Paths.SITEMAP + "/norms/index.xml", "<sitemapindex></sitemapindex>"),

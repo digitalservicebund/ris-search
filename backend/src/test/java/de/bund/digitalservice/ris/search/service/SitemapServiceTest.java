@@ -41,7 +41,7 @@ class SitemapServiceTest {
     assertTrue(indexXml.contains("<loc>https://test.local/v1/sitemaps/norms/2.xml</loc>"));
     assertTrue(indexXml.contains("<sitemapindex"));
     indexXml = sitemapService.generateIndexXml(1, DocumentKind.CASE_LAW);
-    assertTrue(indexXml.contains("<loc>https://test.local/v1/sitemaps/case-law/1.xml</loc>"));
+    assertTrue(indexXml.contains("<loc>https://test.local/v1/sitemaps/rechtsprechung/1.xml</loc>"));
   }
 
   @Test
@@ -54,14 +54,14 @@ class SitemapServiceTest {
   @Test
   void testCreateCaseLawBatchSitemap() {
     sitemapService.createBatchSitemap(
-        1, List.of("caselaw/KORE12315.xml"), DocumentKind.CASE_LAW, "case-law");
-    verify(portalBucket).save(eq("sitemaps/case-law/1.xml"), anyString());
+        1, List.of("caselaw/KORE12315.xml"), DocumentKind.CASE_LAW, "rechtsprechung");
+    verify(portalBucket).save(eq("sitemaps/rechtsprechung/1.xml"), anyString());
   }
 
   @Test
   void testCreateCaseLawIndexSitemap() {
     sitemapService.createIndexSitemap(2, DocumentKind.CASE_LAW);
-    verify(portalBucket).save(eq("sitemaps/case-law/index.xml"), anyString());
+    verify(portalBucket).save(eq("sitemaps/rechtsprechung/index.xml"), anyString());
   }
 
   @Test

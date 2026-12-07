@@ -63,7 +63,7 @@ public class SitemapService {
       case LEGISLATION -> "norms";
       case ADMINISTRATIVE_DIRECTIVE -> "administrative-directive";
       case LITERATURE -> "literature";
-      case CASE_LAW -> "case-law";
+      case CASE_LAW -> "rechtsprechung";
     };
   }
 
