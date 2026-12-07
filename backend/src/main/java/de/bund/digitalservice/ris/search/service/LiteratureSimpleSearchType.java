@@ -118,16 +118,9 @@ public class LiteratureSimpleSearchType implements SimpleSearchType {
   public List<QueryBuilder> getTargetedSearchQueries(String searchTerm) {
     return List.of(
         new MultiMatchQueryBuilder(searchTerm)
-            .field(Literature.Fields.MAIN_TITLE)
-            .field(Literature.Fields.DOCUMENTARY_TITLE)
-            .field(Literature.Fields.MAIN_TITLE_ADDITIONS)
-            .field(Literature.Fields.SHORT_TITLES)
-            .field(Literature.Fields.ADDITIONAL_TITLES)
-            .field(Literature.Fields.FULL_TITLE_ADDITIONS)
-            .field(Literature.Fields.FUNDSTELLEN_SELBSTSTAENDIG)
-            .field(Literature.Fields.FUNDSTELLEN_UNSELBSTSTAENDIG)
-            .field(Literature.Fields.NORM_REFERENCES)
-            .field(Literature.Fields.YEARS_OF_PUBLICATION)
+            .field(Literature.Fields.DOCUMENT_NUMBER_KEYWORD)
+            .field(Literature.Fields.MAIN_TITLE_KEYWORD)
+            .field(Literature.Fields.DOCUMENTARY_TITLE_KEYWORD)
             .boost(10.0f));
   }
 

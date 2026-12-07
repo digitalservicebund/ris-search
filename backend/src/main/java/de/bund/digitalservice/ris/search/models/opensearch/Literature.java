@@ -90,6 +90,8 @@ public record Literature(
     /** sonstige sachtitle */
     public static final String ADDITIONAL_TITLES = "additional_titles";
 
+    public static final String ADDITIONAL_TITLES_KEYWORD = "additional_titles.keyword";
+
     /** Verfasser * */
     public static final String AUTHORS = "authors";
 
@@ -102,8 +104,13 @@ public record Literature(
     /** unselbstständige Fundstellen * */
     public static final String FUNDSTELLEN_UNSELBSTSTAENDIG = "dependent_references";
 
+    public static final String FUNDSTELLEN_UNSELBSTSTAENDIG_KEYWORD =
+        "dependent_references.keyword";
+
     /** Dokumentarischer Titel * */
     public static final String DOCUMENTARY_TITLE = "documentary_title";
+
+    public static final String DOCUMENTARY_TITLE_KEYWORD = "documentary_title.keyword";
 
     public static final String DOCUMENT_NUMBER = "document_number";
     public static final String DOCUMENT_NUMBER_KEYWORD = "document_number.keyword";
@@ -126,10 +133,15 @@ public record Literature(
     /** gesamttitel angaben */
     public static final String FULL_TITLE_ADDITIONS = "full_title_additions";
 
+    public static final String FULL_TITLE_ADDITIONS_KEYWORD = "full_title_additions.keyword";
+
     public static final String ID = "id";
 
     /** selbständige Fundstellen */
     public static final String FUNDSTELLEN_SELBSTSTAENDIG = "independent_references";
+
+    public static final String FUNDSTELLEN_SELBSTSTAENDIG_KEYWORD =
+        "independent_references.keyword";
 
     /** Used internally to store at what time the document was indexed */
     public static final String INDEXED_AT = "indexed_at";
@@ -143,11 +155,17 @@ public record Literature(
     /** Haupttitel* */
     public static final String MAIN_TITLE = "main_title";
 
+    public static final String MAIN_TITLE_KEYWORD = "main_title.keyword";
+
     /** Zusätze zum Hauptsachtitel * */
     public static final String MAIN_TITLE_ADDITIONS = "main_title_additions";
 
+    public static final String MAIN_TITLE_ADDITIONS_KEYWORD = "main_title_additions.keyword";
+
     /** Norm Verweise* */
     public static final String NORM_REFERENCES = "norm_references";
+
+    public static final String NORM_REFERENCES_KEYWORD = "norm_references.keyword";
 
     /** Urheber * */
     public static final String ORIGINATOR = "originator";
@@ -170,6 +188,8 @@ public record Literature(
     /** titelkurzformen */
     public static final String SHORT_TITLES = "short_titles";
 
+    public static final String SHORT_TITLES_KEYWORD = "short_titles.keyword";
+
     /** Hochschulvermerk */
     public static final String UNIVERSITY_NOTES = "university_note";
 
@@ -180,6 +200,7 @@ public record Literature(
     public static final String UNINDEXED = "unindexed";
 
     public static final String YEARS_OF_PUBLICATION = "years_of_publication";
+    public static final String YEARS_OF_PUBLICATION_KEYWORD = "years_of_publication.keyword";
 
     public static final String TITEL_ASPEKTE = "titel_aspekte";
 
