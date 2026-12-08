@@ -169,7 +169,6 @@ testing {
                 implementation(libs.opensearch.testcontainers)
                 implementation(libs.restassured)
                 implementation(libs.apicatalog.titanium.json)
-                implementation(libs.glassfish.jakarta.json)
             }
             targets {
                 all {
