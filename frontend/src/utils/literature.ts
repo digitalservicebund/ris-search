@@ -1,25 +1,27 @@
 import type { DetailsListItem } from "~/components/documents/DetailsList.vue";
 import type { MetadataItem } from "~/components/documents/Metadata.vue";
-import type { Literature } from "~/types/api";
+import type { Literaturnachweis } from "~/types/api";
 
-export function getTitle(literature?: Partial<Literature>) {
+export function getTitle(literature?: Partial<Literaturnachweis>) {
   return [
-    literature?.headline,
-    literature?.alternativeHeadline,
-    literature?.headlineAdditions,
+    literature?.haupttitel,
+    literature?.dokumentarischerTitel,
+    literature?.haupttitelzusatz,
   ].find((title) => title !== null && title !== undefined);
 }
 
-export function getLiteratureMetadataItems(literature?: Partial<Literature>): MetadataItem[] {
+export function getLiteratureMetadataItems(
+  literature?: Partial<Literaturnachweis>,
+): MetadataItem[] {
   const references = [
-    ...(literature?.dependentReferences ?? []),
-    ...(literature?.independentReferences ?? []),
+    ...(literature?.fundstellenUnselbstaendig ?? []),
+    ...(literature?.fundstellenSelbstaendig ?? []),
   ];
   return [
     {
       type: "text",
       label: "Dokumenttyp",
-      value: formatArray(literature?.documentTypes ?? []),
+      value: formatArray(literature?.dokumenttypen ?? []),
     },
     {
       type: "badge",
@@ -30,26 +32,30 @@ export function getLiteratureMetadataItems(literature?: Partial<Literature>): Me
     {
       type: "text",
       label: "Autor",
-      value: formatArray(formatNames(literature?.authors ?? [])),
+      value: formatArray(formatNames(literature?.verfasser ?? [])),
     },
     {
       type: "text",
       label: "Veröffentlichungsjahr",
-      value: formatArray(literature?.yearsOfPublication ?? []),
+      value: formatArray(literature?.veroeffentlichungsJahre ?? []),
     },
   ];
 }
 
-export function getLiteratureDetailItems(literature?: Partial<Literature>): DetailsListItem[] {
-  if (literature?.literatureType == "sli") {
+export function getLiteratureDetailItems(
+  literature?: Partial<Literaturnachweis>,
+): DetailsListItem[] {
+  if (literature?.literaturtyp == "sli") {
     return getSliLiteratureDetailItems(literature);
   }
   return getUliLiteratureDetailItems(literature);
 }
 
-export function getUliLiteratureDetailItems(literature?: Partial<Literature>): DetailsListItem[] {
-  const normReferences = literature?.normReferences ?? [];
-  const conferenceNotes = literature?.conferenceNotes ?? [];
+export function getUliLiteratureDetailItems(
+  literature?: Partial<Literaturnachweis>,
+): DetailsListItem[] {
+  const normReferences = literature?.referenzenNorm ?? [];
+  const conferenceNotes = literature?.kongressvermerke ?? [];
   return [
     {
       type: "badge",
@@ -59,12 +65,12 @@ export function getUliLiteratureDetailItems(literature?: Partial<Literature>): D
     {
       type: "text",
       label: "Mitarbeiter:",
-      value: formatArray(formatNames(literature?.collaborators ?? [])),
+      value: formatArray(formatNames(literature?.mitarbeiter ?? [])),
     },
     {
       type: "text",
       label: "Urheber:",
-      value: formatArray(formatNames(literature?.originators ?? [])),
+      value: formatArray(formatNames(literature?.urheber ?? [])),
     },
     {
       type: "text",
@@ -75,13 +81,15 @@ export function getUliLiteratureDetailItems(literature?: Partial<Literature>): D
   ];
 }
 
-export function getSliLiteratureDetailItems(literature?: Partial<Literature>): DetailsListItem[] {
-  const normReferences = literature?.normReferences ?? [];
-  const conferenceNotes = literature?.conferenceNotes ?? [];
-  const universityNotes = literature?.universityNotes ?? [];
+export function getSliLiteratureDetailItems(
+  literature?: Partial<Literaturnachweis>,
+): DetailsListItem[] {
+  const normReferences = literature?.referenzenNorm ?? [];
+  const conferenceNotes = literature?.kongressvermerke ?? [];
+  const universityNotes = literature?.hochschulschriftenvermerke ?? [];
 
-  const publisherOrganizations = literature?.publisherOrganizations ?? [];
-  const formattedPublishers = formatNames(literature?.publishers ?? []);
+  const publisherOrganizations = literature?.herausgeberInstitutionen ?? [];
+  const formattedPublishers = formatNames(literature?.herausgeberPersonen ?? []);
   const mergedPublishers = [...publisherOrganizations, ...formattedPublishers];
 
   return [
@@ -93,22 +101,22 @@ export function getSliLiteratureDetailItems(literature?: Partial<Literature>): D
     {
       type: "text",
       label: "Bearbeiter:",
-      value: formatArray(formatNames(literature?.editors ?? [])),
+      value: formatArray(formatNames(literature?.bearbeiter ?? [])),
     },
     {
       type: "text",
       label: "Mitarbeiter:",
-      value: formatArray(formatNames(literature?.collaborators ?? [])),
+      value: formatArray(formatNames(literature?.mitarbeiter ?? [])),
     },
     {
       type: "text",
       label: "Urheber:",
-      value: formatArray(formatNames(literature?.originators ?? [])),
+      value: formatArray(formatNames(literature?.urheber ?? [])),
     },
     {
       type: "text",
       label: "Begründer:",
-      value: formatArray(formatNames(literature?.founder ?? [])),
+      value: formatArray(formatNames(literature?.begruender ?? [])),
     },
     {
       type: "text",
@@ -118,22 +126,22 @@ export function getSliLiteratureDetailItems(literature?: Partial<Literature>): D
     {
       type: "text",
       label: "Verlag:",
-      value: formatArray(literature?.publishingHouses ?? []),
+      value: formatArray(literature?.verlagsangaben ?? []),
     },
     {
       type: "text",
       label: "Ausgabe:",
-      value: literature?.edition ?? undefined,
+      value: literature?.ausgabe ?? undefined,
     },
     {
       type: "text",
       label: "Bestellnummer:",
-      value: formatArray(literature?.internationalIdentifiers ?? []),
+      value: formatArray(literature?.bestellnummern ?? []),
     },
     {
       type: "list",
       label: "Teilband:",
-      values: literature?.volumes ?? [],
+      values: literature?.teilbaende ?? [],
     },
     {
       type: "text",
@@ -149,7 +157,7 @@ export function getSliLiteratureDetailItems(literature?: Partial<Literature>): D
   ];
 }
 
-function getDownloadDetailItem(literature?: Partial<Literature>): DetailsListItem {
+function getDownloadDetailItem(literature?: Partial<Literaturnachweis>): DetailsListItem {
   return {
     type: "link",
     label: "Download:",

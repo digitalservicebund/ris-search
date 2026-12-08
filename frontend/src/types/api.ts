@@ -51,7 +51,7 @@ export type Article = components["schemas"]["LegislationExpressionPartSchema"];
 export type ArtikelFassung = components["schemas"]["ArticleVersionSchema"];
 
 // Literature
-export type Literature = components["schemas"]["LiteratureSchema"];
+export type Literaturnachweis = components["schemas"]["LiteraturnachweisSchema"];
 export type LiteratureSearchSchema = components["schemas"]["LiteratureSearchSchema"];
 
 // Administrative directives
@@ -76,7 +76,7 @@ export type CourtsSearchParams = QueryParams<"getRechtsprechungCourts">;
 export type AnyDocument =
   | CaseLawSearchSchema
   | LegislationExpression
-  | Literature
+  | LiteratureSearchSchema
   | AdministrativeDirective;
 
 export enum DocumentKind {
