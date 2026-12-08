@@ -8,9 +8,11 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import org.jetbrains.annotations.NotNull;
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -19,7 +21,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * <p>It leverages a caching mechanism to count and manage the number of requests from each client
  * IP within a specified time window. If the number of requests from a client exceeds the configured
  * maximum, the filter denies the request and responds with an HTTP 429 (Too Many Requests) status
- * code.
+ * code. Its {@code Retry-After} header tells the client after how many seconds the current time
+ * window of its IP address ends.
  *
  * <p>Only the initial request dispatch is counted. Async (e.g. StreamingResponseBody) and error
  * re-dispatches are skipped by {@link OncePerRequestFilter}. Requests whose path starts with the
@@ -92,12 +95,29 @@ public class RateLimitFilter extends OncePerRequestFilter {
     }
 
     if (requestCount >= maxRequests) {
+      response.setHeader(
+          HttpHeaders.RETRY_AFTER, String.valueOf(secondsUntilWindowEnds(clientIpAddress)));
       response.sendError(429);
       return;
     }
 
     requestCountPerIpAddress.put(clientIpAddress, requestCount + 1);
     filterChain.doFilter(request, response);
+  }
+
+  /**
+   * Returns the seconds until the time window of the given client IP ends, rounded up and at least
+   * 1, so that a client retrying after that time is not limited again.
+   */
+  private long secondsUntilWindowEnds(String clientIpAddress) {
+    Duration remaining =
+        requestCountPerIpAddress
+            .policy()
+            .expireVariably()
+            .flatMap(policy -> policy.getExpiresAfter(clientIpAddress))
+            .orElse(Duration.ZERO);
+    long seconds = remaining.toSeconds() + (remaining.toNanosPart() > 0 ? 1 : 0);
+    return Math.max(1, seconds);
   }
 
   @Override
