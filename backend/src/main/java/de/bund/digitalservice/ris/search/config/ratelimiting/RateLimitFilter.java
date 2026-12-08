@@ -1,18 +1,23 @@
 package de.bund.digitalservice.ris.search.config.ratelimiting;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.Expiry;
+import de.bund.digitalservice.ris.search.models.errors.CustomErrorResponse;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -24,6 +29,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * code. Its {@code Retry-After} header tells the client after how many seconds the current time
  * window of its IP address ends.
  *
+ * <p>The 429 response is written directly instead of via {@code sendError}. {@code sendError} would
+ * forward the request to {@code /error}, which Spring Security denies with 403 in the deployed
+ * environments.
+ *
  * <p>Only the initial request dispatch is counted. Async (e.g. StreamingResponseBody) and error
  * re-dispatches are skipped by {@link OncePerRequestFilter}. Requests whose path starts with the
  * excluded path (e.g. actuator health checks and metrics scraping) are never limited.
@@ -33,6 +42,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * different URL patterns, see {@code WebMvcConfig}.
  */
 public class RateLimitFilter extends OncePerRequestFilter {
+  private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
   private final Cache<String, Integer> requestCountPerIpAddress;
   private final String excludedPathPrefix;
   private final int maxRequests;
@@ -95,14 +106,23 @@ public class RateLimitFilter extends OncePerRequestFilter {
     }
 
     if (requestCount >= maxRequests) {
-      response.setHeader(
-          HttpHeaders.RETRY_AFTER, String.valueOf(secondsUntilWindowEnds(clientIpAddress)));
-      response.sendError(429);
+      writeTooManyRequests(response, secondsUntilWindowEnds(clientIpAddress));
       return;
     }
 
     requestCountPerIpAddress.put(clientIpAddress, requestCount + 1);
     filterChain.doFilter(request, response);
+  }
+
+  private static void writeTooManyRequests(HttpServletResponse response, long retryAfterSeconds)
+      throws IOException {
+    response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
+    response.setHeader(HttpHeaders.RETRY_AFTER, String.valueOf(retryAfterSeconds));
+    response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+    response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+    response
+        .getOutputStream()
+        .write(OBJECT_MAPPER.writeValueAsBytes(CustomErrorResponse.tooManyRequests()));
   }
 
   /**
