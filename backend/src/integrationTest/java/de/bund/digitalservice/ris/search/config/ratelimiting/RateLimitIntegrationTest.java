@@ -96,6 +96,8 @@ class RateLimitIntegrationTest extends ContainersIntegrationBase {
 
     assertThat(response.statusCode()).isEqualTo(429);
     assertThat(Integer.parseInt(response.header("Retry-After"))).isBetween(1, 60);
+    assertThat(response.contentType()).startsWith("application/json");
+    assertThat(response.jsonPath().getString("errors[0].code")).isEqualTo("too_many_requests");
   }
 
   @Test
