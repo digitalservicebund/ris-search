@@ -205,7 +205,11 @@
           "kongressvermerke": "ris:kongressvermerk",
           "hochschulschriftenvermerke": "ris:hochschulschriftenvermerk",
           "teilbaende": "ris:teilband",
-          "literaturtyp": "ris:literaturtyp"
+          "literaturtyp": "ris:literaturtyp",
+          "zitierungenLiteraturUnselbststaendig": "ris:zitierungenLiteraturUnselbststaendig",
+          "zitierungenLiteraturSelbststaendig": "ris:zitierungenLiteraturSelbststaendig",
+          "zitierungenRechtsprechung": "ris:zitierungenRechtsprechung",
+          "zitierungenVerwaltungsvorschriften": "ris:zitierungenVerwaltungsvorschriften"
         }
       },
       "AdministrativeDirective": {

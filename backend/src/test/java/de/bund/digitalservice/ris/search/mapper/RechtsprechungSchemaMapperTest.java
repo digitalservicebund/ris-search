@@ -12,17 +12,14 @@ import de.bund.digitalservice.ris.search.models.opensearch.CaseLawUnindexed;
 import de.bund.digitalservice.ris.search.models.opensearch.NachgehendeEntscheidung;
 import de.bund.digitalservice.ris.search.models.opensearch.VorgehendeEntscheidung;
 import de.bund.digitalservice.ris.search.models.opensearch.common.Gericht;
-import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.Fundstelle;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.Richtung;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungLiteraturSelbststaendig;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungLiteraturUnselbststaendig;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungRechtsprechung;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungVerwaltungsvorschrift;
 import de.bund.digitalservice.ris.search.schema.DocumentEncodingSchema;
-import de.bund.digitalservice.ris.search.schema.FundstelleSchema;
 import de.bund.digitalservice.ris.search.schema.GerichtSchema;
 import de.bund.digitalservice.ris.search.schema.NachgehendeEntscheidungSchema;
-import de.bund.digitalservice.ris.search.schema.PeriodikumSchema;
 import de.bund.digitalservice.ris.search.schema.RechtsprechungSchema;
 import de.bund.digitalservice.ris.search.schema.VorgehendeEntscheidungSchema;
 import de.bund.digitalservice.ris.search.schema.ZitierungLiteraturSelbststaendigSchema;
@@ -111,88 +108,29 @@ class RechtsprechungSchemaMapperTest {
                             .art("nachgehend")
                             .aktenzeichen("4 C 1/23")
                             .build()))
-                .zitierungenLiteraturUnselbststaendig(
-                    List.of(
-                        ZitierungLiteraturUnselbststaendig.builder()
-                            .richtung(Richtung.AKTIV)
-                            .referenzUri("ris:/literatur/STLU991393280")
-                            .dokumentnummer("STLU991393280")
-                            .autor("Schmidt-Liebig")
-                            .dokumenttyp("Aufsatz")
-                            .fundstelle(
-                                Fundstelle.builder()
-                                    .periodikum("Information StW")
-                                    .periodikumTitel("Die Information über Steuer und Wirtschaft")
-                                    .zitatstelle("1999, 641")
-                                    .fundstellenTyp("nichtamtlich")
-                                    .build())
-                            .build(),
-                        ZitierungLiteraturUnselbststaendig.builder()
-                            .richtung(Richtung.PASSIV)
-                            .dokumentnummer("SBLU000539216")
-                            .build()))
                 .zitierungenLiteraturSelbststaendig(
                     List.of(
                         ZitierungLiteraturSelbststaendig.builder()
                             .richtung(Richtung.AKTIV)
-                            .referenzUri("ris:/literatur/KSLS071671727")
                             .dokumentnummer("KSLS071671727")
-                            .autor("Arnauld, Andreas von")
-                            .titel("Die Freiheitsrechte und ihre Schranken")
-                            .veroeffentlichungsjahr("1999")
-                            .build(),
-                        ZitierungLiteraturSelbststaendig.builder()
+                            .build()))
+                .zitierungenLiteraturUnselbststaendig(
+                    List.of(
+                        ZitierungLiteraturUnselbststaendig.builder()
                             .richtung(Richtung.PASSIV)
-                            .dokumentnummer("KSLS071671728")
+                            .dokumentnummer("STLU991393280")
                             .build()))
                 .zitierungenRechtsprechung(
                     List.of(
                         ZitierungRechtsprechung.builder()
                             .richtung(Richtung.AKTIV)
-                            .referenzUri("ris:/rechtsprechung/BVRE100338409")
                             .dokumentnummer("BVRE100338409")
-                            .artDerZitierung("Vergleiche")
-                            .gericht(
-                                Gericht.builder()
-                                    .gerichtstyp("VerfGH")
-                                    .gerichtsort("München")
-                                    .gerichtsbarkeit("Verfassungsgerichtsbarkeit")
-                                    .spruchkoerper("1. Senat")
-                                    .sitzDerAussenstelle("Nürnberg")
-                                    .build())
-                            .entscheidungsdatum(LocalDate.of(1983, Month.DECEMBER, 2))
-                            .dokumenttyp("Beschluss")
-                            .aktenzeichen("Vf. 94-VI-81")
-                            .fundstelle(
-                                Fundstelle.builder()
-                                    .periodikum("BayVBl")
-                                    .periodikumTitel("Bayerische Verwaltungsblätter")
-                                    .zitatstelle("1984, 15")
-                                    .build())
-                            .build(),
-                        ZitierungRechtsprechung.builder()
-                            .richtung(Richtung.PASSIV)
-                            .dokumentnummer("JURE100074208")
                             .build()))
                 .zitierungenVerwaltungsvorschriften(
                     List.of(
                         ZitierungVerwaltungsvorschrift.builder()
-                            .richtung(Richtung.AKTIV)
-                            .referenzUri("ris:/verwaltungsvorschrift/KSNR008561615")
-                            .dokumentnummer("KSNR008561615")
-                            .artDerZitierung("Vergleiche")
-                            .jurisAbkuerzung("VR VDR 1997-12-04 5883")
-                            .fundstelle(
-                                Fundstelle.builder()
-                                    .periodikum("MittLVA Oberfr")
-                                    .periodikumTitel(
-                                        "Mitteilungen der Landesversicherungsanstalt Oberfranken und Mittelfranken")
-                                    .zitatstelle("1997, 538-539")
-                                    .build())
-                            .build(),
-                        ZitierungVerwaltungsvorschrift.builder()
                             .richtung(Richtung.PASSIV)
-                            .dokumentnummer("KSNR006800006")
+                            .dokumentnummer("KSNR008561615")
                             .build()))
                 .build())
         .amtlicheFundstellen(List.of("BGHSt 67, 273-284"))
@@ -323,110 +261,34 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps Zitierungen Literatur to schema objects")
-  void fromDomainMapsZitierungenLiteratur() {
+  @DisplayName("Maps Zitierungen to schema objects")
+  void fromDomainMapsZitierungen() {
     RechtsprechungSchema rechtsprechungSchema =
         RechtsprechungSchemaMapper.fromDomain(buildDocumentationUnit(), "jsonLdContext");
 
-    assertThat(rechtsprechungSchema.zitierungenLiteraturUnselbststaendig())
-        .containsExactly(
-            ZitierungLiteraturUnselbststaendigSchema.builder()
-                .richtung(ZitierungRichtung.AKTIV)
-                .referenzUri("ris:/literatur/STLU991393280")
-                .dokumentnummer("STLU991393280")
-                .autor("Schmidt-Liebig")
-                .dokumenttyp("Aufsatz")
-                .fundstelle(
-                    FundstelleSchema.builder()
-                        .periodikum(
-                            PeriodikumSchema.builder()
-                                .abkuerzung("Information StW")
-                                .titel("Die Information über Steuer und Wirtschaft")
-                                .build())
-                        .zitatstelle("1999, 641")
-                        .fundstellenTyp("nichtamtlich")
-                        .build())
-                .build(),
-            ZitierungLiteraturUnselbststaendigSchema.builder()
-                .richtung(ZitierungRichtung.PASSIV)
-                .dokumentnummer("SBLU000539216")
-                .build());
     assertThat(rechtsprechungSchema.zitierungenLiteraturSelbststaendig())
         .containsExactly(
             ZitierungLiteraturSelbststaendigSchema.builder()
                 .richtung(ZitierungRichtung.AKTIV)
-                .referenzUri("ris:/literatur/KSLS071671727")
                 .dokumentnummer("KSLS071671727")
-                .autor("Arnauld, Andreas von")
-                .titel("Die Freiheitsrechte und ihre Schranken")
-                .veroeffentlichungsjahr("1999")
-                .build(),
-            ZitierungLiteraturSelbststaendigSchema.builder()
-                .richtung(ZitierungRichtung.PASSIV)
-                .dokumentnummer("KSLS071671728")
                 .build());
-  }
-
-  @Test
-  @DisplayName("Maps Zitierungen Rechtsprechung and Verwaltungsvorschriften to schema objects")
-  void fromDomainMapsZitierungenRechtsprechungAndVerwaltungsvorschriften() {
-    RechtsprechungSchema rechtsprechungSchema =
-        RechtsprechungSchemaMapper.fromDomain(buildDocumentationUnit(), "jsonLdContext");
-
+    assertThat(rechtsprechungSchema.zitierungenLiteraturUnselbststaendig())
+        .containsExactly(
+            ZitierungLiteraturUnselbststaendigSchema.builder()
+                .richtung(ZitierungRichtung.PASSIV)
+                .dokumentnummer("STLU991393280")
+                .build());
     assertThat(rechtsprechungSchema.zitierungenRechtsprechung())
         .containsExactly(
             ZitierungRechtsprechungSchema.builder()
                 .richtung(ZitierungRichtung.AKTIV)
-                .referenzUri("ris:/rechtsprechung/BVRE100338409")
                 .dokumentnummer("BVRE100338409")
-                .artDerZitierung("Vergleiche")
-                .gericht(
-                    GerichtSchema.builder()
-                        .gerichtstyp("VerfGH")
-                        .gerichtsort("München")
-                        .gerichtsbarkeit("Verfassungsgerichtsbarkeit")
-                        .spruchkoerper("1. Senat")
-                        .sitzDerAussenstelle("Nürnberg")
-                        .build())
-                .entscheidungsdatum(LocalDate.of(1983, Month.DECEMBER, 2))
-                .dokumenttyp("Beschluss")
-                .aktenzeichen("Vf. 94-VI-81")
-                .fundstelle(
-                    FundstelleSchema.builder()
-                        .periodikum(
-                            PeriodikumSchema.builder()
-                                .abkuerzung("BayVBl")
-                                .titel("Bayerische Verwaltungsblätter")
-                                .build())
-                        .zitatstelle("1984, 15")
-                        .build())
-                .build(),
-            ZitierungRechtsprechungSchema.builder()
-                .richtung(ZitierungRichtung.PASSIV)
-                .dokumentnummer("JURE100074208")
                 .build());
     assertThat(rechtsprechungSchema.zitierungenVerwaltungsvorschriften())
         .containsExactly(
             ZitierungVerwaltungsvorschriftSchema.builder()
-                .richtung(ZitierungRichtung.AKTIV)
-                .referenzUri("ris:/verwaltungsvorschrift/KSNR008561615")
-                .dokumentnummer("KSNR008561615")
-                .artDerZitierung("Vergleiche")
-                .jurisAbkuerzung("VR VDR 1997-12-04 5883")
-                .fundstelle(
-                    FundstelleSchema.builder()
-                        .periodikum(
-                            PeriodikumSchema.builder()
-                                .abkuerzung("MittLVA Oberfr")
-                                .titel(
-                                    "Mitteilungen der Landesversicherungsanstalt Oberfranken und Mittelfranken")
-                                .build())
-                        .zitatstelle("1997, 538-539")
-                        .build())
-                .build(),
-            ZitierungVerwaltungsvorschriftSchema.builder()
                 .richtung(ZitierungRichtung.PASSIV)
-                .dokumentnummer("KSNR006800006")
+                .dokumentnummer("KSNR008561615")
                 .build());
   }
 
@@ -464,31 +326,6 @@ class RechtsprechungSchemaMapperTest {
                 .art("nachgehend")
                 .aktenzeichen("4 C 1/23")
                 .build());
-  }
-
-  @Test
-  @DisplayName("Maps a Fundstelle without Periodikum to a schema without Periodikum")
-  void fromDomainMapsFundstelleWithoutPeriodikum() {
-    var documentationUnit =
-        CaseLawDocumentationUnit.builder()
-            .documentNumber("BFRE000087655")
-            .unindexed(
-                CaseLawUnindexed.builder()
-                    .zitierungenLiteraturUnselbststaendig(
-                        List.of(
-                            ZitierungLiteraturUnselbststaendig.builder()
-                                .richtung(Richtung.PASSIV)
-                                .fundstelle(Fundstelle.builder().zitatstelle("1999, 641").build())
-                                .build()))
-                    .build())
-            .build();
-
-    RechtsprechungSchema rechtsprechungSchema =
-        RechtsprechungSchemaMapper.fromDomain(documentationUnit, "jsonLdContext");
-
-    assertThat(rechtsprechungSchema.zitierungenLiteraturUnselbststaendig())
-        .extracting(ZitierungLiteraturUnselbststaendigSchema::fundstelle)
-        .containsExactly(FundstelleSchema.builder().zitatstelle("1999, 641").build());
   }
 
   @Test
