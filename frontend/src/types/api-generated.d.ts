@@ -654,6 +654,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/document/lucene-search/rechtsprechung": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Advanced search using Lucene query syntax */
+        get: operations["caseLawSearch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/document/lucene-search/literature": {
         parameters: {
             query?: never;
@@ -680,23 +697,6 @@ export interface paths {
         };
         /** Advanced search using Lucene query syntax */
         get: operations["searchLegislation"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/document/lucene-search/rechtsprechung": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Advanced search using Lucene query syntax */
-        get: operations["caseLawSearch"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3598,6 +3598,48 @@ export interface operations {
             };
         };
     };
+    caseLawSearch: {
+        parameters: {
+            query?: {
+                /** @description The query filter based on Lucene query syntax */
+                query?: string | null;
+                /**
+                 * @description The number of entities per page
+                 * @example 100
+                 */
+                size?: number;
+                /**
+                 * @description The number of the page to request. The page starts with the value 0
+                 * @example 0
+                 */
+                pageIndex?: number;
+                /** @description The field to sort the results by. Default is the relevance score calculated by OpenSearch. Valid usage of the sort field are : date, courtName, documentNumber and not setting the sort field (sort by relevance descending).Add a leading - to set the order to descending (-date) */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaCaseLawSearchSchema"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     literatureSearch: {
         parameters: {
             query?: {
@@ -3671,48 +3713,6 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaLegislationExpressionSearchSchema"];
-                };
-            };
-            /** @description Internal Server Error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    caseLawSearch: {
-        parameters: {
-            query?: {
-                /** @description The query filter based on Lucene query syntax */
-                query?: string | null;
-                /**
-                 * @description The number of entities per page
-                 * @example 100
-                 */
-                size?: number;
-                /**
-                 * @description The number of the page to request. The page starts with the value 0
-                 * @example 0
-                 */
-                pageIndex?: number;
-                /** @description The field to sort the results by. Default is the relevance score calculated by OpenSearch. Valid usage of the sort field are : date, courtName, documentNumber and not setting the sort field (sort by relevance descending).Add a leading - to set the order to descending (-date) */
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Success */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaCaseLawSearchSchema"];
                 };
             };
             /** @description Internal Server Error */
