@@ -32,7 +32,7 @@ streamex = "0.9.0"
 jaxb-moxy = "5.0.2"
 posthog = "2.29.1"
 pebble = "4.2.0"
-rest-assured = "6.3.0"
+rest-assured = "7.0.0"
 commons-io = "2.22.0"
 ris-html-transformation="0.0.25"
 ris-xml-schema="0.3.54"
@@ -77,6 +77,7 @@ ris-html-transformation = { module = "de.bund.digitalservice:ris-html-transforma
 ris-xml-schema = { module = "de.bund.digitalservice:ris-xml-schema", version.ref = "ris-xml-schema"}
 streamex = { module = 'one.util:streamex', version.ref = "streamex" }
 restassured = { module = 'io.rest-assured:rest-assured', version.ref = "rest-assured" }
+restassured-json-path = { module = 'io.rest-assured:json-path-gpath', version.ref = "rest-assured" }
 apicatalog-titanium-json = { module="com.apicatalog:titanium-json-ld", version.ref = "titanium-json"}
 commons-io = { module = "commons-io:commons-io", version.ref = "commons-io" }
 
