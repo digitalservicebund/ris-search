@@ -15,8 +15,14 @@ const { Layout } = DefaultTheme;
           <p class="custom-block-title">This is a trial service.</p>
           <p>
             This API may be subject to changes and improvements as we learn from usage. This means
-            that you may use this software and build applications that utilise it. However as we
-            learn from feedback we may make changes to the software.
+            that you may use this software and build applications that utilise it. However, as we
+            learn from feedback, we may make changes to the software.
+          </p>
+          <p class="custom-block-title">Licensing and reuse of data</p>
+          <p>
+            The data is intended to be made available as open data for reuse. An appropriate licence
+            defining the legal terms and conditions for using and reusing the data has not yet been
+            established. The licence is expected to be determined by 2028.
           </p>
         </div>
       </div>
