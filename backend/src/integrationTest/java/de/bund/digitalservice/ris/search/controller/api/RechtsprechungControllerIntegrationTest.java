@@ -218,12 +218,14 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
                 containsInAnyOrder(
                     "/v1/rechtsprechung/" + this.documentNumber + "/html",
                     "/v1/rechtsprechung/" + this.documentNumber + "/xml",
+                    "/v1/rechtsprechung/" + this.documentNumber + "/pdf",
                     "/v1/rechtsprechung/" + this.documentNumber + "/zip")),
             jsonPath(
                 "$.encoding[*].contentUrl",
                 containsInAnyOrder(
                     "/v1/rechtsprechung/" + this.documentNumber + ".html",
                     "/v1/rechtsprechung/" + this.documentNumber + ".xml",
+                    "/v1/rechtsprechung/" + this.documentNumber + ".pdf",
                     "/v1/rechtsprechung/" + this.documentNumber + ".zip")));
   }
 

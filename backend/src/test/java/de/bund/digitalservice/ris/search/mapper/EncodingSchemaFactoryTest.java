@@ -30,6 +30,27 @@ class EncodingSchemaFactoryTest {
   }
 
   @Test
+  void generatesCaseLawEncodingSchemasIncludingPdf() {
+    var expectedPdfValues = List.of("baseUrl/pdf", "baseUrl.pdf", "application/pdf", "de");
+    var expectedZipValues = List.of("baseUrl/zip", "baseUrl.zip", "application/zip", "de");
+    var result = EncodingSchemaFactory.caseLawEncodingSchemas("baseUrl");
+
+    assertThat(result).hasSize(4);
+    assertThat(result.getFirst())
+        .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
+        .containsExactlyElementsOf(expectedHtmlValues);
+    assertThat(result.get(1))
+        .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
+        .containsExactlyElementsOf(expectedXmlValues);
+    assertThat(result.get(2))
+        .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
+        .containsExactlyElementsOf(expectedPdfValues);
+    assertThat(result.get(3))
+        .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
+        .containsExactlyElementsOf(expectedZipValues);
+  }
+
+  @Test
   void generatesLegislationEncodingSchemas() {
     var expectedZipValues = List.of("zipBaseUrl/zip", "zipBaseUrl.zip", "application/zip", "de");
     var result = EncodingSchemaFactory.legislationEncodingSchemas("baseUrl", "zipBaseUrl");

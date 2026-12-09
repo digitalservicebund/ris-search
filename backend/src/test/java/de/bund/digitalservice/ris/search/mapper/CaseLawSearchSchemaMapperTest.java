@@ -175,7 +175,7 @@ class CaseLawSearchSchemaMapperTest {
             .decisionName(List.of("decisionName"))
             .deviatingDocumentNumber(List.of("deviatingDocumentNumber"))
             .courtName("courtKeyword")
-            .encoding(EncodingSchemaFactory.documentEncodingSchemas(expectedPath))
+            .encoding(EncodingSchemaFactory.caseLawEncodingSchemas(expectedPath))
             .build();
 
     assertEquals(expected, CaseLawSearchSchemaMapper.fromDomain(docUnit));

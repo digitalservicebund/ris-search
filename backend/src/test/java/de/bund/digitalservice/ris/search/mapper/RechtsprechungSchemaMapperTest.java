@@ -357,8 +357,7 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Creates encodings for html, xml and zip")
-  void createsEncodings() {
+  void createsEncodingsForHtmlXmlPdfAndZip() {
     var documentationUnit =
         CaseLawDocumentationUnit.builder().documentNumber("BFRE000087655").build();
 
@@ -377,6 +376,12 @@ class RechtsprechungSchemaMapperTest {
                 .id("/v1/rechtsprechung/BFRE000087655/xml")
                 .contentUrl("/v1/rechtsprechung/BFRE000087655.xml")
                 .encodingFormat("application/xml")
+                .inLanguage("de")
+                .build(),
+            DocumentEncodingSchema.builder()
+                .id("/v1/rechtsprechung/BFRE000087655/pdf")
+                .contentUrl("/v1/rechtsprechung/BFRE000087655.pdf")
+                .encodingFormat("application/pdf")
                 .inLanguage("de")
                 .build(),
             DocumentEncodingSchema.builder()
