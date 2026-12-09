@@ -344,6 +344,40 @@
         }
       }
     },
+    "/v1/rechtsprechung/{documentNumber}.pdf" : {
+      "get" : {
+        "tags" : [ "Rechtsprechung" ],
+        "summary" : "Decision PDF",
+        "description" : "Returns a case law decision as PDF.",
+        "operationId" : "getCaseLawDocumentationUnitAsPdf",
+        "parameters" : [ {
+          "name" : "documentNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^[a-zA-Z]{4}\\d{9}$"
+          },
+          "example" : "STRE201770751"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/pdf" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "binary"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      }
+    },
     "/v1/rechtsprechung/{documentNumber}.html" : {
       "get" : {
         "tags" : [ "Rechtsprechung" ],
