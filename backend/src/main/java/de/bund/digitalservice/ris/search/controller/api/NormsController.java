@@ -3,6 +3,7 @@ package de.bund.digitalservice.ris.search.controller.api;
 import static org.springframework.http.HttpHeaders.CONTENT_DISPOSITION;
 
 import de.bund.digitalservice.ris.search.config.ApiConfig;
+import de.bund.digitalservice.ris.search.config.ServeHtmlFromBucket;
 import de.bund.digitalservice.ris.search.config.ServerConfig;
 import de.bund.digitalservice.ris.search.exception.CustomValidationException;
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
@@ -40,6 +41,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URLConnection;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -88,12 +90,17 @@ public class NormsController {
   private final ChangelogService<NormsBucket> changelogService;
 
   private final String jsonldContextPath;
+  private final boolean serveHtmlFromBucket;
 
   /**
    * Constructor for the NormsController class.
    *
    * @param normsService the service responsible for handling norms-related operations
+   * @param articleService the service responsible for article lookups
    * @param xsltTransformerService the service responsible for transforming norms using XSLT
+   * @param changelogService the service responsible for changelog operations
+   * @param serverConfig serverconfig of the application
+   * @param serveHtmlFromBucket whether html is served from the bucket per document type
    */
   @Autowired
   public NormsController(
@@ -101,12 +108,14 @@ public class NormsController {
       ArticleService articleService,
       NormXsltTransformerService xsltTransformerService,
       ChangelogService<NormsBucket> changelogService,
-      ServerConfig serverConfig) {
+      ServerConfig serverConfig,
+      ServeHtmlFromBucket serveHtmlFromBucket) {
     this.normsService = normsService;
     this.articleService = articleService;
     this.xsltTransformerService = xsltTransformerService;
     this.changelogService = changelogService;
     this.jsonldContextPath = serverConfig.getBackEndUrl() + ApiConfig.Paths.JSONLD_CONTEXT;
+    this.serveHtmlFromBucket = serveHtmlFromBucket.norm();
   }
 
   /**
@@ -328,7 +337,6 @@ public class NormsController {
       @Parameter(example = "2020-06-19") @PathVariable LocalDate pointInTimeManifestation,
       @Parameter(example = "regelungstext-1") @PathVariable String subtype)
       throws ObjectStoreServiceException {
-    final String resourceBasePath = getResourceBasePath();
     var eli =
         new ManifestationEliPath(
             jurisdiction,
@@ -341,15 +349,24 @@ public class NormsController {
             pointInTimeManifestation,
             subtype,
             "xml");
-    final Optional<byte[]> normFileByEli = normsService.getNormFileByEli(eli);
-    if (normFileByEli.isPresent()) {
-      final String body =
-          xsltTransformerService.transformNorm(
-              normFileByEli.get(), language, resourceBasePath, subtype);
-      return ResponseEntity.ok(body);
+
+    Optional<String> html;
+    if (serveHtmlFromBucket) {
+      html =
+          normsService
+              .getNormFileByEli(eli.withFormat("html"))
+              .map(bytes -> new String(bytes, StandardCharsets.UTF_8));
     } else {
-      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(HTML_FILE_NOT_FOUND);
+      html =
+          normsService
+              .getNormFileByEli(eli)
+              .map(xml ->
+                  xsltTransformerService.transformNorm(
+                      xml, language, getResourceBasePath(), subtype));
     }
+
+    return html.map(ResponseEntity::ok)
+        .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(HTML_FILE_NOT_FOUND));
   }
 
   /**
@@ -563,36 +580,43 @@ public class NormsController {
           @PathVariable
           String articleEid)
       throws ObjectStoreServiceException {
-    String resourceBasePath = getResourceBasePath();
     var expressionEli =
         new ExpressionEliPath(
             jurisdiction, agent, year, naturalIdentifier, pointInTime, version, language);
     Optional<String> actualEid = articleService.getActualEid(expressionEli.toString(), articleEid);
-
-    if (actualEid.isPresent()) {
-
-      var manifestationEli =
-          new ManifestationEliPath(
-              jurisdiction,
-              agent,
-              year,
-              naturalIdentifier,
-              pointInTime,
-              version,
-              language,
-              pointInTimeManifestation,
-              subtype,
-              "xml");
-      Optional<byte[]> normFileByEli = normsService.getNormFileByEli(manifestationEli);
-
-      if (normFileByEli.isPresent()) {
-        String transformed =
-            xsltTransformerService.transformArticle(
-                normFileByEli.get(), actualEid.get(), resourceBasePath);
-        return ResponseEntity.ok(transformed);
-      }
+    if (actualEid.isEmpty()) {
+      return ResponseEntity.notFound().build();
     }
-    return ResponseEntity.notFound().build();
+
+    var manifestationEli =
+        new ManifestationEliPath(
+            jurisdiction,
+            agent,
+            year,
+            naturalIdentifier,
+            pointInTime,
+            version,
+            language,
+            pointInTimeManifestation,
+            subtype,
+            "xml");
+
+    Optional<String> html;
+    if (serveHtmlFromBucket) {
+      html =
+          normsService
+              .getArticleHtml(manifestationEli, actualEid.get())
+              .map(bytes -> new String(bytes, StandardCharsets.UTF_8));
+    } else {
+      html =
+          normsService
+              .getNormFileByEli(manifestationEli)
+              .map(xml ->
+                  xsltTransformerService.transformArticle(
+                      xml, actualEid.get(), getResourceBasePath()));
+    }
+
+    return html.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
   }
 
   /**

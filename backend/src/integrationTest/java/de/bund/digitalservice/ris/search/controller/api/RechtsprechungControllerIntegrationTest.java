@@ -54,7 +54,9 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.util.MultiValueMap;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = "html.serve-from-bucket.case-law=false")
 @AutoConfigureMockMvc
 class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase {
 

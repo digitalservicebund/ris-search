@@ -4,10 +4,15 @@ import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
 import de.bund.digitalservice.ris.search.models.opensearch.Norm;
 import de.bund.digitalservice.ris.search.repository.objectstorage.NormsBucket;
 import de.bund.digitalservice.ris.search.repository.opensearch.NormsRepository;
+import de.bund.digitalservice.ris.search.utils.eli.ManifestationEliPath;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -77,5 +82,27 @@ class NormsServiceTest {
 
     assertThat(actual).isEmpty();
     verifyNoInteractions(normsRepository);
+  }
+
+  @Test
+  void getArticleHtmlReadsTheArticleFromTheSubtypeFolder() throws ObjectStoreServiceException {
+    var eli =
+        new ManifestationEliPath(
+            "bund",
+            "bgbl-1",
+            "2020",
+            "s1126",
+            LocalDate.of(2025, 5, 5),
+            1,
+            "deu",
+            LocalDate.of(2025, 5, 6),
+            "regelungstext-1",
+            "xml");
+    byte[] html = "<html></html>".getBytes(StandardCharsets.UTF_8);
+    when(normsBucket.get(
+            "eli/bund/bgbl-1/2020/s1126/2025-05-05/1/deu/2025-05-06/regelungstext-1/art-z1.html"))
+        .thenReturn(Optional.of(html));
+
+    assertThat(service.getArticleHtml(eli, "art-z1")).contains(html);
   }
 }
