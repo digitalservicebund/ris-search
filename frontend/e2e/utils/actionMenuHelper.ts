@@ -95,6 +95,39 @@ export function testPdfButton(pageUrl: string) {
   });
 }
 
+export function testPdfDownload(pageUrl: string, expectedFilename: string) {
+  test("desktop", async ({ page, isMobileTest }) => {
+    test.skip(isMobileTest);
+
+    await navigate(page, pageUrl);
+
+    const button = page.getByRole("menuitem", { name: "Als PDF speichern" });
+
+    await button.hover();
+    await expect(
+      page.getByRole("tooltip", { includeHidden: true, name: "Als PDF speichern" }),
+    ).toBeVisible({ timeout: 15000 });
+
+    const downloadPromise = page.waitForEvent("download");
+    await button.click();
+    const download = await downloadPromise;
+
+    expect(download.suggestedFilename()).toBe(expectedFilename);
+  });
+
+  test("mobile", async ({ page, isMobileTest }) => {
+    test.skip(!isMobileTest);
+    await navigate(page, pageUrl);
+    await page.getByRole("button", { name: "Aktionen anzeigen" }).click();
+
+    const downloadPromise = page.waitForEvent("download");
+    await page.getByRole("link", { name: "Als PDF speichern" }).click();
+    const download = await downloadPromise;
+
+    expect(download.suggestedFilename()).toBe(expectedFilename);
+  });
+}
+
 export function testXmlButton(pageUrl: string, expectedXmlUrl: string) {
   test("desktop", async ({ page, isMobileTest }) => {
     test.skip(isMobileTest);
