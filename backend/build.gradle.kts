@@ -168,6 +168,7 @@ testing {
                 implementation(libs.testcontainers.junit.jupiter)
                 implementation(libs.opensearch.testcontainers)
                 implementation(libs.restassured)
+                implementation(libs.restassured.json.path)
                 implementation(libs.apicatalog.titanium.json)
             }
             targets {
@@ -187,6 +188,7 @@ testing {
                 implementation(sourceSets["main"].output)
                 implementation(libs.spring.boot.starter.test)
                 implementation(libs.restassured)
+                implementation(libs.restassured.json.path)
             }
             targets {
                 all {
