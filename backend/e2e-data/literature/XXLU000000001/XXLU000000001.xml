@@ -58,6 +58,7 @@
                         <ris:referenzRechtsprechung domainTerm="Referenz Rechtsprechung">
                             <ris:richtung domainTerm="Richtung der Referenzierung">aktiv</ris:richtung>
                             <ris:referenzArt domainTerm="Art der Referenz">caselaw</ris:referenzArt>
+                            <ris:dokumentnummer domainTerm="Dokumentnummer">BDRE000800001</ris:dokumentnummer>
                             <ris:artDerZitierung domainTerm="Art der Zitierung">Vergleiche</ris:artDerZitierung>
                             <ris:gericht domainTerm="Gericht">
                                 <ris:gerichtstyp domainTerm="Gerichtstyp">EuGH</ris:gerichtstyp>
@@ -83,9 +84,25 @@
                         <ris:referenzSelbststaendigeLiteratur domainTerm="Referenz Selbstständige Literatur">
                             <ris:richtung domainTerm="Richtung der Referenzierung">aktiv</ris:richtung>
                             <ris:referenzArt domainTerm="Art der Referenz">sli</ris:referenzArt>
+                            <ris:dokumentnummer domainTerm="Dokumentnummer">XXLS000000001</ris:dokumentnummer>
+                            <ris:autor domainTerm="Autor(en)">Schmidt, Lena</ris:autor>
                             <ris:titel domainTerm="Titel">Selbstständigeliterature</ris:titel>
                             <ris:veroeffentlichungsjahr domainTerm="Veröffentlichungsjahr">2025</ris:veroeffentlichungsjahr>
                         </ris:referenzSelbststaendigeLiteratur>
+                    </akn:implicitReference>
+                    <akn:implicitReference ris:domainTerm="Referenz Unselbstständige Literatur">
+                        <ris:referenzUnselbststaendigeLiteratur domainTerm="Referenz Unselbstständige Literatur">
+                            <ris:richtung domainTerm="Richtung der Referenzierung">aktiv</ris:richtung>
+                            <ris:referenzArt domainTerm="Art der Referenz">uli</ris:referenzArt>
+                            <ris:autor domainTerm="Autor(en)">Becker, Jana</ris:autor>
+                            <ris:fundstelle domainTerm="Fundstelle">
+                                <ris:periodikum domainTerm="Periodikum">
+                                    <ris:abkuerzung domainTerm="Abkürzung">NVwZ</ris:abkuerzung>
+                                    <ris:titel domainTerm="Titel">Neue Zeitschrift für Verwaltungsrecht</ris:titel>
+                                </ris:periodikum>
+                                <ris:zitatstelle domainTerm="Zitatstelle">2024, 1234</ris:zitatstelle>
+                            </ris:fundstelle>
+                        </ris:referenzUnselbststaendigeLiteratur>
                     </akn:implicitReference>
                 </akn:otherReferences>
                 <akn:otherReferences source="passive">

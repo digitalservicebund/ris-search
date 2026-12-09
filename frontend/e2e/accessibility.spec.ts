@@ -111,7 +111,7 @@ const testPages: TestPage[] = [
   {
     name: "literature view",
     url: "/literaturnachweise/XXLU000000001",
-    tabs: [{ name: "Details" }],
+    tabs: [{ name: "Details" }, { name: "Zitierungen" }],
   },
   {
     name: "administrative directive view",

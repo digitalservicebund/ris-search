@@ -39,7 +39,7 @@ useCaselawSeo({
 const zitierungen = computed(() => {
   if (!rechtsprechung.value) return undefined;
   const fromQueryString = searchParamToString(route.query.from);
-  return getZitierungen(rechtsprechung.value, fromQueryString);
+  return getRechtsprechungZitierungen(rechtsprechung.value, fromQueryString);
 });
 
 const shouldRenderZitierungen = computed(() => usePrivateFeaturesFlag() && zitierungen.value);
@@ -249,7 +249,7 @@ const zitierungenSectionId = useId();
         class="pt-32 pb-32 md:pb-56"
       >
         <h2 :id="zitierungenSectionId" class="typo-headline2-bold pb-24 2xl:pb-40">Zitierungen</h2>
-        <DocumentsZitierungen v-if="zitierungen" :zitierungen />
+        <DocumentsZitierungen v-if="zitierungen" :sections="zitierungen" />
       </section>
     </template>
   </NuxtLayout>

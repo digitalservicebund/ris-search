@@ -1,39 +1,7 @@
 <script setup lang="ts">
-import type { DocumentLink } from "~/utils/documentLink";
-import type { Zitierungen } from "~/utils/zitierungen";
+import type { ZitierungenSection } from "~/utils/zitierungen";
 
-const { zitierungen } = defineProps<{ zitierungen: Zitierungen }>();
-
-type Group = { heading: string; links: DocumentLink[] };
-type Section = { heading: string; groups: Group[] };
-
-function hasLinks(group: Group): boolean {
-  return group.links.length > 0;
-}
-
-const sections = computed<Section[]>(() => {
-  const passiv: Section = {
-    heading: "Diese Entscheidung wird zitiert in",
-    groups: [
-      {
-        heading: "Gerichtsentscheidungen",
-        links: zitierungen.passivRechtsprechung,
-      },
-      { heading: "Literaturnachweise", links: zitierungen.passivLiteratur },
-    ].filter(hasLinks),
-  };
-  const aktiv: Section = {
-    heading: "Diese Entscheidung zitiert",
-    groups: [
-      {
-        heading: "Gerichtsentscheidungen",
-        links: zitierungen.aktivRechtsprechung,
-      },
-    ].filter(hasLinks),
-  };
-
-  return [passiv, aktiv].filter((section) => section.groups.length > 0);
-});
+const { sections } = defineProps<{ sections: ZitierungenSection[] }>();
 </script>
 
 <template>

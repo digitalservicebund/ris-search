@@ -410,3 +410,75 @@ test(
     ]);
   },
 );
+
+test.describe("Zitierungen", { tag: ["@RISDEV-13070"] }, () => {
+  test("shows the Zitierungen tab as the last tab", async ({ page }) => {
+    await navigate(page, "/literaturnachweise/XXLU000000001");
+
+    await expect(page.getByRole("tab")).toHaveText(["Text", "Details", "Zitierungen"]);
+  });
+
+  test("shows the citations of this document", async ({ page }) => {
+    await navigate(page, "/literaturnachweise/XXLU000000001");
+    await page.getByRole("tab", { name: "Zitierungen" }).click();
+
+    const tabPanel = page.getByRole("tabpanel", { name: "Zitierungen" });
+
+    await expect(tabPanel.getByRole("heading", { level: 2 })).toHaveText("Zitierungen");
+    await expect(tabPanel.getByRole("heading", { level: 3 })).toHaveText([
+      "Dieses Dokument zitiert",
+    ]);
+    await expect(tabPanel.getByRole("heading", { level: 4 })).toHaveText([
+      "Gerichtsentscheidungen",
+      "Literaturnachweise",
+    ]);
+    await expect(tabPanel.getByRole("listitem")).toHaveText([
+      "Vergleiche EuGH, 3. April 2008 — C-346/06",
+      "Vergleiche FooBar, 3. April 2008",
+      "Schmidt, Lena; Selbstständigeliterature 2025",
+      "Becker, Jana; NVwZ (Neue Zeitschrift für Verwaltungsrecht) 2024, 1234",
+    ]);
+    await expect(tabPanel.getByRole("link")).toHaveText([
+      "Vergleiche EuGH, 3. April 2008 — C-346/06",
+      "Schmidt, Lena; Selbstständigeliterature 2025",
+    ]);
+  });
+
+  test("can follow a citation to a Gerichtsentscheidung and go back", async ({ page }) => {
+    await navigate(page, "/literaturnachweise/XXLU000000001");
+    await page.getByRole("tab", { name: "Zitierungen" }).click();
+
+    await page
+      .getByRole("tabpanel", { name: "Zitierungen" })
+      .getByRole("link", { name: "Vergleiche EuGH, 3. April 2008 — C-346/06" })
+      .click();
+
+    await expect(page).toHaveURL(/\/gerichtsentscheidungen\/BDRE000800001/);
+
+    await page.goBack();
+
+    await expect(page).toHaveURL(/\/literaturnachweise\/XXLU000000001/);
+    await expect(page.getByRole("tabpanel", { name: "Zitierungen" })).toBeVisible();
+  });
+
+  test("can follow a citation to a Literaturnachweis", async ({ page }) => {
+    await navigate(page, "/literaturnachweise/XXLU000000001");
+    await page.getByRole("tab", { name: "Zitierungen" }).click();
+
+    await page
+      .getByRole("tabpanel", { name: "Zitierungen" })
+      .getByRole("link", { name: "Schmidt, Lena; Selbstständigeliterature 2025" })
+      .click();
+
+    await expect(
+      page.getByRole("main").getByRole("heading", { level: 1, name: "Test-Dokument SLI" }).first(),
+    ).toBeVisible();
+  });
+
+  test("hides the Zitierungen tab if there are no citations", async ({ page }) => {
+    await navigate(page, "/literaturnachweise/XXLU000000002");
+
+    await expect(page.getByRole("tab", { name: "Details" })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Zitierungen" })).not.toBeVisible();
+  });
+});
