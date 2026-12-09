@@ -5,6 +5,12 @@ server:
 local:
   file-storage: backend/e2e-data
 
+html:
+  serve-from-bucket:
+    case-law: true
+    norm: true
+    literature: true
+
 opensearch:
   norms-index-name: norms_e2e
   caselaws-index-name: caselaws_e2e

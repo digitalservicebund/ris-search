@@ -3,9 +3,13 @@ package de.bund.digitalservice.ris.search.controller.api;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.bund.digitalservice.ris.html.service.xslt.CaselawXsltTransformer;
+import de.bund.digitalservice.ris.search.config.ServeHtmlFromBucket;
 import de.bund.digitalservice.ris.search.config.ServerConfig;
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
 import de.bund.digitalservice.ris.search.importer.changelog.Changelog;
@@ -19,15 +23,16 @@ import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationU
 import de.bund.digitalservice.ris.search.repository.objectstorage.CaseLawBucket;
 import de.bund.digitalservice.ris.search.service.CaseLawService;
 import de.bund.digitalservice.ris.search.service.ChangelogService;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageRequest;
@@ -39,7 +44,7 @@ import org.springframework.data.elasticsearch.core.TotalHitsRelation;
 @ExtendWith(MockitoExtension.class)
 class RechtsprechungControllerTest {
 
-  @InjectMocks RechtsprechungController controller;
+  RechtsprechungController controller;
 
   @Mock CaseLawService caseLawService;
 
@@ -50,6 +55,20 @@ class RechtsprechungControllerTest {
   @Mock ServerConfig serverConfig;
 
   private static final String DOCUMENT_NUMBER = "STRE201770751";
+
+  @BeforeEach
+  void setup() {
+    controller = createController(false);
+  }
+
+  private RechtsprechungController createController(boolean serveHtmlFromBucket) {
+    return new RechtsprechungController(
+        caseLawService,
+        caselawXsltTransformer,
+        changelogService,
+        serverConfig,
+        new ServeHtmlFromBucket(serveHtmlFromBucket, false, false));
+  }
 
   @Test
   void itSearchesAndFilters() throws Exception {
@@ -109,6 +128,31 @@ class RechtsprechungControllerTest {
     var response = controller.getCaseLawDocumentationUnitAsHtml(DOCUMENT_NUMBER);
 
     assertThat(response.getStatusCode().value()).isEqualTo(404);
+  }
+
+  @Test
+  void itReturnsHtmlFromBucketWhenEnabled() throws ObjectStoreServiceException {
+    controller = createController(true);
+    when(caseLawService.getHtmlByDocumentNumber(DOCUMENT_NUMBER))
+        .thenReturn(Optional.of("<html>stored</html>".getBytes(StandardCharsets.UTF_8)));
+
+    var response = controller.getCaseLawDocumentationUnitAsHtml(DOCUMENT_NUMBER);
+
+    assertThat(response.getStatusCode().value()).isEqualTo(200);
+    assertThat(response.getBody()).isEqualTo("<html>stored</html>");
+    verify(caseLawService, never()).getFileByDocumentNumber(any());
+    verifyNoInteractions(caselawXsltTransformer);
+  }
+
+  @Test
+  void itReturns404WhenHtmlIsMissingInBucket() throws ObjectStoreServiceException {
+    controller = createController(true);
+    when(caseLawService.getHtmlByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.empty());
+
+    var response = controller.getCaseLawDocumentationUnitAsHtml(DOCUMENT_NUMBER);
+
+    assertThat(response.getStatusCode().value()).isEqualTo(404);
+    verifyNoInteractions(caselawXsltTransformer);
   }
 
   @Test

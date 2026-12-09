@@ -124,6 +124,21 @@ public class NormsService {
   }
 
   /**
+   * Retrieves the pre-rendered html of a single article from the bucket, see {@link
+   * ManifestationEliPath#getArticleHtmlKey(String)}.
+   *
+   * @param eli manifestationEli of the norm the article belongs to
+   * @param eid eId of the article
+   * @return the html file, or empty if it does not exist
+   * @throws ObjectStoreServiceException when a non recoverable objectsStore service exception
+   *     occurred
+   */
+  public Optional<byte[]> getArticleHtml(ManifestationEliPath eli, String eid)
+      throws ObjectStoreServiceException {
+    return normsBucket.get(eli.getArticleHtmlKey(eid));
+  }
+
+  /**
    * Retrieves all work_example expression metadata for a given work Eli paginated. The method uses
    * the {@link org.opensearch.client.RestHighLevelClient} to retrieve the docValue fields. An
    * {@link ElasticsearchOperations} search Query will still query the _source of a document,

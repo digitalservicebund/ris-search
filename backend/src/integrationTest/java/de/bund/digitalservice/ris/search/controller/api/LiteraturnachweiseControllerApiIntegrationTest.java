@@ -39,7 +39,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.util.MultiValueMap;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = "html.serve-from-bucket.literature=false")
 @AutoConfigureMockMvc
 class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrationBase {
 

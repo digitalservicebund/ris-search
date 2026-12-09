@@ -129,6 +129,18 @@ public class LiteratureService {
   }
 
   /**
+   * Get the pre-rendered html of a literature item from the bucket.
+   *
+   * @param documentNumber the document number of the literature item
+   * @return the html file, or empty if it does not exist
+   * @throws ObjectStoreServiceException if an issue is encountered with the bucket
+   */
+  public Optional<byte[]> getHtmlByDocumentNumber(String documentNumber)
+      throws ObjectStoreServiceException {
+    return literatureBucket.get(documentNumber + "/" + documentNumber + ".html");
+  }
+
+  /**
    * @param documentNumber a given document
    * @return a list of the filenames that match the provided document number
    */

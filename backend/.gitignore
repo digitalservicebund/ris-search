@@ -29,3 +29,6 @@ out/
 
 .local-storage/
 /e2e-data/portal/caselaw_import_status.json
+/e2e-data/caselaw/*/*.html
+/e2e-data/literature/*/*.html
+/e2e-data/norm/**/*.html

@@ -18,7 +18,7 @@ server:
   back-end-url: ""
   docs-url: ""
   cms-url: ""
-  api-keys: []
+  api-keys: [ ]
 
 management:
   endpoints:
@@ -41,7 +41,7 @@ swagger:
 
 springdoc:
   swagger-ui:
-    supportedSubmitMethods: ["get"]
+    supportedSubmitMethods: [ "get" ]
     defaultModelsExpandDepth: -1
 
 opensearch:
@@ -89,6 +89,12 @@ s3:
       bucket-name: ""
       access-key-id: ""
       secret-access-key: ""
+
+html:
+  serve-from-bucket:
+    case-law: false
+    norm: false
+    literature: false
 
 sentry:
   release: "${SENTRY_RELEASE:default_release}"
