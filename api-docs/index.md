@@ -23,13 +23,6 @@ Learn how to integrate our API → [API reference](/guides/)
 
 ## What is still to come
 
-### Bulk download of multiple XML documents
-
-We plan to make the bulk downloads available as XML soon. You can then:
-
-- identify frequently used terms and formulations in norms and case law
-- recognize correlations between different areas of norms and case law
-
 ### Planned feature: Versions of norms
 
 We are continuously working on expanding the features of our API to provide you with even more comprehensive access to legal information. An important part of our future development is the versioning of norms.
