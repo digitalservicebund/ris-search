@@ -249,7 +249,7 @@ test.describe(
       await expect(
         tabPanel.getByRole("heading", {
           level: 3,
-          name: "Diese Entscheidung wird zitiert in",
+          name: "Dieses Dokument wird zitiert in",
         }),
       ).toBeVisible();
       await expect(
@@ -272,7 +272,7 @@ test.describe(
       await expect(
         tabPanel.getByRole("heading", {
           level: 3,
-          name: "Diese Entscheidung zitiert",
+          name: "Dieses Dokument zitiert",
         }),
       ).toBeVisible();
       await expect(tabPanel.getByText("BVerfG, 11. November 2020 — 1 BvR 1/20")).toBeVisible();

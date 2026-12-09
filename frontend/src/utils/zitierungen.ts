@@ -150,7 +150,7 @@ export function getRechtsprechungZitierungen(
 ): ZitierungenSection[] | undefined {
   return withoutEmpty([
     {
-      heading: "Diese Entscheidung wird zitiert in",
+      heading: "Dieses Dokument wird zitiert in",
       groups: [
         {
           heading: "Gerichtsentscheidungen",
@@ -160,7 +160,7 @@ export function getRechtsprechungZitierungen(
       ],
     },
     {
-      heading: "Diese Entscheidung zitiert",
+      heading: "Dieses Dokument zitiert",
       groups: [
         {
           heading: "Gerichtsentscheidungen",

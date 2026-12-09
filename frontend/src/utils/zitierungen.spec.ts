@@ -166,7 +166,7 @@ describe("zitierungen", () => {
 
       expect(getRechtsprechungZitierungen(rechtsprechung)).toEqual([
         {
-          heading: "Diese Entscheidung wird zitiert in",
+          heading: "Dieses Dokument wird zitiert in",
           groups: [
             { heading: "Gerichtsentscheidungen", links: [{ text: "P 2/20" }] },
             {
@@ -176,7 +176,7 @@ describe("zitierungen", () => {
           ],
         },
         {
-          heading: "Diese Entscheidung zitiert",
+          heading: "Dieses Dokument zitiert",
           groups: [{ heading: "Gerichtsentscheidungen", links: [{ text: "A 1/20" }] }],
         },
       ]);
@@ -201,7 +201,7 @@ describe("zitierungen", () => {
 
       expect(getRechtsprechungZitierungen(rechtsprechung, "search")).toEqual([
         {
-          heading: "Diese Entscheidung wird zitiert in",
+          heading: "Dieses Dokument wird zitiert in",
           groups: [
             {
               heading: "Literaturnachweise",
@@ -219,7 +219,7 @@ describe("zitierungen", () => {
           ],
         },
         {
-          heading: "Diese Entscheidung zitiert",
+          heading: "Dieses Dokument zitiert",
           groups: [
             {
               heading: "Gerichtsentscheidungen",
@@ -248,7 +248,7 @@ describe("zitierungen", () => {
 
       expect(getRechtsprechungZitierungen(rechtsprechung)).toEqual([
         {
-          heading: "Diese Entscheidung wird zitiert in",
+          heading: "Dieses Dokument wird zitiert in",
           groups: [{ heading: "Gerichtsentscheidungen", links: [{ text: "P 2/20" }] }],
         },
       ]);

@@ -5,14 +5,14 @@ import Zitierungen from "./Zitierungen.vue";
 
 const sections: ZitierungenSection[] = [
   {
-    heading: "Diese Entscheidung wird zitiert in",
+    heading: "Dieses Dokument wird zitiert in",
     groups: [
       { heading: "Gerichtsentscheidungen", links: [{ text: "BGH — 1 ZR 1/24" }] },
       { heading: "Literaturnachweise", links: [{ text: "Müller; NJW 2024, 1" }] },
     ],
   },
   {
-    heading: "Diese Entscheidung zitiert",
+    heading: "Dieses Dokument zitiert",
     groups: [{ heading: "Gerichtsentscheidungen", links: [{ text: "BVerfG — 1 BvR 1/24" }] }],
   },
 ];
@@ -23,7 +23,7 @@ describe("Zitierungen", () => {
 
     expect(
       screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent?.trim()),
-    ).toEqual(["Diese Entscheidung wird zitiert in", "Diese Entscheidung zitiert"]);
+    ).toEqual(["Dieses Dokument wird zitiert in", "Dieses Dokument zitiert"]);
     expect(
       screen.getAllByRole("heading", { level: 4 }).map((heading) => heading.textContent?.trim()),
     ).toEqual(["Gerichtsentscheidungen", "Literaturnachweise", "Gerichtsentscheidungen"]);
