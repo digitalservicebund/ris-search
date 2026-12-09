@@ -1,9 +1,10 @@
-import type { Rechtsprechung } from "~/types/api";
+import type { Literaturnachweis, Rechtsprechung } from "~/types/api";
 import {
   formatZitierungLiteraturSelbststaendig,
   formatZitierungLiteraturUnselbststaendig,
   formatZitierungRechtsprechung,
-  getZitierungen,
+  getLiteraturnachweisZitierungen,
+  getRechtsprechungZitierungen,
 } from "./zitierungen";
 
 describe("zitierungen", () => {
@@ -146,7 +147,7 @@ describe("zitierungen", () => {
     });
   });
 
-  describe("getZitierungen", () => {
+  describe("citations of a court decision", () => {
     it("splits Rechtsprechung by direction and merges passive Literatur", () => {
       const rechtsprechung = {
         zitierungenRechtsprechung: [
@@ -163,11 +164,22 @@ describe("zitierungen", () => {
         ],
       } as Rechtsprechung;
 
-      expect(getZitierungen(rechtsprechung)).toEqual({
-        aktivRechtsprechung: [{ text: "A 1/20" }],
-        passivRechtsprechung: [{ text: "P 2/20" }],
-        passivLiteratur: [{ text: "SLI passiv" }, { text: "ULI passiv" }],
-      });
+      expect(getRechtsprechungZitierungen(rechtsprechung)).toEqual([
+        {
+          heading: "Diese Entscheidung wird zitiert in",
+          groups: [
+            { heading: "Gerichtsentscheidungen", links: [{ text: "P 2/20" }] },
+            {
+              heading: "Literaturnachweise",
+              links: [{ text: "SLI passiv" }, { text: "ULI passiv" }],
+            },
+          ],
+        },
+        {
+          heading: "Diese Entscheidung zitiert",
+          groups: [{ heading: "Gerichtsentscheidungen", links: [{ text: "A 1/20" }] }],
+        },
+      ]);
     });
 
     it("links citations that have a Dokumentnummer", () => {
@@ -187,34 +199,43 @@ describe("zitierungen", () => {
         ],
       } as Rechtsprechung;
 
-      expect(getZitierungen(rechtsprechung, "search")).toEqual({
-        aktivRechtsprechung: [
-          {
-            text: "A 1/20",
-            to: {
-              path: "/gerichtsentscheidungen/KORE000000001",
-              query: { from: "search" },
+      expect(getRechtsprechungZitierungen(rechtsprechung, "search")).toEqual([
+        {
+          heading: "Diese Entscheidung wird zitiert in",
+          groups: [
+            {
+              heading: "Literaturnachweise",
+              links: [
+                {
+                  text: "SLI",
+                  to: { path: "/literaturnachweise/XXLS0001", query: { from: "search" } },
+                },
+                {
+                  text: "ULI",
+                  to: { path: "/literaturnachweise/XXLU0001", query: { from: "search" } },
+                },
+              ],
             },
-          },
-        ],
-        passivRechtsprechung: [],
-        passivLiteratur: [
-          {
-            text: "SLI",
-            to: {
-              path: "/literaturnachweise/XXLS0001",
-              query: { from: "search" },
+          ],
+        },
+        {
+          heading: "Diese Entscheidung zitiert",
+          groups: [
+            {
+              heading: "Gerichtsentscheidungen",
+              links: [
+                {
+                  text: "A 1/20",
+                  to: {
+                    path: "/gerichtsentscheidungen/KORE000000001",
+                    query: { from: "search" },
+                  },
+                },
+              ],
             },
-          },
-          {
-            text: "ULI",
-            to: {
-              path: "/literaturnachweise/XXLU0001",
-              query: { from: "search" },
-            },
-          },
-        ],
-      });
+          ],
+        },
+      ]);
     });
 
     it("leaves out citations without displayable data", () => {
@@ -225,20 +246,124 @@ describe("zitierungen", () => {
         ],
       } as Rechtsprechung;
 
-      expect(getZitierungen(rechtsprechung)?.passivRechtsprechung).toEqual([{ text: "P 2/20" }]);
+      expect(getRechtsprechungZitierungen(rechtsprechung)).toEqual([
+        {
+          heading: "Diese Entscheidung wird zitiert in",
+          groups: [{ heading: "Gerichtsentscheidungen", links: [{ text: "P 2/20" }] }],
+        },
+      ]);
     });
 
-    it("returns undefined if there are no citations", () => {
-      expect(getZitierungen({} as Rechtsprechung)).toBeUndefined();
+    it("returns nothing if there are no citations", () => {
+      expect(getRechtsprechungZitierungen({} as Rechtsprechung)).toBeUndefined();
     });
 
-    it("returns undefined if there are only citations that aren't shown", () => {
+    it("returns nothing if there are only citations that aren't shown", () => {
       const rechtsprechung = {
         zitierungenLiteraturSelbststaendig: [{ richtung: "aktiv", autor: "SLI aktiv" }],
         zitierungenVerwaltungsvorschriften: [{ richtung: "passiv", jurisAbkuerzung: "VV" }],
       } as Rechtsprechung;
 
-      expect(getZitierungen(rechtsprechung)).toBeUndefined();
+      expect(getRechtsprechungZitierungen(rechtsprechung)).toBeUndefined();
+    });
+  });
+
+  describe("citations of a Literaturnachweis", () => {
+    it("shows active Rechtsprechung followed by active SLI and ULI", () => {
+      const literaturnachweis = {
+        zitierungenRechtsprechung: [
+          { richtung: "aktiv", aktenzeichen: "A 1/20" },
+          { richtung: "passiv", aktenzeichen: "P 2/20" },
+        ],
+        zitierungenLiteraturSelbststaendig: [
+          { richtung: "passiv", autor: "SLI passiv" },
+          { richtung: "aktiv", autor: "SLI aktiv" },
+        ],
+        zitierungenLiteraturUnselbststaendig: [
+          { richtung: "aktiv", autor: "ULI aktiv" },
+          { richtung: "passiv", autor: "ULI passiv" },
+        ],
+      } as Literaturnachweis;
+
+      expect(getLiteraturnachweisZitierungen(literaturnachweis)).toEqual([
+        {
+          heading: "Dieses Dokument zitiert",
+          groups: [
+            { heading: "Gerichtsentscheidungen", links: [{ text: "A 1/20" }] },
+            {
+              heading: "Literaturnachweise",
+              links: [{ text: "SLI aktiv" }, { text: "ULI aktiv" }],
+            },
+          ],
+        },
+      ]);
+    });
+
+    it("links citations that have a Dokumentnummer", () => {
+      const literaturnachweis = {
+        zitierungenRechtsprechung: [
+          { richtung: "aktiv", aktenzeichen: "A 1/20", dokumentnummer: "KORE000000001" },
+        ],
+        zitierungenLiteraturUnselbststaendig: [
+          { richtung: "aktiv", autor: "ULI", dokumentnummer: "XXLU0001" },
+        ],
+      } as Literaturnachweis;
+
+      expect(getLiteraturnachweisZitierungen(literaturnachweis, "search")).toEqual([
+        {
+          heading: "Dieses Dokument zitiert",
+          groups: [
+            {
+              heading: "Gerichtsentscheidungen",
+              links: [
+                {
+                  text: "A 1/20",
+                  to: {
+                    path: "/gerichtsentscheidungen/KORE000000001",
+                    query: { from: "search" },
+                  },
+                },
+              ],
+            },
+            {
+              heading: "Literaturnachweise",
+              links: [
+                {
+                  text: "ULI",
+                  to: { path: "/literaturnachweise/XXLU0001", query: { from: "search" } },
+                },
+              ],
+            },
+          ],
+        },
+      ]);
+    });
+
+    it("leaves out a group without citations", () => {
+      const literaturnachweis = {
+        zitierungenLiteraturSelbststaendig: [{ richtung: "aktiv", autor: "SLI aktiv" }],
+      } as Literaturnachweis;
+
+      expect(getLiteraturnachweisZitierungen(literaturnachweis)).toEqual([
+        {
+          heading: "Dieses Dokument zitiert",
+          groups: [{ heading: "Literaturnachweise", links: [{ text: "SLI aktiv" }] }],
+        },
+      ]);
+    });
+
+    it("returns nothing if there are no citations", () => {
+      expect(getLiteraturnachweisZitierungen({} as Literaturnachweis)).toBeUndefined();
+    });
+
+    it("returns nothing if there are only citations that aren't shown", () => {
+      const literaturnachweis = {
+        zitierungenRechtsprechung: [{ richtung: "passiv", aktenzeichen: "P 2/20" }],
+        zitierungenLiteraturUnselbststaendig: [{ richtung: "passiv", autor: "ULI passiv" }],
+        zitierungenVerwaltungsvorschriften: [{ richtung: "aktiv", jurisAbkuerzung: "VV" }],
+      } as Literaturnachweis;
+
+      expect(getLiteraturnachweisZitierungen(literaturnachweis)).toBeUndefined();
     });
   });
 });

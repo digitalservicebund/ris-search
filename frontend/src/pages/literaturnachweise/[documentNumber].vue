@@ -36,6 +36,12 @@ useLiteratureSeo({
   dokumentarischerTitel: literature.value?.dokumentarischerTitel,
 });
 
+const zitierungen = computed(() => {
+  if (!literature.value) return undefined;
+  const fromQueryString = searchParamToString(route.query.from);
+  return getLiteraturnachweisZitierungen(literature.value, fromQueryString);
+});
+
 // Page contents ------------------------------------------
 
 const views = computed<TabView[]>(() => {
@@ -50,11 +56,16 @@ const views = computed<TabView[]>(() => {
     label: "Details",
   });
 
+  if (zitierungen.value) {
+    tabViews.push({ path: "zitierungen", label: "Zitierungen" });
+  }
+
   return tabViews;
 });
 
 const textSectionId = useId();
 const detailsSectionId = useId();
+const zitierungenSectionId = useId();
 
 const title = computed(() => getTitle(literature.value));
 const isEmptyDocument = computed(() => html.value?.isEmpty ?? true);
@@ -114,6 +125,18 @@ const detailItems = computed(() => getLiteratureDetailItems(literature.value));
           </client-only>
         </template>
       </SidebarLayout>
+    </template>
+
+    <template #zitierungen>
+      <section
+        v-if="zitierungen"
+        role="tabpanel"
+        :aria-labelledby="zitierungenSectionId"
+        class="pt-32 pb-32 md:pb-56"
+      >
+        <h2 :id="zitierungenSectionId" class="typo-headline2-bold pb-24 2xl:pb-40">Zitierungen</h2>
+        <DocumentsZitierungen :sections="zitierungen" />
+      </section>
     </template>
   </NuxtLayout>
 </template>
