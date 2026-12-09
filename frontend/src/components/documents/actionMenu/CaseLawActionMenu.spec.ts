@@ -19,6 +19,10 @@ const mockedRechtsprechung = {
       contentUrl: "https://example.com/v1/rechtsprechung/CSLW000000001.xml",
       encodingFormat: "application/xml",
     },
+    {
+      contentUrl: "https://example.com/v1/rechtsprechung/CSLW000000001.pdf",
+      encodingFormat: "application/pdf",
+    },
   ],
 } as Rechtsprechung;
 
@@ -88,14 +92,18 @@ describe("CaseLawActionMenu", () => {
     expect(globalThis.print).toHaveBeenCalledOnce();
   });
 
-  it("renders disabled PDF button", async () => {
+  it("can download the PDF", async () => {
     await renderCaseLawActionMenu();
 
-    const pdfButton = screen.getByRole("menuitem", {
+    const pdfLink = screen.getByRole("menuitem", {
       name: "Als PDF speichern",
     });
-    expect(pdfButton).toBeVisible();
-    expect(pdfButton).toBeDisabled();
+    expect(pdfLink).toBeVisible();
+    expect(pdfLink).toBeEnabled();
+    expect(pdfLink).toHaveAttribute(
+      "href",
+      "https://example.com/v1/rechtsprechung/CSLW000000001.pdf",
+    );
   });
 
   it("can open link to xml view", async () => {
