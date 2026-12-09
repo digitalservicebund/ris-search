@@ -2,12 +2,20 @@ server {
     listen 8080;
 
     location / {
+        if ($request_method = OPTIONS) {
+            add_header Access-Control-Allow-Origin * always;
+            add_header Access-Control-Allow-Methods "GET, POST, OPTIONS" always;
+            add_header Access-Control-Allow-Headers "*" always;
+            add_header Access-Control-Max-Age 86400 always;
+            return 204;
+        }
+
         proxy_set_header Authorization "${BACKEND_AUTH_TOKEN}";
         proxy_pass https://ris-portal-staging.dev.tech.digitalservice.dev;
 
         proxy_set_header Origin https://ris-portal-staging.dev.tech.digitalservice.dev;
         proxy_ssl_server_name on;
 
-        add_header Access-Control-Allow-Origin *;
+        add_header Access-Control-Allow-Origin * always;
     }
 }
