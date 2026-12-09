@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.asyncDispatch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -431,6 +432,36 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
                 .contentType(MediaType.valueOf("application/zip")))
         .andExpect(status().isUnprocessableContent())
         .andExpect(jsonPath("$.errors[0].code").value("invalid_parameter_value"))
+        .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"))
+        .andExpect(jsonPath("$.errors[0].parameter").value("documentNumber"));
+  }
+
+  @Test
+  void shouldReturnPdfDownload() throws Exception {
+    caseLawBucket.save(this.documentNumber + "/" + this.documentNumber + ".pdf", "pdf");
+
+    mockMvc
+        .perform(get(getResourcePath("pdf")))
+        .andExpectAll(
+            status().isOk(),
+            content().contentType(MediaType.APPLICATION_PDF),
+            content().bytes("pdf".getBytes()),
+            header()
+                .string(
+                    "Content-Disposition",
+                    "attachment;filename=\"" + this.documentNumber + ".pdf\""));
+  }
+
+  @Test
+  void shouldReturn404ForMissingPdf() throws Exception {
+    mockMvc.perform(get(getResourcePath("KORE000000000", "pdf"))).andExpect(status().isNotFound());
+  }
+
+  @Test
+  void shouldRejectInvalidDocumentNumberInPdfRequest() throws Exception {
+    mockMvc
+        .perform(get(getResourcePath("invalid", "pdf")))
+        .andExpect(status().isUnprocessableContent())
         .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"))
         .andExpect(jsonPath("$.errors[0].parameter").value("documentNumber"));
   }

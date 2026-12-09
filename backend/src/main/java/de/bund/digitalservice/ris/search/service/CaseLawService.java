@@ -169,6 +169,17 @@ public class CaseLawService {
     return caseLawBucket.get(documentNumber + "/" + documentNumber + ".xml");
   }
 
+  /**
+   * Get the PDF rendering of a decision by its document number.
+   *
+   * @param documentNumber the document number of the decision
+   * @return the PDF file
+   */
+  public Optional<byte[]> getPdfByDocumentNumber(String documentNumber)
+      throws ObjectStoreServiceException {
+    return caseLawBucket.get(documentNumber + "/" + documentNumber + ".pdf");
+  }
+
   public Optional<byte[]> getFileByPath(String path) throws ObjectStoreServiceException {
     return caseLawBucket.get(path);
   }

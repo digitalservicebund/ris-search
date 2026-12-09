@@ -280,6 +280,43 @@ public class RechtsprechungController {
   }
 
   /**
+   * Retrieves a case law decision as a PDF download.
+   *
+   * @param documentNumber the unique identifier of the case law document, e.g. "STRE201770751"
+   * @return a ResponseEntity containing the PDF if the document is found, or a 404 Not Found
+   *     response otherwise
+   * @throws ObjectStoreServiceException if an error occurs while accessing the object store
+   */
+  @GetMapping(
+      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}.pdf",
+      produces = MediaType.APPLICATION_PDF_VALUE)
+  @Operation(summary = "Decision PDF", description = "Returns a case law decision as PDF.")
+  @ApiResponse(
+      responseCode = "200",
+      content =
+          @Content(
+              mediaType = MediaType.APPLICATION_PDF_VALUE,
+              schema = @Schema(type = "string", format = "binary")))
+  @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  public ResponseEntity<byte[]> getCaseLawDocumentationUnitAsPdf(
+      @Pattern(regexp = "^[a-zA-Z]{4}\\d{9}$", message = "Invalid document number format")
+          @Parameter(example = "STRE201770751")
+          @PathVariable
+          String documentNumber)
+      throws ObjectStoreServiceException {
+
+    String filename = documentNumber + ".pdf";
+    return caseLawService
+        .getPdfByDocumentNumber(documentNumber)
+        .map(bytes ->
+            ResponseEntity.ok()
+                .header(CONTENT_DISPOSITION, "attachment;filename=\"%s\"".formatted(filename))
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(bytes))
+        .orElseGet(() -> ResponseEntity.notFound().build());
+  }
+
+  /**
    * Retrieves a specific image resource for a particular caselaw based on the provided parameters.
    *
    * @param documentNumber the unique document number identifying the caselaw resource (e.g.,

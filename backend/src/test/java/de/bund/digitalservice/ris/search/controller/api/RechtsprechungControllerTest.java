@@ -133,6 +133,28 @@ class RechtsprechungControllerTest {
   }
 
   @Test
+  void itReturnsPdfAsDownload() throws ObjectStoreServiceException {
+    byte[] content = "pdf content".getBytes();
+    when(caseLawService.getPdfByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.of(content));
+
+    var response = controller.getCaseLawDocumentationUnitAsPdf(DOCUMENT_NUMBER);
+
+    assertThat(response.getStatusCode().value()).isEqualTo(200);
+    assertThat(response.getBody()).isEqualTo(content);
+    assertThat(response.getHeaders().getContentDisposition().getFilename())
+        .isEqualTo(DOCUMENT_NUMBER + ".pdf");
+  }
+
+  @Test
+  void itReturns404WhenPdfIsMissing() throws ObjectStoreServiceException {
+    when(caseLawService.getPdfByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.empty());
+
+    var response = controller.getCaseLawDocumentationUnitAsPdf(DOCUMENT_NUMBER);
+
+    assertThat(response.getStatusCode().value()).isEqualTo(404);
+  }
+
+  @Test
   void itReturns404WhenZipHasNoFiles() {
     when(caseLawService.getAllFilenamesByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(List.of());
 
