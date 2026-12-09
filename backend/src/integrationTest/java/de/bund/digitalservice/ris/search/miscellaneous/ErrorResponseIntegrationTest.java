@@ -1,11 +1,13 @@
 package de.bund.digitalservice.ris.search.miscellaneous;
 
+import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import de.bund.digitalservice.ris.search.config.TestMockEndpointsController;
 import java.net.URI;
@@ -129,6 +131,19 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
       HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
       assertThat(response.statusCode()).isEqualTo(400);
     }
+  }
+
+  @Test
+  void shouldIgnoreMultipartContentTypeWithoutBoundary() {
+    String multipartContentTypeWithoutBoundary = "multipart/form-data";
+
+    given()
+        .port(port)
+        .contentType(multipartContentTypeWithoutBoundary)
+        .when()
+        .get(ApiConfig.Paths.RECHTSPRECHUNG)
+        .then()
+        .statusCode(200);
   }
 
   @Test
