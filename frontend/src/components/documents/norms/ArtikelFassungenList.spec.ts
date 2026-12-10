@@ -17,7 +17,7 @@ vi.mock("~/plugins/risBackend", () => ({
   extendOnRequest: (...cbs: FetchHook[]) => cbs,
 }));
 
-function createFassung(identifier: string, temporalCoverage: string): ArtikelFassung {
+function createFassung(identifier: string, temporalCoverage: string | null): ArtikelFassung {
   return {
     "@id": identifier,
     eId: "art-1",
@@ -107,6 +107,24 @@ describe("ArtikelFassungenList", () => {
 
     expect(within(rows[2]!).getByText("05.01.2000")).toBeInTheDocument();
     expect(within(rows[2]!).getByText("31.12.2019")).toBeInTheDocument();
+  });
+
+  it("lists fassungen without temporal coverage last", async () => {
+    // two of them, so that the sort also compares two fassungen without temporal coverage
+    const fassungenWithoutCoverage = ["2040", "2041"].map((year) =>
+      createFassung(`eli/bund/bgbl-1/2000/s001/${year}-01-01/1/deu#art-1`, null),
+    );
+    await renderSuspended(ArtikelFassungenList, {
+      props: props([...fassungenWithoutCoverage, pastFassung, futureFassung]),
+    });
+
+    const rows = screen.getAllByRole("listitem");
+    expect(rows).toHaveLength(4);
+    expect(within(rows[0]!).getByText("01.01.2031")).toBeInTheDocument();
+    expect(within(rows[1]!).getByText("05.01.2000")).toBeInTheDocument();
+    for (const row of rows.slice(2)) {
+      expect(within(row).queryByText(/\d{2}\.\d{2}\.\d{4}/)).not.toBeInTheDocument();
+    }
   });
 
   it("joins the dates with a dash when both exist", async () => {

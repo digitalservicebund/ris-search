@@ -329,6 +329,21 @@ describe("getMostRelevantExpression", () => {
   it("returns null if there are no expressions", () => {
     expect(getMostRelevantExpression([])).toBeNull();
   });
+
+  it("treats an expression without temporal coverage as a past expression", () => {
+    const expressionWithoutCoverage: PartialExpression = {
+      legislationLegalForce: "NotInForce",
+      temporalCoverage: null,
+      legislationIdentifier: "expressionWithoutCoverage",
+    };
+
+    expect(
+      getMostRelevantExpression(transform([expressionWithoutCoverage, upcomingExpression])),
+    ).toBe("upcomingExpression");
+    expect(getMostRelevantExpression(transform([expressionWithoutCoverage]))).toBe(
+      "expressionWithoutCoverage",
+    );
+  });
 });
 
 describe("getNormMetadataItems", () => {

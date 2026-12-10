@@ -40,7 +40,7 @@ function hasBothDates(row: FassungRow) {
 
 const rows = computed<FassungRow[]>(() => {
   const visibleFassungen = versionDateFilter(fassungen, dateFilter).toSorted((a, b) =>
-    b.temporalCoverage.localeCompare(a.temporalCoverage),
+    (b.temporalCoverage ?? "").localeCompare(a.temporalCoverage ?? ""),
   );
 
   return visibleFassungen.map((fassung) => {

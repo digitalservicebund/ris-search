@@ -36,7 +36,7 @@ function hasBothDates(row: GesamtausgabeRow) {
 const rows = computed<GesamtausgabeRow[]>(() => {
   // newest Gesamtausgabe first
   const gesamtausgabenSorted = props.gesamtausgaben.toSorted((a, b) =>
-    b.temporalCoverage.localeCompare(a.temporalCoverage),
+    (b.temporalCoverage ?? "").localeCompare(a.temporalCoverage ?? ""),
   );
 
   return gesamtausgabenSorted.map((gesamtausgabe) => {

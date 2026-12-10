@@ -22,7 +22,7 @@ const route = useRoute();
 
 const gesamtausgabenSorted = computed(() =>
   (detailsContent?.gesamtausgaben ?? []).toSorted((a, b) =>
-    b.temporalCoverage.localeCompare(a.temporalCoverage),
+    (b.temporalCoverage ?? "").localeCompare(a.temporalCoverage ?? ""),
   ),
 );
 
@@ -44,7 +44,7 @@ const gesamtausgabeLink = computed(() => {
   };
 });
 
-function formatTemporalCoverage(temporalCoverage?: string) {
+function formatTemporalCoverage(temporalCoverage?: string | null) {
   const coverage = temporalCoverageToValidityInterval(temporalCoverage);
   const from = dateFormattedDDMMYYYY(coverage?.from);
   const to = dateFormattedDDMMYYYY(coverage?.to);

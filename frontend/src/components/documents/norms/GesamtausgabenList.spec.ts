@@ -163,6 +163,30 @@ describe("GesamtausgabenList", () => {
     expect(links[2]).not.toHaveAttribute("aria-current");
   });
 
+  it("lists gesamtausgaben without temporal coverage last", async () => {
+    // two of them, so that the sort also compares two entries without temporal coverage
+    const withoutCoverage = ["2040", "2041"].map(
+      (year) =>
+        ({
+          legislationIdentifier: `eli/bund/bgbl-1/2000/s001/${year}-01-01/1/deu`,
+          temporalCoverage: null,
+        }) as LegislationExpression,
+    );
+
+    await renderSuspended(GesamtausgabenList, {
+      props: {
+        currentLegislationIdentifier,
+        gesamtausgaben: [...withoutCoverage, ...gesamtausgaben],
+      },
+    });
+
+    const rows = screen.getAllByRole("listitem");
+    expect(rows).toHaveLength(5);
+    expect(within(rows[0]!).getByText("01.01.2031")).toBeInTheDocument();
+    expect(rows[3]).toHaveTextContent("Status: Unbekannt");
+    expect(rows[4]).toHaveTextContent("Status: Unbekannt");
+  });
+
   it("labels the status as unknown when it can't be determined", async () => {
     await renderSuspended(GesamtausgabenList, {
       props: {

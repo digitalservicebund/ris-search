@@ -1,4 +1,4 @@
-export function removeOuterParentheses(inputString?: string): string {
+export function removeOuterParentheses(inputString?: string | null): string {
   if (!inputString) {
     return "";
   }
