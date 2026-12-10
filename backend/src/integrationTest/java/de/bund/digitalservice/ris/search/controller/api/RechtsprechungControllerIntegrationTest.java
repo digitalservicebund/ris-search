@@ -486,12 +486,24 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should explain invalid documentNumber in JSON when the client accepts PDF and JSON")
-  void shouldReturnJsonErrorForInvalidDocumentNumberWhenPdfAndJsonAreAccepted() throws Exception {
+  @DisplayName("Should reject invalid documentNumber without body when the client prefers PDF")
+  void shouldReturnEmptyErrorForInvalidDocumentNumberWhenPdfIsAcceptedBeforeJson()
+      throws Exception {
     mockMvc
         .perform(
             get(getResourcePath("invalid", "pdf"))
                 .accept(MediaType.APPLICATION_PDF, MediaType.APPLICATION_JSON))
+        .andExpect(status().isUnprocessableContent())
+        .andExpect(content().string(""));
+  }
+
+  @Test
+  @DisplayName("Should explain invalid documentNumber in JSON when the client prefers JSON")
+  void shouldReturnJsonErrorForInvalidDocumentNumberWhenJsonIsAcceptedBeforePdf() throws Exception {
+    mockMvc
+        .perform(
+            get(getResourcePath("invalid", "pdf"))
+                .accept(MediaType.APPLICATION_JSON, MediaType.APPLICATION_PDF))
         .andExpect(status().isUnprocessableContent())
         .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
         .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"));

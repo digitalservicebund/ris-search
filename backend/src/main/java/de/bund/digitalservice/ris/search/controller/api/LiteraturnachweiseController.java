@@ -251,10 +251,6 @@ public class LiteraturnachweiseController {
       description = "Returns all files of a Literaturnachweis as a ZIP archive.")
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
-  @ApiResponse(
-      responseCode = "422",
-      description = "Invalid document number",
-      content = @Content(schema = @Schema))
   public ResponseEntity<StreamingResponseBody> getLiteraturnachweisAsZip(
       @DocumentNumber @Parameter(example = "XXLS201770751") @PathVariable String documentNumber) {
     List<String> keys = literatureService.getAllFilenamesByDocumentNumber(documentNumber);

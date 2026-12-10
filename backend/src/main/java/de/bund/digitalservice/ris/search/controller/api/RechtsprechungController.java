@@ -261,10 +261,6 @@ public class RechtsprechungController {
       description = "Returns a case law decision, including attachments, as a ZIP archive.")
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
-  @ApiResponse(
-      responseCode = "422",
-      description = "Invalid document number",
-      content = @Content(schema = @Schema))
   public ResponseEntity<StreamingResponseBody> getCaseLawDocumentationUnitAsZip(
       @DocumentNumber @Parameter(example = "STRE201770751") @PathVariable String documentNumber) {
 
@@ -299,10 +295,6 @@ public class RechtsprechungController {
               mediaType = MediaType.APPLICATION_PDF_VALUE,
               schema = @Schema(type = "string", format = "binary")))
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
-  @ApiResponse(
-      responseCode = "422",
-      description = "Invalid document number",
-      content = @Content(schema = @Schema))
   public ResponseEntity<byte[]> getCaseLawDocumentationUnitAsPdf(
       @DocumentNumber @Parameter(example = "STRE201770751") @PathVariable String documentNumber)
       throws ObjectStoreServiceException {
