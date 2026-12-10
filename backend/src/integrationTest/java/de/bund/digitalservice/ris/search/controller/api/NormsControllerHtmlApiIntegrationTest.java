@@ -21,6 +21,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -29,6 +30,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
@@ -214,5 +216,109 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
     String encodedMissing = "art-z%c2%a7%c2%a7%20999%20bis%201234";
     URI uri = URI.create(MANIFESTATION_URL_HTML.replace(".html", "/" + encodedMissing + ".html"));
     mockMvc.perform(get(uri).contentType(MediaType.TEXT_HTML)).andExpect(status().isNotFound());
+  }
+
+  @Nested
+  @TestPropertySource(properties = "html.serve-from-bucket.norm=true")
+  class ServeHtmlFromBucket {
+
+    static final String EXPRESSION_ELI = "eli/bund/bgbl-1/1991/s101/1991-01-01/1/deu";
+    static final String MANIFESTATION_ROOT = EXPRESSION_ELI + "/1991-01-01";
+    static final String STORED_HTML = "<html><body><p>Vorgerendert: äöüß §</p></body></html>";
+
+    // autowired here, the enclosing instance is bound to the context without the property
+    @Autowired private MockMvc mockMvc;
+
+    private void saveArticle(String eid) {
+      articlesRepository.save(
+          Article.builder()
+              .id(EXPRESSION_ELI + "/" + eid)
+              .documentType(LegislationPartType.ARTICLE)
+              .build());
+    }
+
+    @Test
+    @DisplayName("Should return the norm html stored in the bucket")
+    void shouldReturnNormHtmlFromBucket() throws Exception {
+      normsBucket.save(MANIFESTATION_ROOT + "/regelungstext-1.html", STORED_HTML);
+
+      mockMvc
+          .perform(get(MANIFESTATION_URL_HTML).contentType(MediaType.TEXT_HTML))
+          .andExpectAll(
+              status().isOk(),
+              content().contentType("text/html;charset=UTF-8"),
+              content().string(STORED_HTML));
+    }
+
+    @Test
+    @DisplayName("Should return 404 instead of transforming the norm xml when the html is missing")
+    void shouldReturn404WhenNormHtmlIsMissing() throws Exception {
+      addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
+
+      mockMvc
+          .perform(get(MANIFESTATION_URL_HTML).contentType(MediaType.TEXT_HTML))
+          .andExpectAll(
+              status().isNotFound(),
+              content().contentType("text/html;charset=UTF-8"),
+              content().string(containsString("<div>LegalDocML file not found</div>")));
+    }
+
+    @Test
+    @DisplayName("Should return the article html stored in the subtype folder of the bucket")
+    void shouldReturnArticleHtmlFromBucket() throws Exception {
+      saveArticle("art-z1");
+      normsBucket.save(MANIFESTATION_ROOT + "/regelungstext-1/art-z1.html", STORED_HTML);
+
+      mockMvc
+          .perform(
+              get(MANIFESTATION_URL_HTML.replace(".html", "/art-z1.html"))
+                  .contentType(MediaType.TEXT_HTML))
+          .andExpectAll(
+              status().isOk(),
+              content().contentType("text/html;charset=UTF-8"),
+              content().string(STORED_HTML));
+    }
+
+    @ParameterizedTest(name = "Should return the article html stored under the eId for {0}")
+    @MethodSource(
+        "de.bund.digitalservice.ris.search.controller.api.NormsControllerHtmlApiIntegrationTest#articleEidProvider")
+    void shouldReturnArticleHtmlWithSpecialCharacterEidFromBucket(
+        String articleEid, boolean isEncoded) throws Exception {
+      String eid = "art-z%c2%a7%c2%a7%204%20bis%2014";
+      saveArticle(eid);
+      normsBucket.save(MANIFESTATION_ROOT + "/regelungstext-1/" + eid + ".html", STORED_HTML);
+
+      String url = MANIFESTATION_URL_HTML.replace(".html", "/" + articleEid + ".html");
+      var request = isEncoded ? get(URI.create(url)) : get(url);
+      mockMvc
+          .perform(request.contentType(MediaType.TEXT_HTML))
+          .andExpectAll(status().isOk(), content().string(STORED_HTML));
+    }
+
+    @Test
+    @DisplayName(
+        "Should return 404 instead of transforming the norm xml when the article html is missing")
+    void shouldReturn404WhenArticleHtmlIsMissing() throws Exception {
+      addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
+      saveArticle("art-z1");
+
+      mockMvc
+          .perform(
+              get(MANIFESTATION_URL_HTML.replace(".html", "/art-z1.html"))
+                  .contentType(MediaType.TEXT_HTML))
+          .andExpect(status().isNotFound());
+    }
+
+    @Test
+    @DisplayName("Should return 404 when the article is not indexed, even if its html is stored")
+    void shouldReturn404WhenArticleIsNotIndexed() throws Exception {
+      normsBucket.save(MANIFESTATION_ROOT + "/regelungstext-1/art-z1.html", STORED_HTML);
+
+      mockMvc
+          .perform(
+              get(MANIFESTATION_URL_HTML.replace(".html", "/art-z1.html"))
+                  .contentType(MediaType.TEXT_HTML))
+          .andExpect(status().isNotFound());
+    }
   }
 }
