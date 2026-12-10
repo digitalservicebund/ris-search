@@ -1,6 +1,7 @@
 package de.bund.digitalservice.ris.search.controller.api;
 
 import de.bund.digitalservice.ris.search.config.ApiConfig;
+import de.bund.digitalservice.ris.search.config.ServerConfig;
 import de.bund.digitalservice.ris.search.mapper.DocumentResponseMapper;
 import de.bund.digitalservice.ris.search.mapper.SortParamsConverter;
 import de.bund.digitalservice.ris.search.models.api.parameters.NormsSearchParams;
@@ -42,9 +43,18 @@ public class AllDocumentsSearchController {
   protected static final Logger logger = LogManager.getLogger(AllDocumentsSearchController.class);
 
   private final AllDocumentsService allDocumentsService;
+  private final String jsonldContextPath;
 
-  public AllDocumentsSearchController(AllDocumentsService allDocumentsService) {
+  /**
+   * Constructs an instance of AllDocumentsSearchController.
+   *
+   * @param allDocumentsService a service to search across all document kinds
+   * @param serverConfig server configuration, used to build the URL of the JSON-LD context
+   */
+  public AllDocumentsSearchController(
+      AllDocumentsService allDocumentsService, ServerConfig serverConfig) {
     this.allDocumentsService = allDocumentsService;
+    this.jsonldContextPath = serverConfig.getBackEndUrl() + ApiConfig.Paths.JSONLD_CONTEXT;
   }
 
   /**
@@ -96,7 +106,9 @@ public class AllDocumentsSearchController {
 
       return ResponseEntity.ok()
           .contentType(MediaType.APPLICATION_JSON)
-          .body(DocumentResponseMapper.fromDomain(searchResult, ApiConfig.Paths.DOCUMENT));
+          .body(
+              DocumentResponseMapper.fromDomain(
+                  searchResult, ApiConfig.Paths.DOCUMENT, jsonldContextPath));
     } catch (UncategorizedElasticsearchException e) {
       logger.error("Unexpected Opensearch error during simple search.", e);
       throw e;

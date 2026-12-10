@@ -988,33 +988,33 @@ export interface components {
             /** @example KARE000000000 */
             documentNumber: string;
             /** @example ECLI:DE:FGRLP:1969:0905.IV85.68.0A */
-            ecli: string;
+            ecli: string | null;
             /** @example Überschrift */
-            headline?: string;
+            headline?: string | null;
             /** @example Titelzeile */
-            titleLine?: string;
+            titleLine?: string | null;
             /** @example Sonstiger Langtext */
-            otherLongText?: string;
+            otherLongText?: string | null;
             /** Format: date */
             decisionDate: string;
             /** @example BGH 123/23 */
             fileNumbers: string[];
             /** @example FG */
-            courtType?: string;
+            courtType?: string | null;
             /** @example Berlin */
-            location?: string;
+            location?: string | null;
             /** @example Urteil */
-            documentType?: string;
+            documentType?: string | null;
             /** @example Leitsatz */
-            outline?: string;
+            outline?: string | null;
             /** @example Gericht */
-            judicialBody?: string;
+            judicialBody?: string | null;
             /** @example LArbG Hamm */
-            courtName?: string;
+            courtName?: string | null;
             /** @example Beispielentscheidung */
             decisionName: string[];
             /** @example DEV-123 */
-            deviatingDocumentNumber: string[];
+            deviatingDocumentNumber: string[] | null;
             encoding: components["schemas"]["DocumentEncodingSchema"][];
             /** @example /v1/rechtsprechung/ECLI:DE:FGRLP:1969:0905.IV85.68.0A */
             "@id": string;
@@ -1054,10 +1054,10 @@ export interface components {
         PartialCollectionViewSchema: {
             /** @example hydra:PartialCollectionView */
             "@type"?: string;
-            first?: string;
-            previous?: string;
-            next?: string;
-            last?: string;
+            first?: string | null;
+            previous?: string | null;
+            next?: string | null;
+            last?: string | null;
         };
         SearchMemberSchemaCaseLawSearchSchema: {
             /** @example SearchResult */
@@ -2003,7 +2003,7 @@ export interface components {
              * @description Textual string indicating a time period in [ISO 8601 time interval format](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals)
              * @example 1998-02-06/..
              */
-            temporalCoverage: string;
+            temporalCoverage: string | null;
             /**
              * @description Amtliche Buchstabenabkürzung, if it exists. Otherwise ris-abkuerzung.
              * @example KakaoV 2003
@@ -2097,7 +2097,7 @@ export interface components {
              * @description Textual string indicating a time period in [ISO 8601 time interval format](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals)
              * @example 1998-02-06/..
              */
-            temporalCoverage: string;
+            temporalCoverage: string | null;
             /**
              * @description Specifies the type of the part of a Legislation Expression.
              * @enum {string}
@@ -2166,7 +2166,7 @@ export interface components {
              * @description Textual string indicating a time period in [ISO 8601 time interval format](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals)
              * @example 1998-02-06/..
              */
-            temporalCoverage: string;
+            temporalCoverage: string | null;
             /**
              * @description Whether the legislation expression is currently in force.
              * @enum {string}
@@ -2286,8 +2286,8 @@ export interface components {
             "@type"?: string;
             /** @description Will always be application/zip. */
             encodingFormat: string;
-            /** @description The url to download the zip file. */
-            contentUrl: string;
+            /** @description The url to download the zip file. Null if no zip file is available. */
+            contentUrl: string | null;
         };
         /** @description Represents <a href="https://schema.org/Dataset">schema.org/Dataset</a>. */
         ZipDataSetSchema: {
@@ -2339,7 +2339,7 @@ export interface components {
              * @description Textual string indicating a time period in [ISO 8601 time interval format](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals)
              * @example 1998-02-06/..
              */
-            temporalCoverage: string;
+            temporalCoverage: string | null;
             encoding?: components["schemas"]["LegislationObjectSchema"][];
             isPartOf?: components["schemas"]["IsPartOfReference"][];
         };
@@ -2597,6 +2597,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid document number format */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     getCaseLawDocumentationUnitAsXml: {
@@ -2652,6 +2659,13 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid document number format */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2731,6 +2745,13 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["ChangelogResponse"];
                 };
+            };
+            /** @description Missing or invalid query parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -2843,6 +2864,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid document number format */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     getLiteraturnachweisAsXml: {
@@ -2917,14 +2945,12 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Missing or invalid query parameters */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "*/*": components["schemas"]["ChangelogResponse"];
-                };
+                content?: never;
             };
         };
     };
@@ -3037,6 +3063,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid document number format */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     getLiteratureAsXml: {
@@ -3111,14 +3144,12 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Missing or invalid query parameters */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "*/*": components["schemas"]["ChangelogResponse"];
-                };
+                content?: never;
             };
         };
     };
@@ -3224,6 +3255,13 @@ export interface operations {
                     "application/json": components["schemas"]["LegislationExpressionSchema"];
                 };
             };
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Not Found */
             404: {
                 headers: {
@@ -3287,6 +3325,13 @@ export interface operations {
                     "text/html": string;
                 };
             };
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Not Found */
             404: {
                 headers: {
@@ -3347,6 +3392,13 @@ export interface operations {
                     "application/xml": string;
                 };
             };
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Not Found */
             404: {
                 headers: {
@@ -3404,6 +3456,13 @@ export interface operations {
                 content: {
                     "text/html": string;
                 };
+            };
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Not Found */
             404: {
@@ -3467,6 +3526,13 @@ export interface operations {
                     "*/*": string;
                 };
             };
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Not Found */
             404: {
                 headers: {
@@ -3523,6 +3589,13 @@ export interface operations {
                     "application/zip": components["schemas"]["StreamingResponseBody"];
                 };
             };
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Not Found */
             404: {
                 headers: {
@@ -3544,14 +3617,12 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Missing or invalid query parameters */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "*/*": components["schemas"]["ChangelogResponse"];
-                };
+                content?: never;
             };
         };
     };
@@ -3825,13 +3896,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description The JSON-LD context */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/ld+json": string;
+                    "application/ld+json": Record<string, never>;
                 };
             };
         };
@@ -4045,6 +4116,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid document number format */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     getAdministrativeDirectiveAsXml: {
@@ -4119,14 +4197,12 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Missing or invalid query parameters */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "*/*": components["schemas"]["ChangelogResponse"];
-                };
+                content?: never;
             };
         };
     };

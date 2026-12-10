@@ -15,25 +15,27 @@ public record CaseLawSearchSchema(
         String documentNumber,
     @Schema(
             example = "ECLI:DE:FGRLP:1969:0905.IV85.68.0A",
-            requiredMode = Schema.RequiredMode.REQUIRED)
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            nullable = true)
         String ecli,
-    @Schema(example = "Überschrift") String headline,
-    @Schema(example = "Titelzeile") String titleLine,
-    @Schema(example = "Sonstiger Langtext") String otherLongText,
+    @Schema(example = "Überschrift", nullable = true) String headline,
+    @Schema(example = "Titelzeile", nullable = true) String titleLine,
+    @Schema(example = "Sonstiger Langtext", nullable = true) String otherLongText,
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED) LocalDate decisionDate,
     @Schema(example = "BGH 123/23", requiredMode = Schema.RequiredMode.REQUIRED)
         List<String> fileNumbers,
-    @Schema(example = "FG") String courtType,
-    @Schema(example = "Berlin") String location,
-    @Schema(example = "Urteil") String documentType,
-    @Schema(example = "Leitsatz") String outline,
-    @Schema(example = "Gericht") String judicialBody,
-    @Schema(example = "LArbG Hamm") String courtName, // corresponds to courtKeyword
+    @Schema(example = "FG", nullable = true) String courtType,
+    @Schema(example = "Berlin", nullable = true) String location,
+    @Schema(example = "Urteil", nullable = true) String documentType,
+    @Schema(example = "Leitsatz", nullable = true) String outline,
+    @Schema(example = "Gericht", nullable = true) String judicialBody,
+    // corresponds to courtKeyword
+    @Schema(example = "LArbG Hamm", nullable = true) String courtName,
     @Schema(
             examples = {"Beispielentscheidung"},
             requiredMode = Schema.RequiredMode.REQUIRED)
         List<String> decisionName,
-    @Schema(example = "DEV-123", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(example = "DEV-123", requiredMode = Schema.RequiredMode.REQUIRED, nullable = true)
         List<String> deviatingDocumentNumber,
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED) List<DocumentEncodingSchema> encoding,
     // fields that aren't shared with CaseLawDocumentationUnit

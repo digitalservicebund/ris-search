@@ -63,6 +63,26 @@ class SwaggerIntegrationTest extends ContainersIntegrationBase {
                 Matchers.is("Legislation")))
         .andExpect(
             jsonPath(
+                "$.components.schemas.PartialCollectionViewSchema.properties.next.type",
+                Matchers.containsInAnyOrder("string", "null")))
+        .andExpect(
+            jsonPath(
+                "$.components.schemas.CaseLawSearchSchema.allOf[1].properties.deviatingDocumentNumber.type",
+                Matchers.containsInAnyOrder("array", "null")))
+        .andExpect(
+            jsonPath(
+                "$.components.schemas.ZipDataDownloadSchema.properties.contentUrl.type",
+                Matchers.containsInAnyOrder("string", "null")))
+        .andExpect(
+            jsonPath(
+                "$.paths['/v1/context.jsonld'].get.responses['200'].content['application/ld+json'].schema.type",
+                Matchers.is("object")))
+        .andExpect(
+            jsonPath(
+                "$.paths['/v1/rechtsprechung/changelog'].get.responses['422']",
+                Matchers.notNullValue()))
+        .andExpect(
+            jsonPath(
                 "$.tags[*].name",
                 Matchers.containsInAnyOrder(
                     "All documents",
