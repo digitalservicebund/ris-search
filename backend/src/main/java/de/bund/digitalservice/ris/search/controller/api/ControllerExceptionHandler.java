@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.nio.file.AccessDeniedException;
 import java.util.List;
 import java.util.Objects;
@@ -22,6 +23,7 @@ import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.NestedExceptionUtils;
+import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.data.elasticsearch.UncategorizedElasticsearchException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -34,6 +36,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -86,6 +89,8 @@ public class ControllerExceptionHandler {
    * errors from the exception and maps them to a list of custom error objects, which are included
    * in the error response. MethodArgumentNotValidException
    *
+   * <p>Endpoints that can't produce JSON, such as file downloads, respond with the status only.
+   *
    * @param ex the {@link HandlerMethodValidationException} is the exception raised when validating
    *     a method parameter individually.
    * @return a {@link ResponseEntity} containing a {@link CustomErrorResponse} object with the list
@@ -101,6 +106,10 @@ public class ControllerExceptionHandler {
               schema = @Schema(implementation = CustomErrorResponse.class)))
   public final ResponseEntity<CustomErrorResponse> handleHandlerMethodValidationException(
       HandlerMethodValidationException ex) {
+    if (!producesJson(ex.getMethod())) {
+      return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
+    }
+
     List<CustomError> errors =
         ex.getParameterValidationResults().stream()
             .flatMap(result -> {
@@ -150,6 +159,16 @@ public class ControllerExceptionHandler {
 
     CustomErrorResponse errorResponse = CustomErrorResponse.builder().errors(violations).build();
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+  }
+
+  private static boolean producesJson(Method handler) {
+    RequestMapping mapping =
+        AnnotatedElementUtils.findMergedAnnotation(handler, RequestMapping.class);
+    if (mapping == null || mapping.produces().length == 0) {
+      return true;
+    }
+    return MediaType.parseMediaTypes(List.of(mapping.produces())).stream()
+        .anyMatch(MediaType.APPLICATION_JSON::isCompatibleWith);
   }
 
   private CustomError getInvalidParameterError(String message, String field) {

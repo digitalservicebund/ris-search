@@ -258,8 +258,6 @@ class AdministrativeDirectiveControllerApiIntegrationTest extends ContainersInte
             get(ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE + "/invalid.zip")
                 .contentType(MediaType.valueOf("application/zip")))
         .andExpect(status().isUnprocessableContent())
-        .andExpect(jsonPath("$.errors[0].code").value("invalid_parameter_value"))
-        .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"))
-        .andExpect(jsonPath("$.errors[0].parameter").value("documentNumber"));
+        .andExpect(content().string(""));
   }
 }
