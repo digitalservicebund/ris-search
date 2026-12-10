@@ -1,4 +1,4 @@
-package de.bund.digitalservice.ris.search.validation;
+package de.bund.digitalservice.ris.search.controller.api.validation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

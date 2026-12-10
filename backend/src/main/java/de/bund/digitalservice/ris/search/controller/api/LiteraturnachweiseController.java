@@ -6,6 +6,7 @@ import de.bund.digitalservice.ris.html.service.xslt.SliLiteratureV1XsltTransform
 import de.bund.digitalservice.ris.html.service.xslt.UliLiteratureV1XsltTransformer;
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ServerConfig;
+import de.bund.digitalservice.ris.search.controller.api.validation.DocumentNumber;
 import de.bund.digitalservice.ris.search.exception.CustomValidationException;
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
 import de.bund.digitalservice.ris.search.mapper.ChangelogResponseMapper;
@@ -29,7 +30,6 @@ import de.bund.digitalservice.ris.search.schema.SearchMemberSchema;
 import de.bund.digitalservice.ris.search.service.ChangelogService;
 import de.bund.digitalservice.ris.search.service.LiteratureService;
 import de.bund.digitalservice.ris.search.utils.LuceneQueryTools;
-import de.bund.digitalservice.ris.search.validation.DocumentNumber;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;

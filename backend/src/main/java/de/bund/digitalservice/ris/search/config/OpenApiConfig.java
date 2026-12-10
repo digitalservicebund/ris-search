@@ -1,6 +1,6 @@
 package de.bund.digitalservice.ris.search.config;
 
-import de.bund.digitalservice.ris.search.validation.DocumentNumber;
+import de.bund.digitalservice.ris.search.controller.api.validation.DocumentNumber;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
