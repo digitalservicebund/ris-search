@@ -485,7 +485,7 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
     mockMvc
         .perform(
             get(ApiConfig.Paths.LITERATURE + "/invalid.zip")
-                .contentType(MediaType.valueOf("application/zip")))
+                .accept(MediaType.valueOf("application/zip")))
         .andExpect(status().isUnprocessableContent())
         .andExpect(content().string(""));
   }

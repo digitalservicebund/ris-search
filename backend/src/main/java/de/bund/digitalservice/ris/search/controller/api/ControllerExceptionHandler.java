@@ -10,11 +10,12 @@ import de.bund.digitalservice.ris.search.service.exception.XMLElementNotFoundExc
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.nio.file.AccessDeniedException;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import org.apache.catalina.connector.ClientAbortException;
@@ -23,8 +24,8 @@ import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.NestedExceptionUtils;
-import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.data.elasticsearch.UncategorizedElasticsearchException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -36,7 +37,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -87,16 +87,18 @@ public class ControllerExceptionHandler {
    * Handles exceptions of type {@link HandlerMethodValidationException} and returns a standardized
    * error response with HTTP status 422 (Unprocessable Entity). This method extracts validation
    * errors from the exception and maps them to a list of custom error objects, which are included
-   * in the error response. MethodArgumentNotValidException
+   * in the error response.
    *
-   * <p>Endpoints that can't produce JSON, such as file downloads, respond with the status only.
+   * <p>Clients that don't accept JSON, e.g. a PDF download requested with {@code Accept:
+   * application/pdf}, get the status only, since a JSON body couldn't be written for them.
    *
    * @param ex the {@link HandlerMethodValidationException} is the exception raised when validating
    *     a method parameter individually.
+   * @param request the request, whose {@code Accept} header decides whether a body is written
    * @return a {@link ResponseEntity} containing a {@link CustomErrorResponse} object with the list
    *     of validation errors and an HTTP status of 422 (Unprocessable Entity)
    */
-  @ExceptionHandler({HandlerMethodValidationException.class})
+  @ExceptionHandler(HandlerMethodValidationException.class)
   @ApiResponse(
       responseCode = "422",
       description = "Invalid request parameters",
@@ -105,8 +107,8 @@ public class ControllerExceptionHandler {
               mediaType = MediaType.APPLICATION_JSON_VALUE,
               schema = @Schema(implementation = CustomErrorResponse.class)))
   public final ResponseEntity<CustomErrorResponse> handleHandlerMethodValidationException(
-      HandlerMethodValidationException ex) {
-    if (!producesJson(ex.getMethod())) {
+      HandlerMethodValidationException ex, HttpServletRequest request) {
+    if (!acceptsJson(request)) {
       return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
     }
 
@@ -126,6 +128,13 @@ public class ControllerExceptionHandler {
 
     CustomErrorResponse errorResponse = CustomErrorResponse.builder().errors(errors).build();
     return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).body(errorResponse);
+  }
+
+  private static boolean acceptsJson(HttpServletRequest request) {
+    List<MediaType> accepted =
+        MediaType.parseMediaTypes(Collections.list(request.getHeaders(HttpHeaders.ACCEPT)));
+    return accepted.isEmpty()
+        || accepted.stream().anyMatch(MediaType.APPLICATION_JSON::isCompatibleWith);
   }
 
   /**
@@ -159,16 +168,6 @@ public class ControllerExceptionHandler {
 
     CustomErrorResponse errorResponse = CustomErrorResponse.builder().errors(violations).build();
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
-  }
-
-  private static boolean producesJson(Method handler) {
-    RequestMapping mapping =
-        AnnotatedElementUtils.findMergedAnnotation(handler, RequestMapping.class);
-    if (mapping == null || mapping.produces().length == 0) {
-      return true;
-    }
-    return MediaType.parseMediaTypes(List.of(mapping.produces())).stream()
-        .anyMatch(MediaType.APPLICATION_JSON::isCompatibleWith);
   }
 
   private CustomError getInvalidParameterError(String message, String field) {
