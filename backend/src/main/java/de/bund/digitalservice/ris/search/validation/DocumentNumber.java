@@ -6,13 +6,17 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
+import jakarta.validation.ReportAsSingleViolation;
+import jakarta.validation.constraints.Pattern;
 import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
 /** Validates that a string is a well-formed document number, e.g. "STRE201770751". */
 @Documented
-@Constraint(validatedBy = DocumentNumberValidator.class)
+@Pattern(regexp = DocumentNumber.PATTERN)
+@ReportAsSingleViolation
+@Constraint(validatedBy = {})
 @Target({PARAMETER, FIELD})
 @Retention(RUNTIME)
 public @interface DocumentNumber {
