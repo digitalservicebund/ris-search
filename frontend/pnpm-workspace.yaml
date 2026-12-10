@@ -16,3 +16,6 @@ publicHoistPattern:
   - "vite"
 
 savePrefix: ""
+
+overrides:
+  tar: "^8.0.2" # CVE-2026-140118 to CVE-2026-140252 (21 CVEs, fixed only in tar 8)

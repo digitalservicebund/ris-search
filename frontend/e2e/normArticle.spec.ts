@@ -120,9 +120,7 @@ test.describe("view norm article page", () => {
 
     await test.step("navigate back between single articles", async () => {
       const expressionEliUrl = "/gesetze/eli/bund/bgbl-1/2000/s1016/2023-04-26/10/deu";
-      await page.goto(`${expressionEliUrl}/art-z3`, {
-        waitUntil: "commit",
-      });
+      await navigate(page, `${expressionEliUrl}/art-z3`);
       const h2Art3Back = page
         .getByRole("main")
         .getByRole("heading", { name: /§\s*3\s+Kennzeichnung/i })
