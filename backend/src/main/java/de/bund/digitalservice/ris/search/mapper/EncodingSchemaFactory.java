@@ -23,6 +23,7 @@ public class EncodingSchemaFactory {
   public enum SchemaType {
     HTML("html"),
     XML("xml"),
+    PDF("pdf"),
     ZIP("zip");
 
     public final String value;
@@ -44,6 +45,7 @@ public class EncodingSchemaFactory {
     return switch (type) {
       case HTML -> MediaType.TEXT_HTML_VALUE;
       case XML -> MediaType.APPLICATION_XML_VALUE;
+      case PDF -> MediaType.APPLICATION_PDF_VALUE;
       case ZIP -> "application/zip";
     };
   }
@@ -101,8 +103,23 @@ public class EncodingSchemaFactory {
    *     documents
    */
   public static List<DocumentEncodingSchema> documentEncodingSchemas(String baseUrl) {
-    return Arrays.stream(SchemaType.values())
-        .map(type -> documentEncodingSchema(type, baseUrl))
-        .toList();
+    return documentEncodingSchemas(baseUrl, SchemaType.HTML, SchemaType.XML, SchemaType.ZIP);
+  }
+
+  /**
+   * Generates a list of case law encoding schemas based on the provided base URL. In addition to
+   * the formats of other documents, case law is available as PDF.
+   *
+   * @param baseUrl the base URL to be used for constructing the encoding schema attributes
+   * @return a list of {@code DocumentEncodingSchema} representing the encoding schemas for case law
+   */
+  public static List<DocumentEncodingSchema> caseLawEncodingSchemas(String baseUrl) {
+    return documentEncodingSchemas(
+        baseUrl, SchemaType.HTML, SchemaType.XML, SchemaType.PDF, SchemaType.ZIP);
+  }
+
+  private static List<DocumentEncodingSchema> documentEncodingSchemas(
+      String baseUrl, SchemaType... types) {
+    return Arrays.stream(types).map(type -> documentEncodingSchema(type, baseUrl)).toList();
   }
 }

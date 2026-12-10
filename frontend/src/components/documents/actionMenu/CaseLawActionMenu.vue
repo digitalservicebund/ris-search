@@ -15,11 +15,12 @@ const actions = computed(() => {
   const permalink = requestUrl.href;
 
   const xmlUrl = useBackendUrl(getEncodingURL(rechtsprechung?.encoding, "application/xml"));
+  const pdfUrl = useBackendUrl(getEncodingURL(rechtsprechung?.encoding, "application/pdf"));
 
   return [
     useCopyUrlActionItem(permalink),
     usePrintActionItem(),
-    usePdfActionItem(),
+    usePdfActionItem(pdfUrl),
     useXmlActionItem(xmlUrl),
   ];
 });

@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import {
   testCopyLinkButton,
-  testPdfButton,
+  testPdfDownload,
   testPrintButton,
   testXmlButton,
 } from "./utils/actionMenuHelper";
@@ -154,8 +154,8 @@ test.describe("actions menu", () => {
     testPrintButton("/gerichtsentscheidungen/JURE200030030");
   });
 
-  test.describe("can't use PDF action as it is disabled", () => {
-    testPdfButton("/gerichtsentscheidungen/JURE200030030");
+  test.describe("can download the decision as PDF", { tag: ["@RISDEV-13476"] }, () => {
+    testPdfDownload("/gerichtsentscheidungen/JURE200030030", "JURE200030030.pdf");
   });
 
   test.describe("can use XML action to view caselaw xml file", () => {

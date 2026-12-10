@@ -121,7 +121,7 @@ public class CaseLawSearchSchemaMapper {
         // .publicationStatus(doc.publicationStatus())
         // fields with different name
         .courtName(doc.courtKeyword())
-        .encoding(EncodingSchemaFactory.documentEncodingSchemas(entityURI))
+        .encoding(EncodingSchemaFactory.caseLawEncodingSchemas(entityURI))
         // end
         .build();
   }

@@ -191,11 +191,21 @@ describe("anyDocument", () => {
       encodingFormat: "text/html",
       contentUrl: "/v1/placeholder/docNumber.html",
     };
-    const encodingArray = [zipEncoding, xmlEncoding, htmlEncoding] as DocumentEncodingSchema[];
+    const pdfEncoding: Partial<DocumentEncodingSchema> = {
+      encodingFormat: "application/pdf",
+      contentUrl: "/v1/placeholder/docNumber.pdf",
+    };
+    const encodingArray = [
+      zipEncoding,
+      xmlEncoding,
+      htmlEncoding,
+      pdfEncoding,
+    ] as DocumentEncodingSchema[];
     it("returns the URL for a matching format", () => {
       expect(getEncodingURL(encodingArray, "application/zip")).toBe(zipEncoding.contentUrl);
       expect(getEncodingURL(encodingArray, "application/xml")).toBe(xmlEncoding.contentUrl);
       expect(getEncodingURL(encodingArray, "text/html")).toBe(htmlEncoding.contentUrl);
+      expect(getEncodingURL(encodingArray, "application/pdf")).toBe(pdfEncoding.contentUrl);
     });
     it("returns undefined for non-matching format", () => {
       expect(getEncodingURL(encodingArray, "application/json")).toBeUndefined();
