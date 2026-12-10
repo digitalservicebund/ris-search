@@ -33,7 +33,7 @@ export function formatDocumentKind(documentKind: DocumentKind): string {
  *   coverage
  */
 export function formatNormValidity(
-  temporalCoverage: string | undefined,
+  temporalCoverage: string | null | undefined,
 ): { label: string; color: BadgeColor } | undefined {
   let interval;
   try {

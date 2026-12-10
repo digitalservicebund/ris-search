@@ -1,6 +1,7 @@
 package de.bund.digitalservice.ris.search.controller.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -49,6 +50,16 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
   }
 
   @Autowired private MockMvc mockMvc;
+
+  @Test
+  void shouldSetJsonLdContext() throws Exception {
+    mockMvc
+        .perform(
+            get(ApiConfig.Paths.DOCUMENT_ADVANCED_SEARCH + "?query=TITEL:Test")
+                .contentType(MediaType.APPLICATION_JSON))
+        .andExpectAll(
+            status().isOk(), jsonPath("$['@context']", endsWith(ApiConfig.Paths.JSONLD_CONTEXT)));
+  }
 
   static String buildAdvancedQuery(String key, String value) {
     return "?query=%s:%s".formatted(key, value);

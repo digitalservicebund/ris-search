@@ -62,6 +62,7 @@ public class AdvancedSearchController {
    * Constructs an instance of AdvancedSearchController with the provided services.
    *
    * @param advancedSearchService a service to advanced search
+   * @param serverConfig server configuration, used to build the URL of the JSON-LD context
    */
   @Autowired
   public AdvancedSearchController(
@@ -100,7 +101,9 @@ public class AdvancedSearchController {
           advancedSearchService.searchAll(query, sortedPageable);
       return ResponseEntity.ok()
           .contentType(MediaType.APPLICATION_JSON)
-          .body(DocumentResponseMapper.fromDomain(page, ApiConfig.Paths.DOCUMENT_ADVANCED_SEARCH));
+          .body(
+              DocumentResponseMapper.fromDomain(
+                  page, ApiConfig.Paths.DOCUMENT_ADVANCED_SEARCH, jsonldContextPath));
     } catch (UncategorizedElasticsearchException e) {
       LuceneQueryTools.checkForInvalidQuery(e);
       throw e;

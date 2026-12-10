@@ -65,7 +65,7 @@ export function getValidityStatus(validityInterval?: ValidityInterval): Validity
   return undefined;
 }
 
-type WithTemporalCoverage = { temporalCoverage?: string };
+type WithTemporalCoverage = { temporalCoverage?: string | null };
 
 export function getVersionValidFrom(version: WithTemporalCoverage) {
   const interval = temporalCoverageToValidityInterval(version.temporalCoverage);
@@ -162,7 +162,10 @@ export function getMostRelevantExpression(
   }
 
   const referenceDate = getCurrentDateInGermanyFormatted();
-  const [future, past] = partition(expressions, (item) => item.temporalCoverage >= referenceDate);
+  const [future, past] = partition(
+    expressions,
+    (item) => (item.temporalCoverage ?? "") >= referenceDate,
+  );
 
   if (future.length > 0) {
     return sortBy(future, "legislationLegalForce")[0]?.legislationIdentifier;
@@ -178,7 +181,7 @@ export function getNormMetadataItems({
   temporalCoverage,
 }: {
   abbreviation: string;
-  temporalCoverage: string;
+  temporalCoverage: string | null;
 }): MetadataItem[] {
   const validityInterval = temporalCoverageToValidityInterval(temporalCoverage);
 

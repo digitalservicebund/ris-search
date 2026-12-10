@@ -5,7 +5,7 @@ import { normalizeSpaces } from "~/utils/textFormatting";
 export type UseArticleSeoInput = {
   abbreviation?: string;
   name?: string;
-  temporalCoverage?: string;
+  temporalCoverage?: string | null;
   /** Text of the article heading */
   headline?: string;
   /** Text of the first paragraph of the article */
@@ -27,7 +27,7 @@ export function useArticleSeo({
   });
 }
 
-function buildTitle(abbreviation?: string, name?: string, temporalCoverage?: string) {
+function buildTitle(abbreviation?: string, name?: string, temporalCoverage?: string | null) {
   const paragraphNumber = name ? `, ${name}` : "";
   const validityIntervalLabel = buildValidityTitleLabel(
     temporalCoverageToValidityInterval(temporalCoverage),

@@ -1,7 +1,7 @@
 import type { LegislationExpression } from "~/types/api";
 import { dateFormattedDDMMYYYY } from "~/utils/dateFormatting";
 
-export function tocHeadlineAdditionLabel(temporalCoverage: string | undefined) {
+export function tocHeadlineAdditionLabel(temporalCoverage: string | null | undefined) {
   const coverage = temporalCoverageToValidityInterval(temporalCoverage);
   const from = dateFormattedDDMMYYYY(coverage?.from);
   const to = dateFormattedDDMMYYYY(coverage?.to);

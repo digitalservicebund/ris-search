@@ -1540,6 +1540,16 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "400" : {
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1671,6 +1681,16 @@
                 }
               }
             }
+          },
+          "400" : {
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1786,6 +1806,16 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "400" : {
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1905,6 +1935,16 @@
                 "schema" : {
                   "type" : "string",
                   "example" : "<div>LegalDocML file not found</div>"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
                 }
               }
             }
@@ -2032,6 +2072,16 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "400" : {
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -2138,6 +2188,16 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "400" : {
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -2681,12 +2741,11 @@
             }
           },
           "200" : {
-            "description" : "OK",
+            "description" : "The JSON-LD context",
             "content" : {
               "application/ld+json" : {
                 "schema" : {
-                  "type" : "string",
-                  "format" : "binary"
+                  "type" : "object"
                 }
               }
             }
@@ -3247,7 +3306,7 @@
               "example" : "KARE000000000"
             },
             "ecli" : {
-              "type" : "string",
+              "type" : [ "string", "null" ],
               "example" : "ECLI:DE:FGRLP:1969:0905.IV85.68.0A"
             },
             "headline" : {
@@ -3255,11 +3314,11 @@
               "example" : "Überschrift"
             },
             "titleLine" : {
-              "type" : "string",
+              "type" : [ "string", "null" ],
               "example" : "Titelzeile"
             },
             "otherLongText" : {
-              "type" : "string",
+              "type" : [ "string", "null" ],
               "example" : "Sonstiger Langtext"
             },
             "decisionDate" : {
@@ -3278,7 +3337,7 @@
               "example" : "FG"
             },
             "location" : {
-              "type" : "string",
+              "type" : [ "string", "null" ],
               "example" : "Berlin"
             },
             "documentType" : {
@@ -3286,15 +3345,15 @@
               "example" : "Urteil"
             },
             "outline" : {
-              "type" : "string",
+              "type" : [ "string", "null" ],
               "example" : "Leitsatz"
             },
             "judicialBody" : {
-              "type" : "string",
+              "type" : [ "string", "null" ],
               "example" : "Gericht"
             },
             "courtName" : {
-              "type" : "string",
+              "type" : [ "string", "null" ],
               "example" : "LArbG Hamm"
             },
             "decisionName" : {
@@ -3305,8 +3364,8 @@
               }
             },
             "deviatingDocumentNumber" : {
-              "type" : "array",
-              "example" : "DEV-123",
+              "type" : [ "array", "null" ],
+              "example" : [ "DEV-123" ],
               "items" : {
                 "type" : "string"
               }
@@ -3392,16 +3451,16 @@
             "example" : "hydra:PartialCollectionView"
           },
           "first" : {
-            "type" : "string"
+            "type" : [ "string", "null" ]
           },
           "previous" : {
-            "type" : "string"
+            "type" : [ "string", "null" ]
           },
           "next" : {
-            "type" : "string"
+            "type" : [ "string", "null" ]
           },
           "last" : {
-            "type" : "string"
+            "type" : [ "string", "null" ]
           }
         }
       },
@@ -4890,7 +4949,7 @@
               "description" : "The work the expression is based on"
             },
             "temporalCoverage" : {
-              "type" : "string",
+              "type" : [ "string", "null" ],
               "description" : "Textual string indicating a time period in [ISO 8601 time interval format](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals)\n",
               "example" : "1998-02-06/.."
             },
@@ -5012,6 +5071,31 @@
         },
         "required" : [ "item", "textMatches" ]
       },
+      "CustomError" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "parameter" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CustomErrorResponse" : {
+        "type" : "object",
+        "properties" : {
+          "errors" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CustomError"
+            }
+          }
+        }
+      },
       "LegislationExpressionPartSchema" : {
         "type" : "object",
         "description" : "A specific part of a legislation expression",
@@ -5040,7 +5124,7 @@
             "example" : "Beginn der Rechtsfähigkeit"
           },
           "temporalCoverage" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Textual string indicating a time period in [ISO 8601 time interval format](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals)\n",
             "example" : "1998-02-06/.."
           },
@@ -5135,7 +5219,7 @@
             "example" : "eli/bund/bgbl-1/1975/s1760/1998-01-29/10/deu"
           },
           "temporalCoverage" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Textual string indicating a time period in [ISO 8601 time interval format](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals)\n",
             "example" : "1998-02-06/.."
           },
@@ -5391,8 +5475,8 @@
             "description" : "Will always be application/zip."
           },
           "contentUrl" : {
-            "type" : "string",
-            "description" : "The url to download the zip file."
+            "type" : [ "string", "null" ],
+            "description" : "The url to download the zip file. Null if no zip file is available."
           }
         },
         "required" : [ "contentUrl", "encodingFormat" ]
@@ -5479,7 +5563,7 @@
             "example" : "§ 1"
           },
           "temporalCoverage" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Textual string indicating a time period in [ISO 8601 time interval format](https://en.wikipedia.org/wiki/ISO_8601#Time_intervals)\n",
             "example" : "1998-02-06/.."
           },

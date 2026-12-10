@@ -5,7 +5,7 @@ import { formatArray, isNotBlank, truncateAtWord } from "~/utils/textFormatting"
 
 export type SecondaryTitleInput = {
   decisionNames: string[];
-  titleLine?: string;
+  titleLine?: string | null;
 };
 
 export function getCaselawSecondaryTitle(

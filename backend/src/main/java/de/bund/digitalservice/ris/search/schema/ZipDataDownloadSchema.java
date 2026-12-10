@@ -21,8 +21,9 @@ public record ZipDataDownloadSchema(
             requiredMode = Schema.RequiredMode.REQUIRED)
         String encodingFormat,
     @Schema(
-            description = "The url to download the zip file.",
-            requiredMode = Schema.RequiredMode.REQUIRED)
+            description = "The url to download the zip file. Null if no zip file is available.",
+            requiredMode = Schema.RequiredMode.REQUIRED,
+            nullable = true)
         String contentUrl)
     implements JsonldResource {
   @Override

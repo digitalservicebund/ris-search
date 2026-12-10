@@ -163,6 +163,40 @@ describe("GesamtausgabenList", () => {
     expect(links[2]).not.toHaveAttribute("aria-current");
   });
 
+  it("shows gesamtausgaben without temporal coverage as unknown, but linked", async () => {
+    // Two of them next to dated ones, so that the sort compares entries with and without
+    // temporal coverage on both sides
+    const withoutCoverage = ["2040", "2041"].map(
+      (year) =>
+        ({
+          legislationIdentifier: `eli/bund/bgbl-1/2000/s001/${year}-01-01/1/deu`,
+          temporalCoverage: null,
+        }) as LegislationExpression,
+    );
+
+    await renderSuspended(GesamtausgabenList, {
+      props: {
+        currentLegislationIdentifier,
+        gesamtausgaben: [...withoutCoverage, ...gesamtausgaben],
+      },
+    });
+
+    expect(screen.getAllByRole("listitem")).toHaveLength(5);
+
+    for (const { legislationIdentifier } of withoutCoverage) {
+      const link = screen
+        .getAllByRole("link")
+        .find((element) => element.getAttribute("href") === `/gesetze/${legislationIdentifier}`);
+      expect(link).toBeDefined();
+
+      const row = link!.closest("li")!;
+      expect(row).toHaveTextContent("Status: Unbekannt");
+      expect(within(row).getAllByText("—")).toHaveLength(2);
+      expect(within(row).queryByText("–")).not.toBeInTheDocument();
+      expect(link).not.toHaveAttribute("aria-current");
+    }
+  });
+
   it("labels the status as unknown when it can't be determined", async () => {
     await renderSuspended(GesamtausgabenList, {
       props: {

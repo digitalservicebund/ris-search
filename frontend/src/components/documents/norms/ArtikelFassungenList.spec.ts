@@ -17,7 +17,7 @@ vi.mock("~/plugins/risBackend", () => ({
   extendOnRequest: (...cbs: FetchHook[]) => cbs,
 }));
 
-function createFassung(identifier: string, temporalCoverage: string): ArtikelFassung {
+function createFassung(identifier: string, temporalCoverage: string | null): ArtikelFassung {
   return {
     "@id": identifier,
     eId: "art-1",
@@ -82,6 +82,12 @@ function props(fassungen: ArtikelFassung[] = [pastFassung, currentFassung, futur
   };
 }
 
+function rowsWithoutDates() {
+  return screen
+    .getAllByRole("listitem")
+    .filter((row) => within(row).queryAllByText(/\d{2}\.\d{2}\.\d{4}/).length === 0);
+}
+
 describe("ArtikelFassungenList", () => {
   beforeEach(() => {
     mockFetch.mockReset();
@@ -107,6 +113,40 @@ describe("ArtikelFassungenList", () => {
 
     expect(within(rows[2]!).getByText("05.01.2000")).toBeInTheDocument();
     expect(within(rows[2]!).getByText("31.12.2019")).toBeInTheDocument();
+  });
+
+  describe("with fassungen without temporal coverage", () => {
+    // Two of them next to dated ones, so that the sort compares entries with and without
+    // temporal coverage on both sides
+    const fassungenWithoutCoverage = ["2040", "2041"].map((year) =>
+      createFassung(`eli/bund/bgbl-1/2000/s001/${year}-01-01/1/deu#art-1`, null),
+    );
+
+    it("shows a placeholder for both dates", async () => {
+      await renderSuspended(ArtikelFassungenList, {
+        props: props([...fassungenWithoutCoverage, pastFassung, futureFassung]),
+      });
+
+      expect(screen.getAllByRole("listitem")).toHaveLength(4);
+      const rows = rowsWithoutDates();
+      expect(rows).toHaveLength(2);
+      for (const row of rows) {
+        expect(within(row).getAllByText("—")).toHaveLength(2);
+      }
+    });
+
+    it("still loads the content when such a fassung is expanded", async () => {
+      mockBackend();
+      const user = userEvent.setup();
+      await renderSuspended(ArtikelFassungenList, {
+        props: props([...fassungenWithoutCoverage, pastFassung, futureFassung]),
+      });
+
+      const row = rowsWithoutDates()[0]!;
+      await user.click(within(row).getAllByText("—")[0]!);
+
+      expect(await within(row).findByText("Norm content")).toBeVisible();
+    });
   });
 
   it("joins the dates with a dash when both exist", async () => {
