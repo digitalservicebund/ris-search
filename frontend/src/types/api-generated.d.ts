@@ -972,6 +972,14 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        CustomError: {
+            code?: string;
+            message?: string;
+            parameter?: string;
+        };
+        CustomErrorResponse: {
+            errors?: components["schemas"]["CustomError"][];
+        };
         StatisticsApiSchema: {
             legislation: components["schemas"]["StatisticsCountSchema"];
             rechtsprechung: components["schemas"]["StatisticsCountSchema"];
@@ -2261,14 +2269,6 @@ export interface components {
             item: components["schemas"]["AdministrativeDirectiveSearchSchema"];
             textMatches: components["schemas"]["TextMatchSchema"][];
         };
-        CustomError: {
-            code?: string;
-            message?: string;
-            parameter?: string;
-        };
-        CustomErrorResponse: {
-            errors?: components["schemas"]["CustomError"][];
-        };
         /** @description Represents a <a href="https://schema.org/DataCatalog">schema.org/DataCatalog</a>. */
         ZipDataCatalogSchema: {
             /** @example https://schema.org/ */
@@ -2447,6 +2447,15 @@ export interface operations {
                     "application/json": components["schemas"]["StatisticsApiSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     searchRechtsprechung: {
@@ -2496,6 +2505,15 @@ export interface operations {
                     "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaCaseLawSearchSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -2533,6 +2551,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getImage: {
@@ -2567,6 +2594,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getCaseLawDocumentationUnitAsZip: {
@@ -2592,6 +2628,13 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid document number */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2627,6 +2670,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getCaseLawDocumentationUnitAsPdf: {
@@ -2652,6 +2704,13 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid document number */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2687,6 +2746,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getRechtsprechungCourts: {
@@ -2707,6 +2775,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CourtSearchResult"][];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -2730,6 +2807,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -2776,6 +2862,15 @@ export interface operations {
                     "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaLiteratureSearchSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -2813,6 +2908,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getLiteraturnachweisAsZip: {
@@ -2838,6 +2942,13 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid document number */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2873,6 +2984,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getLiteraturnachweisAsHtml: {
@@ -2903,6 +3023,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getChangelogs_1: {
@@ -2924,6 +3053,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -2970,6 +3108,15 @@ export interface operations {
                     "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaLiteratureSearchSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -3007,6 +3154,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getLiteratureDocumentAsZip: {
@@ -3032,6 +3188,13 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid document number */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3067,6 +3230,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getLiteratureAsHtml: {
@@ -3097,6 +3269,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getChangelogs_2: {
@@ -3118,6 +3299,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -3171,13 +3361,13 @@ export interface operations {
                     "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaLegislationExpressionSearchSchema"];
                 };
             };
-            /** @description Unprocessable Content */
+            /** @description Invalid request parameters */
             422: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaLegislationExpressionSearchSchema"];
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -3230,6 +3420,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
             };
         };
     };
@@ -3296,6 +3495,15 @@ export interface operations {
                     "text/html": string;
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getLegislationSubtypeAsXml: {
@@ -3353,6 +3561,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
             };
         };
     };
@@ -3412,6 +3629,15 @@ export interface operations {
                 };
                 content: {
                     "text/html": string;
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -3474,6 +3700,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getLegislationSubtypeAsZip: {
@@ -3530,6 +3765,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getChangelogs_3: {
@@ -3551,6 +3795,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -3597,6 +3850,15 @@ export interface operations {
                     "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaAbstractDocumentSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -3637,6 +3899,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaAbstractDocumentSchema"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
             /** @description Internal Server Error */
@@ -3681,6 +3952,15 @@ export interface operations {
                     "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaCaseLawSearchSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -3721,6 +4001,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaLiteratureSearchSchema"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
             /** @description Internal Server Error */
@@ -3765,6 +4054,15 @@ export interface operations {
                     "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaLegislationExpressionSearchSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -3807,6 +4105,15 @@ export interface operations {
                     "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaAdministrativeDirectiveSearchSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -3834,6 +4141,15 @@ export interface operations {
                     "application/ld+json": string;
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     handleRemovedEndpoint: {
@@ -3852,6 +4168,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CustomErrorResponse"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -3874,6 +4199,15 @@ export interface operations {
                     "*/*": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getBulkZipLinks: {
@@ -3892,6 +4226,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ZipDataCatalogSchema"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -3916,6 +4259,15 @@ export interface operations {
                     "*/*": components["schemas"]["CollectionSchemaLegislationExpressionSearchSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getArticleVersionsByRevision: {
@@ -3936,6 +4288,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CollectionSchemaArticleVersionSchema"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };
@@ -3978,6 +4339,15 @@ export interface operations {
                     "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaAdministrativeDirectiveSearchSchema"];
                 };
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -4015,6 +4385,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getAdministrativeDirectiveAsZip: {
@@ -4040,6 +4419,13 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid document number */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4075,6 +4461,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getAdministrativeDirectiveAsHtml: {
@@ -4105,6 +4500,15 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
         };
     };
     getChangelogs_4: {
@@ -4126,6 +4530,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
+            /** @description Invalid request parameters */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
         };

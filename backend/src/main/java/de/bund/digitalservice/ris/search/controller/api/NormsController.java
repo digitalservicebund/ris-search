@@ -155,7 +155,6 @@ public class NormsController {
           ```
           """)
   @ApiResponse(responseCode = "200")
-  @ApiResponse(responseCode = "422")
   public CollectionSchema<SearchMemberSchema<LegislationExpressionSearchSchema>> searchAndFilter(
       @ParameterObject NormsSearchParams normsSearchParams,
       @ParameterObject UniversalSearchParams universalSearchParams,

@@ -263,6 +263,10 @@ public class LiteratureController {
       description = "Returns all literature document files as a ZIP archive.")
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  @ApiResponse(
+      responseCode = "422",
+      description = "Invalid document number",
+      content = @Content(schema = @Schema))
   public ResponseEntity<StreamingResponseBody> getLiteratureDocumentAsZip(
       @DocumentNumber @Parameter(example = "XXLS201770751") @PathVariable String documentNumber) {
 

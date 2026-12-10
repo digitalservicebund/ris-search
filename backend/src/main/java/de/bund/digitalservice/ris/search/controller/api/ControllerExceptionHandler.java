@@ -7,6 +7,9 @@ import de.bund.digitalservice.ris.search.exception.OpenSearchTermLimitExceeded;
 import de.bund.digitalservice.ris.search.models.errors.CustomError;
 import de.bund.digitalservice.ris.search.models.errors.CustomErrorResponse;
 import de.bund.digitalservice.ris.search.service.exception.XMLElementNotFoundException;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.io.IOException;
@@ -89,6 +92,13 @@ public class ControllerExceptionHandler {
    *     of validation errors and an HTTP status of 422 (Unprocessable Entity)
    */
   @ExceptionHandler({HandlerMethodValidationException.class})
+  @ApiResponse(
+      responseCode = "422",
+      description = "Invalid request parameters",
+      content =
+          @Content(
+              mediaType = MediaType.APPLICATION_JSON_VALUE,
+              schema = @Schema(implementation = CustomErrorResponse.class)))
   public final ResponseEntity<CustomErrorResponse> handleHandlerMethodValidationException(
       HandlerMethodValidationException ex) {
     List<CustomError> errors =
