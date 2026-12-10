@@ -29,6 +29,7 @@ import de.bund.digitalservice.ris.search.schema.SearchMemberSchema;
 import de.bund.digitalservice.ris.search.service.ChangelogService;
 import de.bund.digitalservice.ris.search.service.LiteratureService;
 import de.bund.digitalservice.ris.search.utils.LuceneQueryTools;
+import de.bund.digitalservice.ris.search.validation.DocumentNumber;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -36,7 +37,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Pattern;
 import java.util.List;
 import java.util.Optional;
 import org.springdoc.core.annotations.ParameterObject;
@@ -264,10 +264,7 @@ public class LiteratureController {
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
   public ResponseEntity<StreamingResponseBody> getLiteratureDocumentAsZip(
-      @Pattern(regexp = "^[a-zA-Z]{4}\\d{9}$", message = "Invalid document number format")
-          @Parameter(example = "XXLS201770751")
-          @PathVariable
-          String documentNumber) {
+      @DocumentNumber @Parameter(example = "XXLS201770751") @PathVariable String documentNumber) {
 
     String filename = documentNumber + ".zip";
     List<String> keys = literatureService.getAllFilenamesByDocumentNumber(documentNumber);

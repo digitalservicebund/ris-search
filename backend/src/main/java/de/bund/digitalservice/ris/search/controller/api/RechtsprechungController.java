@@ -29,6 +29,7 @@ import de.bund.digitalservice.ris.search.schema.SearchMemberSchema;
 import de.bund.digitalservice.ris.search.service.CaseLawService;
 import de.bund.digitalservice.ris.search.service.ChangelogService;
 import de.bund.digitalservice.ris.search.utils.LuceneQueryTools;
+import de.bund.digitalservice.ris.search.validation.DocumentNumber;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -36,7 +37,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Pattern;
 import java.io.IOException;
 import java.net.URLConnection;
 import java.util.List;
@@ -262,10 +262,7 @@ public class RechtsprechungController {
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
   public ResponseEntity<StreamingResponseBody> getCaseLawDocumentationUnitAsZip(
-      @Pattern(regexp = "^[a-zA-Z]{4}\\d{9}$", message = "Invalid document number format")
-          @Parameter(example = "STRE201770751")
-          @PathVariable
-          String documentNumber) {
+      @DocumentNumber @Parameter(example = "STRE201770751") @PathVariable String documentNumber) {
 
     String filename = documentNumber + ".zip";
     List<String> keys = caseLawService.getAllFilenamesByDocumentNumber(documentNumber);
@@ -299,10 +296,7 @@ public class RechtsprechungController {
               schema = @Schema(type = "string", format = "binary")))
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
   public ResponseEntity<byte[]> getCaseLawDocumentationUnitAsPdf(
-      @Pattern(regexp = "^[a-zA-Z]{4}\\d{9}$", message = "Invalid document number format")
-          @Parameter(example = "STRE201770751")
-          @PathVariable
-          String documentNumber)
+      @DocumentNumber @Parameter(example = "STRE201770751") @PathVariable String documentNumber)
       throws ObjectStoreServiceException {
 
     String filename = documentNumber + ".pdf";
