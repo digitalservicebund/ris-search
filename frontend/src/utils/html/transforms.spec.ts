@@ -1,10 +1,46 @@
 import { takeElements } from "./extract";
 import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "./processHtml";
-import { insertLineBreaksBetweenBracketedBlocks, rewriteLinks } from "./transforms";
+import {
+  insertLineBreaksBetweenBracketedBlocks,
+  resolveImageSources,
+  rewriteLinks,
+} from "./transforms";
 
 function parse(html: string) {
   return new DOMParser().parseFromString(html, "text/html");
 }
+
+describe("resolveImageSources", () => {
+  it("resolves relative sources against the base url", () => {
+    const document = parse('<img src="externe-ressource-1.png">');
+
+    resolveImageSources("https://example.com/v1/legislation/regelungstext-1.html")(
+      document,
+      undefined,
+    );
+
+    expect(document.body.innerHTML).toBe(
+      '<img src="https://example.com/v1/legislation/externe-ressource-1.png">',
+    );
+  });
+
+  it("resolves absolute paths against the origin of the base url", () => {
+    const document = parse('<img src="/v1/a.png">');
+
+    resolveImageSources("https://example.com/v1/legislation/doc.html")(document, undefined);
+
+    expect(document.body.innerHTML).toBe('<img src="https://example.com/v1/a.png">');
+  });
+
+  it("keeps absolute urls and data urls", () => {
+    const html = '<img src="https://other.com/b.png"><img src="data:image/png;base64,AA==">';
+    const document = parse(html);
+
+    resolveImageSources("https://example.com/v1/legislation/doc.html")(document, undefined);
+
+    expect(document.body.innerHTML).toBe(html);
+  });
+});
 
 describe("rewriteLinks", () => {
   it("replaces the href of every link", () => {
