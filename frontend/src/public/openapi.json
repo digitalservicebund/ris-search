@@ -35,7 +35,7 @@
         "operationId" : "getStatisticsData",
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -191,7 +191,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -233,7 +233,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -292,7 +292,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -336,8 +336,14 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid document number",
-            "content" : { }
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           },
           "200" : {
             "description" : "OK",
@@ -372,7 +378,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -416,8 +422,14 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid document number",
-            "content" : { }
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           },
           "200" : {
             "description" : "OK",
@@ -453,7 +465,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -494,7 +506,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -544,7 +556,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -684,7 +696,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -726,7 +738,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -769,8 +781,14 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid document number",
-            "content" : { }
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           },
           "200" : {
             "description" : "OK",
@@ -805,7 +823,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -848,7 +866,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -898,7 +916,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1038,7 +1056,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1080,7 +1098,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1123,8 +1141,14 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid document number",
-            "content" : { }
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           },
           "200" : {
             "description" : "OK",
@@ -1159,7 +1183,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1202,7 +1226,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1252,7 +1276,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1402,7 +1426,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1495,7 +1519,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1618,7 +1642,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1740,7 +1764,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1855,7 +1879,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1986,7 +2010,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2093,7 +2117,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2143,7 +2167,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2246,7 +2270,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2320,7 +2344,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2394,7 +2418,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2468,7 +2492,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2542,7 +2566,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2616,7 +2640,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2647,7 +2671,7 @@
         "operationId" : "getContext",
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2678,7 +2702,7 @@
         "operationId" : "handleRemovedEndpoint",
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2709,7 +2733,7 @@
         "operationId" : "handleRemovedEndpoint_1",
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2738,7 +2762,7 @@
         "operationId" : "getBulkZipLinks",
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2774,7 +2798,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2810,7 +2834,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2910,7 +2934,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2952,7 +2976,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2995,8 +3019,14 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid document number",
-            "content" : { }
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
           },
           "200" : {
             "description" : "OK",
@@ -3031,7 +3061,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -3074,7 +3104,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -3124,7 +3154,7 @@
         } ],
         "responses" : {
           "422" : {
-            "description" : "Invalid request parameters",
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
