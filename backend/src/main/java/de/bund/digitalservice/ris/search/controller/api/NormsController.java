@@ -203,6 +203,10 @@ public class NormsController {
       description = "Returns metadata of a legislation item.")
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content)
+  @ApiResponse(
+      responseCode = "400",
+      description = "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+      content = @Content)
   public ResponseEntity<LegislationExpressionSchema> getLegislation(
       @Parameter(description = BUND_DESCRIPTION, schema = @Schema(allowableValues = {BUND_EXAMPLE}))
           @PathVariable
@@ -309,6 +313,10 @@ public class NormsController {
           @Content(
               mediaType = MediaType.TEXT_HTML_VALUE,
               schema = @Schema(example = HTML_FILE_NOT_FOUND)))
+  @ApiResponse(
+      responseCode = "400",
+      description = "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+      content = @Content)
   public ResponseEntity<String> getLegislationSubtypeAsHtml(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -390,6 +398,10 @@ public class NormsController {
           """)
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  @ApiResponse(
+      responseCode = "400",
+      description = "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+      content = @Content)
   public ResponseEntity<byte[]> getLegislationSubtypeAsXml(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -457,6 +469,10 @@ public class NormsController {
           """)
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  @ApiResponse(
+      responseCode = "400",
+      description = "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+      content = @Content)
   public ResponseEntity<StreamingResponseBody> getLegislationSubtypeAsZip(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -539,6 +555,10 @@ public class NormsController {
           @Content(
               mediaType = MediaType.TEXT_HTML_VALUE,
               schema = @Schema(example = HTML_FILE_NOT_FOUND)))
+  @ApiResponse(
+      responseCode = "400",
+      description = "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+      content = @Content)
   public ResponseEntity<String> getLegislationArticleAsHtml(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -627,6 +647,10 @@ public class NormsController {
           """)
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content)
+  @ApiResponse(
+      responseCode = "400",
+      description = "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+      content = @Content)
   public ResponseEntity<byte[]> getFile(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -690,6 +714,11 @@ public class NormsController {
       summary = "Legislation changelog",
       description =
           "Returns references of document changes that occurred in between two points in time.")
+  @ApiResponse(responseCode = "200")
+  @ApiResponse(
+      responseCode = "422",
+      description = "Missing or invalid query parameters",
+      content = @Content)
   public ResponseEntity<ChangelogResponse> getChangelogs(
       @ParameterObject @Valid ChangelogParams params) {
 

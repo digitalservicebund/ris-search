@@ -127,7 +127,10 @@ describe("FassungDetails", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("links the only Gesamtausgabe without dates when it has no validity", async () => {
+  it.each([
+    ["an open validity", "../.."],
+    ["no temporal coverage", null],
+  ])("links the only Gesamtausgabe without dates when it has %s", async (_, temporalCoverage) => {
     await renderSuspended(FassungDetails, {
       props: {
         currentLegislationIdentifier: "eli/bund/2031",
@@ -137,7 +140,7 @@ describe("FassungDetails", () => {
           gesamtausgaben: [
             {
               legislationIdentifier: "eli/bund/2020",
-              temporalCoverage: "../..",
+              temporalCoverage,
             } as LegislationExpression,
           ],
           html: "<p>Norm content</p>" as ProcessedHtml,
@@ -223,6 +226,42 @@ describe("FassungDetails", () => {
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual(["/gesetze/eli/bund/2031/art-1#top", "/gesetze/eli/bund/2026/art-1"]);
+  });
+
+  it("lists Gesamtausgaben without temporal coverage last", async () => {
+    await renderSuspended(FassungDetails, {
+      props: {
+        currentLegislationIdentifier: "eli/bund/2031",
+        current: true,
+        fassungEId: "art-1",
+        detailsContent: {
+          // two of them, so that the sort also compares two entries without temporal coverage
+          gesamtausgaben: [
+            ...["unknown-1", "unknown-2"].map(
+              (name) =>
+                ({
+                  "@id": `/v1/legislation/eli/bund/${name}`,
+                  legislationIdentifier: `eli/bund/${name}`,
+                  temporalCoverage: null,
+                }) as LegislationExpression,
+            ),
+            ...gesamtausgaben.slice(0, 2),
+          ],
+          error: false,
+        },
+      },
+    });
+
+    const list = screen.getByRole("list", { name: "Gesamtausgaben" });
+    const hrefs = within(list)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
+    expect(hrefs).toEqual([
+      "/gesetze/eli/bund/2031/art-1#top",
+      "/gesetze/eli/bund/2026/art-1",
+      "/gesetze/eli/bund/unknown-1/art-1",
+      "/gesetze/eli/bund/unknown-2/art-1",
+    ]);
   });
 
   describe("desktop accordion", () => {

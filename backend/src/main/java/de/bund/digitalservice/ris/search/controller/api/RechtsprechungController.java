@@ -261,6 +261,10 @@ public class RechtsprechungController {
       description = "Returns a case law decision, including attachments, as a ZIP archive.")
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  @ApiResponse(
+      responseCode = "422",
+      description = "Invalid document number format",
+      content = @Content)
   public ResponseEntity<StreamingResponseBody> getCaseLawDocumentationUnitAsZip(
       @Pattern(regexp = "^[a-zA-Z]{4}\\d{9}$", message = "Invalid document number format")
           @Parameter(example = "STRE201770751")
@@ -298,6 +302,10 @@ public class RechtsprechungController {
               mediaType = MediaType.APPLICATION_PDF_VALUE,
               schema = @Schema(type = "string", format = "binary")))
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  @ApiResponse(
+      responseCode = "422",
+      description = "Invalid document number format",
+      content = @Content)
   public ResponseEntity<byte[]> getCaseLawDocumentationUnitAsPdf(
       @Pattern(regexp = "^[a-zA-Z]{4}\\d{9}$", message = "Invalid document number format")
           @Parameter(example = "STRE201770751")
@@ -392,6 +400,10 @@ public class RechtsprechungController {
       description =
           "Returns references of document changes that occurred in between two points in time.")
   @ApiResponse(responseCode = "200")
+  @ApiResponse(
+      responseCode = "422",
+      description = "Missing or invalid query parameters",
+      content = @Content)
   public ResponseEntity<ChangelogResponse> getChangelogs(
       @ParameterObject @Valid ChangelogParams params) {
 

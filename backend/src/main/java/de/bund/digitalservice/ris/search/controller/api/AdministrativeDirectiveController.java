@@ -224,6 +224,11 @@ public class AdministrativeDirectiveController {
       summary = "Administrative Directive changelog",
       description =
           "Returns references of document changes that occurred in between two points in time.")
+  @ApiResponse(responseCode = "200")
+  @ApiResponse(
+      responseCode = "422",
+      description = "Missing or invalid query parameters",
+      content = @Content)
   public ResponseEntity<ChangelogResponse> getChangelogs(
       @ParameterObject @Valid ChangelogParams params) {
 
@@ -251,6 +256,10 @@ public class AdministrativeDirectiveController {
       description = "Returns all administrative directive files as a ZIP archive.")
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  @ApiResponse(
+      responseCode = "422",
+      description = "Invalid document number format",
+      content = @Content)
   public ResponseEntity<StreamingResponseBody> getAdministrativeDirectiveAsZip(
       @Pattern(regexp = "^[a-zA-Z]{4}\\d{9}$", message = "Invalid document number format")
           @Parameter(example = "XXLS201770751")

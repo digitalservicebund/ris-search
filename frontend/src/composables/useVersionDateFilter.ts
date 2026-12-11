@@ -2,7 +2,9 @@ import dayjs from "dayjs";
 import { computed, ref } from "vue";
 import { temporalCoverageToValidityInterval } from "~/utils/norm";
 
-export function useVersionDateFilter<T extends { temporalCoverage: string }>(versions: Ref<T[]>) {
+export function useVersionDateFilter<T extends { temporalCoverage?: string | null }>(
+  versions: Ref<T[]>,
+) {
   const dateFilterValue = ref<string>();
 
   const filteredVersions = computed<T[]>(() => {
@@ -12,7 +14,7 @@ export function useVersionDateFilter<T extends { temporalCoverage: string }>(ver
   return { dateFilterValue, filteredVersions };
 }
 
-export function versionDateFilter<T extends { temporalCoverage: string }>(
+export function versionDateFilter<T extends { temporalCoverage?: string | null }>(
   versions: T[],
   date?: string,
 ): T[] {

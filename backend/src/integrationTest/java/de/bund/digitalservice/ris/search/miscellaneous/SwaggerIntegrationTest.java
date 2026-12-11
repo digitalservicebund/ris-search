@@ -31,6 +31,11 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class SwaggerIntegrationTest extends ContainersIntegrationBase {
 
+  private static final String CHANGELOG_OK_RESPONSES_JSON_PATH =
+      "$.paths['/v1/legislation/changelog','/v1/literature/changelog',"
+          + "'/v1/literaturnachweise/changelog','/v1/administrative-directive/changelog',"
+          + "'/v1/rechtsprechung/changelog'].get.responses['200'].content['*/*'].schema['$ref']";
+
   @Autowired private MockMvc mockMvc;
 
   @Test
@@ -61,6 +66,31 @@ class SwaggerIntegrationTest extends ContainersIntegrationBase {
             jsonPath(
                 "$.components.schemas.LegislationExpressionSchema.properties['@type'].example",
                 Matchers.is("Legislation")))
+        .andExpect(
+            jsonPath(
+                "$.components.schemas.PartialCollectionViewSchema.properties.next.type",
+                Matchers.containsInAnyOrder("string", "null")))
+        .andExpect(
+            jsonPath(
+                "$.components.schemas.CaseLawSearchSchema.allOf[1].properties.deviatingDocumentNumber.type",
+                Matchers.containsInAnyOrder("array", "null")))
+        .andExpect(
+            jsonPath(
+                "$.components.schemas.ZipDataDownloadSchema.properties.contentUrl.type",
+                Matchers.containsInAnyOrder("string", "null")))
+        .andExpect(
+            jsonPath(
+                "$.paths['/v1/context.jsonld'].get.responses['200'].content['application/ld+json'].schema.type",
+                Matchers.is("object")))
+        .andExpect(
+            jsonPath(
+                "$.paths['/v1/rechtsprechung/changelog'].get.responses['422']",
+                Matchers.notNullValue()))
+        .andExpect(jsonPath(CHANGELOG_OK_RESPONSES_JSON_PATH, Matchers.hasSize(5)))
+        .andExpect(
+            jsonPath(
+                CHANGELOG_OK_RESPONSES_JSON_PATH,
+                Matchers.everyItem(Matchers.is("#/components/schemas/ChangelogResponse"))))
         .andExpect(
             jsonPath(
                 "$.tags[*].name",
