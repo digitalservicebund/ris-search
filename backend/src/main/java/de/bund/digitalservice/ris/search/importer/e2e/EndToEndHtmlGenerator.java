@@ -3,7 +3,8 @@ package de.bund.digitalservice.ris.search.importer.e2e;
 import de.bund.digitalservice.ris.html.service.xslt.CaselawXsltTransformer;
 import de.bund.digitalservice.ris.html.service.xslt.SliLiteratureV1XsltTransformer;
 import de.bund.digitalservice.ris.html.service.xslt.UliLiteratureV1XsltTransformer;
-import de.bund.digitalservice.ris.search.config.ApiConfig;
+import de.bund.digitalservice.ris.search.controller.api.NormsController;
+import de.bund.digitalservice.ris.search.controller.api.RechtsprechungController;
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
 import de.bund.digitalservice.ris.search.models.ldml.literature.LiteratureType;
 import de.bund.digitalservice.ris.search.models.opensearch.Article;
@@ -34,6 +35,7 @@ public class EndToEndHtmlGenerator {
   private static final Logger logger = LogManager.getLogger(EndToEndHtmlGenerator.class);
   private static final String XML_EXTENSION = ".xml";
   private static final String HTML_EXTENSION = ".html";
+  private static final String KEY_DELIMITER = "/";
 
   private final CaseLawBucket caseLawBucket;
   private final NormsBucket normsBucket;
@@ -84,7 +86,8 @@ public class EndToEndHtmlGenerator {
     for (String key : caseLawBucket.getAllKeys()) {
       Optional<String> documentNumber = getDocumentNumber(key);
       if (documentNumber.isPresent()) {
-        String resourceBasePath = ApiConfig.Paths.RECHTSPRECHUNG + "/" + documentNumber.get() + "/";
+        String resourceBasePath =
+            RechtsprechungController.getResourceBasePath(documentNumber.get());
         generate(
             caseLawBucket, key, xml -> caselawXsltTransformer.transform(xml, resourceBasePath));
       }
@@ -106,7 +109,7 @@ public class EndToEndHtmlGenerator {
             key,
             xml ->
                 normXsltTransformerService.transformNorm(
-                    xml, file.language(), ApiConfig.Paths.LEGISLATION + "/", file.fileName()));
+                    xml, file.language(), NormsController.getResourceBasePath(), file.fileName()));
       }
     }
   }
@@ -124,29 +127,31 @@ public class EndToEndHtmlGenerator {
   public void generateNormArticles() throws ObjectStoreServiceException {
     for (String key : normsBucket.getAllKeys()) {
       Optional<EliFile> eliFile = EliFile.fromString(key);
-      if (eliFile.isEmpty()
-          || !"xml".equals(eliFile.get().format())
-          || !eliFile.get().fileName().startsWith("regelungstext-")) {
-        continue;
+      if (eliFile.isPresent()
+          && "xml".equals(eliFile.get().format())
+          && eliFile.get().fileName().startsWith("regelungstext-")) {
+        generateArticles(key, eliFile.get());
       }
+    }
+  }
 
-      Optional<byte[]> xml = normsBucket.get(key);
-      if (xml.isEmpty()) {
-        continue;
-      }
+  private void generateArticles(String key, EliFile eliFile) throws ObjectStoreServiceException {
+    Optional<byte[]> xml = normsBucket.get(key);
+    if (xml.isEmpty()) {
+      return;
+    }
 
-      ManifestationEliPath manifestationEli = eliFile.get().getManifestationEliPath();
-      String expressionEli = eliFile.get().getExpressionEliPath().toString();
-      for (Article article : articlesRepository.findAllByExpressionEli(expressionEli)) {
-        String eid = article.getEId();
-        try {
-          String html =
-              normXsltTransformerService.transformArticle(
-                  xml.get(), eid, ApiConfig.Paths.LEGISLATION + "/");
-          normsBucket.save(manifestationEli.getArticleHtmlKey(eid), html);
-        } catch (RuntimeException e) {
-          logger.warn("Could not generate html for article {} of {}", eid, key, e);
-        }
+    ManifestationEliPath manifestationEli = eliFile.getManifestationEliPath();
+    String expressionEli = eliFile.getExpressionEliPath().toString();
+    for (Article article : articlesRepository.findAllByExpressionEli(expressionEli)) {
+      String eid = article.getEId();
+      try {
+        String html =
+            normXsltTransformerService.transformArticle(
+                xml.get(), eid, NormsController.getResourceBasePath());
+        normsBucket.save(manifestationEli.getArticleHtmlKey(eid), html);
+      } catch (RuntimeException e) {
+        logger.warn("Could not generate html for article {} of {}", eid, key, e);
       }
     }
   }
@@ -196,7 +201,7 @@ public class EndToEndHtmlGenerator {
       return Optional.empty();
     }
 
-    String[] parts = key.substring(0, key.length() - XML_EXTENSION.length()).split("/");
+    String[] parts = key.substring(0, key.length() - XML_EXTENSION.length()).split(KEY_DELIMITER);
     if (parts.length != 2 || !parts[0].equals(parts[1])) {
       return Optional.empty();
     }

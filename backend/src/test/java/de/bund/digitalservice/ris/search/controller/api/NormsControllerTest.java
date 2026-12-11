@@ -19,6 +19,7 @@ import de.bund.digitalservice.ris.search.service.xslt.NormXsltTransformerService
 import de.bund.digitalservice.ris.search.utils.eli.ManifestationEliPath;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,7 +31,7 @@ import org.springframework.http.ResponseEntity;
 @ExtendWith(MockitoExtension.class)
 class NormsControllerTest {
 
-  private static final LocalDate POINT_IN_TIME = LocalDate.of(2020, 6, 19);
+  private static final LocalDate POINT_IN_TIME = LocalDate.of(2020, Month.JUNE, 19);
   private static final ManifestationEliPath XML_ELI =
       new ManifestationEliPath(
           "bund",

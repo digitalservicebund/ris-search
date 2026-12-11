@@ -11,6 +11,7 @@ import de.bund.digitalservice.ris.search.repository.opensearch.NormsRepository;
 import de.bund.digitalservice.ris.search.utils.eli.ManifestationEliPath;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -92,10 +93,10 @@ class NormsServiceTest {
             "bgbl-1",
             "2020",
             "s1126",
-            LocalDate.of(2025, 5, 5),
+            LocalDate.of(2025, Month.MAY, 5),
             1,
             "deu",
-            LocalDate.of(2025, 5, 6),
+            LocalDate.of(2025, Month.MAY, 6),
             "regelungstext-1",
             "xml");
     byte[] html = "<html></html>".getBytes(StandardCharsets.UTF_8);
