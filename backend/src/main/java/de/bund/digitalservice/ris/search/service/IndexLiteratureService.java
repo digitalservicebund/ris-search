@@ -35,14 +35,13 @@ public class IndexLiteratureService extends BaseIndexService<Literature> {
   @Override
   protected Optional<Literature> mapFileToEntity(String filename, String fileContent) {
     if (LiteratureType.getByDocumentNumber(filename) == LiteratureType.UNKNOWN) {
-      String msg = "unknown literaturetype " + filename;
-      logger.error(msg);
+      logger.warn("unknow literaturetype {}", filename);
       return Optional.empty();
     }
     try {
       return Optional.of(LiteratureLdmlToOpenSearchMapper.mapLdml(fileContent, Instant.now()));
     } catch (OpenSearchMapperException e) {
-      logger.error("unable to parse file {}", filename, e);
+      logger.warn("unable to parse file {}", filename, e);
       return Optional.empty();
     }
   }
