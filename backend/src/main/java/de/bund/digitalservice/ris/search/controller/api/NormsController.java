@@ -730,7 +730,7 @@ public class NormsController {
    *
    * @return The prefix to use when returning references to resources.
    */
-  private String getResourceBasePath() {
+  public static String getResourceBasePath() {
     return ApiConfig.Paths.LEGISLATION + "/";
   }
 }

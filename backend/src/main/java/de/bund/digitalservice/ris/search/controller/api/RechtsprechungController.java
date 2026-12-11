@@ -387,7 +387,7 @@ public class RechtsprechungController {
    * @param documentNumber parent Document that resources belong to
    * @return The prefix to use when returning references to resources.
    */
-  private String getResourceBasePath(String documentNumber) {
+  public static String getResourceBasePath(String documentNumber) {
     return ApiConfig.Paths.RECHTSPRECHUNG + "/" + documentNumber + "/";
   }
 
