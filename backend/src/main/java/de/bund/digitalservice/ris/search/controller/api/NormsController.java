@@ -359,9 +359,7 @@ public class NormsController {
       html =
           normsService
               .getNormFileByEli(eli)
-              .map(xml ->
-                  xsltTransformerService.transformNorm(
-                      xml, language, getResourceBasePath(), subtype));
+              .map(xml -> xsltTransformerService.transformNorm(xml, language, "", subtype));
     }
 
     return html.map(ResponseEntity::ok)
@@ -610,9 +608,7 @@ public class NormsController {
       html =
           normsService
               .getNormFileByEli(manifestationEli)
-              .map(xml ->
-                  xsltTransformerService.transformArticle(
-                      xml, actualEid.get(), getResourceBasePath()));
+              .map(xml -> xsltTransformerService.transformArticle(xml, actualEid.get(), ""));
     }
 
     return html.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());

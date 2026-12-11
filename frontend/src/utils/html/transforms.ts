@@ -15,6 +15,20 @@ export function rewriteLinks<TContext = undefined>(
   };
 }
 
+/**
+ * Resolves the `src` of every image against `baseUrl`, the absolute URL the HTML was fetched from.
+ * Relative sources would otherwise be resolved against the URL of the page that shows the HTML.
+ */
+export function resolveImageSources<TContext = undefined>(
+  baseUrl: string,
+): HtmlTransform<TContext> {
+  return (document) => {
+    for (const image of document.body.querySelectorAll("img[src]")) {
+      image.setAttribute("src", new URL(image.getAttribute("src")!, baseUrl).href);
+    }
+  };
+}
+
 const BRACKETED_BLOCK_SEPARATOR = /\+\+\+\)\s+\(\+\+\+/g;
 
 /** Lists all text nodes inside the node, in document order. */
