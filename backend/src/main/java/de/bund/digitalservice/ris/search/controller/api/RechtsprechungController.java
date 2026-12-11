@@ -4,6 +4,7 @@ import static org.springframework.http.HttpHeaders.CONTENT_DISPOSITION;
 
 import de.bund.digitalservice.ris.html.service.xslt.CaselawXsltTransformer;
 import de.bund.digitalservice.ris.search.config.ApiConfig;
+import de.bund.digitalservice.ris.search.config.ServeHtmlFromBucket;
 import de.bund.digitalservice.ris.search.config.ServerConfig;
 import de.bund.digitalservice.ris.search.exception.CustomValidationException;
 import de.bund.digitalservice.ris.search.exception.FileNotFoundException;
@@ -39,6 +40,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 import java.io.IOException;
 import java.net.URLConnection;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
@@ -75,6 +77,7 @@ public class RechtsprechungController {
   private final CaselawXsltTransformer caselawXsltTransformer;
   private final ChangelogService<CaseLawBucket> changelogService;
   private final String jsonldContextPath;
+  private final boolean serveHtmlFromBucket;
 
   /**
    * Constructor for the RechtsprechungController class.
@@ -83,17 +86,20 @@ public class RechtsprechungController {
    * @param caselawXsltTransformer the case law xslt transformer
    * @param changelogService the service layer responsible for changelog operations
    * @param serverConfig serverconfig of the application
+   * @param serveHtmlFromBucket whether html is served from the bucket per document type
    */
   @Autowired
   public RechtsprechungController(
       CaseLawService caseLawService,
       CaselawXsltTransformer caselawXsltTransformer,
       ChangelogService<CaseLawBucket> changelogService,
-      ServerConfig serverConfig) {
+      ServerConfig serverConfig,
+      ServeHtmlFromBucket serveHtmlFromBucket) {
     this.caseLawService = caseLawService;
     this.caselawXsltTransformer = caselawXsltTransformer;
     this.changelogService = changelogService;
     this.jsonldContextPath = serverConfig.getBackEndUrl() + ApiConfig.Paths.JSONLD_CONTEXT;
+    this.serveHtmlFromBucket = serveHtmlFromBucket.caseLaw();
   }
 
   /**
@@ -207,15 +213,21 @@ public class RechtsprechungController {
   public ResponseEntity<String> getCaseLawDocumentationUnitAsHtml(
       @Parameter(example = "STRE201770751") @PathVariable String documentNumber)
       throws ObjectStoreServiceException {
-    final String resourcePath = getResourceBasePath(documentNumber);
-    Optional<byte[]> bytes = caseLawService.getFileByDocumentNumber(documentNumber);
-
-    if (bytes.isPresent()) {
-      String html = caselawXsltTransformer.transform(bytes.get(), resourcePath);
-      return ResponseEntity.ok(html);
+    Optional<String> html;
+    if (serveHtmlFromBucket) {
+      html =
+          caseLawService
+              .getHtmlByDocumentNumber(documentNumber)
+              .map(bytes -> new String(bytes, StandardCharsets.UTF_8));
     } else {
-      return ResponseEntity.notFound().build();
+      html =
+          caseLawService
+              .getFileByDocumentNumber(documentNumber)
+              .map(xml ->
+                  caselawXsltTransformer.transform(xml, getResourceBasePath(documentNumber)));
     }
+
+    return html.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
   }
 
   /**
@@ -375,7 +387,7 @@ public class RechtsprechungController {
    * @param documentNumber parent Document that resources belong to
    * @return The prefix to use when returning references to resources.
    */
-  private String getResourceBasePath(String documentNumber) {
+  public static String getResourceBasePath(String documentNumber) {
     return ApiConfig.Paths.RECHTSPRECHUNG + "/" + documentNumber + "/";
   }
 

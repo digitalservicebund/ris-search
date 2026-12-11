@@ -12,7 +12,10 @@ export const security: Partial<ModuleOptions> = {
       "upgrade-insecure-requests": !isDevelopment,
       "default-src": "'self'",
       "style-src": ["'self'", "https:", "'unsafe-inline'"],
-      "img-src": ["'self'", "data:", "'unsafe-inline'"],
+      // In development the backend runs on another origin, and documents load their images from it
+      "img-src": isDevelopment
+        ? ["'self'", "data:", "'unsafe-inline'", "http:"]
+        : ["'self'", "data:", "'unsafe-inline'"],
       "script-src": ["'strict-dynamic'", "'nonce-{{nonce}}'", ...allowedExternalSrc],
       "connect-src": isDevelopment
         ? ["'self'", "http:", ...allowedExternalSrc]

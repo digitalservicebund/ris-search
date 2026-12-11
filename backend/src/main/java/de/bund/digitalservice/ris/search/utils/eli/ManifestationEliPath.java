@@ -44,6 +44,39 @@ public record ManifestationEliPath(
             pointInTimeManifestation().format(DateTimeFormatter.ISO_LOCAL_DATE));
   }
 
+  /**
+   * Returns the same manifestation with a different file format, e.g. {@code html} instead of
+   * {@code xml}.
+   *
+   * @param format the file format of the returned manifestation
+   * @return a copy of this manifestation with the given format
+   */
+  public ManifestationEliPath withFormat(String format) {
+    return new ManifestationEliPath(
+        jurisdiction,
+        agent,
+        year,
+        naturalIdentifier,
+        pointInTime,
+        version,
+        language,
+        pointInTimeManifestation,
+        subtype,
+        format);
+  }
+
+  /**
+   * Returns the object key of the pre-rendered html of a single article. Articles are stored in a
+   * folder named after the subtype, next to the manifestation files: {@code
+   * eli/.../{pointInTimeManifestation}/{subtype}/{eid}.html}.
+   *
+   * @param eid eId of the article
+   * @return the object key of the article html
+   */
+  public String getArticleHtmlKey(String eid) {
+    return getManifestationRoot() + "/" + subtype() + "/" + eid + ".html";
+  }
+
   @Override
   public String toString() {
     return "eli/%s/%s/%s/%s/%s/%d/%s/%s/%s.%s"
