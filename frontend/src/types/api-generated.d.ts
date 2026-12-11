@@ -2945,6 +2945,15 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
             /** @description Missing or invalid query parameters */
             422: {
                 headers: {
@@ -3144,6 +3153,15 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
             /** @description Missing or invalid query parameters */
             422: {
                 headers: {
@@ -3617,6 +3635,15 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
             /** @description Missing or invalid query parameters */
             422: {
                 headers: {
@@ -4197,6 +4224,15 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChangelogResponse"];
+                };
+            };
             /** @description Missing or invalid query parameters */
             422: {
                 headers: {

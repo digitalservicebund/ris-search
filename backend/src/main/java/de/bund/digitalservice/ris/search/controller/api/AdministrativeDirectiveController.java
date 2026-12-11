@@ -224,6 +224,7 @@ public class AdministrativeDirectiveController {
       summary = "Administrative Directive changelog",
       description =
           "Returns references of document changes that occurred in between two points in time.")
+  @ApiResponse(responseCode = "200")
   @ApiResponse(
       responseCode = "422",
       description = "Missing or invalid query parameters",

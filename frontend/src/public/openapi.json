@@ -777,6 +777,16 @@
           }
         } ],
         "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ChangelogResponse"
+                }
+              }
+            }
+          },
           "422" : {
             "description" : "Missing or invalid query parameters"
           }
@@ -1073,6 +1083,16 @@
           }
         } ],
         "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ChangelogResponse"
+                }
+              }
+            }
+          },
           "422" : {
             "description" : "Missing or invalid query parameters"
           }
@@ -1905,6 +1925,16 @@
           }
         } ],
         "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ChangelogResponse"
+                }
+              }
+            }
+          },
           "422" : {
             "description" : "Missing or invalid query parameters"
           }
@@ -2707,6 +2737,16 @@
           }
         } ],
         "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ChangelogResponse"
+                }
+              }
+            }
+          },
           "422" : {
             "description" : "Missing or invalid query parameters"
           }
