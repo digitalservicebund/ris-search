@@ -43,6 +43,8 @@ import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -430,10 +432,34 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   void shouldRejectInvalidDocumentNumberInZipRequest() throws Exception {
     mockMvc
         .perform(
-            get(getResourcePath("invalid", "zip"))
-                .contentType(MediaType.valueOf("application/zip")))
+            get(getResourcePath("invalid", "zip")).accept(MediaType.valueOf("application/zip")))
         .andExpect(status().isUnprocessableContent())
+        .andExpect(content().string(""));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"zip", "pdf"})
+  @DisplayName("Should explain invalid documentNumber in JSON when no Accept header is sent")
+  void shouldReturnJsonErrorForInvalidDocumentNumberWithoutAcceptHeader(String extension)
+      throws Exception {
+    mockMvc
+        .perform(get(getResourcePath("invalid", extension)))
+        .andExpect(status().isUnprocessableContent())
+        .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
         .andExpect(jsonPath("$.errors[0].code").value("invalid_parameter_value"))
+        .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"))
+        .andExpect(jsonPath("$.errors[0].parameter").value("documentNumber"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"zip", "pdf"})
+  @DisplayName("Should explain invalid documentNumber in JSON when the client accepts anything")
+  void shouldReturnJsonErrorForInvalidDocumentNumberWhenAnyTypeIsAccepted(String extension)
+      throws Exception {
+    mockMvc
+        .perform(get(getResourcePath("invalid", extension)).accept(MediaType.ALL))
+        .andExpect(status().isUnprocessableContent())
+        .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
         .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"))
         .andExpect(jsonPath("$.errors[0].parameter").value("documentNumber"));
   }
@@ -460,12 +486,35 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
+  @DisplayName("Should reject invalid documentNumber without body when the client prefers PDF")
+  void shouldReturnEmptyErrorForInvalidDocumentNumberWhenPdfIsAcceptedBeforeJson()
+      throws Exception {
+    mockMvc
+        .perform(
+            get(getResourcePath("invalid", "pdf"))
+                .accept(MediaType.APPLICATION_PDF, MediaType.APPLICATION_JSON))
+        .andExpect(status().isUnprocessableContent())
+        .andExpect(content().string(""));
+  }
+
+  @Test
+  @DisplayName("Should explain invalid documentNumber in JSON when the client prefers JSON")
+  void shouldReturnJsonErrorForInvalidDocumentNumberWhenJsonIsAcceptedBeforePdf() throws Exception {
+    mockMvc
+        .perform(
+            get(getResourcePath("invalid", "pdf"))
+                .accept(MediaType.APPLICATION_JSON, MediaType.APPLICATION_PDF))
+        .andExpect(status().isUnprocessableContent())
+        .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+        .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"));
+  }
+
+  @Test
   void shouldRejectInvalidDocumentNumberInPdfRequest() throws Exception {
     mockMvc
-        .perform(get(getResourcePath("invalid", "pdf")))
+        .perform(get(getResourcePath("invalid", "pdf")).accept(MediaType.APPLICATION_PDF))
         .andExpect(status().isUnprocessableContent())
-        .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"))
-        .andExpect(jsonPath("$.errors[0].parameter").value("documentNumber"));
+        .andExpect(content().string(""));
   }
 
   @Test
