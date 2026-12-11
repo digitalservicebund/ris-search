@@ -14,11 +14,9 @@ import java.nio.file.AccessDeniedException;
 import java.util.List;
 import java.util.Objects;
 import org.apache.catalina.connector.ClientAbortException;
-import org.apache.hc.core5.http.ConnectionClosedException;
 import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.NestedExceptionUtils;
 import org.springframework.data.elasticsearch.UncategorizedElasticsearchException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -277,12 +275,8 @@ public class ControllerExceptionHandler {
 
   /**
    * Handles exceptions of type {@link OpenSearchFetchException} and returns a standardized error
-   * response with HTTP status 500 (Internal Server Error).
-   *
-   * <p>A connection from the client's pool that OpenSearch has closed on its side surfaces as a
-   * {@link ConnectionClosedException} the next time that connection is used. This is transient, it
-   * happens during regular operation and the next request succeeds again, so it is logged with
-   * level warn.
+   * response with HTTP status 500 (Internal Server Error). It is logged as a warning since a
+   * occasional dropped connections might appear during redeployments.
    *
    * @param ex the {@link OpenSearchFetchException} instance thrown during OpenSearch data retrieval
    *     failure
@@ -292,12 +286,7 @@ public class ControllerExceptionHandler {
   @ExceptionHandler(OpenSearchFetchException.class)
   public ResponseEntity<CustomErrorResponse> handleElasticsearchException(
       OpenSearchFetchException ex) {
-    if (NestedExceptionUtils.getMostSpecificCause(ex) instanceof ConnectionClosedException
-        && ex.getMessage().equals("Connection closed by peer")) {
-      logger.warn("Opensearch connection closed by peer");
-    } else {
-      logger.error("Opensearch fetch error", ex);
-    }
+    logger.warn("Opensearch fetch error", ex);
 
     CustomError error =
         new CustomError(
