@@ -1013,7 +1013,11 @@ export interface components {
             courtName?: string | null;
             /** @example Beispielentscheidung */
             decisionName: string[];
-            /** @example DEV-123 */
+            /**
+             * @example [
+             *       "DEV-123"
+             *     ]
+             */
             deviatingDocumentNumber: string[] | null;
             encoding: components["schemas"]["DocumentEncodingSchema"][];
             /** @example /v1/rechtsprechung/ECLI:DE:FGRLP:1969:0905.IV85.68.0A */

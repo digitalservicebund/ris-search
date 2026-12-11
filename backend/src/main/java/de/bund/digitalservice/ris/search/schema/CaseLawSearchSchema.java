@@ -35,7 +35,7 @@ public record CaseLawSearchSchema(
             examples = {"Beispielentscheidung"},
             requiredMode = Schema.RequiredMode.REQUIRED)
         List<String> decisionName,
-    @Schema(example = "DEV-123", requiredMode = Schema.RequiredMode.REQUIRED, nullable = true)
+    @Schema(example = "[\"DEV-123\"]", requiredMode = Schema.RequiredMode.REQUIRED, nullable = true)
         List<String> deviatingDocumentNumber,
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED) List<DocumentEncodingSchema> encoding,
     // fields that aren't shared with CaseLawDocumentationUnit

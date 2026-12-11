@@ -52,7 +52,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
   @Autowired private MockMvc mockMvc;
 
   @Test
-  @DisplayName("Should set the JSON-LD context when searching all documents")
   void shouldSetJsonLdContext() throws Exception {
     mockMvc
         .perform(

@@ -61,7 +61,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should set the JSON-LD context")
   void shouldSetJsonLdContext() throws Exception {
     mockMvc
         .perform(get(ApiConfig.Paths.DOCUMENT).contentType(MediaType.APPLICATION_JSON))

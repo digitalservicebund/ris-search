@@ -2858,7 +2858,7 @@
             },
             "deviatingDocumentNumber" : {
               "type" : [ "array", "null" ],
-              "example" : "DEV-123",
+              "example" : [ "DEV-123" ],
               "items" : {
                 "type" : "string"
               }
