@@ -256,7 +256,7 @@ class AdministrativeDirectiveControllerApiIntegrationTest extends ContainersInte
     mockMvc
         .perform(
             get(ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE + "/invalid.zip")
-                .contentType(MediaType.valueOf("application/zip")))
+                .accept(MediaType.valueOf("application/zip")))
         .andExpect(status().isUnprocessableContent())
         .andExpect(content().string(""));
   }

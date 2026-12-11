@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.nio.file.AccessDeniedException;
 import java.util.List;
 import java.util.Objects;
@@ -23,7 +22,6 @@ import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.NestedExceptionUtils;
-import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.data.elasticsearch.UncategorizedElasticsearchException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -36,7 +34,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -55,6 +52,11 @@ public class ControllerExceptionHandler {
   public static final String CODE_FOR_400 = "bad_request";
   public static final String CODE_FOR_403 = "forbidden";
   public static final String CODE_FOR_404 = "not_found";
+
+  /** OpenAPI description of a 422 response caused by invalid request parameters. */
+  private static final String INVALID_PARAMETERS_DESCRIPTION =
+      "Invalid request parameters. The body is empty if the request's Accept header doesn't"
+          + " allow application/json.";
 
   /**
    * Handles exceptions of type {@link MethodArgumentNotValidException} and returns a standardized
@@ -87,29 +89,26 @@ public class ControllerExceptionHandler {
    * Handles exceptions of type {@link HandlerMethodValidationException} and returns a standardized
    * error response with HTTP status 422 (Unprocessable Entity). This method extracts validation
    * errors from the exception and maps them to a list of custom error objects, which are included
-   * in the error response. MethodArgumentNotValidException
+   * in the error response.
    *
-   * <p>Endpoints that can't produce JSON, such as file downloads, respond with the status only.
+   * <p>Declares no {@code produces}, so it answers every request except those whose {@code Accept}
+   * header first names a type of {@link #handleHandlerMethodValidationExceptionWithoutBody()}.
    *
    * @param ex the {@link HandlerMethodValidationException} is the exception raised when validating
    *     a method parameter individually.
    * @return a {@link ResponseEntity} containing a {@link CustomErrorResponse} object with the list
    *     of validation errors and an HTTP status of 422 (Unprocessable Entity)
    */
-  @ExceptionHandler({HandlerMethodValidationException.class})
+  @ExceptionHandler(HandlerMethodValidationException.class)
   @ApiResponse(
       responseCode = "422",
-      description = "Invalid request parameters",
+      description = INVALID_PARAMETERS_DESCRIPTION,
       content =
           @Content(
               mediaType = MediaType.APPLICATION_JSON_VALUE,
               schema = @Schema(implementation = CustomErrorResponse.class)))
   public final ResponseEntity<CustomErrorResponse> handleHandlerMethodValidationException(
       HandlerMethodValidationException ex) {
-    if (!producesJson(ex.getMethod())) {
-      return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
-    }
-
     List<CustomError> errors =
         ex.getParameterValidationResults().stream()
             .flatMap(result -> {
@@ -126,6 +125,28 @@ public class ControllerExceptionHandler {
 
     CustomErrorResponse errorResponse = CustomErrorResponse.builder().errors(errors).build();
     return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).body(errorResponse);
+  }
+
+  /**
+   * Handles {@link HandlerMethodValidationException}s for requests that ask for one of the non-JSON
+   * types our endpoints produce, e.g. a PDF download requested with {@code Accept:
+   * application/pdf}. A JSON body couldn't be written for them, so the response carries the status
+   * only. Spring picks this handler over {@link
+   * #handleHandlerMethodValidationException(HandlerMethodValidationException)} when the first
+   * accepted type matches one of these exactly.
+   *
+   * @return an empty {@link ResponseEntity} with HTTP status 422 (Unprocessable Entity)
+   */
+  @ExceptionHandler(
+      exception = HandlerMethodValidationException.class,
+      produces = {
+        MediaType.APPLICATION_PDF_VALUE,
+        "application/zip",
+        MediaType.APPLICATION_XML_VALUE,
+        MediaType.TEXT_HTML_VALUE
+      })
+  public final ResponseEntity<Void> handleHandlerMethodValidationExceptionWithoutBody() {
+    return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
   }
 
   /**
@@ -159,16 +180,6 @@ public class ControllerExceptionHandler {
 
     CustomErrorResponse errorResponse = CustomErrorResponse.builder().errors(violations).build();
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
-  }
-
-  private static boolean producesJson(Method handler) {
-    RequestMapping mapping =
-        AnnotatedElementUtils.findMergedAnnotation(handler, RequestMapping.class);
-    if (mapping == null || mapping.produces().length == 0) {
-      return true;
-    }
-    return MediaType.parseMediaTypes(List.of(mapping.produces())).stream()
-        .anyMatch(MediaType.APPLICATION_JSON::isCompatibleWith);
   }
 
   private CustomError getInvalidParameterError(String message, String field) {

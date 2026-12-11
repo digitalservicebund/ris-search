@@ -5,6 +5,7 @@ import static org.springframework.http.HttpHeaders.CONTENT_DISPOSITION;
 import de.bund.digitalservice.ris.html.service.xslt.CaselawXsltTransformer;
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ServerConfig;
+import de.bund.digitalservice.ris.search.controller.api.validation.DocumentNumber;
 import de.bund.digitalservice.ris.search.exception.CustomValidationException;
 import de.bund.digitalservice.ris.search.exception.FileNotFoundException;
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
@@ -29,7 +30,6 @@ import de.bund.digitalservice.ris.search.schema.SearchMemberSchema;
 import de.bund.digitalservice.ris.search.service.CaseLawService;
 import de.bund.digitalservice.ris.search.service.ChangelogService;
 import de.bund.digitalservice.ris.search.utils.LuceneQueryTools;
-import de.bund.digitalservice.ris.search.validation.DocumentNumber;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -261,10 +261,6 @@ public class RechtsprechungController {
       description = "Returns a case law decision, including attachments, as a ZIP archive.")
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
-  @ApiResponse(
-      responseCode = "422",
-      description = "Invalid document number",
-      content = @Content(schema = @Schema))
   public ResponseEntity<StreamingResponseBody> getCaseLawDocumentationUnitAsZip(
       @DocumentNumber @Parameter(example = "STRE201770751") @PathVariable String documentNumber) {
 
@@ -299,10 +295,6 @@ public class RechtsprechungController {
               mediaType = MediaType.APPLICATION_PDF_VALUE,
               schema = @Schema(type = "string", format = "binary")))
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
-  @ApiResponse(
-      responseCode = "422",
-      description = "Invalid document number",
-      content = @Content(schema = @Schema))
   public ResponseEntity<byte[]> getCaseLawDocumentationUnitAsPdf(
       @DocumentNumber @Parameter(example = "STRE201770751") @PathVariable String documentNumber)
       throws ObjectStoreServiceException {
