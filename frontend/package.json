@@ -22,7 +22,7 @@
   "dependencies": {
     "@nuxtjs/mdc": "0.23.4",
     "@nuxtjs/sitemap": "9.3.0",
-    "@posthog/nuxt": "1.11.0",
+    "@posthog/nuxt": "2.0.0",
     "@sentry/nuxt": "11.23.0",
     "dayjs": "1.11.23",
     "jsdom": "31.0.1",
