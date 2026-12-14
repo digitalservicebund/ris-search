@@ -93,7 +93,6 @@ s3:
 html:
   serve-from-bucket:
     case-law: false
-    norm: false
     literature: false
 
 sentry:

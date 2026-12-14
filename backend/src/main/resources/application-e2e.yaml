@@ -8,7 +8,6 @@ local:
 html:
   serve-from-bucket:
     case-law: true
-    norm: true
     literature: true
 
 opensearch:

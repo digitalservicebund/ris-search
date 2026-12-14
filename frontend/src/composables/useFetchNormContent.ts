@@ -2,11 +2,7 @@ import type { LegislationExpression } from "~/types/api";
 import { getText, takeElements } from "~/utils/html/extract";
 import type { ProcessHtmlResult } from "~/utils/html/processHtml";
 import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "~/utils/html/processHtml";
-import {
-  insertLineBreaksBetweenBracketedBlocks,
-  resolveImageSources,
-  rewriteLinks,
-} from "~/utils/html/transforms";
+import { insertLineBreaksBetweenBracketedBlocks, rewriteLinks } from "~/utils/html/transforms";
 
 export type NormHtml = ProcessHtmlResult<
   {
@@ -38,7 +34,6 @@ const INHALTSUEBERSICHT =
 
 export function useFetchNormContent(expressionEli: string, options?: UseFetchNormContentOptions) {
   const { $risBackend } = useNuxtApp();
-  const backendUrl = useBackendUrl();
 
   return useAsyncData(
     `json+html for ${expressionEli}`,
@@ -53,24 +48,15 @@ export function useFetchNormContent(expressionEli: string, options?: UseFetchNor
           Accept: "text/html",
         },
       });
-      return {
-        legislation: metadata,
-        html: processNormHtml(html, backendUrl + contentUrl, options),
-      };
+      return { legislation: metadata, html: processNormHtml(html, options) };
     },
     { server: true, lazy: false },
   );
 }
 
-function processNormHtml(
-  html: string,
-  /** Absolute URL of the HTML, as the browser can reach it */
-  contentUrl: string,
-  options?: UseFetchNormContentOptions,
-): NormHtml {
+function processNormHtml(html: string, options?: UseFetchNormContentOptions): NormHtml {
   const rewriteLink = options?.rewriteLink;
   const transforms = [
-    resolveImageSources(contentUrl),
     ...(rewriteLink ? [rewriteLinks((href) => rewriteLink(href))] : []),
     insertLineBreaksBetweenBracketedBlocks(`${DOKUMENTENKOPF} .nichtamtliche-fussnoten`),
   ];
@@ -116,7 +102,6 @@ export type NormArticleContent = {
 
 export function useFetchNormArticleContent(expressionEli: string, articleEId: string) {
   const { $risBackend } = useNuxtApp();
-  const backendUrl = useBackendUrl();
 
   return useAsyncData(
     `json+html for ${expressionEli}/${articleEId}`,
@@ -124,26 +109,23 @@ export function useFetchNormArticleContent(expressionEli: string, articleEId: st
       const metadata = await $risBackend<LegislationExpression>(
         `/v1/legislation/eli/${expressionEli}`,
       );
-      const contentUrl = getContentUrl(metadata);
       // build the article URL by appending the eId in front of the .html suffix
-      const adaptedContentUrl = contentUrl.replace(/\.html$/, `/${articleEId}.html`);
+      const adaptedContentUrl = getContentUrl(metadata).replace(/\.html$/, `/${articleEId}.html`);
       const html = await $risBackend<string>(adaptedContentUrl, {
         headers: {
           Accept: "text/html",
         },
       });
-      // images are stored next to the whole norm, so resolve them against its URL
-      return { legislation: metadata, html: processArticleHtml(html, backendUrl + contentUrl) };
+      return { legislation: metadata, html: processArticleHtml(html) };
     },
     { immediate: !!articleEId, server: true, lazy: false },
   );
 }
 
-function processArticleHtml(html: string, contentUrl: string): NormArticleContent["html"] {
+function processArticleHtml(html: string): NormArticleContent["html"] {
   return processHtml(html, {
     // TODO: replace with an allowlist (RISDEV-11107)
     allowlist: DANGEROUSLY_SKIP_SANITIZATION,
-    transforms: [resolveImageSources(contentUrl)],
     extract: extractArticleParts,
   });
 }

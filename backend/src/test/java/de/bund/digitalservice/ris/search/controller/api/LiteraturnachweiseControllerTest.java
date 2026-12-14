@@ -50,7 +50,7 @@ class LiteraturnachweiseControllerTest {
         sliTransformer,
         changelogService,
         config,
-        new ServeHtmlFromBucket(false, false, serveHtmlFromBucket));
+        new ServeHtmlFromBucket(false, serveHtmlFromBucket));
   }
 
   @Test

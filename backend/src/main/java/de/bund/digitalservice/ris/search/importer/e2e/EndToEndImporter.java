@@ -95,17 +95,9 @@ public class EndToEndImporter {
     indexAdministrativeDirectiveService.reindexAll(Instant.now().toString());
     logger.info("Import E2E administrative directive data: done");
 
-    logger.info("Generate E2E norms html: started");
-    htmlGenerator.generateNorms();
-    logger.info("Generate E2E norms html: done");
-
     logger.info("Import E2E norms data: started");
     indexNormsService.reindexAll(
         ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_INSTANT));
     logger.info("Import E2E norms data: done");
-
-    logger.info("Generate E2E norm article html: started");
-    htmlGenerator.generateNormArticles();
-    logger.info("Generate E2E norm article html: done");
   }
 }

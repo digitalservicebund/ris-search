@@ -67,7 +67,7 @@ class RechtsprechungControllerTest {
         caselawXsltTransformer,
         changelogService,
         serverConfig,
-        new ServeHtmlFromBucket(serveHtmlFromBucket, false, false));
+        new ServeHtmlFromBucket(serveHtmlFromBucket, false));
   }
 
   @Test
