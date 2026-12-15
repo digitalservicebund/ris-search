@@ -1,9 +1,12 @@
 package de.bund.digitalservice.ris.search.controller.api;
 
 import de.bund.digitalservice.ris.search.config.ApiConfig;
+import de.bund.digitalservice.ris.search.models.errors.CustomErrorResponse;
 import de.bund.digitalservice.ris.search.service.FeedbackService;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -60,7 +63,10 @@ public class FeedbackController {
       summary = "Sends the user feedback to PostHog",
       description = "Sends the user feedback to PostHog to avoid recording user data.")
   @ApiResponse(responseCode = "200", description = "Success")
-  @ApiResponse(responseCode = "422", description = "Required feedback data is missing")
+  @ApiResponse(
+      responseCode = "422",
+      description = "Required feedback data is missing",
+      content = @Content(schema = @Schema(implementation = CustomErrorResponse.class)))
   @ApiResponse(responseCode = "500", description = "Internal Server Error")
   public ResponseEntity<Map<String, String>> sendFeedback(
       @Valid @RequestBody FeedbackRequest body) {

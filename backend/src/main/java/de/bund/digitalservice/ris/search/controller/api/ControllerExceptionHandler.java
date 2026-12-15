@@ -7,6 +7,9 @@ import de.bund.digitalservice.ris.search.exception.OpenSearchTermLimitExceeded;
 import de.bund.digitalservice.ris.search.models.errors.CustomError;
 import de.bund.digitalservice.ris.search.models.errors.CustomErrorResponse;
 import de.bund.digitalservice.ris.search.service.exception.XMLElementNotFoundException;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.io.IOException;
@@ -50,6 +53,11 @@ public class ControllerExceptionHandler {
   public static final String CODE_FOR_403 = "forbidden";
   public static final String CODE_FOR_404 = "not_found";
 
+  /** OpenAPI description of a 422 response caused by invalid request parameters. */
+  private static final String INVALID_PARAMETERS_DESCRIPTION =
+      "Invalid request parameters. The body is empty if the request's Accept header doesn't"
+          + " allow application/json.";
+
   /**
    * Handles exceptions of type {@link MethodArgumentNotValidException} and returns a standardized
    * error response with HTTP status 422 (Unprocessable Entity). This method extracts validation
@@ -81,14 +89,24 @@ public class ControllerExceptionHandler {
    * Handles exceptions of type {@link HandlerMethodValidationException} and returns a standardized
    * error response with HTTP status 422 (Unprocessable Entity). This method extracts validation
    * errors from the exception and maps them to a list of custom error objects, which are included
-   * in the error response. MethodArgumentNotValidException
+   * in the error response.
+   *
+   * <p>Declares no {@code produces}, so it answers every request except those whose {@code Accept}
+   * header first names a type of {@link #handleHandlerMethodValidationExceptionWithoutBody()}.
    *
    * @param ex the {@link HandlerMethodValidationException} is the exception raised when validating
    *     a method parameter individually.
    * @return a {@link ResponseEntity} containing a {@link CustomErrorResponse} object with the list
    *     of validation errors and an HTTP status of 422 (Unprocessable Entity)
    */
-  @ExceptionHandler({HandlerMethodValidationException.class})
+  @ExceptionHandler(HandlerMethodValidationException.class)
+  @ApiResponse(
+      responseCode = "422",
+      description = INVALID_PARAMETERS_DESCRIPTION,
+      content =
+          @Content(
+              mediaType = MediaType.APPLICATION_JSON_VALUE,
+              schema = @Schema(implementation = CustomErrorResponse.class)))
   public final ResponseEntity<CustomErrorResponse> handleHandlerMethodValidationException(
       HandlerMethodValidationException ex) {
     List<CustomError> errors =
@@ -107,6 +125,28 @@ public class ControllerExceptionHandler {
 
     CustomErrorResponse errorResponse = CustomErrorResponse.builder().errors(errors).build();
     return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).body(errorResponse);
+  }
+
+  /**
+   * Handles {@link HandlerMethodValidationException}s for requests that ask for one of the non-JSON
+   * types our endpoints produce, e.g. a PDF download requested with {@code Accept:
+   * application/pdf}. A JSON body couldn't be written for them, so the response carries the status
+   * only. Spring picks this handler over {@link
+   * #handleHandlerMethodValidationException(HandlerMethodValidationException)} when the first
+   * accepted type matches one of these exactly.
+   *
+   * @return an empty {@link ResponseEntity} with HTTP status 422 (Unprocessable Entity)
+   */
+  @ExceptionHandler(
+      exception = HandlerMethodValidationException.class,
+      produces = {
+        MediaType.APPLICATION_PDF_VALUE,
+        "application/zip",
+        MediaType.APPLICATION_XML_VALUE,
+        MediaType.TEXT_HTML_VALUE
+      })
+  public final ResponseEntity<Void> handleHandlerMethodValidationExceptionWithoutBody() {
+    return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
   }
 
   /**
