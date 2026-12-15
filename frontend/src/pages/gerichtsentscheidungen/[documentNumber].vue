@@ -23,7 +23,9 @@ if (!documentNumber) throw createPageError({ status: 404 });
 const [{ data: rechtsprechung, error: metadataError }, { data: html, error: contentError }] =
   await Promise.all([
     useRisBackend<Rechtsprechung>(`/v1/rechtsprechung/${documentNumber}`),
-    useDocumentHtml(`/v1/rechtsprechung/${documentNumber}.html`),
+    useDocumentHtml(`/v1/rechtsprechung/${documentNumber}.html`, {
+      imageBasePath: `/v1/rechtsprechung/${documentNumber}/`,
+    }),
   ]);
 
 if (metadataError?.value) throw createPageError(metadataError.value);
