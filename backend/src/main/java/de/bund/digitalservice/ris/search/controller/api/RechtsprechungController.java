@@ -195,7 +195,7 @@ public class RechtsprechungController {
    * @throws ObjectStoreServiceException if an error occurs while accessing the object store
    */
   @GetMapping(
-      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}.html",
+      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{_}.html",
       produces = MediaType.TEXT_HTML_VALUE)
   @Operation(
       summary = "Decision HTML",
@@ -229,7 +229,7 @@ public class RechtsprechungController {
    *     underlying storage service.
    */
   @GetMapping(
-      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}.xml",
+      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{_}.xml",
       produces = MediaType.APPLICATION_XML_VALUE)
   @Operation(
       summary = "Decision XML",
@@ -285,7 +285,7 @@ public class RechtsprechungController {
    * @throws ObjectStoreServiceException if an error occurs while accessing the object store
    */
   @GetMapping(
-      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}.pdf",
+      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{_}.pdf",
       produces = MediaType.APPLICATION_PDF_VALUE)
   @Operation(summary = "Decision PDF", description = "Returns a case law decision as PDF.")
   @ApiResponse(
