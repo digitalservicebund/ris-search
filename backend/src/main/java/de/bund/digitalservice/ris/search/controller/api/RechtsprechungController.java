@@ -190,12 +190,13 @@ public class RechtsprechungController {
    *
    * @param documentNumber the unique identifier for the case law document to be retrieved and
    *     rendered as HTML
+   * @param fileName the requested file name without extension, e.g. "STRE201770751"
    * @return a ResponseEntity containing the rendered HTML content if the document is found, or a
    *     404 status if not found
    * @throws ObjectStoreServiceException if an error occurs while accessing the object store
    */
   @GetMapping(
-      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{_}.html",
+      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{fileName}.html",
       produces = MediaType.TEXT_HTML_VALUE)
   @Operation(
       summary = "Decision HTML",
@@ -205,7 +206,8 @@ public class RechtsprechungController {
       content = @Content(mediaType = MediaType.TEXT_HTML_VALUE, schema = @Schema(type = "string")))
   @ApiResponse(responseCode = "404", content = @Content)
   public ResponseEntity<String> getCaseLawDocumentationUnitAsHtml(
-      @Parameter(example = "STRE201770751") @PathVariable String documentNumber)
+      @Parameter(example = "STRE201770751") @PathVariable String documentNumber,
+      @Parameter(example = "STRE201770751") @PathVariable String fileName)
       throws ObjectStoreServiceException {
     final String resourcePath = getResourceBasePath(documentNumber);
     Optional<byte[]> bytes = caseLawService.getFileByDocumentNumber(documentNumber);
@@ -223,13 +225,14 @@ public class RechtsprechungController {
    *
    * @param documentNumber The unique identifier for the case law decision, used to locate and
    *     retrieve the corresponding XML content. For example, "STRE201770751".
+   * @param fileName the requested file name without extension, e.g. "STRE201770751"
    * @return A ResponseEntity containing the XML content as a byte array if the document is found,
    *     or a 404 Not Found response if the document does not exist.
    * @throws ObjectStoreServiceException If an error occurs during the retrieval process from the
    *     underlying storage service.
    */
   @GetMapping(
-      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{_}.xml",
+      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{fileName}.xml",
       produces = MediaType.APPLICATION_XML_VALUE)
   @Operation(
       summary = "Decision XML",
@@ -238,7 +241,8 @@ public class RechtsprechungController {
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
   public ResponseEntity<byte[]> getCaseLawDocumentationUnitAsXml(
-      @Parameter(example = "STRE201770751") @PathVariable String documentNumber)
+      @Parameter(example = "STRE201770751") @PathVariable String documentNumber,
+      @Parameter(example = "STRE201770751") @PathVariable String fileName)
       throws ObjectStoreServiceException {
 
     Optional<byte[]> bytes = caseLawService.getFileByDocumentNumber(documentNumber);
@@ -280,12 +284,13 @@ public class RechtsprechungController {
    * Retrieves a case law decision as a PDF download.
    *
    * @param documentNumber the unique identifier of the case law document, e.g. "STRE201770751"
+   * @param fileName the requested file name without extension, e.g. "STRE201770751"
    * @return a ResponseEntity containing the PDF if the document is found, or a 404 Not Found
    *     response otherwise
    * @throws ObjectStoreServiceException if an error occurs while accessing the object store
    */
   @GetMapping(
-      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{_}.pdf",
+      path = ApiConfig.Paths.RECHTSPRECHUNG + "/{documentNumber}/{fileName}.pdf",
       produces = MediaType.APPLICATION_PDF_VALUE)
   @Operation(summary = "Decision PDF", description = "Returns a case law decision as PDF.")
   @ApiResponse(
@@ -296,7 +301,8 @@ public class RechtsprechungController {
               schema = @Schema(type = "string", format = "binary")))
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
   public ResponseEntity<byte[]> getCaseLawDocumentationUnitAsPdf(
-      @DocumentNumber @Parameter(example = "STRE201770751") @PathVariable String documentNumber)
+      @DocumentNumber @Parameter(example = "STRE201770751") @PathVariable String documentNumber,
+      @Parameter(example = "STRE201770751") @PathVariable String fileName)
       throws ObjectStoreServiceException {
 
     String filename = documentNumber + ".pdf";
