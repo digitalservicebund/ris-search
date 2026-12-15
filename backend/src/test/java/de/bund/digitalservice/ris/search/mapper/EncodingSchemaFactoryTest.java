@@ -31,9 +31,15 @@ class EncodingSchemaFactoryTest {
 
   @Test
   void generatesCaseLawEncodingSchemasIncludingPdf() {
-    var expectedPdfValues = List.of("baseUrl/pdf", "baseUrl.pdf", "application/pdf", "de");
-    var expectedZipValues = List.of("baseUrl/zip", "baseUrl.zip", "application/zip", "de");
-    var result = EncodingSchemaFactory.caseLawEncodingSchemas("baseUrl");
+    var expectedHtmlValues =
+        List.of("baseUrl/DOC1/DOC1/html", "baseUrl/DOC1/DOC1.html", "text/html", "de");
+    var expectedXmlValues =
+        List.of("baseUrl/DOC1/DOC1/xml", "baseUrl/DOC1/DOC1.xml", "application/xml", "de");
+    var expectedPdfValues =
+        List.of("baseUrl/DOC1/DOC1/pdf", "baseUrl/DOC1/DOC1.pdf", "application/pdf", "de");
+    var expectedZipValues =
+        List.of("baseUrl/DOC1/zip", "baseUrl/DOC1.zip", "application/zip", "de");
+    var result = EncodingSchemaFactory.caseLawEncodingSchemas("baseUrl", "DOC1");
 
     assertThat(result).hasSize(4);
     assertThat(result.getFirst())

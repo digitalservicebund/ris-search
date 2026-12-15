@@ -367,20 +367,20 @@ class RechtsprechungSchemaMapperTest {
     assertThat(rechtsprechungSchema.encoding())
         .containsExactly(
             DocumentEncodingSchema.builder()
-                .id("/v1/rechtsprechung/BFRE000087655/html")
-                .contentUrl("/v1/rechtsprechung/BFRE000087655.html")
+                .id("/v1/rechtsprechung/BFRE000087655/BFRE000087655/html")
+                .contentUrl("/v1/rechtsprechung/BFRE000087655/BFRE000087655.html")
                 .encodingFormat("text/html")
                 .inLanguage("de")
                 .build(),
             DocumentEncodingSchema.builder()
-                .id("/v1/rechtsprechung/BFRE000087655/xml")
-                .contentUrl("/v1/rechtsprechung/BFRE000087655.xml")
+                .id("/v1/rechtsprechung/BFRE000087655/BFRE000087655/xml")
+                .contentUrl("/v1/rechtsprechung/BFRE000087655/BFRE000087655.xml")
                 .encodingFormat("application/xml")
                 .inLanguage("de")
                 .build(),
             DocumentEncodingSchema.builder()
-                .id("/v1/rechtsprechung/BFRE000087655/pdf")
-                .contentUrl("/v1/rechtsprechung/BFRE000087655.pdf")
+                .id("/v1/rechtsprechung/BFRE000087655/BFRE000087655/pdf")
+                .contentUrl("/v1/rechtsprechung/BFRE000087655/BFRE000087655.pdf")
                 .encodingFormat("application/pdf")
                 .inLanguage("de")
                 .build(),

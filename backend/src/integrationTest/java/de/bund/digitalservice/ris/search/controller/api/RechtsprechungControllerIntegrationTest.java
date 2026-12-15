@@ -4,7 +4,6 @@ import static de.bund.digitalservice.ris.ZipTestUtils.readZipStream;
 import static de.bund.digitalservice.ris.utils.JsonldResultMatchers.isJsonLdCompliant;
 import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 import static org.hamcrest.Matchers.contains;
-import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.startsWithIgnoringCase;
 import static org.mockito.Mockito.when;
@@ -53,6 +52,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.ResultMatcher;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.util.MultiValueMap;
 
@@ -98,7 +98,27 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   private String getResourcePath(String fileName, String extension) {
-    return ApiConfig.Paths.RECHTSPRECHUNG + "/" + fileName + "." + extension;
+    return ApiConfig.Paths.RECHTSPRECHUNG + "/" + fileName + "/" + fileName + "." + extension;
+  }
+
+  private String getArchivePath(String fileName) {
+    return ApiConfig.Paths.RECHTSPRECHUNG + "/" + fileName + ".zip";
+  }
+
+  private String getImagePath(String name, String extension) {
+    return ApiConfig.Paths.RECHTSPRECHUNG
+        + "/"
+        + this.documentNumber
+        + "/"
+        + name
+        + "."
+        + extension;
+  }
+
+  private String getDownloadPath(String fileName, String extension) {
+    return "zip".equals(extension)
+        ? getArchivePath(fileName)
+        : getResourcePath(fileName, extension);
   }
 
   private String getResourcePath(String extension) {
@@ -215,20 +235,38 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
             jsonPath("$.abweichendeMeinung")
                 .value(
                     "dissenting test, Dr. Phil. Max Mustermann: referenced opinions test 1, Maxima Mustermann: referenced opinions test 2"),
-            jsonPath(
-                "$.encoding[*]['@id']",
-                containsInAnyOrder(
-                    "/v1/rechtsprechung/" + this.documentNumber + "/html",
-                    "/v1/rechtsprechung/" + this.documentNumber + "/xml",
-                    "/v1/rechtsprechung/" + this.documentNumber + "/pdf",
-                    "/v1/rechtsprechung/" + this.documentNumber + "/zip")),
-            jsonPath(
-                "$.encoding[*].contentUrl",
-                containsInAnyOrder(
-                    "/v1/rechtsprechung/" + this.documentNumber + ".html",
-                    "/v1/rechtsprechung/" + this.documentNumber + ".xml",
-                    "/v1/rechtsprechung/" + this.documentNumber + ".pdf",
-                    "/v1/rechtsprechung/" + this.documentNumber + ".zip")));
+            jsonPath("$.encoding.length()").value(4),
+            encoding(MediaType.TEXT_HTML_VALUE, getDocumentId("html"), getResourcePath("html")),
+            encoding(MediaType.APPLICATION_XML_VALUE, getDocumentId("xml"), getResourcePath("xml")),
+            encoding(MediaType.APPLICATION_PDF_VALUE, getDocumentId("pdf"), getResourcePath("pdf")),
+            encoding("application/zip", getArchiveId(), getArchivePath(this.documentNumber)));
+  }
+
+  private String getDocumentId(String format) {
+    return ApiConfig.Paths.RECHTSPRECHUNG
+        + "/"
+        + this.documentNumber
+        + "/"
+        + this.documentNumber
+        + "/"
+        + format;
+  }
+
+  private String getArchiveId() {
+    return ApiConfig.Paths.RECHTSPRECHUNG + "/" + this.documentNumber + "/zip";
+  }
+
+  /**
+   * Asserts that exactly one encoding with the given format exists and that its {@code @id} and
+   * {@code contentUrl} match, so a swapped or duplicated entry is caught.
+   */
+  private static ResultMatcher encoding(String encodingFormat, String id, String contentUrl) {
+    String entry = "$.encoding[?(@.encodingFormat == '" + encodingFormat + "')]";
+    return result -> {
+      jsonPath(entry + "['@id']").value(contains(id)).match(result);
+      jsonPath(entry + ".contentUrl").value(contains(contentUrl)).match(result);
+      jsonPath(entry + ".inLanguage").value(contains("de")).match(result);
+    };
   }
 
   @Test
@@ -404,7 +442,7 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
 
     MvcResult asyncResult =
         mockMvc
-            .perform(get(getResourcePath("zip")).contentType("application/zip"))
+            .perform(get(getArchivePath(this.documentNumber)).contentType("application/zip"))
             .andExpect(request().asyncStarted())
             .andReturn();
 
@@ -431,8 +469,7 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   @DisplayName("Should reject zip request with invalid documentNumber")
   void shouldRejectInvalidDocumentNumberInZipRequest() throws Exception {
     mockMvc
-        .perform(
-            get(getResourcePath("invalid", "zip")).accept(MediaType.valueOf("application/zip")))
+        .perform(get(getArchivePath("invalid")).accept(MediaType.valueOf("application/zip")))
         .andExpect(status().isUnprocessableContent())
         .andExpect(content().string(""));
   }
@@ -443,7 +480,7 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   void shouldReturnJsonErrorForInvalidDocumentNumberWithoutAcceptHeader(String extension)
       throws Exception {
     mockMvc
-        .perform(get(getResourcePath("invalid", extension)))
+        .perform(get(getDownloadPath("invalid", extension)))
         .andExpect(status().isUnprocessableContent())
         .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
         .andExpect(jsonPath("$.errors[0].code").value("invalid_parameter_value"))
@@ -457,7 +494,7 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   void shouldReturnJsonErrorForInvalidDocumentNumberWhenAnyTypeIsAccepted(String extension)
       throws Exception {
     mockMvc
-        .perform(get(getResourcePath("invalid", extension)).accept(MediaType.ALL))
+        .perform(get(getDownloadPath("invalid", extension)).accept(MediaType.ALL))
         .andExpect(status().isUnprocessableContent())
         .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
         .andExpect(jsonPath("$.errors[0].message").value("Invalid document number format"))
@@ -551,18 +588,16 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   @DisplayName("Serves images via the API with correct contentType")
   void shouldReturnReferencedImageWithContentType() throws Exception {
     mockMvc
-        .perform(get(getResourcePath(this.documentNumber + "/Attachment", "png")))
+        .perform(get(getImagePath("Attachment", "png")))
         .andExpectAll(status().isOk(), content().contentType(MediaType.IMAGE_PNG));
   }
 
   @Test
   @DisplayName("Returns 404 for disallowed image extensions")
   void shouldReturn404ForDisallowedImageExtensions() throws Exception {
-    String[] disallowed = {"exe", "svg", "txt", "pdf"};
+    String[] disallowed = {"exe", "svg", "txt"};
     for (String ext : disallowed) {
-      mockMvc
-          .perform(get(getResourcePath(this.documentNumber + "/Attachment", ext)))
-          .andExpect(status().isNotFound());
+      mockMvc.perform(get(getImagePath("Attachment", ext))).andExpect(status().isNotFound());
     }
   }
 
@@ -572,7 +607,7 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
     byte[] expected = new ClassPathResource("placeholder.png").getInputStream().readAllBytes();
 
     mockMvc
-        .perform(get(getResourcePath(this.documentNumber + "/NonExistent", "png")))
+        .perform(get(getImagePath("NonExistent", "png")))
         .andExpect(status().isOk())
         .andExpect(content().contentType(MediaType.IMAGE_PNG))
         .andExpect(content().bytes(expected))
@@ -590,7 +625,7 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
             (mock, context) ->
                 when(mock.getInputStream()).thenThrow(new IOException("not found")))) {
       mockMvc
-          .perform(get(getResourcePath(this.documentNumber + "/NonExistent", "png")))
+          .perform(get(getImagePath("NonExistent", "png")))
           .andExpect(status().isInternalServerError());
     }
   }
