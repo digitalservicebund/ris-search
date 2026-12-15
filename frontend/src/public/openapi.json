@@ -1542,7 +1542,7 @@
             "description" : "Not Found"
           },
           "400" : {
-            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1683,7 +1683,7 @@
             }
           },
           "400" : {
-            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1808,7 +1808,7 @@
             "description" : "Not Found"
           },
           "400" : {
-            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -1940,7 +1940,7 @@
             }
           },
           "400" : {
-            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2074,7 +2074,7 @@
             "description" : "Not Found"
           },
           "400" : {
-            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -2190,7 +2190,7 @@
             "description" : "Not Found"
           },
           "400" : {
-            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed",
+            "description" : "Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json.",
             "content" : {
               "application/json" : {
                 "schema" : {
@@ -5070,31 +5070,6 @@
           }
         },
         "required" : [ "item", "textMatches" ]
-      },
-      "CustomError" : {
-        "type" : "object",
-        "properties" : {
-          "code" : {
-            "type" : "string"
-          },
-          "message" : {
-            "type" : "string"
-          },
-          "parameter" : {
-            "type" : "string"
-          }
-        }
-      },
-      "CustomErrorResponse" : {
-        "type" : "object",
-        "properties" : {
-          "errors" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/CustomError"
-            }
-          }
-        }
       },
       "LegislationExpressionPartSchema" : {
         "type" : "object",

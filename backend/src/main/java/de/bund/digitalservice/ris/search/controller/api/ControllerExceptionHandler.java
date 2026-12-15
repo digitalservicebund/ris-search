@@ -247,6 +247,28 @@ public class ControllerExceptionHandler {
   }
 
   /**
+   * Handles a path or query parameter that can't be converted to its type, e.g. an invalid date,
+   * like {@link #handleControllerParameterTypeMismatchErrors}, but for clients that ask for HTML,
+   * XML, PDF or ZIP. They don't accept the JSON error body, so only the status is returned.
+   *
+   * @param ex the exception thrown when a controller argument can't be converted
+   * @return an empty response with HTTP status 400 (Bad Request)
+   */
+  @ExceptionHandler(
+      exception = MethodArgumentTypeMismatchException.class,
+      produces = {
+        MediaType.APPLICATION_PDF_VALUE,
+        "application/zip",
+        MediaType.APPLICATION_XML_VALUE,
+        MediaType.TEXT_HTML_VALUE
+      })
+  public ResponseEntity<Void> handleControllerParameterTypeMismatchErrorsWithoutBody(
+      MethodArgumentTypeMismatchException ex) {
+    logger.warn(ex.getMessage(), ex);
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+  }
+
+  /**
    * Handles exceptions of types {@link IllegalArgumentException}, {@link
    * FileTransformationException}, and {@link Exception}, logs the error, and returns a standardized
    * error response with HTTP status 500 (Internal Server Error).
