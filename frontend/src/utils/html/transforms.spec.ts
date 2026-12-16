@@ -1,10 +1,41 @@
 import { takeElements } from "./extract";
 import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "./processHtml";
-import { insertLineBreaksBetweenBracketedBlocks, rewriteLinks } from "./transforms";
+import {
+  insertLineBreaksBetweenBracketedBlocks,
+  resolveImageSources,
+  rewriteLinks,
+} from "./transforms";
 
 function parse(html: string) {
   return new DOMParser().parseFromString(html, "text/html");
 }
+
+describe("resolveImageSources", () => {
+  const baseUrl = "https://backend.example/v1/rechtsprechung/ABC/";
+
+  it.each([
+    ["a file name", "bild1.jpg"],
+    ["a relative path", "images/bild1.jpg"],
+    ["an absolute path", "/v1/rechtsprechung/ABC/bild1.jpg"],
+    ["a full url", "https://other.example/v1/rechtsprechung/ABC/bild1.jpg"],
+    ["a query and hash", "/v1/rechtsprechung/ABC/bild1.jpg?x=1#y"],
+  ])("keeps only the file name of %s", (_title, src) => {
+    const document = parse(`<img src="${src}">`);
+
+    resolveImageSources(baseUrl)(document, undefined);
+
+    expect(document.body.innerHTML).toBe(`<img src="${baseUrl}bild1.jpg">`);
+  });
+
+  it("keeps data urls and images without a source", () => {
+    const html = '<img src="data:image/png;base64,AA=="><img alt="none">';
+    const document = parse(html);
+
+    resolveImageSources(baseUrl)(document, undefined);
+
+    expect(document.body.innerHTML).toBe(html);
+  });
+});
 
 describe("rewriteLinks", () => {
   it("replaces the href of every link", () => {

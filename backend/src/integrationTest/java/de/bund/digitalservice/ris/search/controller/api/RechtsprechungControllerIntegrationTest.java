@@ -41,7 +41,7 @@ import org.hamcrest.Matchers;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -51,12 +51,15 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.util.MultiValueMap;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = "html.serve-from-bucket.case-law=false")
 @AutoConfigureMockMvc
 class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase {
 
@@ -107,6 +110,7 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
 
   @BeforeEach
   void setUpSearchControllerApiTest() throws IOException {
+    clearBuckets();
     clearRepositoryData();
     String testCaseLawLdml = createTestCaseLawLdml();
     caseLawBucket.save(this.documentNumber + "/" + this.documentNumber + ".xml", testCaseLawLdml);
@@ -114,7 +118,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return rechtsprechung when using api endpoint with document number")
   void shouldReturnSingleCaselawJson() throws Exception {
     indexCaselawService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
 
@@ -232,7 +235,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return Zitierungen as objects with all their fields")
   void shouldReturnZitierungenAsObjects() throws Exception {
     indexCaselawService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
 
@@ -273,7 +275,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return vorgehende and nachgehende Entscheidungen as objects")
   void shouldReturnVerknuepfteEntscheidungenAsObjects() throws Exception {
     indexCaselawService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
 
@@ -310,7 +311,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return pending proceeding specific fields when using api endpoint")
   void shouldReturnPendingProceedingFieldsInJson() throws Exception {
     String pendingProceedingDocumentNumber = "BFRE000107056";
     Map<String, Object> context = new HashMap<>();
@@ -342,7 +342,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should set vorabdokument to true if vorabdokument")
   void responseContainsVorabdokumentValue() throws Exception {
     CaseLawDocumentationUnit docUnit =
         CaseLawDocumentationUnit.builder()
@@ -362,7 +361,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return not found when using document number is not found")
   void shouldReturnNotFound() throws Exception {
 
     mockMvc
@@ -372,7 +370,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return XML version of a decision")
   void textLegislationXMLEndpoint() throws Exception {
     mockMvc
         .perform(get(getResourcePath("xml")).contentType(MediaType.APPLICATION_XML))
@@ -383,7 +380,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return rechtsprechung as html when using api endpoint with document number")
   void shouldReturnSingleRechtsprechungHtml() throws Exception {
 
     String responseContent =
@@ -399,7 +395,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return rechtsprechung and attachment in zip when using api endpoint for zip")
   void shouldReturnRechtsprechungZip() throws Exception {
 
     MvcResult asyncResult =
@@ -428,7 +423,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should reject zip request with invalid documentNumber")
   void shouldRejectInvalidDocumentNumberInZipRequest() throws Exception {
     mockMvc
         .perform(
@@ -518,7 +512,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return 404 when using document number is not found")
   void shouldReturn404ForHtml() throws Exception {
 
     mockMvc
@@ -527,7 +520,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Html endpoint should adapt img src paths")
   void shouldReturnHtmlWithAdaptedImgSrcAttributes() throws Exception {
     final MockHttpServletRequestBuilder requestBuilder =
         get(getResourcePath("html")).contentType(MediaType.TEXT_HTML);
@@ -548,7 +540,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Serves images via the API with correct contentType")
   void shouldReturnReferencedImageWithContentType() throws Exception {
     mockMvc
         .perform(get(getResourcePath(this.documentNumber + "/Attachment", "png")))
@@ -556,7 +547,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Returns 404 for disallowed image extensions")
   void shouldReturn404ForDisallowedImageExtensions() throws Exception {
     String[] disallowed = {"exe", "svg", "txt", "pdf"};
     for (String ext : disallowed) {
@@ -567,7 +557,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Returns placeholder.png if requested image does not exist")
   void shouldReturnPlaceholderIfImageMissing() throws Exception {
     byte[] expected = new ClassPathResource("placeholder.png").getInputStream().readAllBytes();
 
@@ -582,7 +571,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Returns 500 if placeholder.png is missing")
   void shouldReturn500IfPlaceholderMissing() throws Exception {
     try (var _ =
         Mockito.mockConstruction(
@@ -596,7 +584,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return changed and deleted rechtsprechung files between timestamps")
   void itReturnsFileChangesBetweenTimestamps() throws Exception {
     Changelog changelog =
         new Changelog(
@@ -621,5 +608,33 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
         .andExpect(jsonPath("$.changed[0].['@type']").value("MediaObject"))
         .andExpect(jsonPath("$.deleted[0].['@id']").value("/v1/rechtsprechung/file2"))
         .andExpect(jsonPath("$.deleted[0].['@type']").value("Rechtsprechung"));
+  }
+
+  @Nested
+  @TestPropertySource(properties = "html.serve-from-bucket.case-law=true")
+  class ServeHtmlFromBucket {
+
+    // autowired here, the enclosing instance is bound to the context without the property
+    @Autowired private MockMvc mockMvc;
+
+    @Test
+    void shouldReturnHtmlFromBucket() throws Exception {
+      String storedHtml = "<html><body><p>Vorgerendert: äöüß §</p></body></html>";
+      caseLawBucket.save(documentNumber + "/" + documentNumber + ".html", storedHtml);
+
+      mockMvc
+          .perform(get(getResourcePath("html")).contentType(MediaType.TEXT_HTML))
+          .andExpectAll(
+              status().isOk(),
+              content().contentType("text/html;charset=UTF-8"),
+              content().string(storedHtml));
+    }
+
+    @Test
+    void shouldReturn404WhenHtmlIsMissing() throws Exception {
+      mockMvc
+          .perform(get(getResourcePath("html")).contentType(MediaType.TEXT_HTML))
+          .andExpect(status().isNotFound());
+    }
   }
 }

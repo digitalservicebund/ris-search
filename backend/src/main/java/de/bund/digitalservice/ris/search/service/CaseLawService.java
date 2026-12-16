@@ -170,6 +170,18 @@ public class CaseLawService {
   }
 
   /**
+   * Get the pre-rendered html of a decision from the bucket.
+   *
+   * @param documentNumber the document number of the decision
+   * @return the html file, or empty if it does not exist
+   * @throws ObjectStoreServiceException if an error occurs while accessing the object store
+   */
+  public Optional<byte[]> getHtmlByDocumentNumber(String documentNumber)
+      throws ObjectStoreServiceException {
+    return caseLawBucket.get(documentNumber + "/" + documentNumber + ".html");
+  }
+
+  /**
    * Get the PDF rendering of a decision by its document number.
    *
    * @param documentNumber the document number of the decision

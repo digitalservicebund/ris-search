@@ -1,10 +1,12 @@
 package de.bund.digitalservice.ris.search;
 
+import de.bund.digitalservice.ris.search.config.ServeHtmlFromBucket;
 import de.bund.digitalservice.ris.search.importer.ImportTaskProcessor;
 import lombok.Generated;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -16,6 +18,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  */
 @SpringBootApplication
 @EnableScheduling
+@EnableConfigurationProperties(ServeHtmlFromBucket.class)
 public class Application {
 
   @Generated // Making (mis)use of @lombok.Generated to exclude from JaCoCo report
