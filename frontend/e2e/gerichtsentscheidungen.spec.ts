@@ -161,7 +161,7 @@ test.describe("actions menu", () => {
   test.describe("can use XML action to view caselaw xml file", () => {
     testXmlButton(
       "/gerichtsentscheidungen/JURE200030030",
-      "http://localhost:8080/v1/rechtsprechung/JURE200030030.xml",
+      "http://localhost:8080/v1/rechtsprechung/JURE200030030/JURE200030030.xml",
     );
   });
 });

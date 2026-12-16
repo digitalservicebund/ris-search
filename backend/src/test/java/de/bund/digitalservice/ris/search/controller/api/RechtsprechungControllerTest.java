@@ -96,7 +96,7 @@ class RechtsprechungControllerTest {
     when(caseLawService.getFileByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.of(content));
     when(caselawXsltTransformer.transform(eq(content), any())).thenReturn("<html></html>");
 
-    var response = controller.getCaseLawDocumentationUnitAsHtml(DOCUMENT_NUMBER);
+    var response = controller.getCaseLawDocumentationUnitAsHtml(DOCUMENT_NUMBER, DOCUMENT_NUMBER);
 
     assertThat(response.getStatusCode().value()).isEqualTo(200);
     assertThat(response.getBody()).isEqualTo("<html></html>");
@@ -106,7 +106,7 @@ class RechtsprechungControllerTest {
   void itReturns404WhenHtmlDocumentIsMissing() throws ObjectStoreServiceException {
     when(caseLawService.getFileByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.empty());
 
-    var response = controller.getCaseLawDocumentationUnitAsHtml(DOCUMENT_NUMBER);
+    var response = controller.getCaseLawDocumentationUnitAsHtml(DOCUMENT_NUMBER, DOCUMENT_NUMBER);
 
     assertThat(response.getStatusCode().value()).isEqualTo(404);
   }
@@ -116,7 +116,7 @@ class RechtsprechungControllerTest {
     byte[] content = "xml content".getBytes();
     when(caseLawService.getFileByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.of(content));
 
-    var response = controller.getCaseLawDocumentationUnitAsXml(DOCUMENT_NUMBER);
+    var response = controller.getCaseLawDocumentationUnitAsXml(DOCUMENT_NUMBER, DOCUMENT_NUMBER);
 
     assertThat(response.getStatusCode().value()).isEqualTo(200);
     assertThat(response.getBody()).isEqualTo(content);
@@ -137,7 +137,7 @@ class RechtsprechungControllerTest {
     byte[] content = "pdf content".getBytes();
     when(caseLawService.getPdfByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.of(content));
 
-    var response = controller.getCaseLawDocumentationUnitAsPdf(DOCUMENT_NUMBER);
+    var response = controller.getCaseLawDocumentationUnitAsPdf(DOCUMENT_NUMBER, DOCUMENT_NUMBER);
 
     assertThat(response.getStatusCode().value()).isEqualTo(200);
     assertThat(response.getBody()).isEqualTo(content);
@@ -149,7 +149,7 @@ class RechtsprechungControllerTest {
   void itReturns404WhenPdfIsMissing() throws ObjectStoreServiceException {
     when(caseLawService.getPdfByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.empty());
 
-    var response = controller.getCaseLawDocumentationUnitAsPdf(DOCUMENT_NUMBER);
+    var response = controller.getCaseLawDocumentationUnitAsPdf(DOCUMENT_NUMBER, DOCUMENT_NUMBER);
 
     assertThat(response.getStatusCode().value()).isEqualTo(404);
   }

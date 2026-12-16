@@ -111,11 +111,18 @@ public class EncodingSchemaFactory {
    * the formats of other documents, case law is available as PDF.
    *
    * @param baseUrl the base URL to be used for constructing the encoding schema attributes
+   * @param documentNumber the document number of the case law
    * @return a list of {@code DocumentEncodingSchema} representing the encoding schemas for case law
    */
-  public static List<DocumentEncodingSchema> caseLawEncodingSchemas(String baseUrl) {
-    return documentEncodingSchemas(
-        baseUrl, SchemaType.HTML, SchemaType.XML, SchemaType.PDF, SchemaType.ZIP);
+  public static List<DocumentEncodingSchema> caseLawEncodingSchemas(
+      String baseUrl, String documentNumber) {
+    String zipBaseUrl = baseUrl + "/" + documentNumber;
+    String documentBaseUrl = zipBaseUrl + "/" + documentNumber;
+    return List.of(
+        documentEncodingSchema(SchemaType.HTML, documentBaseUrl),
+        documentEncodingSchema(SchemaType.XML, documentBaseUrl),
+        documentEncodingSchema(SchemaType.PDF, documentBaseUrl),
+        documentEncodingSchema(SchemaType.ZIP, zipBaseUrl));
   }
 
   private static List<DocumentEncodingSchema> documentEncodingSchemas(

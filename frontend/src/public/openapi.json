@@ -318,50 +318,7 @@
         }
       }
     },
-    "/v1/rechtsprechung/{documentNumber}.zip" : {
-      "get" : {
-        "tags" : [ "Rechtsprechung" ],
-        "summary" : "Decision ZIP (XML and attachments)",
-        "description" : "Returns a case law decision, including attachments, as a ZIP archive.",
-        "operationId" : "getCaseLawDocumentationUnitAsZip",
-        "parameters" : [ {
-          "name" : "documentNumber",
-          "in" : "path",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "pattern" : "^[a-zA-Z]{4}\\d{9}$"
-          },
-          "example" : "STRE201770751"
-        } ],
-        "responses" : {
-          "422" : {
-            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/CustomErrorResponse"
-                }
-              }
-            }
-          },
-          "200" : {
-            "description" : "OK",
-            "content" : {
-              "application/zip" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/StreamingResponseBody"
-                }
-              }
-            }
-          },
-          "404" : {
-            "description" : "Not Found"
-          }
-        }
-      }
-    },
-    "/v1/rechtsprechung/{documentNumber}.xml" : {
+    "/v1/rechtsprechung/{documentNumber}/{fileName}.xml" : {
       "get" : {
         "tags" : [ "Rechtsprechung" ],
         "summary" : "Decision XML",
@@ -369,6 +326,14 @@
         "operationId" : "getCaseLawDocumentationUnitAsXml",
         "parameters" : [ {
           "name" : "documentNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "example" : "STRE201770751"
+        }, {
+          "name" : "fileName",
           "in" : "path",
           "required" : true,
           "schema" : {
@@ -404,7 +369,7 @@
         }
       }
     },
-    "/v1/rechtsprechung/{documentNumber}.pdf" : {
+    "/v1/rechtsprechung/{documentNumber}/{fileName}.pdf" : {
       "get" : {
         "tags" : [ "Rechtsprechung" ],
         "summary" : "Decision PDF",
@@ -417,6 +382,14 @@
           "schema" : {
             "type" : "string",
             "pattern" : "^[a-zA-Z]{4}\\d{9}$"
+          },
+          "example" : "STRE201770751"
+        }, {
+          "name" : "fileName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           },
           "example" : "STRE201770751"
         } ],
@@ -448,7 +421,7 @@
         }
       }
     },
-    "/v1/rechtsprechung/{documentNumber}.html" : {
+    "/v1/rechtsprechung/{documentNumber}/{fileName}.html" : {
       "get" : {
         "tags" : [ "Rechtsprechung" ],
         "summary" : "Decision HTML",
@@ -456,6 +429,14 @@
         "operationId" : "getCaseLawDocumentationUnitAsHtml",
         "parameters" : [ {
           "name" : "documentNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "example" : "STRE201770751"
+        }, {
+          "name" : "fileName",
           "in" : "path",
           "required" : true,
           "schema" : {
@@ -480,6 +461,49 @@
               "text/html" : {
                 "schema" : {
                   "type" : "string"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/rechtsprechung/{documentNumber}.zip" : {
+      "get" : {
+        "tags" : [ "Rechtsprechung" ],
+        "summary" : "Decision ZIP (XML and attachments)",
+        "description" : "Returns a case law decision, including attachments, as a ZIP archive.",
+        "operationId" : "getCaseLawDocumentationUnitAsZip",
+        "parameters" : [ {
+          "name" : "documentNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^[a-zA-Z]{4}\\d{9}$"
+          },
+          "example" : "STRE201770751"
+        } ],
+        "responses" : {
+          "422" : {
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
+          },
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/zip" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StreamingResponseBody"
                 }
               }
             }

@@ -22,7 +22,9 @@ public class RechtsprechungSchemaMapper {
   public static RechtsprechungSchema fromDomain(
       CaseLawDocumentationUnit doc, String remoteJsonContext) {
     String entityURI = ApiConfig.Paths.RECHTSPRECHUNG + "/" + doc.documentNumber();
-    var encodings = EncodingSchemaFactory.caseLawEncodingSchemas(entityURI);
+    var encodings =
+        EncodingSchemaFactory.caseLawEncodingSchemas(
+            ApiConfig.Paths.RECHTSPRECHUNG, doc.documentNumber());
     CaseLawUnindexed unindexed =
         doc.unindexed() != null ? doc.unindexed() : CaseLawUnindexed.builder().build();
 

@@ -1,8 +1,6 @@
 package de.bund.digitalservice.ris.search.mapper;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.models.opensearch.AbstractSearchEntity;
@@ -59,10 +57,10 @@ class CaseLawSearchSchemaMapperTest {
     CollectionSchema<SearchMemberSchema<CaseLawSearchSchema>> destination =
         CaseLawSearchSchemaMapper.fromSearchPage(source, "jsonldContext");
     CaseLawSearchSchema expectedItem = destination.member().get(0).item();
-    assertEquals(element.documentNumber(), expectedItem.documentNumber());
-    assertEquals(1, destination.totalItems());
-    assertEquals(destination.member().size(), destination.totalItems());
-    assertTrue(destination.id().startsWith(ApiConfig.Paths.RECHTSPRECHUNG));
+    assertThat(expectedItem.documentNumber()).isEqualTo(element.documentNumber());
+    assertThat(destination.totalItems()).isEqualTo(1);
+    assertThat(destination.totalItems()).isEqualTo(destination.member().size());
+    assertThat(destination.id()).startsWith(ApiConfig.Paths.RECHTSPRECHUNG);
     assertThat(destination.context()).isEqualTo("jsonldContext");
   }
 
@@ -109,27 +107,27 @@ class CaseLawSearchSchemaMapperTest {
 
     String prefix = ApiConfig.Paths.RECHTSPRECHUNG + "/doc-";
 
-    assertEquals(prefix + "0", getItemId(firstPage, 0));
-    assertEquals(prefix + "4", getItemId(firstPage, firstPage.member().size() - 1));
+    assertThat(getItemId(firstPage, 0)).isEqualTo(prefix + "0");
+    assertThat(getItemId(firstPage, firstPage.member().size() - 1)).isEqualTo(prefix + "4");
 
-    assertEquals(prefix + "5", getItemId(middlePage, 0));
-    assertEquals(prefix + "9", getItemId(middlePage, middlePage.member().size() - 1));
+    assertThat(getItemId(middlePage, 0)).isEqualTo(prefix + "5");
+    assertThat(getItemId(middlePage, middlePage.member().size() - 1)).isEqualTo(prefix + "9");
 
-    assertEquals(prefix + "10", getItemId(lastPage, 0));
-    assertEquals(prefix + "12", getItemId(lastPage, lastPage.member().size() - 1));
+    assertThat(getItemId(lastPage, 0)).isEqualTo(prefix + "10");
+    assertThat(getItemId(lastPage, lastPage.member().size() - 1)).isEqualTo(prefix + "12");
 
-    assertEquals(firstPageContents.size(), firstPage.member().size());
-    assertEquals(middlePageContents.size(), middlePage.member().size());
-    assertEquals(lastPageContents.size(), lastPage.member().size());
+    assertThat(firstPage.member()).hasSameSizeAs(firstPageContents);
+    assertThat(middlePage.member()).hasSameSizeAs(middlePageContents);
+    assertThat(lastPage.member()).hasSameSizeAs(lastPageContents);
 
-    assertEquals(total, firstPage.totalItems());
-    assertEquals(total, middlePage.totalItems());
-    assertEquals(total, lastPage.totalItems());
+    assertThat(firstPage.totalItems()).isEqualTo(total);
+    assertThat(middlePage.totalItems()).isEqualTo(total);
+    assertThat(lastPage.totalItems()).isEqualTo(total);
 
     // all IDs should point to case law resources
-    assertTrue(firstPage.id().startsWith(ApiConfig.Paths.RECHTSPRECHUNG));
-    assertTrue(middlePage.id().startsWith(ApiConfig.Paths.RECHTSPRECHUNG));
-    assertTrue(lastPage.id().startsWith(ApiConfig.Paths.RECHTSPRECHUNG));
+    assertThat(firstPage.id()).startsWith(ApiConfig.Paths.RECHTSPRECHUNG);
+    assertThat(middlePage.id()).startsWith(ApiConfig.Paths.RECHTSPRECHUNG);
+    assertThat(lastPage.id()).startsWith(ApiConfig.Paths.RECHTSPRECHUNG);
   }
 
   @Test
@@ -175,10 +173,12 @@ class CaseLawSearchSchemaMapperTest {
             .decisionName(List.of("decisionName"))
             .deviatingDocumentNumber(List.of("deviatingDocumentNumber"))
             .courtName("courtKeyword")
-            .encoding(EncodingSchemaFactory.caseLawEncodingSchemas(expectedPath))
+            .encoding(
+                EncodingSchemaFactory.caseLawEncodingSchemas(
+                    ApiConfig.Paths.RECHTSPRECHUNG, "docNumber"))
             .build();
 
-    assertEquals(expected, CaseLawSearchSchemaMapper.fromDomain(docUnit));
+    assertThat(CaseLawSearchSchemaMapper.fromDomain(docUnit)).isEqualTo(expected);
   }
 
   @Test
