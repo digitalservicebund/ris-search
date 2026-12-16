@@ -116,9 +116,9 @@ class CaseLawSearchSchemaMapperTest {
     assertThat(getItemId(lastPage, 0)).isEqualTo(prefix + "10");
     assertThat(getItemId(lastPage, lastPage.member().size() - 1)).isEqualTo(prefix + "12");
 
-    assertThat(firstPage.member().size()).isEqualTo(firstPageContents.size());
-    assertThat(middlePage.member().size()).isEqualTo(middlePageContents.size());
-    assertThat(lastPage.member().size()).isEqualTo(lastPageContents.size());
+    assertThat(firstPage.member()).hasSameSizeAs(firstPageContents);
+    assertThat(middlePage.member()).hasSameSizeAs(middlePageContents);
+    assertThat(lastPage.member()).hasSameSizeAs(lastPageContents);
 
     assertThat(firstPage.totalItems()).isEqualTo(total);
     assertThat(middlePage.totalItems()).isEqualTo(total);

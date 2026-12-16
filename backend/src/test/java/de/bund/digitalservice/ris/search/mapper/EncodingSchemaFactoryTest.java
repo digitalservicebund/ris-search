@@ -31,29 +31,29 @@ class EncodingSchemaFactoryTest {
 
   @Test
   void generatesCaseLawEncodingSchemasIncludingPdf() {
-    var expectedHtmlValues =
+    var expectedCaseLawHtmlValues =
         List.of("baseUrl/DOC1/DOC1/html", "baseUrl/DOC1/DOC1.html", "text/html", "de");
-    var expectedXmlValues =
+    var expectedCaseLawXmlValues =
         List.of("baseUrl/DOC1/DOC1/xml", "baseUrl/DOC1/DOC1.xml", "application/xml", "de");
-    var expectedPdfValues =
+    var expectedCaseLawPdfValues =
         List.of("baseUrl/DOC1/DOC1/pdf", "baseUrl/DOC1/DOC1.pdf", "application/pdf", "de");
-    var expectedZipValues =
+    var expectedCaseLawZipValues =
         List.of("baseUrl/DOC1/zip", "baseUrl/DOC1.zip", "application/zip", "de");
     var result = EncodingSchemaFactory.caseLawEncodingSchemas("baseUrl", "DOC1");
 
     assertThat(result).hasSize(4);
     assertThat(result.getFirst())
         .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
-        .containsExactlyElementsOf(expectedHtmlValues);
+        .containsExactlyElementsOf(expectedCaseLawHtmlValues);
     assertThat(result.get(1))
         .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
-        .containsExactlyElementsOf(expectedXmlValues);
+        .containsExactlyElementsOf(expectedCaseLawXmlValues);
     assertThat(result.get(2))
         .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
-        .containsExactlyElementsOf(expectedPdfValues);
+        .containsExactlyElementsOf(expectedCaseLawPdfValues);
     assertThat(result.get(3))
         .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
-        .containsExactlyElementsOf(expectedZipValues);
+        .containsExactlyElementsOf(expectedCaseLawZipValues);
   }
 
   @Test
