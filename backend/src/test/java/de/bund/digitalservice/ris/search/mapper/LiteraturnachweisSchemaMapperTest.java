@@ -9,6 +9,7 @@ import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.Zitierung
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungLiteraturUnselbststaendig;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungRechtsprechung;
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungVerwaltungsvorschrift;
+import de.bund.digitalservice.ris.search.schema.DocumentEncodingSchema;
 import de.bund.digitalservice.ris.search.schema.LiteraturnachweisSchema;
 import de.bund.digitalservice.ris.search.schema.ZitierungLiteraturSelbststaendigSchema;
 import de.bund.digitalservice.ris.search.schema.ZitierungLiteraturUnselbststaendigSchema;
@@ -79,8 +80,25 @@ class LiteraturnachweisSchemaMapperTest {
             .teilbaende(List.of("Teilband 1", "Teilband 2"))
             .literaturtyp("uli")
             .encoding(
-                EncodingSchemaFactory.documentEncodingSchemas(
-                    "/v1/literaturnachweise/XXLU000000001"))
+                List.of(
+                    DocumentEncodingSchema.builder()
+                        .id("/v1/literaturnachweise/XXLU000000001/XXLU000000001/html")
+                        .contentUrl("/v1/literaturnachweise/XXLU000000001/XXLU000000001.html")
+                        .encodingFormat("text/html")
+                        .inLanguage("de")
+                        .build(),
+                    DocumentEncodingSchema.builder()
+                        .id("/v1/literaturnachweise/XXLU000000001/XXLU000000001/xml")
+                        .contentUrl("/v1/literaturnachweise/XXLU000000001/XXLU000000001.xml")
+                        .encodingFormat("application/xml")
+                        .inLanguage("de")
+                        .build(),
+                    DocumentEncodingSchema.builder()
+                        .id("/v1/literaturnachweise/XXLU000000001/zip")
+                        .contentUrl("/v1/literaturnachweise/XXLU000000001.zip")
+                        .encodingFormat("application/zip")
+                        .inLanguage("de")
+                        .build()))
             .build();
 
     LiteraturnachweisSchema literaturnachweisSchema =

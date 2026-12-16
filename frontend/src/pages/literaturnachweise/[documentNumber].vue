@@ -23,7 +23,9 @@ const documentMetadataUrl = `/v1/literaturnachweise/${documentNumber}`;
 const [{ data: literature, error: metadataError }, { data: html, error: contentError }] =
   await Promise.all([
     useRisBackend<Literaturnachweis>(documentMetadataUrl),
-    useDocumentHtml(`${documentMetadataUrl}.html`),
+    // Mirrors the HTML contentUrl from EncodingSchemaFactory.literatureEncodingSchemas, built
+    // locally so it can be fetched in parallel with the metadata
+    useDocumentHtml(`${documentMetadataUrl}/${documentNumber}.html`),
   ]);
 
 if (metadataError?.value) throw createPageError(metadataError.value);

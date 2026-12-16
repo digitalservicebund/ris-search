@@ -3,7 +3,7 @@ package de.bund.digitalservice.ris.search.controller.api;
 import static de.bund.digitalservice.ris.ZipTestUtils.readZipStream;
 import static de.bund.digitalservice.ris.utils.JsonldResultMatchers.isJsonLdCompliant;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.startsWithIgnoringCase;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.asyncDispatch;
@@ -37,6 +37,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.ResultMatcher;
 import org.springframework.util.MultiValueMap;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -89,18 +90,56 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
             jsonPath(
                 "$.kongressvermerke",
                 Matchers.contains("Internationaler Kongress 2025, Berlin, GER")),
-            jsonPath(
-                "$.encoding[*]['@id']",
-                containsInAnyOrder(
-                    "/v1/literaturnachweise/" + documentNumberPersistedInTest + "/html",
-                    "/v1/literaturnachweise/" + documentNumberPersistedInTest + "/xml",
-                    "/v1/literaturnachweise/" + documentNumberPersistedInTest + "/zip")),
-            jsonPath(
-                "$.encoding[*].contentUrl",
-                containsInAnyOrder(
-                    "/v1/literaturnachweise/" + documentNumberPersistedInTest + ".html",
-                    "/v1/literaturnachweise/" + documentNumberPersistedInTest + ".xml",
-                    "/v1/literaturnachweise/" + documentNumberPersistedInTest + ".zip")));
+            jsonPath("$.encoding.length()").value(3),
+            encoding(
+                MediaType.TEXT_HTML_VALUE,
+                getDocumentId(documentNumberPersistedInTest, "html"),
+                getResourcePath(documentNumberPersistedInTest, "html")),
+            encoding(
+                MediaType.APPLICATION_XML_VALUE,
+                getDocumentId(documentNumberPersistedInTest, "xml"),
+                getResourcePath(documentNumberPersistedInTest, "xml")),
+            encoding(
+                "application/zip",
+                ApiConfig.Paths.LITERATURNACHWEISE + "/" + documentNumberPersistedInTest + "/zip",
+                getArchivePath(documentNumberPersistedInTest)));
+  }
+
+  private static String getResourcePath(String documentNumber, String extension) {
+    return ApiConfig.Paths.LITERATURNACHWEISE
+        + "/"
+        + documentNumber
+        + "/"
+        + documentNumber
+        + "."
+        + extension;
+  }
+
+  private static String getArchivePath(String documentNumber) {
+    return ApiConfig.Paths.LITERATURNACHWEISE + "/" + documentNumber + ".zip";
+  }
+
+  private static String getDocumentId(String documentNumber, String format) {
+    return ApiConfig.Paths.LITERATURNACHWEISE
+        + "/"
+        + documentNumber
+        + "/"
+        + documentNumber
+        + "/"
+        + format;
+  }
+
+  /**
+   * Asserts that exactly one encoding with the given format exists and that its {@code @id} and
+   * {@code contentUrl} match, so a swapped or duplicated entry is caught.
+   */
+  private static ResultMatcher encoding(String encodingFormat, String id, String contentUrl) {
+    String entry = "$.encoding[?(@.encodingFormat == '" + encodingFormat + "')]";
+    return result -> {
+      jsonPath(entry + "['@id']").value(contains(id)).match(result);
+      jsonPath(entry + ".contentUrl").value(contains(contentUrl)).match(result);
+      jsonPath(entry + ".inLanguage").value(contains("de")).match(result);
+    };
   }
 
   @Test
@@ -119,7 +158,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
   void shouldReturnNotFoundIfXMLNotPresent() throws Exception {
     mockMvc
         .perform(
-            get(ApiConfig.Paths.LITERATURNACHWEISE + "/NOT_PRESENT_IN_BUCKET.xml")
+            get(getResourcePath("NOT_PRESENT_IN_BUCKET", "xml"))
                 .contentType(MediaType.APPLICATION_XML))
         .andExpect(status().isNotFound());
   }
@@ -130,10 +169,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
     addDocumentToBucket();
     mockMvc
         .perform(
-            get(ApiConfig.Paths.LITERATURNACHWEISE
-                    + "/"
-                    + this.documentNumberPresentInBucket
-                    + ".xml")
+            get(getResourcePath(this.documentNumberPresentInBucket, "xml"))
                 .contentType(MediaType.APPLICATION_XML))
         .andExpectAll(
             status().isOk(),
@@ -149,8 +185,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
   void shouldReturnNotFoundIfHTMLNotPresent() throws Exception {
     mockMvc
         .perform(
-            get(ApiConfig.Paths.LITERATURNACHWEISE + "/NOT_PRESENT_IN_BUCKET.html")
-                .contentType(MediaType.TEXT_HTML))
+            get(getResourcePath("NOT_PRESENT_IN_BUCKET", "html")).contentType(MediaType.TEXT_HTML))
         .andExpect(status().isNotFound());
   }
 
@@ -161,10 +196,7 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
     String responseContent =
         mockMvc
             .perform(
-                get(ApiConfig.Paths.LITERATURNACHWEISE
-                        + "/"
-                        + this.documentNumberPresentInBucket
-                        + ".html")
+                get(getResourcePath(this.documentNumberPresentInBucket, "html"))
                     .contentType(MediaType.TEXT_HTML))
             .andExpect(status().isOk())
             .andReturn()

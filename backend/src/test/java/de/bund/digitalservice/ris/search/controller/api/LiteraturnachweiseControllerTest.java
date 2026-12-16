@@ -52,7 +52,7 @@ class LiteraturnachweiseControllerTest {
         .thenReturn(Optional.of(content));
     when(uliTransformer.transform(content)).thenReturn("uliHtml");
 
-    var actual = controller.getLiteraturnachweisAsHtml(documentNumber);
+    var actual = controller.getLiteraturnachweisAsHtml(documentNumber, documentNumber);
 
     verify(sliTransformer, never()).transform(any());
     assertThat(actual.getBody()).isEqualTo("uliHtml");
@@ -68,7 +68,7 @@ class LiteraturnachweiseControllerTest {
         .thenReturn(Optional.of(content));
     when(sliTransformer.transform(content)).thenReturn("sliHtml");
 
-    var actual = controller.getLiteraturnachweisAsHtml(documentNumber);
+    var actual = controller.getLiteraturnachweisAsHtml(documentNumber, documentNumber);
 
     verify(uliTransformer, never()).transform(any());
     assertThat(actual.getBody()).isEqualTo("sliHtml");
@@ -78,7 +78,7 @@ class LiteraturnachweiseControllerTest {
   void itReturns404OnUnknownLiteratureType() throws ObjectStoreServiceException {
 
     String documentNumber = "XXAB00000";
-    var actual = controller.getLiteraturnachweisAsHtml(documentNumber);
+    var actual = controller.getLiteraturnachweisAsHtml(documentNumber, documentNumber);
 
     assertThat(actual.getStatusCode().value()).isEqualTo(404);
   }

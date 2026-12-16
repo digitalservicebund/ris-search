@@ -830,7 +830,7 @@
         }
       }
     },
-    "/v1/literaturnachweise/{documentNumber}.xml" : {
+    "/v1/literaturnachweise/{documentNumber}/{fileName}.xml" : {
       "get" : {
         "tags" : [ "Literaturnachweise" ],
         "summary" : "Literaturnachweis XML",
@@ -838,6 +838,14 @@
         "operationId" : "getLiteraturnachweisAsXml",
         "parameters" : [ {
           "name" : "documentNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "example" : "BJLU075748788"
+        }, {
+          "name" : "fileName",
           "in" : "path",
           "required" : true,
           "schema" : {
@@ -873,7 +881,7 @@
         }
       }
     },
-    "/v1/literaturnachweise/{documentNumber}.html" : {
+    "/v1/literaturnachweise/{documentNumber}/{fileName}.html" : {
       "get" : {
         "tags" : [ "Literaturnachweise" ],
         "summary" : "Literaturnachweis HTML",
@@ -881,6 +889,14 @@
         "operationId" : "getLiteraturnachweisAsHtml",
         "parameters" : [ {
           "name" : "documentNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "example" : "BJLU075748788"
+        }, {
+          "name" : "fileName",
           "in" : "path",
           "required" : true,
           "schema" : {
