@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import de.bund.digitalservice.ris.search.config.ApiConfig;
@@ -41,6 +42,8 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
       ApiConfig.Paths.LEGISLATION_SINGLE
           + "/bund/bgbl-1/1991/s101/1991-01-01/1/deu/1991-01-01/regelungstext-1";
   static final String MANIFESTATION_URL_HTML = MANIFESTATION_URL_PREFIX + ".html";
+  static final String MANIFESTATION_URL_HTML_INVALID_DATE =
+      MANIFESTATION_URL_HTML.replace("/1991-01-01/1/deu/", "/1991-13-45/1/deu/");
 
   @Autowired private IndexNormsService indexNormsService;
   @Autowired private MockMvc mockMvc;
@@ -71,6 +74,23 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
     assertThat(h1Element.outerHtml())
         .isEqualTo(
             "<h1 class=\"titel\" id=\"einleitung-n1_doktitel-n1_text-n1_doctitel-n1\">Formatting Test Document</h1>");
+  }
+
+  @Test
+  void shouldReturnEmptyBadRequestForInvalidDateWhenHtmlIsAccepted() throws Exception {
+    mockMvc
+        .perform(get(MANIFESTATION_URL_HTML_INVALID_DATE).accept(MediaType.TEXT_HTML))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().string(""));
+  }
+
+  @Test
+  void shouldReturnJsonBadRequestForInvalidDateWithoutAcceptHeader() throws Exception {
+    mockMvc
+        .perform(get(MANIFESTATION_URL_HTML_INVALID_DATE))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+        .andExpect(jsonPath("$.errors[0].code").value(ControllerExceptionHandler.CODE_FOR_400));
   }
 
   @Test

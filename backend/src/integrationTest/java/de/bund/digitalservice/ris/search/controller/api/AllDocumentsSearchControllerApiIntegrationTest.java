@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.either;
+import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasSize;
@@ -57,6 +58,14 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   void setup() {
     clearRepositoryData();
     loadDefaultEntites();
+  }
+
+  @Test
+  void shouldSetJsonLdContext() throws Exception {
+    mockMvc
+        .perform(get(ApiConfig.Paths.DOCUMENT).contentType(MediaType.APPLICATION_JSON))
+        .andExpectAll(
+            status().isOk(), jsonPath("$['@context']", endsWith(ApiConfig.Paths.JSONLD_CONTEXT)));
   }
 
   @Test

@@ -105,7 +105,9 @@ class AllDocumentsServiceIntegrationTest extends ContainersIntegrationBase {
             UniversalSearchParams.builder().searchTerm("be fragmented").build(),
             Pageable.ofSize(10),
             null);
-    var collection = DocumentResponseMapper.fromDomain(searchResult, ApiConfig.Paths.DOCUMENT);
+    var collection =
+        DocumentResponseMapper.fromDomain(
+            searchResult, ApiConfig.Paths.DOCUMENT, "https://example.com/v1/context.jsonld");
 
     String expectedTextMatch =
         "this headline. Should not - <mark>be</mark> <mark>fragmented</mark>.";

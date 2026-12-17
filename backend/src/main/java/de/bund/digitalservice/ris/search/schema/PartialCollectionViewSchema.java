@@ -7,7 +7,10 @@ import org.jetbrains.annotations.Nullable;
 /** A DTO for partial collection views, following schema.org naming guidelines. */
 @Builder
 public record PartialCollectionViewSchema(
-    @Nullable String first, @Nullable String previous, @Nullable String next, @Nullable String last)
+    @Nullable @Schema(nullable = true) String first,
+    @Nullable @Schema(nullable = true) String previous,
+    @Nullable @Schema(nullable = true) String next,
+    @Nullable @Schema(nullable = true) String last)
     implements JsonldResource {
 
   @Override

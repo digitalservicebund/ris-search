@@ -4,6 +4,7 @@ import static org.springframework.http.HttpHeaders.CONTENT_DISPOSITION;
 
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ServerConfig;
+import de.bund.digitalservice.ris.search.controller.api.docs.ApiInvalidPathParameterResponse;
 import de.bund.digitalservice.ris.search.exception.CustomValidationException;
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
 import de.bund.digitalservice.ris.search.mapper.ChangelogResponseMapper;
@@ -202,6 +203,7 @@ public class NormsController {
       description = "Returns metadata of a legislation item.")
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content)
+  @ApiInvalidPathParameterResponse
   public ResponseEntity<LegislationExpressionSchema> getLegislation(
       @Parameter(description = BUND_DESCRIPTION, schema = @Schema(allowableValues = {BUND_EXAMPLE}))
           @PathVariable
@@ -308,6 +310,7 @@ public class NormsController {
           @Content(
               mediaType = MediaType.TEXT_HTML_VALUE,
               schema = @Schema(example = HTML_FILE_NOT_FOUND)))
+  @ApiInvalidPathParameterResponse
   public ResponseEntity<String> getLegislationSubtypeAsHtml(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -389,6 +392,7 @@ public class NormsController {
           """)
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  @ApiInvalidPathParameterResponse
   public ResponseEntity<byte[]> getLegislationSubtypeAsXml(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -456,6 +460,7 @@ public class NormsController {
           """)
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
+  @ApiInvalidPathParameterResponse
   public ResponseEntity<StreamingResponseBody> getLegislationSubtypeAsZip(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -538,6 +543,7 @@ public class NormsController {
           @Content(
               mediaType = MediaType.TEXT_HTML_VALUE,
               schema = @Schema(example = HTML_FILE_NOT_FOUND)))
+  @ApiInvalidPathParameterResponse
   public ResponseEntity<String> getLegislationArticleAsHtml(
       @Parameter(
               description = BUND_DESCRIPTION,
@@ -626,6 +632,7 @@ public class NormsController {
           """)
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content)
+  @ApiInvalidPathParameterResponse
   public ResponseEntity<byte[]> getFile(
       @Parameter(
               description = BUND_DESCRIPTION,

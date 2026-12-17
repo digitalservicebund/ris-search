@@ -74,15 +74,17 @@ public class DocumentResponseMapper {
    *     pagination details.
    * @param path The base path used to generate the identifier and links for pagination in the
    *     resulting collection schema.
+   * @param jsonldContextPath The URL of the JSON-LD context, set as {@code @context}.
    * @return A CollectionSchema containing a list of search member schemas, the total number of
    *     elements, and the pagination metadata for the represented collection.
    */
   public static <T> CollectionSchema<SearchMemberSchema<AbstractDocumentSchema>> fromDomain(
-      final SearchPage<T> page, String path) {
+      final SearchPage<T> page, String path, String jsonldContextPath) {
     String id = String.format("%s?pageIndex=%d&size=%d", path, page.getNumber(), page.getSize());
     PartialCollectionViewSchema view = PartialCollectionViewMapper.fromPage(path, page);
 
     return CollectionSchema.<SearchMemberSchema<AbstractDocumentSchema>>builder()
+        .context(jsonldContextPath)
         .id(id)
         .totalItems(page.getTotalElements())
         .member(page.stream().map(DocumentResponseMapper::convertSingle).toList())
