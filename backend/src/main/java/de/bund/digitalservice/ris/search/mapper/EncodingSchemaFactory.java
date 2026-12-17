@@ -125,6 +125,26 @@ public class EncodingSchemaFactory {
         documentEncodingSchema(SchemaType.ZIP, zipBaseUrl));
   }
 
+  /**
+   * Generates a list of literature encoding schemas. HTML and XML are served under {@code
+   * baseUrl/documentNumber/documentNumber.<format>}, aligned with the storage layout, while the
+   * archive is served under {@code baseUrl/documentNumber.zip}.
+   *
+   * @param baseUrl the base URL to be used for constructing the encoding schema attributes
+   * @param documentNumber the document number of the literature
+   * @return a list of {@code DocumentEncodingSchema} representing the encoding schemas for
+   *     literature
+   */
+  public static List<DocumentEncodingSchema> literatureEncodingSchemas(
+      String baseUrl, String documentNumber) {
+    String zipBaseUrl = baseUrl + "/" + documentNumber;
+    String documentBaseUrl = zipBaseUrl + "/" + documentNumber;
+    return List.of(
+        documentEncodingSchema(SchemaType.HTML, documentBaseUrl),
+        documentEncodingSchema(SchemaType.XML, documentBaseUrl),
+        documentEncodingSchema(SchemaType.ZIP, zipBaseUrl));
+  }
+
   private static List<DocumentEncodingSchema> documentEncodingSchemas(
       String baseUrl, SchemaType... types) {
     return Arrays.stream(types).map(type -> documentEncodingSchema(type, baseUrl)).toList();

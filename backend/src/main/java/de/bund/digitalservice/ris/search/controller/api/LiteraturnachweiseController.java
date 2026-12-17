@@ -113,11 +113,12 @@ public class LiteraturnachweiseController {
    * Renders and returns a Literaturnachweis as HTML.
    *
    * @param documentNumber the unique document number of the Literaturnachweis
+   * @param fileName the requested file name without extension, e.g. "BJLU075748788"
    * @return {@code 200 OK} with the HTML when found, otherwise {@code 404 Not Found}
    * @throws ObjectStoreServiceException if an error occurs while retrieving the file
    */
   @GetMapping(
-      path = ApiConfig.Paths.LITERATURNACHWEISE + "/{documentNumber}.html",
+      path = ApiConfig.Paths.LITERATURNACHWEISE + "/{documentNumber}/{fileName}.html",
       produces = MediaType.TEXT_HTML_VALUE)
   @Operation(
       summary = "Literaturnachweis HTML",
@@ -127,7 +128,8 @@ public class LiteraturnachweiseController {
       content = @Content(mediaType = MediaType.TEXT_HTML_VALUE, schema = @Schema(type = "string")))
   @ApiResponse(responseCode = "404", content = @Content)
   public ResponseEntity<String> getLiteraturnachweisAsHtml(
-      @Parameter(example = "BJLU075748788") @PathVariable String documentNumber)
+      @Parameter(example = "BJLU075748788") @PathVariable String documentNumber,
+      @Parameter(example = "BJLU075748788") @PathVariable String fileName)
       throws ObjectStoreServiceException {
     return literatureService
         .getFileByDocumentNumber(documentNumber)
@@ -145,11 +147,12 @@ public class LiteraturnachweiseController {
    * Returns a Literaturnachweis as XML. This content is the source for the HTML endpoint.
    *
    * @param documentNumber the unique document number of the Literaturnachweis
+   * @param fileName the requested file name without extension, e.g. "BJLU075748788"
    * @return {@code 200 OK} with the XML when found, otherwise {@code 404 Not Found}
    * @throws ObjectStoreServiceException if an error occurs while retrieving the file
    */
   @GetMapping(
-      path = ApiConfig.Paths.LITERATURNACHWEISE + "/{documentNumber}.xml",
+      path = ApiConfig.Paths.LITERATURNACHWEISE + "/{documentNumber}/{fileName}.xml",
       produces = MediaType.APPLICATION_XML_VALUE)
   @Operation(
       summary = "Literaturnachweis XML",
@@ -158,7 +161,8 @@ public class LiteraturnachweiseController {
   @ApiResponse(responseCode = "200")
   @ApiResponse(responseCode = "404", content = @Content(schema = @Schema))
   public ResponseEntity<byte[]> getLiteraturnachweisAsXml(
-      @Parameter(example = "BJLU075748788") @PathVariable String documentNumber)
+      @Parameter(example = "BJLU075748788") @PathVariable String documentNumber,
+      @Parameter(example = "BJLU075748788") @PathVariable String fileName)
       throws ObjectStoreServiceException {
     return literatureService
         .getFileByDocumentNumber(documentNumber)

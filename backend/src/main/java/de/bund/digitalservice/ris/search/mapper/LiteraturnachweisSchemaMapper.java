@@ -29,7 +29,9 @@ public class LiteraturnachweisSchemaMapper {
    */
   public static LiteraturnachweisSchema fromDomain(Literature entity, String remoteJsonContext) {
     var entityURI = ApiConfig.Paths.LITERATURNACHWEISE + "/" + entity.documentNumber();
-    var encodings = EncodingSchemaFactory.documentEncodingSchemas(entityURI);
+    var encodings =
+        EncodingSchemaFactory.literatureEncodingSchemas(
+            ApiConfig.Paths.LITERATURNACHWEISE, entity.documentNumber());
     LiteratureUnindexed unindexed =
         entity.unindexed() != null ? entity.unindexed() : LiteratureUnindexed.builder().build();
 

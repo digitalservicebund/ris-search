@@ -30,6 +30,22 @@ class EncodingSchemaFactoryTest {
   }
 
   @Test
+  void generatesLiteratureEncodingSchemas() {
+    var result = EncodingSchemaFactory.literatureEncodingSchemas("baseUrl", "DOC1");
+
+    assertThat(result).hasSize(3);
+    assertThat(result.getFirst())
+        .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
+        .containsExactly("baseUrl/DOC1/DOC1/html", "baseUrl/DOC1/DOC1.html", "text/html", "de");
+    assertThat(result.get(1))
+        .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
+        .containsExactly("baseUrl/DOC1/DOC1/xml", "baseUrl/DOC1/DOC1.xml", "application/xml", "de");
+    assertThat(result.get(2))
+        .extracting("id", "contentUrl", "encodingFormat", "inLanguage")
+        .containsExactly("baseUrl/DOC1/zip", "baseUrl/DOC1.zip", "application/zip", "de");
+  }
+
+  @Test
   void generatesCaseLawEncodingSchemasIncludingPdf() {
     var expectedCaseLawHtmlValues =
         List.of("baseUrl/DOC1/DOC1/html", "baseUrl/DOC1/DOC1.html", "text/html", "de");
