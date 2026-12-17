@@ -33,24 +33,29 @@ public class EndToEndImporter {
   private final IndexLiteratureService indexLiteratureService;
   private final IndexAdministrativeDirectiveService indexAdministrativeDirectiveService;
   private final IndexNormsService indexNormsService;
+  private final EndToEndHtmlGenerator htmlGenerator;
 
   /**
    * Construct an EndToEndImporter with required index services.
    *
    * @param indexCaselawService service used to reindex caselaw documents
    * @param indexLiteratureService service used to reindex literature documents
+   * @param indexAdministrativeDirectiveService service used to reindex administrative directives
    * @param indexNormsService service used to reindex norms documents
+   * @param htmlGenerator generator that stores the rendered html in the buckets
    */
   @Autowired
   public EndToEndImporter(
       IndexCaselawService indexCaselawService,
       IndexLiteratureService indexLiteratureService,
       IndexAdministrativeDirectiveService indexAdministrativeDirectiveService,
-      IndexNormsService indexNormsService) {
+      IndexNormsService indexNormsService,
+      EndToEndHtmlGenerator htmlGenerator) {
     this.indexCaselawService = indexCaselawService;
     this.indexLiteratureService = indexLiteratureService;
     this.indexAdministrativeDirectiveService = indexAdministrativeDirectiveService;
     this.indexNormsService = indexNormsService;
+    this.htmlGenerator = htmlGenerator;
   }
 
   /**
@@ -70,6 +75,10 @@ public class EndToEndImporter {
   @Async
   @EventListener(value = ApplicationReadyEvent.class)
   public void endToEndTrigger() throws ObjectStoreServiceException {
+    logger.info("Generate E2E caselaw html: started");
+    htmlGenerator.generateCaseLaw();
+    logger.info("Generate E2E caselaw html: done");
+
     logger.info("Import E2E caselaw data: started");
     indexCaselawService.reindexAll(Instant.now().toString());
     logger.info("Import E2E caselaw data: done");
