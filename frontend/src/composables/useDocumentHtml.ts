@@ -2,14 +2,21 @@ import type { Section } from "~/utils/html/extract";
 import { getSections, getText } from "~/utils/html/extract";
 import type { ProcessHtmlResult } from "~/utils/html/processHtml";
 import { DANGEROUSLY_SKIP_SANITIZATION, processHtml } from "~/utils/html/processHtml";
+import { resolveImageSources } from "~/utils/html/transforms";
 
 export type DocumentHtml = ProcessHtmlResult<
   Record<never, never>,
   { sections: Section[]; firstParagraph: string | undefined }
 >;
 
-export function useDocumentHtml(url: string) {
+export type UseDocumentHtmlOptions = {
+  /** Backend path the document's images are served from, e.g. `/v1/rechtsprechung/ABC/` */
+  imageBasePath?: string;
+};
+
+export function useDocumentHtml(url: string, options?: UseDocumentHtmlOptions) {
   const { $risBackend } = useNuxtApp();
+  const imageBaseUrl = options?.imageBasePath ? useBackendUrl(options.imageBasePath) : undefined;
 
   return useAsyncData(
     `html for ${url}`,
@@ -17,16 +24,17 @@ export function useDocumentHtml(url: string) {
       const html = await $risBackend<string>(url, {
         headers: { Accept: "text/html" },
       });
-      return processDocumentHtml(html);
+      return processDocumentHtml(html, imageBaseUrl);
     },
     { server: true, lazy: false },
   );
 }
 
-function processDocumentHtml(html: string): DocumentHtml {
+function processDocumentHtml(html: string, imageBaseUrl?: string): DocumentHtml {
   return processHtml(html ?? "", {
     // TODO: replace with an allowlist (RISDEV-11107)
     allowlist: DANGEROUSLY_SKIP_SANITIZATION,
+    transforms: imageBaseUrl ? [resolveImageSources(imageBaseUrl)] : [],
     extract: extractDocumentParts,
   });
 }

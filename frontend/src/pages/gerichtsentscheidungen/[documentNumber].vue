@@ -25,7 +25,9 @@ const [{ data: rechtsprechung, error: metadataError }, { data: html, error: cont
     useRisBackend<Rechtsprechung>(`/v1/rechtsprechung/${documentNumber}`),
     // Mirrors the HTML contentUrl from EncodingSchemaFactory.caseLawEncodingSchemas, built
     // locally so it can be fetched in parallel with the metadata
-    useDocumentHtml(`/v1/rechtsprechung/${documentNumber}/${documentNumber}.html`),
+    useDocumentHtml(`/v1/rechtsprechung/${documentNumber}/${documentNumber}.html`, {
+      imageBasePath: `/v1/rechtsprechung/${documentNumber}/`,
+    }),
   ]);
 
 if (metadataError?.value) throw createPageError(metadataError.value);
