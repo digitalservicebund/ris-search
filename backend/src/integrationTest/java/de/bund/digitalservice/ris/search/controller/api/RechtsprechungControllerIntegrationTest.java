@@ -556,8 +556,8 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Html endpoint should adapt img src paths")
-  void shouldReturnHtmlWithAdaptedImgSrcAttributes() throws Exception {
+  @DisplayName("Html endpoint should keep relative img src paths")
+  void shouldReturnHtmlWithRelativeImgSrcAttributes() throws Exception {
     final MockHttpServletRequestBuilder requestBuilder =
         get(getResourcePath("html")).contentType(MediaType.TEXT_HTML);
 
@@ -571,9 +571,7 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
 
     Element image = Objects.requireNonNull(document.body().getElementsByTag("img").first());
 
-    final String srcInLDML = this.documentNumber + "/Attachment.png";
-    String expectedSrc = "/v1/rechtsprechung/" + srcInLDML;
-    assertThat(image.attr("src")).isEqualTo(expectedSrc);
+    assertThat(image.attr("src")).isEqualTo("Attachment.png");
   }
 
   @Test

@@ -225,8 +225,7 @@ public class RechtsprechungController {
       html =
           caseLawService
               .getFileByDocumentNumber(documentNumber)
-              .map(xml ->
-                  caselawXsltTransformer.transform(xml, getResourceBasePath(documentNumber)));
+              .map(xml -> caselawXsltTransformer.transform(xml, ""));
     }
 
     return html.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
