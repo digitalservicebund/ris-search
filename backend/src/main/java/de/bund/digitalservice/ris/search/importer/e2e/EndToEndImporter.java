@@ -83,6 +83,9 @@ public class EndToEndImporter {
     indexCaselawService.reindexAll(Instant.now().toString());
     logger.info("Import E2E caselaw data: done");
 
+    logger.info("Generate E2E literature html: started");
+    htmlGenerator.generateLiterature();
+    logger.info("Generate E2E literature html: done");
     logger.info("Import E2E literature data: started");
     indexLiteratureService.reindexAll(Instant.now().toString());
     logger.info("Import E2E literature data: done");

@@ -787,49 +787,6 @@
         }
       }
     },
-    "/v1/literaturnachweise/{documentNumber}.zip" : {
-      "get" : {
-        "tags" : [ "Literaturnachweise" ],
-        "summary" : "Literaturnachweis ZIP (XML and attachments)",
-        "description" : "Returns all files of a Literaturnachweis as a ZIP archive.",
-        "operationId" : "getLiteraturnachweisAsZip",
-        "parameters" : [ {
-          "name" : "documentNumber",
-          "in" : "path",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "pattern" : "^[a-zA-Z]{4}\\d{9}$"
-          },
-          "example" : "XXLS201770751"
-        } ],
-        "responses" : {
-          "422" : {
-            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
-            "content" : {
-              "application/json" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/CustomErrorResponse"
-                }
-              }
-            }
-          },
-          "200" : {
-            "description" : "OK",
-            "content" : {
-              "application/zip" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/StreamingResponseBody"
-                }
-              }
-            }
-          },
-          "404" : {
-            "description" : "Not Found"
-          }
-        }
-      }
-    },
     "/v1/literaturnachweise/{documentNumber}/{fileName}.xml" : {
       "get" : {
         "tags" : [ "Literaturnachweise" ],
@@ -921,6 +878,49 @@
               "text/html" : {
                 "schema" : {
                   "type" : "string"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        }
+      }
+    },
+    "/v1/literaturnachweise/{documentNumber}.zip" : {
+      "get" : {
+        "tags" : [ "Literaturnachweise" ],
+        "summary" : "Literaturnachweis ZIP (XML and attachments)",
+        "description" : "Returns all files of a Literaturnachweis as a ZIP archive.",
+        "operationId" : "getLiteraturnachweisAsZip",
+        "parameters" : [ {
+          "name" : "documentNumber",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^[a-zA-Z]{4}\\d{9}$"
+          },
+          "example" : "XXLS201770751"
+        } ],
+        "responses" : {
+          "422" : {
+            "description" : "Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json.",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomErrorResponse"
+                }
+              }
+            }
+          },
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/zip" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StreamingResponseBody"
                 }
               }
             }
