@@ -134,6 +134,28 @@ describe("useDocumentHtml", () => {
     });
   });
 
+  describe("images", () => {
+    it("are loaded from the image base path on the backend", async () => {
+      mockFetch.mockResolvedValueOnce(page('<img src="/v1/rechtsprechung/ABC/bild1.jpg">'));
+
+      const { data } = await useDocumentHtml("/v1/rechtsprechung/ABC.html", {
+        imageBasePath: "/v1/rechtsprechung/ABC/",
+      });
+
+      expect(data.value?.body).toBe(
+        `<img src="${useBackendUrl("/v1/rechtsprechung/ABC/bild1.jpg")}">`,
+      );
+    });
+
+    it("are kept without an image base path", async () => {
+      mockFetch.mockResolvedValueOnce(page('<img src="bild1.jpg">'));
+
+      const { data } = await useDocumentHtml("/v1/literature/ABC.html");
+
+      expect(data.value?.body).toBe('<img src="bild1.jpg">');
+    });
+  });
+
   it("returns an error and no data if the request fails", async () => {
     mockFetch.mockRejectedValueOnce(Object.assign(new Error("Not found"), { statusCode: 404 }));
 

@@ -15,6 +15,24 @@ export function rewriteLinks<TContext = undefined>(
   };
 }
 
+/**
+ * Points every image to `baseUrl` by keeping only the file name of its source, e.g. `bild1.jpg` and
+ * `/v1/rechtsprechung/ABC/bild1.jpg` both become `${baseUrl}bild1.jpg`. `data:` URLs are kept.
+ */
+export function resolveImageSources<TContext = undefined>(
+  baseUrl: string,
+): HtmlTransform<TContext> {
+  return (document) => {
+    for (const image of document.body.querySelectorAll("img[src]")) {
+      const src = image.getAttribute("src")!;
+      if (src.startsWith("data:")) continue;
+
+      const fileName = src.split(/[?#]/)[0]!.split("/").pop();
+      if (fileName) image.setAttribute("src", baseUrl + fileName);
+    }
+  };
+}
+
 const BRACKETED_BLOCK_SEPARATOR = /\+\+\+\)\s+\(\+\+\+/g;
 
 /** Lists all text nodes inside the node, in document order. */

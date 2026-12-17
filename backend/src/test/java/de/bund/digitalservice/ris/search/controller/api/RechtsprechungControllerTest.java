@@ -2,7 +2,6 @@ package de.bund.digitalservice.ris.search.controller.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -112,7 +111,7 @@ class RechtsprechungControllerTest {
   void itReturnsHtml() throws ObjectStoreServiceException {
     byte[] content = "xml content".getBytes();
     when(caseLawService.getFileByDocumentNumber(DOCUMENT_NUMBER)).thenReturn(Optional.of(content));
-    when(caselawXsltTransformer.transform(eq(content), any())).thenReturn("<html></html>");
+    when(caselawXsltTransformer.transform(content, "")).thenReturn("<html></html>");
 
     var response = controller.getCaseLawDocumentationUnitAsHtml(DOCUMENT_NUMBER, DOCUMENT_NUMBER);
 
