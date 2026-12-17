@@ -2,6 +2,7 @@ package de.bund.digitalservice.ris.search.config;
 
 import de.bund.digitalservice.ris.search.config.security.ApiKeyRequestMatcher;
 import de.bund.digitalservice.ris.search.config.security.AuthProperties;
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -64,8 +65,9 @@ public class SecurityConfig {
   /**
    * Configures and builds a security filter chain for "prototype", "staging", and "uat" profiles.
    * This filter chain applies authentication rules that permit access to certain internal paths and
-   * versioned API endpoints, while requiring authentication for all other requests. Additionally,
-   * common security headers are applied.
+   * versioned API endpoints, while requiring authentication for all other requests. Internal error
+   * dispatches to {@code /error} are permitted, so clients get the real error status instead of a
+   * 403. Additionally, common security headers are applied.
    *
    * @param http the {@link HttpSecurity} object used to define security configurations
    * @return a {@link SecurityFilterChain} instance representing the configured HTTP security filter
@@ -75,6 +77,8 @@ public class SecurityConfig {
   public SecurityFilterChain prototypeSecurityFilterChain(HttpSecurity http) {
     http.authorizeHttpRequests(requests ->
         requests
+            .dispatcherTypeMatchers(DispatcherType.ERROR)
+            .permitAll()
             .requestMatchers(internalPaths)
             .permitAll()
             .requestMatchers("/v1/**")
@@ -90,6 +94,8 @@ public class SecurityConfig {
   /**
    * Method to configure security for the application. Uses a custom {@link
    * AuthenticationManagerResolver} to allow for usage of bearer tokens for certain requests.
+   * Internal error dispatches to {@code /error} are permitted, so clients get the real error status
+   * instead of a 403.
    *
    * @param http The http security object
    * @param apiKeyRequestMatcher The request matcher for API key authentication
@@ -101,6 +107,8 @@ public class SecurityConfig {
       HttpSecurity http, ApiKeyRequestMatcher apiKeyRequestMatcher) {
     http.authorizeHttpRequests(requests ->
         requests
+            .dispatcherTypeMatchers(DispatcherType.ERROR)
+            .permitAll()
             .requestMatchers(
                 ACTUATOR_PATH, "/.well-known/**", "/swagger-ui/**", "/v3/**", "/api/**")
             .permitAll()

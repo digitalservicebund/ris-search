@@ -29,9 +29,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * code. Its {@code Retry-After} header tells the client after how many seconds the current time
  * window of its IP address ends.
  *
- * <p>The 429 response is written directly instead of via {@code sendError}. {@code sendError} would
- * forward the request to {@code /error}, which Spring Security denies with 403 in the deployed
- * environments.
+ * <p>The 429 response is written directly instead of via {@code sendError}, so rate-limited
+ * requests are answered without forwarding to {@code /error}.
  *
  * <p>Only the initial request dispatch is counted. Async (e.g. StreamingResponseBody) and error
  * re-dispatches are skipped by {@link OncePerRequestFilter}. Requests whose path starts with the
