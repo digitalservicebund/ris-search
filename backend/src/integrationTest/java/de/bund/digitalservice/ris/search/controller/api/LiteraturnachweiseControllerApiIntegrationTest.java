@@ -30,11 +30,13 @@ import java.util.Map;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.ResultMatcher;
@@ -526,5 +528,40 @@ class LiteraturnachweiseControllerApiIntegrationTest extends ContainersIntegrati
                 .accept(MediaType.valueOf("application/zip")))
         .andExpect(status().isUnprocessableContent())
         .andExpect(content().string(""));
+  }
+
+  @Nested
+  @TestPropertySource(properties = "html.serve-from-bucket.literature=true")
+  class ServeHtmlFromBucket {
+
+    // autowired here, the enclosing instance is bound to the context without the property
+    @Autowired private MockMvc mockMvc;
+
+    @Test
+    void shouldReturnHtmlFromBucket() throws Exception {
+      String storedHtml = "<html><body><p>Vorgerendert: äöüß §</p></body></html>";
+      bucket.save(
+          documentNumberPresentInBucket + "/" + documentNumberPresentInBucket + ".html",
+          storedHtml);
+
+      mockMvc
+          .perform(
+              get(getResourcePath(documentNumberPresentInBucket, "html"))
+                  .contentType(MediaType.TEXT_HTML))
+          .andExpectAll(
+              status().isOk(),
+              content().contentType("text/html;charset=UTF-8"),
+              content().string(storedHtml));
+    }
+
+    @Test
+    void shouldReturn404WhenHtmlIsMissing() throws Exception {
+      // the bucket is not cleared between tests, so use a document that never gets html
+      mockMvc
+          .perform(
+              get(getResourcePath("NOT_PRESENT_IN_BUCKET", "html"))
+                  .contentType(MediaType.TEXT_HTML))
+          .andExpect(status().isNotFound());
+    }
   }
 }

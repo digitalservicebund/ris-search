@@ -1,9 +1,13 @@
 package de.bund.digitalservice.ris.search.importer.e2e;
 
 import de.bund.digitalservice.ris.html.service.xslt.CaselawXsltTransformer;
+import de.bund.digitalservice.ris.html.service.xslt.SliLiteratureV1XsltTransformer;
+import de.bund.digitalservice.ris.html.service.xslt.UliLiteratureV1XsltTransformer;
 import de.bund.digitalservice.ris.search.controller.api.RechtsprechungController;
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
+import de.bund.digitalservice.ris.search.models.ldml.literature.LiteratureType;
 import de.bund.digitalservice.ris.search.repository.objectstorage.CaseLawBucket;
+import de.bund.digitalservice.ris.search.repository.objectstorage.LiteratureBucket;
 import de.bund.digitalservice.ris.search.repository.objectstorage.ObjectStorage;
 import de.bund.digitalservice.ris.search.service.ChangelogService;
 import java.util.Optional;
@@ -27,18 +31,31 @@ public class EndToEndHtmlGenerator {
   private static final String KEY_DELIMITER = "/";
 
   private final CaseLawBucket caseLawBucket;
+  private final LiteratureBucket literatureBucket;
   private final CaselawXsltTransformer caselawXsltTransformer;
+  private final SliLiteratureV1XsltTransformer sliXsltTransformer;
+  private final UliLiteratureV1XsltTransformer uliXsltTransformer;
 
   /**
    * Construct an EndToEndHtmlGenerator.
    *
    * @param caseLawBucket bucket holding the case law documents
+   * @param literatureBucket bucket holding the literature documents
    * @param caselawXsltTransformer transformer used to render case law html
+   * @param sliXsltTransformer transformer used to render selbstständige literature html
+   * @param uliXsltTransformer transformer used to render unselbstständige literature html
    */
   public EndToEndHtmlGenerator(
-      CaseLawBucket caseLawBucket, CaselawXsltTransformer caselawXsltTransformer) {
+      CaseLawBucket caseLawBucket,
+      LiteratureBucket literatureBucket,
+      CaselawXsltTransformer caselawXsltTransformer,
+      SliLiteratureV1XsltTransformer sliXsltTransformer,
+      UliLiteratureV1XsltTransformer uliXsltTransformer) {
     this.caseLawBucket = caseLawBucket;
+    this.literatureBucket = literatureBucket;
     this.caselawXsltTransformer = caselawXsltTransformer;
+    this.sliXsltTransformer = sliXsltTransformer;
+    this.uliXsltTransformer = uliXsltTransformer;
   }
 
   /**
@@ -54,6 +71,27 @@ public class EndToEndHtmlGenerator {
             RechtsprechungController.getResourceBasePath(documentNumber.get());
         generate(
             caseLawBucket, key, xml -> caselawXsltTransformer.transform(xml, resourceBasePath));
+      }
+    }
+  }
+
+  /**
+   * Renders and stores the html for every literature document ({@code DOCNR/DOCNR.xml}).
+   *
+   * @throws ObjectStoreServiceException if an xml file cannot be read from the bucket
+   */
+  public void generateLiterature() throws ObjectStoreServiceException {
+    for (String key : literatureBucket.getAllKeys()) {
+      Optional<String> documentNumber = getDocumentNumber(key);
+      if (documentNumber.isEmpty()) {
+        continue;
+      }
+
+      switch (LiteratureType.getByDocumentNumber(documentNumber.get())) {
+        case SLI -> generate(literatureBucket, key, sliXsltTransformer::transform);
+        case ULI -> generate(literatureBucket, key, uliXsltTransformer::transform);
+        default ->
+            logger.warn("Unknown literature type, skipping html for {}", documentNumber.get());
       }
     }
   }
