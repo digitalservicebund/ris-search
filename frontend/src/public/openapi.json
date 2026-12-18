@@ -2,6 +2,7 @@
   "openapi" : "3.1.0",
   "info" : {
     "title" : "RIS API",
+    "description" : "Requests are rate limited per client IP address. Requests exceeding the limit receive a 429 Too Many Requests response. Its Retry-After header contains the number of seconds to wait before sending the next request.",
     "contact" : {
       "name" : "DigitalService GmbH des Bundes",
       "url" : "https://digitalservice.bund.de"
@@ -53,6 +54,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -212,6 +216,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -254,6 +261,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -314,6 +324,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -365,6 +378,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -417,6 +433,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -467,6 +486,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -510,6 +532,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -551,6 +576,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -598,6 +626,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -741,6 +772,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -783,6 +817,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -834,6 +871,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -884,6 +924,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -927,6 +970,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -974,6 +1020,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1117,6 +1166,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1159,6 +1211,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1202,6 +1257,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1245,6 +1303,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1287,6 +1348,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1334,6 +1398,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1484,6 +1551,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1590,6 +1660,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1731,6 +1804,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1856,6 +1932,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -1988,6 +2067,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2122,6 +2204,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2238,6 +2323,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2285,6 +2373,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2391,6 +2482,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2465,6 +2559,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2539,6 +2636,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2613,6 +2713,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2687,6 +2790,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2761,6 +2867,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2789,6 +2898,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2819,6 +2931,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         },
         "deprecated" : true
@@ -2850,6 +2965,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         },
         "deprecated" : true
@@ -2879,6 +2997,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2915,6 +3036,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -2951,6 +3075,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -3054,6 +3181,9 @@
           },
           "500" : {
             "description" : "Internal Server Error"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -3096,6 +3226,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -3139,6 +3272,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -3182,6 +3318,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -3224,6 +3363,9 @@
           },
           "404" : {
             "description" : "Not Found"
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -3271,6 +3413,9 @@
                 }
               }
             }
+          },
+          "429" : {
+            "$ref" : "#/components/responses/TooManyRequests"
           }
         }
       }
@@ -5742,6 +5887,28 @@
           }
         },
         "required" : [ "@context", "@id", "citationDates", "documentNumber", "documentType", "encoding", "normReferences", "outline", "referenceNumbers", "references" ]
+      }
+    },
+    "responses" : {
+      "TooManyRequests" : {
+        "description" : "Too many requests. Wait for the number of seconds given in the Retry-After header before retrying.",
+        "headers" : {
+          "Retry-After" : {
+            "description" : "Number of seconds to wait before sending the next request.",
+            "schema" : {
+              "type" : "integer",
+              "format" : "int32",
+              "example" : 30
+            }
+          }
+        },
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/CustomErrorResponse"
+            }
+          }
+        }
       }
     }
   }
