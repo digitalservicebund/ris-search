@@ -16,7 +16,7 @@ jobs:
       pull-requests: write
       id-token: write
     steps:
-        - uses: chainguard-dev/actions/setup-gitsign@c66754a60e304cf975e46082140547262fbe76f4 #v1.8.4
+        - uses: chainguard-dev/actions/setup-gitsign@6c11b2df20bd863e112f1e122e2b2e07248e8464 #v1.8.6
 
         - name: Bump chainguard/jre image
           uses: digitalservicebund/bump-chainguard-digest@5c3a058b9cd21471ce9ca34b02734511f2ff0720 # v1.1.3
