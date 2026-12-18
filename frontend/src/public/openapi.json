@@ -5897,7 +5897,15 @@
             "description" : "Number of seconds to wait before sending the next request.",
             "schema" : {
               "type" : "integer",
-              "format" : "int32"
+              "format" : "int32",
+              "example" : 30
+            }
+          }
+        },
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/CustomErrorResponse"
             }
           }
         }
