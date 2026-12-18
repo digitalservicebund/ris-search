@@ -1,4 +1,4 @@
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS build
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS build
 ARG SENTRY_RELEASE
 ARG SENTRY_UPLOAD_SOURCEMAPS=false
 RUN npm install -g corepack
@@ -17,7 +17,7 @@ RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN,required=false \
   SENTRY_UPLOAD_SOURCEMAPS=${SENTRY_UPLOAD_SOURCEMAPS} \
   pnpm run prepare && NODE_OPTIONS="--max-old-space-size=4096" pnpm build
 
-FROM cgr.dev/chainguard/node@sha256:18a508808df9edb03fa8e0e44bfb3594114d3cef38843ca6763adc36572afd69
+FROM cgr.dev/chainguard/node@sha256:7cd060aa046702da869311ee1e03489472f985498a810ccd2bd5d926215ce21c
 ARG SENTRY_RELEASE
 USER node
 WORKDIR /app
