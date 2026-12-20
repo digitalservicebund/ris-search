@@ -20,8 +20,8 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@nuxtjs/mdc": "0.23.5",
-    "@nuxtjs/sitemap": "9.4.0",
+    "@nuxtjs/mdc": "0.23.6",
+    "@nuxtjs/sitemap": "9.4.1",
     "@posthog/nuxt": "2.0.1",
     "@sentry/nuxt": "11.27.0",
     "dayjs": "1.11.23",
@@ -32,7 +32,7 @@
     "nuxt": "4.7.1",
     "nuxt-security": "2.7.0",
     "reka-ui": "2.12.0",
-    "sanitize-html": "2.18.2"
+    "sanitize-html": "2.19.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -55,14 +55,14 @@
     "@vue/test-utils": "2.6.0",
     "axe-html-reporter": "2.2.11",
     "openapi-typescript": "7.13.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "storybook": "10.6.9",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "unplugin-icons": "24.0.1",
     "vitest": "4.1.12",
-    "vue-tsc": "3.4.1"
+    "vue-tsc": "3.4.2"
   },
   "devEngines": {
     "packageManager": {
