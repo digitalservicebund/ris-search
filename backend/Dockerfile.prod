@@ -8,7 +8,7 @@ RUN --mount=type=secret,id=GH_PACKAGES_REPOSITORY_USER \
     export GH_PACKAGES_REPOSITORY_TOKEN=$(cat /run/secrets/GH_PACKAGES_REPOSITORY_TOKEN) && \
     ./gradlew build -x integrationTest -x test -x spotlessCheck
 
-FROM cgr.dev/chainguard/jre@sha256:871f3b5d44e11e3fd4d595c8984f8bba2d3d236ccc6a5f206cf62d3f0a665079
+FROM cgr.dev/chainguard/jre@sha256:b5045fbe9d19d5b461f99445b45c83d752e186306a947751aeb0c2f887edfacb
 ARG SENTRY_RELEASE
 COPY --from=backend-builder /app/build/libs/ris-search-*.jar /app/app.jar
 EXPOSE 8080
