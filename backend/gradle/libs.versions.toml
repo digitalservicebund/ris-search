@@ -41,6 +41,8 @@ reflections = "0.10.2"
 # CVE-2026-68497, CVE-2026-89407: overrides Spring Boot's managed Jackson BOM versions
 jackson2 = "2.23.1"
 jackson3 = "3.2.3"
+# CVE-2026-118028: overrides Spring Boot's managed Tomcat version
+tomcat = "11.0.29"
 
 [libraries]
 spring-actuator = { module="org.springframework.boot:spring-boot-starter-actuator", version.ref="spring-boot-starter" }
