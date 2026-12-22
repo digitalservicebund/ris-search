@@ -3,5 +3,10 @@ import type { ActionMenuItem } from "~/components/documents/actionMenu/ActionMen
 import { useNavigateActionItem } from "~/composables/useActionMenuItem/useNavigateActionItem";
 
 export function usePdfActionItem(pdfUrl?: string): ActionMenuItem {
-  return useNavigateActionItem("Als PDF speichern", PdfIcon, pdfUrl);
+  const { track } = useTracking();
+
+  return {
+    ...useNavigateActionItem("Als PDF speichern", PdfIcon, pdfUrl),
+    command: () => track("pdf_downloaded"),
+  };
 }

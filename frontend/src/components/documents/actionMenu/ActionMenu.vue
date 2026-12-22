@@ -68,7 +68,7 @@ const handleDrawerItemClick = async (item: ActionMenuItem) => {
             class="typo-body-regular flex items-center gap-8 py-12 no-underline"
             external
             :to="item.url"
-            @click="drawerVisible = false"
+            @click="handleDrawerItemClick(item)"
           >
             <component :is="item.iconComponent" class="shrink-0" />
             <span>{{ item.label }}</span>
