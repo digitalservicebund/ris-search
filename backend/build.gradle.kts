@@ -59,6 +59,8 @@ jacoco { toolVersion = libs.versions.jacoco.get() }
 // Using extra[] to override Spring Boot managed bom
 extra["jackson-bom.version"] = libs.versions.jackson3.get()
 extra["jackson-2-bom.version"] = libs.versions.jackson2.get()
+// CVE-2026-118028
+extra["tomcat.version"] = libs.versions.tomcat.get()
 
 testlogger {
     theme = ThemeType.MOCHA
