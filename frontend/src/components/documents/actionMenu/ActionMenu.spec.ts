@@ -87,6 +87,28 @@ describe("ActionMenu (desktop)", () => {
     );
   });
 
+  it("runs the command of a navigate item", async () => {
+    const user = userEvent.setup();
+
+    await renderSuspended(ActionMenu, {
+      props: {
+        actions: [
+          {
+            label: "Go Somewhere",
+            iconComponent: h("span"),
+            url: "https://example.com",
+            command: mockCommand,
+          },
+        ],
+      },
+      global: { stubs: { NuxtLink: nuxtLinkStub } },
+    });
+
+    await user.click(screen.getByRole("menuitem", { name: "Go Somewhere" }));
+
+    expect(mockCommand).toHaveBeenCalledOnce();
+  });
+
   it("renders disabled action items", async () => {
     const user = userEvent.setup();
 
@@ -210,5 +232,25 @@ describe("ActionMenu (mobile)", () => {
     const link = screen.getByRole("link", { name: "Go Somewhere" });
     expect(link).toBeVisible();
     expect(link).toHaveAttribute("href", "https://example.com");
+  });
+
+  it("runs the command of a navigate item and closes", async () => {
+    const user = userEvent.setup();
+    await renderDrawer([
+      {
+        label: "Go Somewhere",
+        iconComponent: h("span"),
+        url: "https://example.com",
+        command: mockCommand,
+      },
+    ]);
+
+    await user.click(screen.getByRole("button", { name: "Aktionen anzeigen" }));
+    await user.click(screen.getByRole("link", { name: "Go Somewhere" }));
+
+    expect(mockCommand).toHaveBeenCalledOnce();
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "Aktionen" })).not.toBeInTheDocument(),
+    );
   });
 });

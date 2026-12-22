@@ -42,6 +42,14 @@ describe("useTracking", () => {
     });
   });
 
+  it("captures an event without properties", () => {
+    const { track } = useTracking();
+
+    track("pdf_downloaded");
+
+    expect(postHogMock.capture).toHaveBeenCalledWith("pdf_downloaded", undefined);
+  });
+
   it("does nothing when PostHog is disabled", () => {
     postHogConfig.publicKey = "";
     const { track } = useTracking();

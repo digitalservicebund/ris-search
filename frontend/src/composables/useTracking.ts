@@ -21,7 +21,13 @@ export interface TrackingEvents {
     query: string;
     document_kind: TrackingDocumentKind;
   };
+  /** The user downloaded a document as PDF */
+  pdf_downloaded: undefined;
 }
+
+type TrackingEventArgs<T extends keyof TrackingEvents> = TrackingEvents[T] extends undefined
+  ? []
+  : [properties: TrackingEvents[T]];
 
 /**
  * Composable for sending custom events to PostHog. Events are only captured once the user has given
@@ -35,9 +41,9 @@ export function useTracking() {
    * Sends a custom event to PostHog. Does nothing if PostHog is disabled or during SSR.
    *
    * @param event - Name of the event
-   * @param properties - Properties of the event
+   * @param properties - Properties of the event, if it has any
    */
-  function track<T extends keyof TrackingEvents>(event: T, properties: TrackingEvents[T]) {
+  function track<T extends keyof TrackingEvents>(event: T, ...[properties]: TrackingEventArgs<T>) {
     if (!publicKey) return;
     posthog?.capture(event, properties);
   }
