@@ -9,7 +9,6 @@ export const trackingDocumentKinds = {
   [DocumentKind.CaseLaw]: "gerichtsentscheidungen",
   [DocumentKind.Norm]: "gesetze",
   [DocumentKind.Literature]: "literaturnachweise",
-  [DocumentKind.AdministrativeDirective]: "verwaltungsregelungen",
 } as const satisfies Record<DocumentKind, string>;
 
 type TrackingDocumentKind = (typeof trackingDocumentKinds)[DocumentKind];

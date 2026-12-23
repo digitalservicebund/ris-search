@@ -1,19 +1,12 @@
 import { describe } from "vitest";
 import type {
-  AdministrativeDirective,
   AnyDocument,
   CaseLawSearchSchema,
   DocumentEncodingSchema,
   LegislationExpression,
   LiteratureSearchSchema,
 } from "~/types/api";
-import {
-  getIdentifier,
-  isAdministrativeDirective,
-  isCaselaw,
-  isLegislation,
-  isLiterature,
-} from "./anyDocument";
+import { getIdentifier, isCaselaw, isLegislation, isLiterature } from "./anyDocument";
 
 describe("anyDocument", () => {
   describe("isCaselaw", () => {
@@ -157,24 +150,6 @@ describe("anyDocument", () => {
       };
 
       expect(isLiterature(doc)).toBe(false);
-    });
-  });
-
-  describe("isAdministrativeDirective", () => {
-    it("returns true if the document is an administrativeDirective document", () => {
-      const doc = {
-        "@type": "AdministrativeDirective",
-      } as AdministrativeDirective;
-
-      expect(isAdministrativeDirective(doc)).toBe(true);
-    });
-
-    it("returns false if the document is not an administrativeDirective document", () => {
-      const doc = {
-        "@type": "Legislation",
-      } as LegislationExpression;
-
-      expect(isAdministrativeDirective(doc)).toBe(false);
     });
   });
 

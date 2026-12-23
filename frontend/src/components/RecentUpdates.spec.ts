@@ -54,10 +54,6 @@ const defaultSearches: Search[] = [
   { documentKind: DocumentKind.Norm, results: [result("Luftverkehrsgesetz")] },
   { documentKind: DocumentKind.CaseLaw, results: [result("Ein Urteil")] },
   {
-    documentKind: DocumentKind.AdministrativeDirective,
-    results: [result("Eine Vorschrift")],
-  },
-  {
     documentKind: DocumentKind.Literature,
     results: [result("Ein Aufsatz")],
   },
@@ -102,7 +98,6 @@ describe("RecentUpdates", () => {
     expect(screen.getAllByRole("tab").map((tab) => tab.textContent?.trim())).toEqual([
       "Gesetze und Verordnungen",
       "Gerichtsentscheidungen",
-      "Verwaltungsvorschriften",
       "Literaturnachweise",
     ]);
   });

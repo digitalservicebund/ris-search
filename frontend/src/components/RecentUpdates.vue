@@ -12,10 +12,6 @@ const labels: Record<RecentUpdatesDocumentKind, { tab: string; button: string }>
     tab: "Gerichtsentscheidungen",
     button: "Zu den Gerichtsentscheidungen",
   },
-  [DocumentKind.AdministrativeDirective]: {
-    tab: "Verwaltungsvorschriften",
-    button: "Zu den Verwaltungsvorschriften",
-  },
   [DocumentKind.Literature]: {
     tab: "Literaturnachweise",
     button: "Zu den Literaturnachweisen",

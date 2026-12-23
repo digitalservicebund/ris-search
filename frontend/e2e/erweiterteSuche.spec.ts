@@ -19,7 +19,7 @@ const nonZeroResultCount = /[1-9][\d.]* Suchergebnis(se)?/;
 
 function getSearchLabel(page: Page) {
   return page.getByText(
-    /^In (Gesetzen & Verordnungen|Gerichtsentscheidungen|Literaturnachweisen|Verwaltungsvorschriften) suchen$/,
+    /^In (Gesetzen & Verordnungen|Gerichtsentscheidungen|Literaturnachweisen) suchen$/,
   );
 }
 
@@ -780,20 +780,6 @@ test.describe("searching literature", () => {
     const results = getSearchResults(page);
 
     await expect(results).toHaveText([/2021/, /2022/]);
-  });
-});
-
-test.describe("searching administrative directive", () => {
-  test("returns no results", { tag: ["@RISDEV-13404"] }, async ({ page }) => {
-    await navigate(page, "/erweiterte-suche");
-
-    await searchFor(page, {
-      q: "und",
-      documentKind: "Verwaltungsvorschriften",
-    });
-
-    const searchResults = getSearchResults(page);
-    await expect(searchResults).toHaveCount(0);
   });
 });
 

@@ -61,12 +61,7 @@ test.describe("search section on the new start page", { tag: ["@RISDEV-12431"] }
 });
 
 test.describe("Aktuelles section on the new start page", { tag: ["@RISDEV-12432"] }, () => {
-  const tabNames = [
-    "Gesetze und Verordnungen",
-    "Gerichtsentscheidungen",
-    "Verwaltungsvorschriften",
-    "Literaturnachweise",
-  ];
+  const tabNames = ["Gesetze und Verordnungen", "Gerichtsentscheidungen", "Literaturnachweise"];
 
   test("shows a tab per document kind", async ({ page }) => {
     await navigate(page, "/startseite-v2");
@@ -128,10 +123,10 @@ test.describe("Aktuelles section on the new start page", { tag: ["@RISDEV-12432"
   test("links to the search for the selected document kind", async ({ page }) => {
     await navigate(page, "/startseite-v2");
 
-    await page.getByRole("tab", { name: "Verwaltungsvorschriften" }).click();
-    await page.getByRole("link", { name: "Zu den Verwaltungsvorschriften" }).click();
+    await page.getByRole("tab", { name: "Literaturnachweise" }).click();
+    await page.getByRole("link", { name: "Zu den Literaturnachweisen" }).click();
 
-    await expect(page).toHaveURL("/suche?documentKind=V");
+    await expect(page).toHaveURL("/suche?documentKind=L");
     await expect(page.getByRole("heading", { name: "Suche", level: 1 })).toBeVisible();
   });
 });

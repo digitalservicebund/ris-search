@@ -806,15 +806,6 @@ test.describe("searching literature", () => {
   });
 });
 
-test.describe("searching administrative directives", () => {
-  test("returns no results", { tag: ["@RISDEV-13404"] }, async ({ page }) => {
-    await navigate(page, "/suche?documentKind=V&query=wurde");
-
-    const searchResults = getSearchResults(page);
-    await expect(searchResults).toHaveCount(0);
-  });
-});
-
 test.describe("mobile filter and sort drawers", () => {
   test.beforeEach(({ isMobileTest }) => {
     test.skip(!isMobileTest);

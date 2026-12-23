@@ -40,7 +40,6 @@ describe("useSearchSeo", () => {
       [DocumentKind.Norm, "Gesetze & Verordnungen, "],
       [DocumentKind.CaseLaw, "Gerichtsentscheidungen, "],
       [DocumentKind.Literature, "Literaturnachweise, "],
-      [DocumentKind.AdministrativeDirective, "Verwaltungsvorschriften, "],
     ])(
       "builds title for document kind %s, empty query and page 0",
       (documentKind, documentKindLabel) => {
@@ -105,7 +104,6 @@ describe("useSearchSeo", () => {
       [DocumentKind.Norm, "Gesetze & Verordnungen, "],
       [DocumentKind.CaseLaw, "Gerichtsentscheidungen, "],
       [DocumentKind.Literature, "Literaturnachweise, "],
-      [DocumentKind.AdministrativeDirective, "Verwaltungsvorschriften, "],
     ])(
       "combines document kind and page number for searches with empty query",
       (documentKind, documentKindLabel) => {

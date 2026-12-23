@@ -85,18 +85,6 @@ const recentUpdatesId = useId();
             class="document-kind-card"
             :to="{
               name: 'suche',
-              query: { documentKind: DocumentKind.AdministrativeDirective },
-            }"
-          >
-            Verwaltungsvorschriften <span class="sr-only">öffnen</span>
-            <IcBaselineArrowForward class="mt-auto ml-auto" />
-          </NuxtLink>
-        </li>
-        <li class="flex-1">
-          <NuxtLink
-            class="document-kind-card"
-            :to="{
-              name: 'suche',
               query: { documentKind: DocumentKind.Literature },
             }"
           >

@@ -84,9 +84,7 @@ const documentKindAndGroup = computed(() => ({
 
 const hasSubFilters = computed(
   () =>
-    documentKind.value === DocumentKind.CaseLaw ||
-    documentKind.value === DocumentKind.AdministrativeDirective ||
-    documentKind.value === DocumentKind.Literature,
+    documentKind.value === DocumentKind.CaseLaw || documentKind.value === DocumentKind.Literature,
 );
 
 // Mobile filter/sort drawers -------------------------------

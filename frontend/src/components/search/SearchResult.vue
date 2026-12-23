@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type {
-  AdministrativeDirectiveSearchSchema,
   AnyDocument,
   CaseLawSearchSchema,
   LegislationExpression,
@@ -31,12 +30,6 @@ const { headingLevel = "2" } = defineProps<{
   <SearchLiteratureSearchResult
     v-else-if="isLiterature(searchResult.item)"
     :search-result="searchResult as SearchResult<LiteratureSearchSchema>"
-    :heading-level="headingLevel"
-  />
-
-  <SearchAdministrativeDirectiveSearchResult
-    v-else-if="isAdministrativeDirective(searchResult.item)"
-    :search-result="searchResult as SearchResult<AdministrativeDirectiveSearchSchema>"
     :heading-level="headingLevel"
   />
 </template>

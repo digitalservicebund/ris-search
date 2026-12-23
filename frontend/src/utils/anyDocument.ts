@@ -1,5 +1,4 @@
 import type {
-  AdministrativeDirective,
   AnyDocument,
   CaseLawSearchSchema,
   DocumentEncodingSchema,
@@ -38,18 +37,6 @@ export function isLiterature(candidate: AnyDocument): candidate is LiteratureSea
 }
 
 /**
- * Type guard asserting that the candidate is an administrative directive document.
- *
- * @param candidate Document to check
- * @returns True if the document is an administrative directive document.
- */
-export function isAdministrativeDirective(
-  candidate: AnyDocument,
-): candidate is AdministrativeDirective {
-  return candidate["@type"] === "AdministrativeDirective";
-}
-
-/**
  * Returns the unique identifier of the document based on the type of the document.
  *
  * @param document Document to return the identifier for
@@ -59,7 +46,7 @@ export function isAdministrativeDirective(
 export function getIdentifier(document: AnyDocument): string {
   let id = null;
 
-  if (isCaselaw(document) || isLiterature(document) || isAdministrativeDirective(document)) {
+  if (isCaselaw(document) || isLiterature(document)) {
     id = document.documentNumber;
   } else if (isLegislation(document)) {
     id = document.legislationIdentifier;
