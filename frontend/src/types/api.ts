@@ -54,11 +54,6 @@ export type ArtikelFassung = components["schemas"]["ArticleVersionSchema"];
 export type Literaturnachweis = components["schemas"]["LiteraturnachweisSchema"];
 export type LiteratureSearchSchema = components["schemas"]["LiteratureSearchSchema"];
 
-// Administrative directives
-export type AdministrativeDirective = components["schemas"]["AdministrativeDirectiveSchema"];
-export type AdministrativeDirectiveSearchSchema =
-  components["schemas"]["AdministrativeDirectiveSearchSchema"];
-
 export type DocumentEncodingSchema = components["schemas"]["DocumentEncodingSchema"];
 
 // Search / court
@@ -73,11 +68,7 @@ export type LegislationSearchParams = QueryParams<"searchAndFilterLegislation">;
 export type CourtsSearchParams = QueryParams<"getRechtsprechungCourts">;
 
 // Frontend-only types
-export type AnyDocument =
-  | CaseLawSearchSchema
-  | LegislationExpression
-  | LiteratureSearchSchema
-  | AdministrativeDirective;
+export type AnyDocument = CaseLawSearchSchema | LegislationExpression | LiteratureSearchSchema;
 
 export enum DocumentKind {
   /** Rechtsprechung */
@@ -86,8 +77,6 @@ export enum DocumentKind {
   Norm = "N",
   /** Literatur */
   Literature = "L",
-  /** Verwaltungsvorschriften */
-  AdministrativeDirective = "V",
 
   All = "A",
 }

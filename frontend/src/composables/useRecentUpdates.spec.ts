@@ -109,12 +109,11 @@ describe("useRecentUpdates", () => {
   it("issues one search per document kind, and two for norms", async () => {
     const searches = await useRecentUpdates();
 
-    expect(useRisBackendMock).toHaveBeenCalledTimes(5);
-    expect(RECENT_UPDATES_DOCUMENT_KINDS).toHaveLength(4);
+    expect(useRisBackendMock).toHaveBeenCalledTimes(4);
+    expect(RECENT_UPDATES_DOCUMENT_KINDS).toHaveLength(3);
     expect(searches.map((s) => s.documentKind)).toEqual([
       DocumentKind.Norm,
       DocumentKind.CaseLaw,
-      DocumentKind.AdministrativeDirective,
       DocumentKind.Literature,
     ]);
   });
@@ -126,7 +125,6 @@ describe("useRecentUpdates", () => {
       "/v1/document/lucene-search/legislation",
       "/v1/document/lucene-search/legislation",
       "/v1/document/lucene-search/rechtsprechung",
-      "/v1/document/lucene-search/administrative-directive",
       "/v1/document/lucene-search/literature",
     ]);
   });
@@ -177,7 +175,7 @@ describe("useRecentUpdates", () => {
     await useRecentUpdates();
 
     const keys = useRisBackendMock.mock.calls.map((call) => call[1].key);
-    expect(new Set(keys).size).toBe(5);
+    expect(new Set(keys).size).toBe(4);
   });
 
   it("exposes the results of each search", async () => {

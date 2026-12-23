@@ -16,8 +16,6 @@ export function getLuceneSearchPath(documentKind: DocumentKind): string {
     return baseUrl + "/legislation";
   } else if (documentKind === DocumentKind.Literature) {
     return baseUrl + "/literature";
-  } else if (documentKind === DocumentKind.AdministrativeDirective) {
-    return baseUrl + "/administrative-directive";
   } else return baseUrl;
 }
 

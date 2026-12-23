@@ -29,7 +29,6 @@ describe("useSearchTracking", () => {
     [DocumentKind.CaseLaw, "gerichtsentscheidungen"],
     [DocumentKind.Norm, "gesetze"],
     [DocumentKind.Literature, "literaturnachweise"],
-    [DocumentKind.AdministrativeDirective, "verwaltungsregelungen"],
   ])("tracks document kind %s as %s", (documentKind, expected) => {
     const { trackSearch } = useSearchTracking();
 
