@@ -8,7 +8,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import de.bund.digitalservice.ris.search.service.AdministrativeDirectiveIndexSyncJob;
 import de.bund.digitalservice.ris.search.service.BulkExportJob;
 import de.bund.digitalservice.ris.search.service.CaseLawIndexSyncJob;
 import de.bund.digitalservice.ris.search.service.Job;
@@ -31,7 +30,6 @@ class ImportTaskProcessorTest {
   @Mock private LiteratureIndexSyncJob literatureIndexSyncJob;
   @Mock private SitemapsUpdateJob sitemapsUpdateJob;
   @Mock private EcliSitemapJob ecliSitemapJob;
-  @Mock private AdministrativeDirectiveIndexSyncJob administrativeDirectiveUpdateJob;
   @Mock private BulkExportJob normsBulkExport;
   @Mock private BulkExportJob caseLawBulkExport;
   @Mock private BulkExportJob adminBulkExport;
@@ -48,7 +46,6 @@ class ImportTaskProcessorTest {
             sitemapsUpdateJob,
             literatureIndexSyncJob,
             ecliSitemapJob,
-            administrativeDirectiveUpdateJob,
             normsBulkExport,
             caseLawBulkExport,
             adminBulkExport,
@@ -214,19 +211,6 @@ class ImportTaskProcessorTest {
 
     // Then
     verify(literatureIndexSyncJob).runJob();
-  }
-
-  @Test
-  void runTask_withAdministrativeDirective_callsImportServiceWithLiteratureParams() {
-    // Given
-    String target = "import_administrative_directive";
-
-    // When
-    when(administrativeDirectiveUpdateJob.runJob()).thenReturn(Job.ReturnCode.SUCCESS);
-    processor.runTask(target);
-
-    // Then
-    verify(administrativeDirectiveUpdateJob).runJob();
   }
 
   @Test

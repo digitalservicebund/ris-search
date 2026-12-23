@@ -778,19 +778,4 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
                     """
                         .formatted(expectedError)));
   }
-
-  @ParameterizedTest
-  @ValueSource(strings = {"(VT:text content)", "(NG:Ministerium)", "(FU:Ipsum)", "(U:title)"})
-  void testAdministrativeDirectiveLuceneEndpoint(String query) throws Exception {
-    String url =
-        String.format(
-            "%s?query=%s&size=50&sort=default&pageIndex=0",
-            ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE_ADVANCED_SEARCH, query);
-
-    mockMvc
-        .perform(get(url).contentType(MediaType.APPLICATION_JSON))
-        .andExpectAll(
-            status().is(200),
-            jsonPath("$.member[0].item.documentNumber", Matchers.is("KSNR000000000")));
-  }
 }

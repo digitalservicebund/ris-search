@@ -114,10 +114,6 @@ const testPages: TestPage[] = [
     tabs: [{ name: "Details" }, { name: "Zitierungen" }],
   },
   {
-    name: "administrative directive view",
-    url: "/verwaltungsregelungen/KSNR000000001",
-  },
-  {
     name: "translations",
     url: "/translations",
   },

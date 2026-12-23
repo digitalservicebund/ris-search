@@ -68,7 +68,7 @@ public class OpensearchSchemaSetup {
           restHighLevelClient,
           indexResponse,
           configurations.getAdministrativeDirectiveIndexName(),
-          true);
+          false);
 
     } catch (IOException e) {
       throw new IllegalStateException(

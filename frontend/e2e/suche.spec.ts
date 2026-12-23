@@ -226,13 +226,6 @@ test.describe("searching all documents", () => {
 
       // Literature
       await expect(page.getByText("Erstes Test-Dokument ULI")).toBeVisible();
-
-      // Administrative directive
-      await expect(
-        page.getByText(
-          "Verwaltungsvorschrift für das Testen des Portals zur Darstellung von Verwaltungsvorschriften",
-        ),
-      ).toBeVisible();
     },
   );
 });
@@ -680,7 +673,7 @@ test.describe("searching caselaw", () => {
         .getByRole("radio", { name: "Alle Dokumentarten" })
         .click();
 
-      await expect(getResultCounter(page)).toHaveText("45 Suchergebnisse");
+      await expect(getResultCounter(page)).toHaveText("40 Suchergebnisse");
 
       // Verify caselaw-specific filters are reset
       await expect(page).not.toHaveURL(/documentKind=R/);
@@ -814,146 +807,11 @@ test.describe("searching literature", () => {
 });
 
 test.describe("searching administrative directives", () => {
-  test("narrows search", { tag: ["@RISDEV-12193"] }, async ({ page }) => {
-    await navigate(page, "/suche?query=wurde");
-
-    const searchResults = getSearchResults(page);
-    const resultCounter = getResultCounter(page);
-
-    await expect(resultCounter).toHaveText(nonZeroResultCount);
-
-    await page
-      .getByRole("complementary", { name: "Dokumentart" })
-      .getByRole("radio", { name: "Verwaltungsvorschriften" })
-      .click();
-
-    await expect(page).toHaveURL(/documentKind=V/);
-
-    await expect(resultCounter).toHaveText("1 Suchergebnis");
-
-    // Ensure all visible entries are of type administrative directive
-    await expect(searchResults).toHaveText(/^VB/);
-  });
-
-  test("shows the search result contents", async ({ page }) => {
-    await navigate(page, "/suche?query=wurde&documentKind=V");
-
-    const searchResult = getSearchResults(page).first();
-
-    // Header
-    await expect(searchResult).toHaveText(/VB/);
-    await expect(searchResult).toHaveText(/FooBar/);
-    await expect(searchResult).toHaveText(/Baz - 121 - 1/);
-    await expect(searchResult).toHaveText(/24.12.2022/);
-
-    // Result detail link
-    await expect(
-      searchResult.getByRole("link", {
-        name: "Beschluss über den Beschluss",
-      }),
-    ).toBeVisible();
-
-    // Highlights
-    await expect(searchResult.getByRole("link", { name: "Kurzreferat:" })).toBeVisible();
-    await expect(searchResult.getByText(/Beschlossen wurde/)).toBeVisible();
-  });
-
-  test("shows placeholder headline for search result items without headline", async ({ page }) => {
-    await navigate(page, "/suche?query=keinen+Titel&documentKind=V");
-
-    // Result detail link
-    await page
-      .getByRole("link", {
-        name: "Titelzeile nicht vorhanden",
-      })
-      .click();
-
-    await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: "Titelzeile nicht vorhanden",
-      }),
-    ).toBeVisible();
-  });
-
-  test("navigates to the document detail page", async ({ page }) => {
-    await navigate(page, "/suche?query=Beschluss&documentKind=V");
-
-    // Result detail link
-    await page.getByRole("link", { name: "Beschluss über den Beschluss" }).click();
-
-    await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: "Beschluss über den Beschluss",
-      }),
-    ).toBeVisible();
-
-    await expect(
-      page.getByText(
-        /Dies ist ein Testdokument. Beschlossen wurde, das Beschlüsse beschlossen werden müssen./,
-      ),
-    ).toBeVisible();
-  });
-
-  test("searches entry into force on a specific date", async ({ page, isMobileTest }) => {
-    test.skip(isMobileTest);
-    await navigate(page, "/suche?documentKind=V");
-
-    await page.getByRole("radio", { name: "Bestimmtes Datum" }).click();
-
-    await page.getByRole("textbox", { name: "Datum" }).fill("23.12.2022");
-
-    await expect(page).toHaveURL(/dateFilterFrom=2022-12-23&dateFilterTo=/);
+  test("returns no results", { tag: ["@RISDEV-13404"] }, async ({ page }) => {
+    await navigate(page, "/suche?documentKind=V&query=wurde");
 
     const searchResults = getSearchResults(page);
     await expect(searchResults).toHaveCount(0);
-
-    await page.getByRole("textbox", { name: "Datum" }).fill("24.12.2022");
-    await expect(page).toHaveURL(/dateFilterFrom=2022-12-24&dateFilterTo=/);
-
-    await expect(searchResults).toHaveCount(1);
-    await expect(searchResults).toHaveText(/24.12.2022/);
-  });
-
-  test("searches entry into force in a range", async ({ page, isMobileTest }) => {
-    test.skip(isMobileTest);
-    await navigate(page, "/suche?documentKind=V");
-
-    await page.getByRole("radio", { name: "Innerhalb eines Zeitraums" }).click();
-
-    await page.getByRole("textbox", { name: "von" }).fill("14.03.2019");
-    await page.getByRole("textbox", { name: "bis" }).fill("24.12.2022");
-
-    await expect(page).toHaveURL(/dateFilterFrom=2019-03-14&dateFilterTo=2022-12-24/);
-
-    await expect(getSearchResults(page)).toHaveCount(2);
-  });
-
-  test("sort by date", { tag: ["@RISDEV-12191"] }, async ({ page, isMobileTest }) => {
-    test.skip(isMobileTest);
-    await navigate(page, "/suche?documentKind=V");
-
-    await page
-      .getByRole("combobox", { name: "Sortieren nach" })
-      .selectOption({ label: "Datum: Älteste zuerst" });
-
-    await expect(page).toHaveURL(/sort=date/);
-
-    const searchResults = getSearchResults(page);
-    await expect(searchResults).toHaveCount(5);
-
-    await expect(searchResults.nth(0)).toHaveText(/01.11.2004/);
-
-    await page
-      .getByRole("combobox", { name: "Sortieren nach" })
-      .selectOption({ label: "Datum: Neueste zuerst" });
-
-    await expect(page).toHaveURL(/sort=-date/);
-
-    await expect(searchResults).toHaveCount(5);
-
-    await expect(searchResults.nth(0)).toHaveText(/01.07.2025/);
   });
 });
 
@@ -1082,7 +940,7 @@ test.describe("mobile filter and sort drawers", () => {
   });
 
   test("applies sorting from the sort drawer", async ({ page }) => {
-    await navigate(page, "/suche?documentKind=V");
+    await navigate(page, "/suche?documentKind=R");
 
     await page.getByRole("button", { name: "Sortieren" }).click();
     const dialog = page.getByRole("dialog", { name: "Sortieren" });
@@ -1095,8 +953,8 @@ test.describe("mobile filter and sort drawers", () => {
     await expect(page).toHaveURL(/sort=date/);
 
     const searchResults = getSearchResults(page);
-    await expect(searchResults).toHaveCount(5);
-    await expect(searchResults.nth(0)).toHaveText(/01.11.2004/);
+    await expect(searchResults).toHaveCount(15);
+    await expect(searchResults.nth(0)).toHaveText(/01.01.2000/);
   });
 
   test("applies page size from the sort drawer", async ({ page }) => {
