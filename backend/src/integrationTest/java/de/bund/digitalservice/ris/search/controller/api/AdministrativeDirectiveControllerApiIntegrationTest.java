@@ -3,7 +3,6 @@ package de.bund.digitalservice.ris.search.controller.api;
 import static de.bund.digitalservice.ris.ZipTestUtils.readZipStream;
 import static de.bund.digitalservice.ris.utils.JsonldResultMatchers.isJsonLdCompliant;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.startsWithIgnoringCase;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.asyncDispatch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -25,12 +24,9 @@ import java.io.ByteArrayInputStream;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -98,58 +94,6 @@ class AdministrativeDirectiveControllerApiIntegrationTest extends ContainersInte
                     startsWithIgnoringCase(
                         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>")),
             content().contentType("application/xml"));
-  }
-
-  @Test
-  @DisplayName("get by document number")
-  void shouldReturnItem() throws Exception {
-    final String documentNumber = "KSNR000000000";
-
-    mockMvc
-        .perform(
-            get(ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE + "/" + documentNumber)
-                .contentType(MediaType.APPLICATION_JSON))
-        .andExpect(status().isOk())
-        .andExpect(isJsonLdCompliant())
-        .andExpect(jsonPath("$.documentNumber", Matchers.is(documentNumber)));
-  }
-
-  @Test
-  @DisplayName("Search by document number")
-  void shouldReturnItemWhenSearchingByDocumentNumber() throws Exception {
-    final String documentNumber = "KSNR000000000";
-
-    mockMvc
-        .perform(
-            get(ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE + "?documentNumber=" + documentNumber)
-                .contentType(MediaType.APPLICATION_JSON))
-        .andExpect(status().isOk())
-        .andExpect(isJsonLdCompliant())
-        .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is(documentNumber)));
-  }
-
-  @ParameterizedTest(name = "Sorting by ''{0}'' returns data")
-  @ValueSource(
-      strings = {
-        "default",
-        "date",
-        "-date",
-        "DATUM",
-        "-DATUM",
-        "documentNumber",
-        "-documentNumber"
-      })
-  void shouldReturnItemWhenSortingByValidParameter(String sortParameter) throws Exception {
-    final String documentNumber = "KSNR000000000";
-
-    mockMvc
-        .perform(
-            get(ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE + "?sort=" + sortParameter)
-                .contentType(MediaType.APPLICATION_JSON))
-        .andExpect(status().isOk())
-        .andExpect(jsonPath("$.member", hasSize(1)))
-        .andExpect(jsonPath("$.member[0].item.documentNumber", Matchers.is(documentNumber)));
   }
 
   @Test

@@ -77,7 +77,7 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
         .perform(get(ApiConfig.Paths.DOCUMENT + query).contentType(MediaType.APPLICATION_JSON))
         .andExpectAll(
             status().isOk(),
-            jsonPath("$.member", hasSize(5)),
+            jsonPath("$.member", hasSize(4)),
             jsonPath(
                 "$.member[*].textMatches[*].name",
                 everyItem(
@@ -131,18 +131,15 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
     final String url = ApiConfig.Paths.DOCUMENT + "?searchTerm=Test&dateTo=2025-11-01";
     mockMvc
         .perform(get(url).contentType(MediaType.APPLICATION_JSON))
-        .andExpect(jsonPath("$.member", hasSize(3)))
-        .andExpect(
-            jsonPath(
-                "$.member[*].item.documentNumber",
-                containsInAnyOrder("KSNR000000000", "BFRE000087655")))
+        .andExpect(jsonPath("$.member", hasSize(2)))
+        .andExpect(jsonPath("$.member[*].item.documentNumber", containsInAnyOrder("BFRE000087655")))
         .andExpect(jsonPath("$.member[*].item.abbreviation", containsInAnyOrder("TeG")));
   }
 
   @ParameterizedTest
   @CsvSource({
-    "documentNumber, 11, $.member[*].item.documentNumber",
-    "-documentNumber, 11, $.member[*].item.documentNumber",
+    "documentNumber, 10, $.member[*].item.documentNumber",
+    "-documentNumber, 10, $.member[*].item.documentNumber",
     "courtName, 7, $.member[*].item.courtName",
     "-courtName, 7, $.member[*].item.courtName"
   })

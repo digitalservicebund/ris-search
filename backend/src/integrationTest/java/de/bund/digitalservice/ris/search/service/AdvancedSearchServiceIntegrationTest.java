@@ -51,11 +51,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
         advancedSearchService
             .searchNorm("expression_eli:2000-10-06", Pageable.unpaged())
             .getSearchHits());
-    checkSingleSearchHitsEquivalence(
-        advancedSearchService.searchAll("KSNR000000000", Pageable.unpaged()).getSearchHits(),
-        advancedSearchService
-            .searchAdministrativeDirective("KSNR000000000", Pageable.unpaged())
-            .getSearchHits());
   }
 
   private <T, V> void checkSingleSearchHitsEquivalence(SearchHits<T> hits1, SearchHits<V> hits2) {
@@ -93,19 +88,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
     assertThat(searchHits).hasSize(1);
     Literature literature = searchHits.getSearchHit(0).getContent();
     assertThat(literature.documentNumber()).isEqualTo("KALU000000001");
-  }
-
-  @Test
-  @DisplayName("Advanced search for administrative directive works")
-  void advancedSearchForAdministrativeDirectiveWorks() {
-
-    var searchHits =
-        advancedSearchService
-            .searchAdministrativeDirective("KSNR000000000", Pageable.unpaged())
-            .getSearchHits();
-    assertThat(searchHits).hasSize(1);
-    AdministrativeDirective directive = searchHits.getSearchHit(0).getContent();
-    assertThat(directive.documentNumber()).isEqualTo("KSNR000000000");
   }
 
   @Test
