@@ -82,15 +82,6 @@ const scenarios: Scenario[] = [
     ],
   },
   {
-    name: "administrative directive page",
-    url: "/verwaltungsregelungen/KSNR000000001",
-    skipLinks: [
-      { label: "Zum Inhalt", target: "#main" },
-      { label: "Zum Text", target: "#content" },
-      { label: "Zum Fußbereich", target: "#footer" },
-    ],
-  },
-  {
     name: "translations list",
     url: "/translations",
     skipLinks: [

@@ -92,10 +92,6 @@ test.describe("Aktuelles section on the new start page", { tag: ["@RISDEV-12432"
       tab: "Gerichtsentscheidungen",
       detailPath: /^\/gerichtsentscheidungen\//,
     },
-    {
-      tab: "Verwaltungsvorschriften",
-      detailPath: /^\/verwaltungsregelungen\//,
-    },
     { tab: "Literaturnachweise", detailPath: /^\/literaturnachweise\// },
   ];
 

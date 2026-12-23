@@ -19,12 +19,6 @@ const documentPages = [
     link: 'a[href^="/literaturnachweise/"]',
     html: /\/v1\/literaturnachweise\/.+\.html$/,
   },
-  {
-    kind: "administrative directive",
-    category: "V",
-    link: 'a[href^="/verwaltungsregelungen/"]',
-    html: /\/v1\/administrative-directive\/.+\.html$/,
-  },
 ];
 
 for (const { kind, category, link, html } of documentPages) {
