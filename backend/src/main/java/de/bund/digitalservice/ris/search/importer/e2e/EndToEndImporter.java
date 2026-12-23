@@ -1,7 +1,6 @@
 package de.bund.digitalservice.ris.search.importer.e2e;
 
 import de.bund.digitalservice.ris.search.exception.ObjectStoreServiceException;
-import de.bund.digitalservice.ris.search.service.IndexAdministrativeDirectiveService;
 import de.bund.digitalservice.ris.search.service.IndexCaselawService;
 import de.bund.digitalservice.ris.search.service.IndexLiteratureService;
 import de.bund.digitalservice.ris.search.service.IndexNormsService;
@@ -31,7 +30,6 @@ public class EndToEndImporter {
 
   private final IndexCaselawService indexCaselawService;
   private final IndexLiteratureService indexLiteratureService;
-  private final IndexAdministrativeDirectiveService indexAdministrativeDirectiveService;
   private final IndexNormsService indexNormsService;
   private final EndToEndHtmlGenerator htmlGenerator;
 
@@ -40,7 +38,6 @@ public class EndToEndImporter {
    *
    * @param indexCaselawService service used to reindex caselaw documents
    * @param indexLiteratureService service used to reindex literature documents
-   * @param indexAdministrativeDirectiveService service used to reindex administrative directives
    * @param indexNormsService service used to reindex norms documents
    * @param htmlGenerator generator that stores the rendered html in the buckets
    */
@@ -48,12 +45,10 @@ public class EndToEndImporter {
   public EndToEndImporter(
       IndexCaselawService indexCaselawService,
       IndexLiteratureService indexLiteratureService,
-      IndexAdministrativeDirectiveService indexAdministrativeDirectiveService,
       IndexNormsService indexNormsService,
       EndToEndHtmlGenerator htmlGenerator) {
     this.indexCaselawService = indexCaselawService;
     this.indexLiteratureService = indexLiteratureService;
-    this.indexAdministrativeDirectiveService = indexAdministrativeDirectiveService;
     this.indexNormsService = indexNormsService;
     this.htmlGenerator = htmlGenerator;
   }
@@ -89,10 +84,6 @@ public class EndToEndImporter {
     logger.info("Import E2E literature data: started");
     indexLiteratureService.reindexAll(Instant.now().toString());
     logger.info("Import E2E literature data: done");
-
-    logger.info("Import E2E administrative directive data: started");
-    indexAdministrativeDirectiveService.reindexAll(Instant.now().toString());
-    logger.info("Import E2E administrative directive data: done");
 
     logger.info("Import E2E norms data: started");
     indexNormsService.reindexAll(

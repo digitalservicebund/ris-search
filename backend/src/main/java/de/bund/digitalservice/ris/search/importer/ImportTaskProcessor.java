@@ -1,6 +1,5 @@
 package de.bund.digitalservice.ris.search.importer;
 
-import de.bund.digitalservice.ris.search.service.AdministrativeDirectiveIndexSyncJob;
 import de.bund.digitalservice.ris.search.service.BulkExportJob;
 import de.bund.digitalservice.ris.search.service.CaseLawIndexSyncJob;
 import de.bund.digitalservice.ris.search.service.Job;
@@ -34,7 +33,6 @@ public class ImportTaskProcessor {
   private final LiteratureIndexSyncJob literatureIndexSyncJob;
   private final SitemapsUpdateJob sitemapsUpdateJob;
   private final EcliSitemapJob ecliSitemapJob;
-  private final AdministrativeDirectiveIndexSyncJob administrativeDirectiveUpdateJob;
   private final BulkExportJob normsBulkExport;
   private final BulkExportJob caseLawBulkExport;
   private final BulkExportJob adminBulkExport;
@@ -52,7 +50,6 @@ public class ImportTaskProcessor {
    * @param sitemapsUpdateJob job that updates sitemaps
    * @param literatureIndexSyncJob job that syncs literature index
    * @param ecliSitemapJob job that generates ECLI sitemaps
-   * @param administrativeDirectiveUpdateJob job that syncs administrative directives
    */
   @Autowired
   public ImportTaskProcessor(
@@ -61,7 +58,6 @@ public class ImportTaskProcessor {
       SitemapsUpdateJob sitemapsUpdateJob,
       LiteratureIndexSyncJob literatureIndexSyncJob,
       EcliSitemapJob ecliSitemapJob,
-      AdministrativeDirectiveIndexSyncJob administrativeDirectiveUpdateJob,
       @Qualifier("normsBulkExport") BulkExportJob normsBulkExport,
       @Qualifier("caseLawBulkExport") BulkExportJob caseLawBulkExport,
       @Qualifier("adminBulkExport") BulkExportJob adminBulkExport,
@@ -71,7 +67,6 @@ public class ImportTaskProcessor {
     this.literatureIndexSyncJob = literatureIndexSyncJob;
     this.sitemapsUpdateJob = sitemapsUpdateJob;
     this.ecliSitemapJob = ecliSitemapJob;
-    this.administrativeDirectiveUpdateJob = administrativeDirectiveUpdateJob;
     this.normsBulkExport = normsBulkExport;
     this.caseLawBulkExport = caseLawBulkExport;
     this.adminBulkExport = adminBulkExport;
@@ -153,7 +148,6 @@ public class ImportTaskProcessor {
       case "import_norms" -> runTask(normIndexSyncJob);
       case "import_caselaw" -> runTask(caseLawIndexSyncJob);
       case "import_literature" -> runTask(literatureIndexSyncJob);
-      case "import_administrative_directive" -> runTask(administrativeDirectiveUpdateJob);
       case "update_sitemaps" -> runTask(sitemapsUpdateJob);
       case "generate_ecli_sitemaps" -> runTask(ecliSitemapJob);
       case "generate_norms_snapshot" -> runTask(normsBulkExport);
