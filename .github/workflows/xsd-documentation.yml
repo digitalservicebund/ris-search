@@ -33,7 +33,7 @@ jobs:
         working-directory: ./backend
         run: ./gradlew xsdDocumentation
 
-      - uses: chainguard-dev/actions/setup-gitsign@6c11b2df20bd863e112f1e122e2b2e07248e8464
+      - uses: chainguard-dev/actions/setup-gitsign@eb10cf748eddaeeef43f501a721d60a34ab90e1a
 
       - name: Commit and push changes
         if: ${{ github.ref == 'refs/heads/main' }}
