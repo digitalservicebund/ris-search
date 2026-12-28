@@ -22,6 +22,4 @@ public record StatisticsApiSchema(
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED) @JsonProperty("rechtsprechung")
         StatisticsCountSchema caseLaw,
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED) @JsonProperty("literature")
-        StatisticsCountSchema literature,
-    @Schema(requiredMode = Schema.RequiredMode.REQUIRED) @JsonProperty("administrative-directive")
-        StatisticsCountSchema administrativeDirective) {}
+        StatisticsCountSchema literature) {}

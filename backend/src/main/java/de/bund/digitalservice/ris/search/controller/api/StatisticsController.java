@@ -32,8 +32,6 @@ public class StatisticsController {
 
   private final String caselawsIndexName;
 
-  private final String administrativeDirectiveIndexName;
-
   /**
    * Constructs a new instance of {@code StatisticsController} with the specified dependencies and
    * configuration properties required for document statistics functionality.
@@ -47,14 +45,11 @@ public class StatisticsController {
       StatisticsService statisticsService,
       @Value("${opensearch.norms-index-name}") String normsIndexName,
       @Value("${opensearch.literature-index-name}") String literatureIndexName,
-      @Value("${opensearch.caselaws-index-name}") String caselawsIndexName,
-      @Value("${opensearch.administrative-directive-index-name}")
-          String administrativeDirectiveIndexName) {
+      @Value("${opensearch.caselaws-index-name}") String caselawsIndexName) {
     this.statisticsService = statisticsService;
     this.normsIndexName = normsIndexName;
     this.literatureIndexName = literatureIndexName;
     this.caselawsIndexName = caselawsIndexName;
-    this.administrativeDirectiveIndexName = administrativeDirectiveIndexName;
   }
 
   /**
@@ -73,7 +68,6 @@ public class StatisticsController {
     return new StatisticsApiSchema(
         new StatisticsCountSchema(indexCount.get(normsIndexName)),
         new StatisticsCountSchema(indexCount.get(caselawsIndexName)),
-        new StatisticsCountSchema(indexCount.get(literatureIndexName)),
-        new StatisticsCountSchema(indexCount.get(administrativeDirectiveIndexName)));
+        new StatisticsCountSchema(indexCount.get(literatureIndexName)));
   }
 }

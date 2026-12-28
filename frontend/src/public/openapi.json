@@ -3044,12 +3044,9 @@
           },
           "literature" : {
             "$ref" : "#/components/schemas/StatisticsCountSchema"
-          },
-          "administrative-directive" : {
-            "$ref" : "#/components/schemas/StatisticsCountSchema"
           }
         },
-        "required" : [ "administrative-directive", "legislation", "literature", "rechtsprechung" ]
+        "required" : [ "legislation", "literature", "rechtsprechung" ]
       },
       "StatisticsCountSchema" : {
         "type" : "object",
