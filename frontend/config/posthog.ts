@@ -36,7 +36,6 @@ export const posthogConfig: NuxtConfig["posthogConfig"] = {
     disable_session_recording: true,
     disable_surveys: true,
     disable_conversations: true,
-    disable_product_tours: true,
     advanced_disable_flags: true,
   },
 
