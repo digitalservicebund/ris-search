@@ -17,7 +17,7 @@ class ChangelogResponseMapperTest {
   @ParameterizedTest
   @EnumSource(
       value = DocumentKind.class,
-      names = {"CASE_LAW", "LITERATURE", "ADMINISTRATIVE_DIRECTIVE"})
+      names = {"CASE_LAW", "LITERATURE"})
   void itIgnoresNonRootDocumentsInDeletedList(DocumentKind documentKind) {
     Changelog changelog =
         new Changelog(
@@ -39,7 +39,7 @@ class ChangelogResponseMapperTest {
   @ParameterizedTest
   @EnumSource(
       value = DocumentKind.class,
-      names = {"CASE_LAW", "LITERATURE", "ADMINISTRATIVE_DIRECTIVE"})
+      names = {"CASE_LAW", "LITERATURE"})
   void itmarksRootDocumentsAsDeleted(DocumentKind documentKind) {
     Changelog changelog =
         new Changelog(

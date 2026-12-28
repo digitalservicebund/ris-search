@@ -3,16 +3,12 @@ package de.bund.digitalservice.ris.search.mapper;
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.models.opensearch.AdministrativeDirective;
 import de.bund.digitalservice.ris.search.schema.AdministrativeDirectiveSearchSchema;
-import de.bund.digitalservice.ris.search.schema.CollectionSchema;
-import de.bund.digitalservice.ris.search.schema.PartialCollectionViewSchema;
-import de.bund.digitalservice.ris.search.schema.SearchMemberSchema;
 import de.bund.digitalservice.ris.search.schema.TextMatchSchema;
 import de.bund.digitalservice.ris.search.utils.PageUtils;
 import java.util.List;
 import java.util.Map;
 import org.apache.commons.lang3.Strings;
 import org.springframework.data.elasticsearch.core.SearchHit;
-import org.springframework.data.elasticsearch.core.SearchPage;
 
 /**
  * The AdministrativeDirectiveSearchSchemaMapper class provides utility methods for mapping and
@@ -26,27 +22,6 @@ import org.springframework.data.elasticsearch.core.SearchPage;
  */
 public class AdministrativeDirectiveSearchSchemaMapper {
   private AdministrativeDirectiveSearchSchemaMapper() {}
-
-  /**
-   * Transforms a search hit into a SearchMemberSchema containing an item of type
-   * AdministrativeDirectiveSearchSchema and associated text matches.
-   *
-   * @param <T> The type parameter of the search hit content.
-   * @param searchHit The search hit containing the content and highlight fields. The content is
-   *     expected to be of type AdministrativeDirective.
-   * @return A SearchMemberSchema containing the transformed AdministrativeDirectiveSearchSchema and
-   *     corresponding text matches.
-   */
-  public static <T> SearchMemberSchema<AdministrativeDirectiveSearchSchema> fromSearchHit(
-      SearchHit<T> searchHit) {
-    AdministrativeDirective document = (AdministrativeDirective) searchHit.getContent();
-    List<TextMatchSchema> textMatches = getTextMatches(searchHit);
-
-    return SearchMemberSchema.<AdministrativeDirectiveSearchSchema>builder()
-        .item(fromDomain(document))
-        .textMatches(textMatches)
-        .build();
-  }
 
   /**
    * A static method to build a list of text matched from a searchHit
@@ -104,38 +79,6 @@ public class AdministrativeDirectiveSearchSchemaMapper {
         .legislationAuthority(doc.legislationAuthority())
         .documentType(doc.documentType())
         .encoding(EncodingSchemaFactory.documentEncodingSchemas(entityURI))
-        .build();
-  }
-
-  /**
-   * Converts a paginated search result into a collection schema of administrative directive search
-   * results.
-   *
-   * @param <T> The type parameter of the paginated search result.
-   * @param page The paginated search result containing the data to be transformed. This includes
-   *     the page information and the content.
-   * @param remoteJsonContext remoteJsonContext url to retrieve jsonld context
-   * @return A collection schema representing the administrative directive search results, including
-   *     metadata such as total items, a unique identifier, and a list of member schemas.
-   */
-  public static <T>
-      CollectionSchema<SearchMemberSchema<AdministrativeDirectiveSearchSchema>> fromSearchPage(
-          final SearchPage<T> page, String remoteJsonContext) {
-    String collectionBasePath = ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE;
-    PartialCollectionViewSchema view =
-        PartialCollectionViewMapper.fromPage(collectionBasePath, page);
-
-    String id =
-        String.format(
-            "%s?pageIndex=%d&size=%d", collectionBasePath, page.getNumber(), page.getSize());
-
-    return CollectionSchema.<SearchMemberSchema<AdministrativeDirectiveSearchSchema>>builder()
-        .id(id)
-        .context(remoteJsonContext)
-        .totalItems(page.getTotalElements())
-        .member(
-            page.stream().map(AdministrativeDirectiveSearchSchemaMapper::fromSearchHit).toList())
-        .view(view)
         .build();
   }
 }

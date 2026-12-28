@@ -46,11 +46,7 @@ public class ChangelogResponseMapper {
               JsonldTypes.LITERATURNACHWEIS,
               remoteJsonContext);
       case ADMINISTRATIVE_DIRECTIVE ->
-          mapStandardDocument(
-              changelog,
-              ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE,
-              JsonldTypes.ADMINISTRATIVE_DIRECTIVE,
-              remoteJsonContext);
+          throw new IllegalArgumentException("No changelog available for " + documentKind);
     };
   }
 

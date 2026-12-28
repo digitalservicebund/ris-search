@@ -3,7 +3,6 @@ package de.bund.digitalservice.ris.search.service;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
-import de.bund.digitalservice.ris.search.models.opensearch.AdministrativeDirective;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import de.bund.digitalservice.ris.search.models.opensearch.Norm;
@@ -216,28 +215,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
             .getSearchHit(0);
 
     assertThat(getFieldMatches(searchHit)).containsEntry("mainTitle", highlight(title, token));
-  }
-
-  @Test
-  @DisplayName(
-      "administrative directive advanced search returns the full headline when the match is in a title longer than fragment size")
-  void administrativeDirectiveAdvancedSearchReturnsFullHeadlineLongerThan320Characters() {
-    String token = "__token__";
-    String title = longTitleContaining(token);
-    administrativeDirectiveRepository.save(
-        AdministrativeDirective.builder()
-            .id("long-title-administrative-directive")
-            .documentNumber("LONGADMIN00001")
-            .headline(title)
-            .build());
-
-    var searchHit =
-        advancedSearchService
-            .searchAdministrativeDirective(token, Pageable.unpaged())
-            .getSearchHits()
-            .getSearchHit(0);
-
-    assertThat(getFieldMatches(searchHit)).containsEntry("headline", highlight(title, token));
   }
 
   /**
