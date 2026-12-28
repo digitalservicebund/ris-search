@@ -8,12 +8,11 @@ title: Keep your local data up to date
 
 **Endpoints:** one changelog per document kind
 
-| Document kind             | Changelog                                |
-| ------------------------- | ---------------------------------------- |
-| Legislation               | `/v1/legislation/changelog`              |
-| Case law                  | `/v1/rechtsprechung/changelog`           |
-| Literature                | `/v1/literature/changelog`               |
-| Administrative directives | `/v1/administrative-directive/changelog` |
+| Document kind | Changelog                      |
+| ------------- | ------------------------------ |
+| Legislation   | `/v1/legislation/changelog`    |
+| Case law      | `/v1/rechtsprechung/changelog` |
+| Literature    | `/v1/literature/changelog`     |
 
 ## Recommended workflow
 

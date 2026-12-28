@@ -24,9 +24,9 @@ For legislation, you can retrieve different content depending on the format:
 - **XML:** A complete file
 - **ZIP:** A complete manifestation of a law
 
-Court decisions, literature, and administrative directives are available in all four formats.
+Court decisions and literature are available in all four formats.
 
-## Case law, literature, administrative directives
+## Case law and literature
 
 Add an extension to the URL of the single document:
 
@@ -37,7 +37,7 @@ curl https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/KVRE4615425
 curl -O https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/KVRE461542501.zip # ZIP
 ```
 
-The same pattern works for `/v1/literature/{documentNumber}` and `/v1/administrative-directive/{documentNumber}`.
+The same pattern works for `/v1/literature/{documentNumber}`.
 
 ## Legislation
 
