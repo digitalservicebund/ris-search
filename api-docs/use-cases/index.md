@@ -40,13 +40,12 @@ Find step-by-step guides to help you search, retrieve, and download legislation 
 
 ## Endpoints by document kind
 
-| Document kind | Search | Single document |
-| --- | --- | --- |
-| Legislation | `/v1/legislation` | `/v1/legislation/eli/…` |
-| Case law | `/v1/rechtsprechung` | `/v1/rechtsprechung/{documentNumber}` |
-| Literature | `/v1/literature` | `/v1/literature/{documentNumber}` |
-| Administrative directives | `/v1/administrative-directive` | `/v1/administrative-directive/{documentNumber}` |
-| All kinds at once | `/v1/document` |  |
+| Document kind     | Search               | Single document                       |
+| ----------------- | -------------------- | ------------------------------------- |
+| Legislation       | `/v1/legislation`    | `/v1/legislation/eli/…`               |
+| Case law          | `/v1/rechtsprechung` | `/v1/rechtsprechung/{documentNumber}` |
+| Literature        | `/v1/literature`     | `/v1/literature/{documentNumber}`     |
+| All kinds at once | `/v1/document`       |                                       |
 
 ::: tip Search across all document kinds
 `/v1/document?searchTerm=…` searches legislation, case law and literature in one request. Use it if you don't know yet which kind of document you need.
