@@ -25,7 +25,6 @@ import de.bund.digitalservice.ris.search.repository.opensearch.DocumentRepositor
 import de.bund.digitalservice.ris.search.repository.opensearch.LiteratureRepository;
 import de.bund.digitalservice.ris.search.repository.opensearch.NormsRepository;
 import de.bund.digitalservice.ris.search.schema.TextMatchSchema;
-import de.bund.digitalservice.ris.search.service.AdministrativeDirectiveService;
 import de.bund.digitalservice.ris.search.service.AllDocumentsService;
 import de.bund.digitalservice.ris.search.service.CaseLawService;
 import de.bund.digitalservice.ris.search.service.LiteratureService;
@@ -104,7 +103,6 @@ public class ContainersIntegrationBase {
   @Autowired protected CaseLawService caseLawService;
   @Autowired protected NormsService normsService;
   @Autowired protected LiteratureService literatureService;
-  @Autowired protected AdministrativeDirectiveService administrativeDirectiveService;
 
   // Setup Testcontainers
   public static final CustomOpensearchContainer openSearchContainer =
@@ -243,13 +241,6 @@ public class ContainersIntegrationBase {
 
   protected SearchPage<Literature> searchLiteratureHit(String searchTerm) {
     return literatureService.simpleSearchLiterature(
-        UniversalSearchParams.builder().searchTerm(searchTerm).build(),
-        null,
-        Pageable.ofSize(10000));
-  }
-
-  protected SearchPage<AdministrativeDirective> searchAdminHit(String searchTerm) {
-    return administrativeDirectiveService.simpleSearch(
         UniversalSearchParams.builder().searchTerm(searchTerm).build(),
         null,
         Pageable.ofSize(10000));

@@ -80,27 +80,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/rechtsprechung/{documentNumber}.zip": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Decision ZIP (XML and attachments)
-         * @description Returns a case law decision, including attachments, as a ZIP archive.
-         */
-        get: operations["getCaseLawDocumentationUnitAsZip"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/rechtsprechung/{documentNumber}.xml": {
+    "/v1/rechtsprechung/{documentNumber}/{fileName}.xml": {
         parameters: {
             query?: never;
             header?: never;
@@ -120,7 +100,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/rechtsprechung/{documentNumber}.pdf": {
+    "/v1/rechtsprechung/{documentNumber}/{fileName}.pdf": {
         parameters: {
             query?: never;
             header?: never;
@@ -140,7 +120,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/rechtsprechung/{documentNumber}.html": {
+    "/v1/rechtsprechung/{documentNumber}/{fileName}.html": {
         parameters: {
             query?: never;
             header?: never;
@@ -152,6 +132,26 @@ export interface paths {
          * @description Renders and returns a case law decision as HTML.
          */
         get: operations["getCaseLawDocumentationUnitAsHtml"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/rechtsprechung/{documentNumber}.zip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Decision ZIP (XML and attachments)
+         * @description Returns a case law decision, including attachments, as a ZIP archive.
+         */
+        get: operations["getCaseLawDocumentationUnitAsZip"];
         put?: never;
         post?: never;
         delete?: never;
@@ -240,27 +240,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/literaturnachweise/{documentNumber}.zip": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Literaturnachweis ZIP (XML and attachments)
-         * @description Returns all files of a Literaturnachweis as a ZIP archive.
-         */
-        get: operations["getLiteraturnachweisAsZip"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/literaturnachweise/{documentNumber}.xml": {
+    "/v1/literaturnachweise/{documentNumber}/{fileName}.xml": {
         parameters: {
             query?: never;
             header?: never;
@@ -280,7 +260,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/literaturnachweise/{documentNumber}.html": {
+    "/v1/literaturnachweise/{documentNumber}/{fileName}.html": {
         parameters: {
             query?: never;
             header?: never;
@@ -292,6 +272,26 @@ export interface paths {
          * @description Renders and returns a Literaturnachweis as HTML.
          */
         get: operations["getLiteraturnachweisAsHtml"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/literaturnachweise/{documentNumber}.zip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Literaturnachweis ZIP (XML and attachments)
+         * @description Returns all files of a Literaturnachweis as a ZIP archive.
+         */
+        get: operations["getLiteraturnachweisAsZip"];
         put?: never;
         post?: never;
         delete?: never;
@@ -725,23 +725,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/document/lucene-search/administrative-directive": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Advanced search using Lucene query syntax */
-        get: operations["literatureSearch_1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/context.jsonld": {
         parameters: {
             query?: never;
@@ -840,126 +823,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getArticleVersionsByRevision"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/administrative-directive": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List and search administrative directives
-         * @description The endpoint returns a list of administrative directives from our database. The list is paginated and can be filtered and sorted.
-         */
-        get: operations["searchAdministrativeDirective"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/administrative-directive/{documentNumber}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Administrative directive metadata
-         * @description The endpoint returns the metadata of a single administrative directive from our database.
-         */
-        get: operations["getAdministrativeDirectiveMetadata"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/administrative-directive/{documentNumber}.zip": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Decision ZIP (XML and attachments)
-         * @description Returns all administrative directive files as a ZIP archive.
-         */
-        get: operations["getAdministrativeDirectiveAsZip"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/administrative-directive/{documentNumber}.xml": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Administrative directive XML
-         * @description Returns an administrative directive item as XML. This content is used as a source for the HTML endpoint.
-         */
-        get: operations["getAdministrativeDirectiveAsXml"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/administrative-directive/{documentNumber}.html": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Administrative directive HTML
-         * @description Renders and returns an administrative directive as HTML.
-         */
-        get: operations["getAdministrativeDirectiveAsHtml"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/administrative-directive/changelog": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Administrative Directive changelog
-         * @description Returns references of document changes that occurred in between two points in time.
-         */
-        get: operations["getChangelogs_4"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2084,14 +1947,6 @@ export interface components {
             item: components["schemas"]["LegislationExpressionSearchSchema"];
             textMatches: components["schemas"]["TextMatchSchema"][];
         };
-        CustomError: {
-            code?: string;
-            message?: string;
-            parameter?: string;
-        };
-        CustomErrorResponse: {
-            errors?: components["schemas"]["CustomError"][];
-        };
         /** @description A specific part of a legislation expression */
         LegislationExpressionPartSchema: {
             /** @example Legislation */
@@ -2261,26 +2116,6 @@ export interface components {
             item: components["schemas"]["AdministrativeDirectiveSearchSchema"] | components["schemas"]["CaseLawSearchSchema"] | components["schemas"]["LegislationExpressionSearchSchema"] | components["schemas"]["LiteratureSearchSchema"];
             textMatches: components["schemas"]["TextMatchSchema"][];
         };
-        CollectionSchemaSearchMemberSchemaAdministrativeDirectiveSearchSchema: {
-            /** @example hydra:Collection */
-            "@type"?: string;
-            "@context": string;
-            /** @example /v1/document?pageIndex=0&size=5 */
-            "@id": string;
-            /**
-             * Format: int64
-             * @example 1
-             */
-            totalItems: number;
-            member: components["schemas"]["SearchMemberSchemaAdministrativeDirectiveSearchSchema"][];
-            view: components["schemas"]["PartialCollectionViewSchema"];
-        };
-        SearchMemberSchemaAdministrativeDirectiveSearchSchema: {
-            /** @example SearchResult */
-            "@type"?: string;
-            item: components["schemas"]["AdministrativeDirectiveSearchSchema"];
-            textMatches: components["schemas"]["TextMatchSchema"][];
-        };
         /** @description Represents a <a href="https://schema.org/DataCatalog">schema.org/DataCatalog</a>. */
         ZipDataCatalogSchema: {
             /** @example https://schema.org/ */
@@ -2375,65 +2210,20 @@ export interface components {
             /** @example /v1/legislation/eli/bund/bgbl-1/1975/s1760/1998-01-29/10/deu/art-z1 */
             "@id": string;
         };
-        AdministrativeDirectiveSchema: {
-            /** @example AdministrativeDirective */
-            "@type"?: string;
-            "@context": string;
-            /** @example KALU000000000 */
-            "@id": string;
-            /**
-             * @description Dokumentnummer
-             * @example KALU000000000
-             */
-            documentNumber: string;
-            /** @description Haupttitel */
-            headline?: string;
-            /** @description Kurzreferat */
-            shortReport?: string;
-            /**
-             * @description Dokumenttyp
-             * @example VV
-             */
-            documentType: string;
-            /**
-             * @description Art der Verwaltungsvorschrift
-             * @example Bekanntmachung
-             */
-            documentTypeDetail?: string;
-            /**
-             * @description Aktenzeichen
-             * @example ['ZZ', 'YY']
-             */
-            referenceNumbers: string[];
-            /**
-             * Format: date
-             * @description Gültig ab Datum
-             * @example 2003-12-15
-             */
-            entryIntoForceDate?: string;
-            /**
-             * Format: date
-             * @description Gültig bis Datum
-             * @example 2005-12-01
-             */
-            expiryDate?: string;
-            /** @description Normgeber */
-            legislationAuthority?: string;
-            /** @description Fundstelle */
-            references: string[];
-            /** @description Zitierdaten */
-            citationDates: string[];
-            /**
-             * @description Normkette
-             * @example ['§ 1 Abs1 SGB']
-             */
-            normReferences: string[];
-            /** @description Gliederung */
-            outline: string[];
-            encoding: components["schemas"]["DocumentEncodingSchema"][];
+    };
+    responses: {
+        /** @description Too many requests. Wait for the number of seconds given in the Retry-After header before retrying. */
+        TooManyRequests: {
+            headers: {
+                /** @description Number of seconds to wait before sending the next request. */
+                "Retry-After"?: number;
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["CustomErrorResponse"];
+            };
         };
     };
-    responses: never;
     parameters: never;
     requestBodies: never;
     headers: never;
@@ -2468,6 +2258,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     searchRechtsprechung: {
@@ -2526,6 +2317,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -2572,6 +2364,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getImage: {
@@ -2615,6 +2408,133 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getCaseLawDocumentationUnitAsXml: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example STRE201770751 */
+                documentNumber: string;
+                /** @example STRE201770751 */
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/xml": string;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getCaseLawDocumentationUnitAsPdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example STRE201770751 */
+                documentNumber: string;
+                /** @example STRE201770751 */
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getCaseLawDocumentationUnitAsHtml: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example STRE201770751 */
+                documentNumber: string;
+                /** @example STRE201770751 */
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": string;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getCaseLawDocumentationUnitAsZip: {
@@ -2654,123 +2574,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
-        };
-    };
-    getCaseLawDocumentationUnitAsXml: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example STRE201770751 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/xml": string;
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
-        };
-    };
-    getCaseLawDocumentationUnitAsPdf: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example STRE201770751 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/pdf": string;
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
-        };
-    };
-    getCaseLawDocumentationUnitAsHtml: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example STRE201770751 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "text/html": string;
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getRechtsprechungCourts: {
@@ -2802,6 +2606,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getChangelogs: {
@@ -2834,6 +2639,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     searchLiteraturnachweise: {
@@ -2887,6 +2693,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -2933,6 +2740,91 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getLiteraturnachweisAsXml: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example BJLU075748788 */
+                documentNumber: string;
+                /** @example BJLU075748788 */
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/xml": string;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getLiteraturnachweisAsHtml: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example BJLU075748788 */
+                documentNumber: string;
+                /** @example BJLU075748788 */
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": string;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomErrorResponse"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLiteraturnachweisAsZip: {
@@ -2972,84 +2864,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
-        };
-    };
-    getLiteraturnachweisAsXml: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example BJLU075748788 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/xml": string;
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
-        };
-    };
-    getLiteraturnachweisAsHtml: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example BJLU075748788 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "text/html": string;
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getChangelogs_1: {
@@ -3082,6 +2897,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     searchLiterature: {
@@ -3135,6 +2951,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -3181,6 +2998,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLiteratureDocumentAsZip: {
@@ -3220,6 +3038,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLiteratureAsXml: {
@@ -3259,6 +3078,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLiteratureAsHtml: {
@@ -3298,6 +3118,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getChangelogs_2: {
@@ -3330,6 +3151,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     searchAndFilterLegislation: {
@@ -3390,6 +3212,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLegislation: {
@@ -3434,7 +3257,7 @@ export interface operations {
                     "application/json": components["schemas"]["LegislationExpressionSchema"];
                 };
             };
-            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3459,6 +3282,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLegislationArticleAsHtml: {
@@ -3515,7 +3339,7 @@ export interface operations {
                     "text/html": string;
                 };
             };
-            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3542,6 +3366,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLegislationSubtypeAsXml: {
@@ -3593,7 +3418,7 @@ export interface operations {
                     "application/xml": string;
                 };
             };
-            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3618,6 +3443,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLegislationSubtypeAsHtml: {
@@ -3669,7 +3495,7 @@ export interface operations {
                     "text/html": string;
                 };
             };
-            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3696,6 +3522,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getFile: {
@@ -3749,7 +3576,7 @@ export interface operations {
                     "*/*": string;
                 };
             };
-            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3774,6 +3601,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLegislationSubtypeAsZip: {
@@ -3823,7 +3651,7 @@ export interface operations {
                     "application/zip": components["schemas"]["StreamingResponseBody"];
                 };
             };
-            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed */
+            /** @description Path parameter with an invalid format, e.g. a date that cannot be parsed. The body is empty if the request's Accept header doesn't allow application/json. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3848,6 +3676,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getChangelogs_3: {
@@ -3880,6 +3709,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     searchAllDocuments: {
@@ -3933,6 +3763,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -3984,6 +3815,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -4035,6 +3867,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -4086,6 +3919,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -4137,57 +3971,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
-            /** @description Internal Server Error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    literatureSearch_1: {
-        parameters: {
-            query?: {
-                /** @description The query filter based on Lucene query syntax */
-                query?: string | null;
-                /**
-                 * @description The number of entities per page
-                 * @example 100
-                 */
-                size?: number;
-                /**
-                 * @description The number of the page to request. The page starts with the value 0
-                 * @example 0
-                 */
-                pageIndex?: number;
-                /** @description The field to sort the results by. Default is the relevance score calculated by OpenSearch. Valid usage of the sort field are : date and documentNumber and not setting the sort field (sort by relevance descending).Add a leading - to set the order to descending (-date) */
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Success */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CollectionSchemaSearchMemberSchemaAdministrativeDirectiveSearchSchema"];
-                };
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
+            429: components["responses"]["TooManyRequests"];
             /** @description Internal Server Error */
             500: {
                 headers: {
@@ -4224,6 +4008,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     handleRemovedEndpoint: {
@@ -4253,6 +4038,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     handleRemovedEndpoint_1: {
@@ -4282,6 +4068,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getBulkZipLinks: {
@@ -4311,6 +4098,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getLegislationExpressionsByArticleRevision: {
@@ -4342,6 +4130,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getArticleVersionsByRevision: {
@@ -4373,250 +4162,7 @@ export interface operations {
                     "application/json": components["schemas"]["CustomErrorResponse"];
                 };
             };
-        };
-    };
-    searchAdministrativeDirective: {
-        parameters: {
-            query?: {
-                documentNumber?: string;
-                /** @description Searches for the given tokens in searchTerm. If searchTerm contains more than one token, all tokens must be in the document for the document to match. */
-                searchTerm?: string;
-                /** @description The from (greater than or equal) parameter returns all entities where date is later than, or equal to, the given date. */
-                dateFrom?: string;
-                /** @description The to (less than or equal) parameter returns all entities where date is earlier than, or equal to, the given date. */
-                dateTo?: string;
-                /**
-                 * @description The number of entities per page
-                 * @example 100
-                 */
-                size?: number;
-                /**
-                 * @description The number of the page to request. The page starts with the value 0
-                 * @example 0
-                 */
-                pageIndex?: number;
-                /** @description The field to sort the results by. Default is the relevance score calculated by OpenSearch. Valid usage of the sort field are : date and documentNumber and not setting the sort field (sort by relevance descending).Add a leading - to set the order to descending (-date) */
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Success */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CollectionSchemaSearchMemberSchemaAdministrativeDirectiveSearchSchema"];
-                };
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
-            /** @description Internal Server Error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    getAdministrativeDirectiveMetadata: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example KSNR00000 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdministrativeDirectiveSchema"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
-        };
-    };
-    getAdministrativeDirectiveAsZip: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example XXLS201770751 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/zip": components["schemas"]["StreamingResponseBody"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
-        };
-    };
-    getAdministrativeDirectiveAsXml: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example KSNR00000 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/xml": string;
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
-        };
-    };
-    getAdministrativeDirectiveAsHtml: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @example KSNR00000 */
-                documentNumber: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "text/html": string;
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
-        };
-    };
-    getChangelogs_4: {
-        parameters: {
-            query: {
-                from: string;
-                to: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ChangelogResponse"];
-                };
-            };
-            /** @description Invalid request parameters. The body is empty if the request's Accept header doesn't allow application/json. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CustomErrorResponse"];
-                };
-            };
+            429: components["responses"]["TooManyRequests"];
         };
     };
 }

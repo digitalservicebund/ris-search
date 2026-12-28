@@ -33,8 +33,6 @@ public class ApiConfig {
     public static final String LITERATURNACHWEISE_CHANGELOGS = LITERATURNACHWEISE + CHANGELOGS;
 
     public static final String ADMINISTRATIVE_DIRECTIVE = BASE + "/administrative-directive";
-    public static final String ADMINISTRATIVE_DIRECTIVE_CHANGELOGS =
-        ADMINISTRATIVE_DIRECTIVE + CHANGELOGS;
 
     public static final String FEEDBACK = BASE + "/feedback";
 
@@ -49,8 +47,6 @@ public class ApiConfig {
     public static final String LEGISLATION_ADVANCED_SEARCH =
         DOCUMENT + "/lucene-search/legislation";
     public static final String LITERATURE_ADVANCED_SEARCH = DOCUMENT + "/lucene-search/literature";
-    public static final String ADMINISTRATIVE_DIRECTIVE_ADVANCED_SEARCH =
-        DOCUMENT + "/lucene-search/administrative-directive";
 
     public static final String SITEMAP = BASE + "/sitemaps";
     public static final String LEGISLATION_SITEMAPS = SITEMAP + "/norms";

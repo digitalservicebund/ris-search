@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import de.bund.digitalservice.ris.search.models.api.parameters.UniversalSearchParams;
-import de.bund.digitalservice.ris.search.models.opensearch.AdministrativeDirective;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import de.bund.digitalservice.ris.search.models.opensearch.Norm;
@@ -80,23 +79,6 @@ class SimpleSearchServiceIntegrationTest extends ContainersIntegrationBase {
 
     var hit = searchLiteratureHit(token).getContent().getFirst();
     assertThat(hit.getHighlightField("mainTitle")).containsExactly(highlight(title, token));
-  }
-
-  @Test
-  @DisplayName(
-      "administrative directive simple search returns the full headline when the match is in a title longer than 320 characters")
-  void administrativeDirectiveSimpleSearchReturnsFullHeadlineLongerThan320Characters() {
-    String token = "__token__";
-    String title = longTitleContaining(token);
-    administrativeDirectiveRepository.save(
-        AdministrativeDirective.builder()
-            .id("long-title-administrative-directive-simple")
-            .documentNumber("LONGADMIN00002")
-            .headline(title)
-            .build());
-
-    var hit = searchAdminHit(token).getContent().getFirst();
-    assertThat(hit.getHighlightField("headline")).containsExactly(highlight(title, token));
   }
 
   /**
