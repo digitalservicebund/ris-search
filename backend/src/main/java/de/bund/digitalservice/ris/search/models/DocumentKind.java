@@ -32,9 +32,7 @@ public enum DocumentKind {
   public static Optional<String> extractIdFromFileName(String fileName, DocumentKind docKind) {
     return switch (docKind) {
       case DocumentKind.ADMINISTRATIVE_DIRECTIVE ->
-          Optional.ofNullable(fileName)
-              .filter(e -> e.endsWith(".akn.xml"))
-              .map(path -> path.substring(path.lastIndexOf("/") + 1, path.length() - 8));
+          throw new IllegalArgumentException("No id extraction available for " + docKind);
       case DocumentKind.CASE_LAW, DocumentKind.LITERATURE ->
           Optional.ofNullable(fileName)
               .filter(e -> e.endsWith(".xml"))

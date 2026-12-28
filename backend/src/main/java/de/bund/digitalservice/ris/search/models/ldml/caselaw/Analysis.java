@@ -14,7 +14,7 @@ import lombok.Setter;
  * <p>This class includes: - `otherReferences`: A collection of references that provide additional
  * context or support for the analysis. These references are represented by the `OtherReferences`
  * class and mapped to the XML element "otherReferences" using the namespace defined by
- * `AdministrativeDirectiveLdml.AKN_NS`.*
+ * `CaseLawLdmlNamespaces.AKN_NS`.
  */
 @Getter
 @Setter

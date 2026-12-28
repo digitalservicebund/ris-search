@@ -54,7 +54,6 @@ opensearch:
   caselaws-index-name: caselaws
   literature-index-name: literature
   documents-alias-name: documents
-  administrative-directive-index-name: administrative_directive
 
 # bucket-name, access-key-id and secret-access-key are overridden my stackit secrets manager
 # versionPrefix is overridden in the respective application-ABC.yaml

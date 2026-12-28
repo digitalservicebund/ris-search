@@ -64,12 +64,6 @@ public class OpensearchSchemaSetup {
           restHighLevelClient, indexResponse, configurations.getNormsIndexName(), true);
       upsertOneIndexAndItsAliases(
           restHighLevelClient, indexResponse, configurations.getArticlesIndexName(), false);
-      upsertOneIndexAndItsAliases(
-          restHighLevelClient,
-          indexResponse,
-          configurations.getAdministrativeDirectiveIndexName(),
-          false);
-
     } catch (IOException e) {
       throw new IllegalStateException(
           "unexpected IOException during startup while updating OpenSearch schema", e);
@@ -97,10 +91,6 @@ public class OpensearchSchemaSetup {
         restHighLevelClient,
         "/_index_template/article_index_template",
         "/openSearch/article_norms_index_template.json");
-    putJsonToOpenSearch(
-        restHighLevelClient,
-        "/_index_template/administrative_directive_index_template",
-        "/openSearch/administrative_directive_index_template.json");
   }
 
   private void putJsonToOpenSearch(RestHighLevelClient client, String endpoint, String jsonPath)
