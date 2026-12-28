@@ -24,7 +24,6 @@ import java.util.Objects;
 import java.util.stream.Stream;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -472,7 +471,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @ValueSource(strings = {"decision_date", "DATUM", "DAT", "AVSDAT"})
-  @DisplayName("Case law date and alias field find 2 documents")
   void caseLawDateAndAliasFieldsFind2Documents(String queryParam) throws Exception {
     mockMvc
         .perform(
@@ -485,7 +483,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @ValueSource(strings = {"entry_into_force_date", "DATUM", "DAT"})
-  @DisplayName("Legislation entry_into_force_date and aliases find 3 documents")
   void legislationEntryIntoForceDateAndAliasesFind3Documents(String queryParam) throws Exception {
     mockMvc
         .perform(
@@ -497,8 +494,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
   }
 
   @Test
-  @DisplayName(
-      "Should return mixed result when looking for a specific date that match for both norms and case law")
   void shouldReturnOkDateQuery() throws Exception {
 
     DocumentContext json =
@@ -521,8 +516,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
   }
 
   @Test
-  @DisplayName(
-      "Should return mixed result when looking for a specific title that match for both norms and case law")
   void shouldReturnOkTitleQuery() throws Exception {
 
     mockMvc
@@ -539,7 +532,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @ValueSource(strings = {"document_number", "DOKUMENTNUMMER", "NR", "DNR"})
-  @DisplayName("Should return 200 when looking for a specific document number and aliases")
   void shouldReturnOkDocumentNumberQuery(String queryParam) throws Exception {
 
     var document = CaseLawTestData.allDocuments.getFirst();
@@ -575,7 +567,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @MethodSource("provideSortingTestArguments")
-  @DisplayName("Should return correct ordering")
   void shouldReturnCorrectSort(
       String sortParam, int expectedCount, ResultMatcher matcher, ResultMatcher otherMatcher)
       throws Exception {
@@ -599,7 +590,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @ValueSource(strings = {"official_title", "AL", "LU"})
-  @DisplayName("Should return 200 when looking for a specific official title and aliases")
   void shouldReturnOkOfficialTitleQuery(String queryParam) throws Exception {
 
     mockMvc
@@ -615,7 +605,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @ValueSource(strings = {"official_short_title", "AK", "KU"})
-  @DisplayName("Should return 200 when looking for official short title and aliases")
   void shouldReturnOkOfficialShortTitleQuery(String queryParam) throws Exception {
 
     mockMvc
@@ -631,7 +620,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @ValueSource(strings = {"article_names", "UP"})
-  @DisplayName("Should return 200 when looking for article names and aliases")
   void shouldReturnOkArticleNamesQuery(String queryParam) throws Exception {
 
     mockMvc
@@ -647,7 +635,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @ValueSource(strings = {"article_texts", "TP"})
-  @DisplayName("Should return 200 when looking for article text and aliases")
   void shouldReturnOkArticleTextsQuery(String queryParam) throws Exception {
 
     mockMvc
@@ -662,7 +649,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
   }
 
   @Test
-  @DisplayName("Should return 200 when looking for work_eli")
   void shouldReturnOkLocationQueryForLegislation() throws Exception {
 
     mockMvc
@@ -677,7 +663,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
 
   @ParameterizedTest
   @ValueSource(strings = {"abbreviation", "AB"})
-  @DisplayName("Should return 200 when looking for the abbreviation and aliases")
   void shouldReturnOkAbbreviation(String queryParam) throws Exception {
 
     mockMvc
@@ -693,7 +678,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
   }
 
   @Test
-  @DisplayName("Should return result even if there are no highlights in parts or title")
   void shouldReturnResultsEvenIfNoHighlightsFoundInArticlesOrTitle() throws Exception {
     mockMvc
         .perform(
@@ -711,7 +695,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
         "?query=work_eli:foobar OR",
         "?query=document_number:BFRE000047655 OR"
       })
-  @DisplayName("Should return an error when the search has invalid lucene query")
   void invalidLuceneQuery(String url) throws Exception {
 
     mockMvc
@@ -725,7 +708,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
   }
 
   @Test
-  @DisplayName("Should return an error when only Opensearch rejects the query as unparseable")
   void queryOnlyOpensearchRejects() throws Exception {
     // Valid Lucene, so it passes validation and matches norms, but the article query derived from
     // it ends up with an empty clause, which Opensearch can't parse
@@ -752,7 +734,6 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
   }
 
   @ParameterizedTest
-  @DisplayName("Should return an error when the search has invalid sort parameter")
   @MethodSource("provideSortTestData")
   void invalidSortParameter(String baseUrl, String expectedError) throws Exception {
     mockMvc

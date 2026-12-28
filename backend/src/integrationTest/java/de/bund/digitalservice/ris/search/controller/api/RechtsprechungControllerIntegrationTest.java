@@ -40,7 +40,6 @@ import org.hamcrest.Matchers;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -515,7 +514,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should reject invalid documentNumber without body when the client prefers PDF")
   void shouldReturnEmptyErrorForInvalidDocumentNumberWhenPdfIsAcceptedBeforeJson()
       throws Exception {
     mockMvc
@@ -527,7 +525,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should explain invalid documentNumber in JSON when the client prefers JSON")
   void shouldReturnJsonErrorForInvalidDocumentNumberWhenJsonIsAcceptedBeforePdf() throws Exception {
     mockMvc
         .perform(
@@ -547,7 +544,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return 404 when using document number is not found")
   void shouldReturn404ForHtml() throws Exception {
 
     mockMvc
@@ -556,7 +552,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Html endpoint should keep relative img src paths")
   void shouldReturnHtmlWithRelativeImgSrcAttributes() throws Exception {
     final MockHttpServletRequestBuilder requestBuilder =
         get(getResourcePath("html")).contentType(MediaType.TEXT_HTML);
@@ -575,7 +570,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Serves images via the API with correct contentType")
   void shouldReturnReferencedImageWithContentType() throws Exception {
     mockMvc
         .perform(get(getImagePath("Attachment", "png")))
@@ -583,7 +577,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Returns 404 for disallowed image extensions")
   void shouldReturn404ForDisallowedImageExtensions() throws Exception {
     String[] disallowed = {"exe", "svg", "txt"};
     for (String ext : disallowed) {
@@ -592,7 +585,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Returns placeholder.png if requested image does not exist")
   void shouldReturnPlaceholderIfImageMissing() throws Exception {
     byte[] expected = new ClassPathResource("placeholder.png").getInputStream().readAllBytes();
 
@@ -607,7 +599,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Returns 500 if placeholder.png is missing")
   void shouldReturn500IfPlaceholderMissing() throws Exception {
     try (var _ =
         Mockito.mockConstruction(
@@ -621,7 +612,6 @@ class RechtsprechungControllerIntegrationTest extends ContainersIntegrationBase 
   }
 
   @Test
-  @DisplayName("Should return changed and deleted rechtsprechung files between timestamps")
   void itReturnsFileChangesBetweenTimestamps() throws Exception {
     Changelog changelog =
         new Changelog(

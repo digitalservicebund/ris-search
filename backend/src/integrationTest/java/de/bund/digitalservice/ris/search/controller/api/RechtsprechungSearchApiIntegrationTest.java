@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.stream.Stream;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -53,7 +52,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
   @Autowired private MockMvc mockMvc;
 
   @Test
-  @DisplayName("Should return correct item when filtering for ECLI and using filter")
   void shouldReturnDocumentationUnitsWhenFilteringForEcli() throws Exception {
     String ecli = "ECLI:DE:FGHH:1972:0630.III10.72.0";
     String markedEcli =
@@ -73,7 +71,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("should return the correct items for legal effect when using filter")
   void shouldFilterByLegalEffect() throws Exception {
     mockMvc
         .perform(
@@ -85,7 +82,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return correct items when looking for a specific court")
   void shouldReturnDocumentationUnitsWhenSearchingForSpecificCourt() throws Exception {
     String query = String.format("?searchTerm=%s&court=FG Berlin", matchMultipleTerm);
     mockMvc
@@ -97,7 +93,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return correct items when looking for court type")
   void shouldReturnDocumentationUnitsWhenSearchingForCourtType() throws Exception {
     String query = String.format("?searchTerm=%s&court=FG", matchMultipleTerm);
     mockMvc
@@ -111,7 +106,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
 
   @ParameterizedTest
   @ValueSource(strings = {"IX ZR 100/10", "ix zr 100 10", "iX ZR 100 / 10"})
-  @DisplayName("Should return only correct item when looking for a file number as such")
   void testFileNumberSearch(String fileNumberFormat) throws Exception {
     String query =
         String.format("?searchTerm=%s&fileNumber=%s", matchMultipleTerm, fileNumberFormat);
@@ -132,7 +126,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
         "ix ZR 100 10", // with spaces instead of slashes
         "\"iX ZR 100 / 10\"", // with extra spaces if quoted
       })
-  @DisplayName("Should return correct item first when looking for a file number as search term")
   void testFileNumberSearchTerm(String fileNumberFormat) throws Exception {
     String query = String.format("?searchTerm=%s", fileNumberFormat);
     mockMvc
@@ -154,7 +147,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
         "IX ZR 100", // with original spelling
         "\"iX ZR 100\"", // when quoted
       })
-  @DisplayName("Should return correct items when searching for a file number prefix as searchTerm")
   void testPartialFileNumberSearch(String fileNumberFormat) throws Exception {
     String query = String.format("?searchTerm=%s", fileNumberFormat);
     mockMvc
@@ -189,7 +181,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
 
   @ParameterizedTest
   @MethodSource("documentTypeParameters")
-  @DisplayName("documentType filter")
   void shouldFilterByDocumentType(String queryStringPart, int expectedCount) throws Exception {
     String query = "?searchTerm=%s&%s".formatted(matchMultipleTerm, queryStringPart);
     mockMvc
@@ -237,7 +228,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
 
   @ParameterizedTest
   @MethodSource("courtTypeArguments")
-  @DisplayName("returns court names and counts matching a prefix")
   void shouldReturnCourtTypes(String prefix, String[] expectedIds, String[] expectedLabels)
       throws Exception {
     var query = prefix != null ? "?prefix=%s".formatted(prefix) : "";
@@ -252,7 +242,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return ok and empty page for no search results")
   void noSearchResultsShouldReturnOk() throws Exception {
     mockMvc
         .perform(
@@ -263,7 +252,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return highlighted search results")
   void shouldReturnHighlightedSearchResults() throws Exception {
     String searchTerm = "test";
     mockMvc
@@ -340,7 +328,6 @@ class RechtsprechungSearchApiIntegrationTest extends ContainersIntegrationBase {
 
   @ParameterizedTest
   @MethodSource("provideSortingTestArguments")
-  @DisplayName("sorts results correctly")
   void shouldReturnCorrectSort(String sortParam, ResultMatcher matcher) throws Exception {
 
     var perform =

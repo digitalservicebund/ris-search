@@ -6,7 +6,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -21,7 +20,6 @@ class RedirectIntegrationTest extends ContainersIntegrationBase {
   @Autowired private MockMvc mockMvc;
 
   @Test
-  @DisplayName("In case the API path has trailing slash, it should redirect without traling slash")
   void shouldRedirectedWithTrailingSlash() throws Exception {
     mockMvc
         .perform(get(ApiConfig.Paths.RECHTSPRECHUNG + SLASH))
@@ -30,8 +28,6 @@ class RedirectIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "In case the API path has trailing slash and with query parameters, it should redirect without traling slash and with the query parameters")
   void shouldRedirectedWithTrailingSlashAndQueryParameters() throws Exception {
     String queryParametersMock = "?q=test&test=anotherTest";
     mockMvc

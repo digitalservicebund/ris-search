@@ -11,7 +11,6 @@ import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import de.bund.digitalservice.ris.search.repository.objectstorage.PortalBucket;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -89,7 +88,6 @@ class TranslatedLegislationControllerIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return list of translation")
   void shouldReturnListOfTranslations() throws Exception {
     mockMvc
         .perform(
@@ -103,7 +101,6 @@ class TranslatedLegislationControllerIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return list of translation with one item on match")
   void shouldReturnOneEntryInListOnIdMatch() throws Exception {
     mockMvc
         .perform(
@@ -113,7 +110,6 @@ class TranslatedLegislationControllerIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return empty list of translation on no match")
   void shouldReturnEmptyListOnNoIdMatch() throws Exception {
     mockMvc
         .perform(
@@ -123,7 +119,6 @@ class TranslatedLegislationControllerIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return html of translation")
   void shouldReturnHtmlOfTranslation() throws Exception {
     mockMvc
         .perform(
@@ -137,7 +132,6 @@ class TranslatedLegislationControllerIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return 404 when file does not exist")
   void shouldReturnNotFoundWhenFileDoesNotExist() throws Exception {
     mockMvc
         .perform(

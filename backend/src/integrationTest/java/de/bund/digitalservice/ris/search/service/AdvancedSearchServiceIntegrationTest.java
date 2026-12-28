@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,7 +32,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   @Autowired private AdvancedSearchService advancedSearchService;
 
   @Test
-  @DisplayName("Advanced search for all documents works")
   void advancedSearchForAllDocumentsWorks() {
     checkSingleSearchHitsEquivalence(
         advancedSearchService.searchAll("BFRE000087655", Pageable.unpaged()).getSearchHits(),
@@ -68,7 +66,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Advanced search for case law works")
   void advancedSearchForCaseLawWorks() {
 
     var searchHits =
@@ -79,7 +76,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Advanced search for literature works")
   void advancedSearchForLiteratureWorks() {
 
     var searchHits =
@@ -90,7 +86,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("norm advanced search works")
   void normAdvancedSearchWorks() {
     var searchHits =
         advancedSearchService
@@ -108,7 +103,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("norm advanced search with highlights works")
   void normAdvancedSearchWithHighlightsWorks() {
 
     var searchHit =
@@ -137,7 +131,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("norm advanced search without highlights returns no articles")
   void normAdvancedSearchWithoutHighlightsReturnsNoArticles() {
 
     var searchHit =
@@ -154,8 +147,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "norm advanced search returns the full official title when the match is in a title longer than fragment size")
   void normAdvancedSearchReturnsFullOfficialTitleLongerThan320Characters() {
     String token = "__token__";
     String title = longTitleContaining(token);
@@ -174,8 +165,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "case law advanced search returns the full headline when the match is in a title longer than fragment size")
   void caseLawAdvancedSearchReturnsFullHeadlineLongerThan320Characters() {
     String token = "__token__";
     String title = longTitleContaining(token);
@@ -196,8 +185,6 @@ class AdvancedSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "literature advanced search returns the full main title when the match is in a title longer than fragment size")
   void literatureAdvancedSearchReturnsFullMainTitleLongerThan320Characters() {
     String token = "__token__";
     String title = longTitleContaining(token);

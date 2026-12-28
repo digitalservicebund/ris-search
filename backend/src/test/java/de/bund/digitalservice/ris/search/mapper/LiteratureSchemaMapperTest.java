@@ -5,13 +5,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import de.bund.digitalservice.ris.search.schema.LiteratureSchema;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class LiteratureSchemaMapperTest {
 
   @Test
-  @DisplayName("Correctly maps attributes")
   void fromDomainSingle() {
     var literature =
         Literature.builder()

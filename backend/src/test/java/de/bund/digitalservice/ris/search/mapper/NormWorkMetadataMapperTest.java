@@ -7,14 +7,11 @@ import de.bund.digitalservice.ris.search.models.ldml.norm.NormWorkMetadata;
 import de.bund.digitalservice.ris.search.models.ldml.norm.StandDerDokumentarischenBearbeitung;
 import de.bund.digitalservice.ris.search.models.ldml.norm.Standangabe;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class NormWorkMetadataMapperTest {
 
   @Test
-  @DisplayName(
-      "Parses vollzitat, standangabe and standDerDokumentarischenBearbeitung from metadaten.xml")
   void parsesCompleteWorkMetadata() {
     String xml =
         NormWorkMetadataTestDataBuilder.buildMetadatenXml(
@@ -36,7 +33,6 @@ class NormWorkMetadataMapperTest {
   }
 
   @Test
-  @DisplayName("Parses metadaten.xml without any optional elements present")
   void parsesWorkMetadataWithoutOptionalElements() {
     String xml = NormWorkMetadataTestDataBuilder.buildMetadatenXml(null);
 
@@ -48,7 +44,6 @@ class NormWorkMetadataMapperTest {
   }
 
   @Test
-  @DisplayName("Returns empty when content is not valid XML")
   void returnsEmptyWhenContentIsMalformed() {
     assertThat(NormWorkMetadataMapper.parse("not xml")).isEmpty();
   }

@@ -17,7 +17,6 @@ import java.net.http.HttpResponse;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import org.hamcrest.Matchers;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -39,7 +38,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   @LocalServerPort private int port;
 
   @Test
-  @DisplayName("Should return 403 when using wrong http method")
   void shouldReturn403() throws Exception {
 
     mockMvc
@@ -55,7 +53,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 404 when using document number is not found")
   void shouldReturn404() throws Exception {
     mockMvc
         .perform(get("/DOESNOTEXIST").contentType(MediaType.TEXT_HTML))
@@ -67,7 +64,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return our custom 500 error response on generic exception")
   void shouldReturn500() throws Exception {
     mockMvc
         .perform(get("/internalError").contentType(MediaType.TEXT_HTML))
@@ -81,7 +77,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 400 on argument type mismatch")
   void shouldReturn400MethodArgumentTypeMismatchException() throws Exception {
     mockMvc
         .perform(
@@ -101,13 +96,11 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
         "/clientAbortUnwrapped",
         "/asyncRequestNotUsable"
       })
-  @DisplayName("Should not return an error when the client closed the connection")
   void shouldGracefullyHandleClientDisconnects(String path) throws Exception {
     mockMvc.perform(get(path).contentType(MediaType.TEXT_HTML)).andExpect(status().isOk());
   }
 
   @Test
-  @DisplayName("Should return 500 when the message is not writable for other reasons")
   void shouldReturn500OnHttpMessageNotWritableExceptionThatIsNotFromClientAbort() throws Exception {
     mockMvc
         .perform(get("/throwHttpMessageNotWritableException").contentType(MediaType.TEXT_HTML))
@@ -116,7 +109,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 400 on invalid parameter")
   void shouldReturn400OnInvalidParameterException() throws Exception {
     // An actual HttpClient is needed instead of mockMvc to get the tomcat level error
     try (HttpClient client = HttpClient.newHttpClient()) {
@@ -147,7 +139,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 200 on 20 token search")
   void shouldReturn200On20TokenSearch() throws Exception {
     String searchTerm =
         IntStream.range(0, 20).mapToObj(i -> "token_" + i).collect(Collectors.joining("+"));
@@ -159,7 +150,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 400 on exceeded search term limit")
   void shouldReturn400OnExceededSearchTerms() throws Exception {
     String searchTerm =
         IntStream.range(0, 50).mapToObj(i -> "token_" + i).collect(Collectors.joining("+"));
@@ -173,7 +163,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 405 on method not allowed")
   void shouldReturn405OnMethodNotAllowed() throws Exception {
     mockMvc
         .perform(get("/v1/feedback"))
@@ -182,7 +171,6 @@ class ErrorResponseIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 406 with JSON error body on unacceptable media type")
   void shouldReturnJsonErrorOnUnacceptableMediaType() throws Exception {
     mockMvc
         .perform(get("/v1/rechtsprechung").accept(MediaType.TEXT_XML))

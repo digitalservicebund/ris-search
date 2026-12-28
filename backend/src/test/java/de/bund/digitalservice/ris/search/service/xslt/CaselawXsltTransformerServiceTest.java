@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -103,7 +102,6 @@ class CaselawXsltTransformerServiceTest {
 
   @ParameterizedTest
   @CsvSource({"akn:p,p", "akn:div,div", "akn:span,span", "akn:sub,sub", "akn:sup,sup"})
-  @DisplayName("Test if AKN tags are transformed to HTML tags correctly")
   void testAknTagsToHtmlTransformation(String input, String expected) throws IOException {
     String text = "<%s>Das ist der Leitsatz</%s>".formatted(input, input);
     Map<String, Object> context = new HashMap<>();

@@ -39,7 +39,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -91,7 +90,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Json Endpoint Should return json when requesting a single expression")
   void shouldReturnJsonWhenRequestingNormAsJson() throws Exception {
     mockMvc
         .perform(
@@ -133,7 +131,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
 
   @ParameterizedTest
   @MethodSource("fileTestArguments")
-  @DisplayName("File endpoint should {0}")
   void shouldReturnFilesWhenRequestedAndIfExtensionIsSupported(
       String ignoredTestDescription, int status, String path) throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
@@ -142,7 +139,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Serves images via the API with correct contentType")
   void shouldReturnReferencedImageWithContentType() throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
     addS101BinaryFiles();
@@ -155,7 +151,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("XML Endpoint Should return XML when requesting a single norm")
   void textLegislationXMLEndpoint() throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
     mockMvc
@@ -167,7 +162,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("ZIP endpoint should return a ZIP all relevant files")
   void zipEndpointWithRelevantFiles() throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
     addS101BinaryFiles();
@@ -210,7 +204,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("ZIP endpoint should return Not Found if there are no matching files")
   void zipEndpointNotFound() throws Exception {
     mockMvc
         .perform(get(MANIFESTATION_PREFIX_URL_ZIP.replace("bund/bgbl-1/", "bund/bgbl-10000/")))
@@ -218,7 +211,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return list of norms")
   void shouldReturnListOfNorms() throws Exception {
     int expectedSize = NormsTestData.allNorms.size();
     mockMvc
@@ -232,7 +224,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
 
   @ParameterizedTest
   @ValueSource(strings = {"TeG", "teg"})
-  @DisplayName("Should allow searching norms by abbreviation")
   void shouldSupportAbbreviation(String spelling) throws Exception {
     final String uri = ApiConfig.Paths.LEGISLATION + "?searchTerm=%s".formatted(spelling);
     mockMvc
@@ -245,7 +236,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should compute temporalCoverage and legislationLegalForce correctly")
   void shouldHaveCorrectTemporalCoverage() throws Exception {
     DocumentContext json =
         JsonPath.parse(
@@ -283,7 +273,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Filtered search should return one match")
   void filteredSearchShouldReturnOneMatch() throws Exception {
     mockMvc
         .perform(
@@ -300,7 +289,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should allow filtering norms by abbreviation")
   void shouldReturnNormsFilteringByAbbreviation() throws Exception {
     final String uri = ApiConfig.Paths.LEGISLATION + "?abbreviation=Teg";
     mockMvc
@@ -314,7 +302,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should allow filtering norms by ris-abbreviation")
   void shouldReturnNormsFilteringByRisAbbreviation() throws Exception {
     final String uri = ApiConfig.Paths.LEGISLATION + "?risAbbreviation=Teg";
     mockMvc
@@ -326,7 +313,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should allow filtering norms by abbreviation and most relevantOn date")
   void shouldReturnNormsFilteringByAbbreviationAndMostRelevantOn() throws Exception {
     // Note a Norm with the same abbreviation but different date is
     // already added via the ContainerIntegrationBase class
@@ -351,7 +337,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should find a norm when searching for its expression ELI explicitly")
   void shouldFindNormByExpressionEli() throws Exception {
     final String eli = NormsTestData.allNorms.getFirst().getExpressionEli();
     final String uri = ApiConfig.Paths.LEGISLATION + "?searchTerm=\"%s\"".formatted(eli);
@@ -364,7 +349,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("dateTo is inclusive and dateFrom being null means unbounded")
   void dateToIsInclusiveAndDateFromBeingNullMeansUnbounded() throws Exception {
     mockMvc
         .perform(
@@ -375,7 +359,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("dateFrom is inclusive and dateTo being null means unbounded")
   void dateFromIsInclusiveAndDateToBeingNullMeansUnbounded() throws Exception {
 
     mockMvc
@@ -387,7 +370,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return ok and empty page for no search results")
   void noSearchResultsShouldReturnOk() throws Exception {
     mockMvc
         .perform(
@@ -397,7 +379,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return highlights matching the norm search query")
   void shouldReturnHighlightsMatchingTheNormSearchQuery() throws Exception {
     String highlightedMatch = "<mark>Test</mark> Gesetz";
     mockMvc
@@ -414,7 +395,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return highlights in article names")
   void shouldHighlightArticleNames() throws Exception {
     mockMvc
         .perform(
@@ -450,7 +430,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
         // reverse sort reverses the sort
         "-legislationIdentifier, 3, eli/bund/bgbl-1/1000/test/2000-10-06/2/deu;eli/2024/teg/3/exp;eli/2024/teg/2/exp"
       })
-  @DisplayName("norms sort by id correctly")
   void normsSortByIdCorrectly(String sortParam, Integer expectedSize, String expectedIds)
       throws Exception {
 
@@ -481,7 +460,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
         // reverse sort reverses the sort
         "-DATUM, 3, 2025-11-03/2025-11-03;2025-11-02/2025-11-03;2025-11-01/.."
       })
-  @DisplayName("norms sort by date correctly")
   void normsSortByDateCorrectly(String sortParam, Integer expectedSize, String expectedDates)
       throws Exception {
 
@@ -536,7 +514,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return most relevant expression for a day")
   void shouldReturnMostRelevantExpressionForADay() throws Exception {
     addNormXmlFiles(NormsTestData.s102WorkExpressions);
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
@@ -611,7 +588,6 @@ class NormsControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("It returns all workExamples of a given expressionEli")
   void itReturnsTheWorkExmapleOfAGivenWorkEli() throws Exception {
 
     mockMvc

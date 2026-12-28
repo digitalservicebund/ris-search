@@ -30,7 +30,6 @@ import de.bund.digitalservice.ris.search.schema.ZitierungVerwaltungsvorschriftSc
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class RechtsprechungSchemaMapperTest {
@@ -156,7 +155,6 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Correctly maps scalar RechtsprechungSchema attributes")
   void fromDomainSingleRechtsprechungSchemaScalarAttributes() {
     RechtsprechungSchema rechtsprechungSchema =
         RechtsprechungSchemaMapper.fromDomain(buildDocumentationUnit(), "jsonLdContext");
@@ -188,7 +186,6 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Correctly maps additional scalar RechtsprechungSchema attributes")
   void fromDomainSingleRechtsprechungSchemaAdditionalScalarAttributes() {
     RechtsprechungSchema rechtsprechungSchema =
         RechtsprechungSchemaMapper.fromDomain(buildDocumentationUnit(), "jsonLdContext");
@@ -214,7 +211,6 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Correctly maps collection RechtsprechungSchema attributes")
   void fromDomainSingleRechtsprechungSchemaCollectionAttributes() {
     RechtsprechungSchema rechtsprechungSchema =
         RechtsprechungSchemaMapper.fromDomain(buildDocumentationUnit(), "jsonLdContext");
@@ -247,7 +243,6 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Correctly maps reference collection RechtsprechungSchema attributes")
   void fromDomainSingleRechtsprechungSchemaReferenceCollectionAttributes() {
     RechtsprechungSchema rechtsprechungSchema =
         RechtsprechungSchemaMapper.fromDomain(buildDocumentationUnit(), "jsonLdContext");
@@ -261,7 +256,6 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps Zitierungen to schema objects")
   void fromDomainMapsZitierungen() {
     RechtsprechungSchema rechtsprechungSchema =
         RechtsprechungSchemaMapper.fromDomain(buildDocumentationUnit(), "jsonLdContext");
@@ -293,7 +287,6 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps vorgehende and nachgehende Entscheidungen to schema objects")
   void fromDomainMapsVerknuepfteEntscheidungen() {
     RechtsprechungSchema rechtsprechungSchema =
         RechtsprechungSchemaMapper.fromDomain(buildDocumentationUnit(), "jsonLdContext");
@@ -329,7 +322,6 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Returns no Zitierungen when none are stored")
   void fromDomainWithoutZitierungen() {
     var documentationUnit =
         CaseLawDocumentationUnit.builder().documentNumber("BFRE000087655").build();
@@ -344,7 +336,6 @@ class RechtsprechungSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Returns no vorgehende and nachgehende Entscheidungen when none are stored")
   void fromDomainWithoutVerknuepfteEntscheidungen() {
     var documentationUnit =
         CaseLawDocumentationUnit.builder().documentNumber("BFRE000087655").build();

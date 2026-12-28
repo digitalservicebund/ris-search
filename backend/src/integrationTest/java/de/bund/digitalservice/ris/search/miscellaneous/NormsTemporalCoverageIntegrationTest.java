@@ -16,7 +16,6 @@ import java.util.Objects;
 import java.util.Set;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -55,7 +54,6 @@ class NormsTemporalCoverageIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Returns all norms if no parameters are specified")
   void shouldReturnEverythingByDefault() throws Exception {
 
     mockMvc
@@ -64,7 +62,6 @@ class NormsTemporalCoverageIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Returns all norms that are valid on day 3")
   void shouldReturnItemsForSingleDay() throws Exception {
     mockMvc
         .perform(
@@ -75,7 +72,6 @@ class NormsTemporalCoverageIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Returns all norms that are valid between days 2 and 4")
   void shouldReturnItemsForRange() throws Exception {
     final Set<String> notExpectedIds = Set.of("-1", "5-");
     final String[] expected =
@@ -93,7 +89,6 @@ class NormsTemporalCoverageIntegrationTest extends ContainersIntegrationBase {
   }
 
   @ParameterizedTest
-  @DisplayName("Returns correct norms for open-ended ranges")
   @CsvSource({
     "temporalCoverageTo, 4, 5-",
     "temporalCoverageFrom, 2, -1",
@@ -112,7 +107,6 @@ class NormsTemporalCoverageIntegrationTest extends ContainersIntegrationBase {
             status().isOk(), resultHasItems(expected), resultHasItemCount(expected.length));
   }
 
-  @DisplayName("Rejects inverted ranges")
   @ParameterizedTest
   @ValueSource(strings = {ApiConfig.Paths.LEGISLATION})
   void shouldRejectInvalidRange(String basePath) throws Exception {

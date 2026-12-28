@@ -19,13 +19,11 @@ import de.bund.digitalservice.ris.search.schema.ZitierungRichtung;
 import de.bund.digitalservice.ris.search.schema.ZitierungVerwaltungsvorschriftSchema;
 import java.time.LocalDate;
 import java.time.Month;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class ZitierungenSchemaMapperTest {
 
   @Test
-  @DisplayName("Maps a Zitierung Literatur selbstständig to its schema")
   void mapsLiteraturSelbststaendig() {
     var zitierung =
         ZitierungLiteraturSelbststaendig.builder()
@@ -50,7 +48,6 @@ class ZitierungenSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps a Zitierung Literatur unselbstständig to its schema")
   void mapsLiteraturUnselbststaendig() {
     var zitierung =
         ZitierungLiteraturUnselbststaendig.builder()
@@ -90,7 +87,6 @@ class ZitierungenSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps a Zitierung Rechtsprechung to its schema")
   void mapsRechtsprechung() {
     var zitierung =
         ZitierungRechtsprechung.builder()
@@ -148,7 +144,6 @@ class ZitierungenSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps a Zitierung Verwaltungsvorschrift to its schema")
   void mapsVerwaltungsvorschrift() {
     var zitierung =
         ZitierungVerwaltungsvorschrift.builder()
@@ -188,7 +183,6 @@ class ZitierungenSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps a Fundstelle without Periodikum to a schema without Periodikum")
   void mapsFundstelleWithoutPeriodikum() {
     var zitierung =
         ZitierungLiteraturUnselbststaendig.builder()
@@ -201,7 +195,6 @@ class ZitierungenSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps a Zitierung without Richtung, Gericht and Fundstelle to a sparse schema")
   void mapsZitierungWithoutOptionalFields() {
     var zitierung = ZitierungRechtsprechung.builder().dokumentnummer("JURE100074208").build();
 

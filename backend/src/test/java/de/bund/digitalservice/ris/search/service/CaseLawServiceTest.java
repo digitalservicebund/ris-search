@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -48,7 +47,6 @@ class CaseLawServiceTest {
   }
 
   @Test
-  @DisplayName("Should return existing file as bytes from folder if not in prototype envrionment")
   void shouldReturnFileAsBytesFromFolderWhenNotInPrototypeEnvironment()
       throws ObjectStoreServiceException {
     Optional<byte[]> expectedResult = Optional.of("file-content".getBytes());
@@ -59,7 +57,6 @@ class CaseLawServiceTest {
   }
 
   @Test
-  @DisplayName("Should throw if file does not")
   void shouldThrowIfFileNotFoundInFolder() {
     when(caseLawBucketMock.get(any())).thenThrow(ObjectStoreServiceException.class);
 
@@ -70,7 +67,6 @@ class CaseLawServiceTest {
   }
 
   @Test
-  @DisplayName("Should return all filenames for document number if not in prototype environment")
   void shouldReturnAllFilenamesForADocumentNumberIfNotInPrototypeEnvironment() {
     List<String> expectedResult = List.of("FOO.xml", "FOO-image.png");
     when(caseLawBucketMock.getAllKeysByPrefix("FOO")).thenReturn(expectedResult);

@@ -33,7 +33,6 @@ import java.util.stream.Stream;
 import org.apache.commons.collections4.IteratorUtils;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -68,7 +67,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return correct result for term search, with textMatches")
   void shouldReturnCorrectResultForFilterSearch() throws Exception {
     String query = "?searchTerm=Test";
 
@@ -99,7 +97,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should correctly highlight case law file numbers")
   void shouldReturnTextMatchForFileNumber() throws Exception {
     String fileNumber = CaseLawTestData.allDocuments.getFirst().fileNumbers().getFirst();
     String query = "?searchTerm=" + fileNumber;
@@ -114,7 +111,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return correct result for search with date range filter")
   void shouldReturnCorrectResultForSearchWithDateRangeFilter() throws Exception {
     final String query = "?dateFrom=2025-02-02&dateTo=2025-11-01";
     mockMvc
@@ -125,7 +121,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return correct result for search with dateBefore filter")
   void shouldReturnCorrectResultForSearchWithDateLtFilter() throws Exception {
     final String url = ApiConfig.Paths.DOCUMENT + "?searchTerm=Test&dateTo=2025-11-01";
     mockMvc
@@ -142,7 +137,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
     "courtName, 7, $.member[*].item.courtName",
     "-courtName, 7, $.member[*].item.courtName"
   })
-  @DisplayName("Should return correct ordering")
   void shouldReturnCorrectOrdering(String sortParam, int expectedCount, String jsonPattern)
       throws Exception {
     String url = ApiConfig.Paths.DOCUMENT + String.format("?sort=%s", sortParam);
@@ -178,7 +172,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
 
   @ParameterizedTest
   @CsvSource({"date", "-date", "''"})
-  @DisplayName("Should return correct date ordering")
   void shouldReturnCorrectDateOrdering(String sortParam) throws Exception {
     long expectedCount = allDocCount();
     String url = ApiConfig.Paths.DOCUMENT + String.format("?sort=%s", sortParam);
@@ -203,7 +196,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return an error when the search has invalid sort parameter")
   void invalidSortParameter() throws Exception {
     mockMvc
         .perform(
@@ -232,7 +224,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
 
   @ParameterizedTest
   @MethodSource("specialCharactersArguments")
-  @DisplayName("Should return correct result for special characters")
   void testSpecialCharacters(String searchTerm, String expectedDocumentNumber) throws Exception {
     String query = "?searchTerm=" + searchTerm;
 
@@ -243,7 +234,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("should not break when stop words are included in search")
   void testForStopWords() throws Exception {
     mockMvc
         .perform(
@@ -257,7 +247,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("should throw an error when pagesize exceeds 300")
   void testForExceededPageSize() throws Exception {
     mockMvc
         .perform(
@@ -272,7 +261,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("should throw an error when pagesize is 0")
   void testForZeroPageSize() throws Exception {
     mockMvc
         .perform(
@@ -287,7 +275,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return most relevant expression for a mostRelevantOn date")
   void shouldReturnMostRelevantExpressionForADay() throws Exception {
     addNormXmlFiles(NormsTestData.s102WorkExpressions);
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
@@ -309,7 +296,6 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
   }
 
   @Test
-  @DisplayName("Should return all expressions if mostRelevantOn is null")
   void shouldReturnAllExpressions() throws Exception {
     addNormXmlFiles(NormsTestData.s102WorkExpressions);
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);

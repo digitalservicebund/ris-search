@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -48,7 +47,6 @@ class LiteratureServiceTest {
   }
 
   @Test
-  @DisplayName("Should return the search result from repository")
   void shouldReturnSearchResult() {
     var searchResult = Literature.builder().build();
     var searchHit =
@@ -75,7 +73,6 @@ class LiteratureServiceTest {
   }
 
   @Test
-  @DisplayName("Should return an existing literature item by its document number")
   void shouldReturnLiteratureByDocumentNumber() {
     var expectedResult = List.of(Literature.builder().build());
     when(literatureRepositoryMock.findByDocumentNumberKeyword("XXLU000000001"))
@@ -86,7 +83,6 @@ class LiteratureServiceTest {
   }
 
   @Test
-  @DisplayName("Should return existing file as bytes from folder")
   void shouldReturnFileAsBytesFromFolder() throws ObjectStoreServiceException {
     Optional<byte[]> expectedResult = Optional.of("file-content".getBytes());
     when(literatureBucketMock.get("XXLU000000001/XXLU000000001.xml")).thenReturn(expectedResult);
@@ -96,7 +92,6 @@ class LiteratureServiceTest {
   }
 
   @Test
-  @DisplayName("Should throw if file does not")
   void shouldThrowIfFileNotFoundInFolder() throws ObjectStoreServiceException {
     when(literatureBucketMock.get(any())).thenThrow(ObjectStoreServiceException.class);
 

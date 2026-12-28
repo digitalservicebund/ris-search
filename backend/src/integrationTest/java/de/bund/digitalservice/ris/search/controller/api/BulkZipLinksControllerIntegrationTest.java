@@ -10,7 +10,6 @@ import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import de.bund.digitalservice.ris.search.models.DocumentKind;
 import de.bund.digitalservice.ris.search.schema.ZipDataCatalogSchema;
 import de.bund.digitalservice.ris.search.service.BulkExportService;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,7 +32,6 @@ class BulkZipLinksControllerIntegrationTest extends ContainersIntegrationBase {
   private static final String ADMIN = BulkExportService.ADMINISTRATIVE_DIRECTIVE_BULK_ZIP_PATH;
 
   @Test
-  @DisplayName("Should return latest snapshot when 2 exist")
   void endpointShouldReturnCorrectCount() throws Exception {
     // Empty the bucket and add mock files. 2 for case law and 1 for the others. The content is not
     // relevant to test the links

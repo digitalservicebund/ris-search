@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -25,7 +24,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 class NormLdmlToOpenSearchMapperTest {
 
   @Test
-  @DisplayName("Extracts ELIs, titles and dates")
   void extractsElisTitlesAndDates() {
 
     NormTestDataBuilder builder =
@@ -80,7 +78,6 @@ class NormLdmlToOpenSearchMapperTest {
 
   @ParameterizedTest
   @MethodSource("officialTitleTestData")
-  @DisplayName("Extracts and cleans official title")
   void extractsAndCleansOfficialTitle(String title, String expected) {
 
     NormTestDataBuilder builder = NormTestDataBuilder.builder().longTitle(title, null, null);
@@ -95,7 +92,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Ignores whitespace around dates")
   void ignoresWhiteSpaceAroundDates() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder()
@@ -116,7 +112,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Sets ris-abbreviation")
   void extractsRisAbbreviation() {
     NormTestDataBuilder builder = NormTestDataBuilder.builder().risAbbreviation("RisAbbrev");
 
@@ -129,7 +124,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Does not map norm if ris-abbreviation is missing")
   void returnsEmptyOptionalIfRisAbbreviationIsMissing() {
     NormTestDataBuilder builder = NormTestDataBuilder.builder().risAbbreviation(null);
 
@@ -141,7 +135,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Sets abbreviation to official abbreviation if both abbreviations exist")
   void prefersOfficialAbbreviationOverRisAbbreviation() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder().longTitle(null, null, "OffAbb").risAbbreviation("RisAbb");
@@ -155,7 +148,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Sets abbreviation to ris-abbreviation as fallback")
   void usesRisAbbreviationAsFallback() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder().longTitle(null, null, null).risAbbreviation("RisAbb");
@@ -169,7 +161,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Does not map norm if no abbreviation exists")
   void returnsEmptyOptionalWhenAbbreviationsAreMissing() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder().longTitle(null, null, null).risAbbreviation(null);
@@ -182,7 +173,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Does not map norm if work ELI is missing")
   void doesNotMapNormIfWorkEliIsMissing() {
     String xmlContent =
         NormTestDataBuilder.builder().disableValidation().workEli(null).buildNormXml();
@@ -191,7 +181,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Does not map norm if expression ELI is missing")
   void doesNotMapNormIfExpressionEliIsMissing() {
     String xmlContent =
         NormTestDataBuilder.builder().disableValidation().expressionEli(null).buildNormXml();
@@ -200,7 +189,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Does not map norm if manifestation ELI is missing")
   void doesNotMapNormIfManifestationEliIsMissing() {
     String xmlContent =
         NormTestDataBuilder.builder().disableValidation().manifestationEli(null).buildNormXml();
@@ -209,14 +197,12 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Does not create norm for invalid XML document")
   void doesNotCreateNormForInvalidXmlDocument() {
     String xml = "<akn:akomaNtoso xmlns:akn=\"http://Inhaltsdaten.LegalDocML.de\"/>";
     assertThat(NormLdmlToOpenSearchMapper.parseNorm("", xml, Map.of(), true)).isEmpty();
   }
 
   @Test
-  @DisplayName("Does not map norm if it has a bedingtes Inkrafttreten")
   void doesNotMapNormIfBedingtesInkrafttreten() {
     String xmlContent = NormTestDataBuilder.builder().bedingtesInkrafttreten().buildNormXml();
 
@@ -224,7 +210,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Does not map norm if marked as gegenstandslos")
   void doesNotMapNormIfGegenstandlos() {
     String xmlContent =
         NormTestDataBuilder.builder().disableValidation().gegenstandslos().buildNormXml();
@@ -233,7 +218,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Uses in-force date as sort date outside prototype env")
   void usesInForceDateAsSortDateInNonePrototypeEnvironment() {
 
     NormTestDataBuilder builder =
@@ -251,7 +235,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Uses legislation date as sort date in prototype env")
   void usesLegislationDateAsSortDateInPrototypeEnvironment() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder().inForceDate("2020-01-01").legislationDate("2050-07-31");
@@ -279,7 +262,6 @@ class NormLdmlToOpenSearchMapperTest {
 
   @ParameterizedTest
   @MethodSource("getTestPublishedIn")
-  @DisplayName("Builds the published-in field correctly")
   void shouldCreatePublishedInFieldCorrectly(
       String datePublished, String name, String number, String expectedResult) {
 
@@ -303,7 +285,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Extracts articles, preamble and attachments")
   void extractsArticles() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder()
@@ -441,7 +422,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Creates table of contents with attachment")
   void createsTableOfContents() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder()
@@ -476,7 +456,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Creates nested table of contents with chapters and sections")
   void createsNestedTableOfContents() {
     NormTestDataBuilder builder = NormTestDataBuilder.builder();
 
@@ -536,7 +515,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Extract articles metadata correctly")
   void extractArticlesMetadataTest() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder()
@@ -599,7 +577,6 @@ class NormLdmlToOpenSearchMapperTest {
 
   @ParameterizedTest
   @MethodSource("provideShortTitlePermutations")
-  @DisplayName("It removes or replaces newlines and removes leading and trailing space")
   void itParsesTheShortTitle(String input, String expected) {
     NormTestDataBuilder builder = NormTestDataBuilder.builder().longTitle(null, input, null);
 
@@ -613,7 +590,6 @@ class NormLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("It maps empty document numbers")
   void itMapsEmptyDocumentNumbers() {
     NormTestDataBuilder builder =
         NormTestDataBuilder.builder()

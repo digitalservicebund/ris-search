@@ -17,13 +17,11 @@ import de.bund.digitalservice.ris.search.schema.ZitierungRechtsprechungSchema;
 import de.bund.digitalservice.ris.search.schema.ZitierungRichtung;
 import de.bund.digitalservice.ris.search.schema.ZitierungVerwaltungsvorschriftSchema;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class LiteraturnachweisSchemaMapperTest {
 
   @Test
-  @DisplayName("Correctly maps attributes")
   void fromDomainSingle() {
     var literature =
         Literature.builder()
@@ -107,7 +105,6 @@ class LiteraturnachweisSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Maps Zitierungen to schema objects")
   void fromDomainMapsZitierungen() {
     LiteraturnachweisSchema literaturnachweisSchema =
         LiteraturnachweisSchemaMapper.fromDomain(buildLiterature(), "jsonLdContext");
@@ -139,7 +136,6 @@ class LiteraturnachweisSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Returns no Zitierungen when none are stored")
   void fromDomainWithoutZitierungen() {
     var literature = Literature.builder().documentNumber("XXLU000000001").build();
 

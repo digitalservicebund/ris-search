@@ -19,7 +19,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class LiteratureLdmlToOpenSearchMapperTest {
@@ -33,7 +32,6 @@ class LiteratureLdmlToOpenSearchMapperTest {
   private static final Instant NOW = SharedTestConstants.TIMESTAMP_2024_01_01_AS_INSTANT;
 
   @Test
-  @DisplayName("Correctly maps all available fields from valid unselbstständige literature LDML")
   void correctlyMapsAllAvailableFieldsOfUli() {
     Literature literature = LiteratureLdmlToOpenSearchMapper.mapLdml(ULI_XML, NOW);
 
@@ -163,7 +161,6 @@ class LiteratureLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Correctly maps all available fields from valid selbstständige literature LDML")
   void correctlyMapsAllAvailableFieldsOfSli() {
     Literature literature = LiteratureLdmlToOpenSearchMapper.mapLdml(SLI_XML, NOW);
 
@@ -279,7 +276,6 @@ class LiteratureLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Returns empty optional if document number is missing")
   void returnsEmptyOptionalIfDocumentNumberIsMissing() {
     String literatureLdml =
         """
@@ -296,7 +292,6 @@ class LiteratureLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Sets indexedAt to the given time")
   void setsIndexedAtToGivenTime() {
     Instant fixedInstant = Instant.parse("2025-01-01T10:00:00Z");
 
@@ -306,7 +301,6 @@ class LiteratureLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Does not set values for missing optional datapoints")
   void doesNotSetValuesForMissingOptionalDatapoints() {
     final String minimalValidLdml =
         """
@@ -352,7 +346,6 @@ class LiteratureLdmlToOpenSearchMapperTest {
   }
 
   @Test
-  @DisplayName("Ignores incomplete and blank Fundstellen")
   void ignoresIncompleteAndBlankFundstellen() {
     final String ldml =
         """

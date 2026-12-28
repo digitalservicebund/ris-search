@@ -7,7 +7,6 @@ import java.io.ByteArrayInputStream;
 import java.util.Collections;
 import java.util.List;
 import javax.xml.parsers.DocumentBuilderFactory;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -15,7 +14,6 @@ import org.w3c.dom.Element;
 class JaxbHtmlTest {
 
   @Test
-  @DisplayName("build() should return null for empty or null inputs")
   void testBuildWithEmptyInputs() {
     assertThat(JaxbHtml.build(null)).isNull();
     assertThat(JaxbHtml.build(Collections.emptyList())).isNull();
@@ -23,7 +21,6 @@ class JaxbHtmlTest {
   }
 
   @Test
-  @DisplayName("build() should return a JaxbHtml instance when valid list provided")
   void testBuildWithValidInput() {
     List<Object> content = List.of("<span>Test</span>");
     JaxbHtml result = JaxbHtml.build(content);

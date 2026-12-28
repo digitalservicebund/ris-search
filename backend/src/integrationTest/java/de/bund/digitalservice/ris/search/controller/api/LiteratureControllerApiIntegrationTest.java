@@ -29,7 +29,6 @@ import java.util.List;
 import java.util.Map;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -60,7 +59,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   private final String documentNumberPresentInBucket = "XXLU000000001";
 
   @Test
-  @DisplayName("Should return literature when using api endpoint with document number")
   void shouldReturnSingleLiteratureJson() throws Exception {
 
     String documentNumberPersistedInTest = "KALU000000002";
@@ -109,7 +107,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return not found when using document number is not found")
   void shouldReturnNotFound() throws Exception {
 
     mockMvc
@@ -118,7 +115,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("XML Endpoint Should return error xml when literature not in bucket")
   void shouldReturnNotFoundIfXMLNotPresent() throws Exception {
     mockMvc
         .perform(
@@ -128,7 +124,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return XML version of a literature item")
   void literatureXMLEndpoint() throws Exception {
     addDocumentToBucket();
     mockMvc
@@ -145,7 +140,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Html Endpoint Should return error when literature not in bucket")
   void shouldReturnNotFoundIfHTMLNotPresent() throws Exception {
     mockMvc
         .perform(
@@ -155,7 +149,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return HTML version of literature item")
   void shouldReturnSingleLiteratureHtml() throws Exception {
     addDocumentToBucket();
     String responseContent =
@@ -177,7 +170,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return correct item when searching with searchTerm")
   void shouldReturnLiteratureItemWhenUsingSearchTerm() throws Exception {
     final String searchTerm = "Handelsrecht";
 
@@ -229,7 +221,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by document number")
   void shouldReturnItemWhenSearchingByDocumentNumber() throws Exception {
     final String documentNumber = "KALU000000002";
 
@@ -243,7 +234,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by year of publication")
   void shouldReturnItemWhenSearchingByYearOfPublication() throws Exception {
     final String year = "2020";
 
@@ -257,7 +247,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by document type")
   void shouldReturnItemWhenSearchingByDocumentType() throws Exception {
     final String documentType = "Buch";
 
@@ -271,7 +260,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by author")
   void shouldReturnItemWhenSearchingByAuthor() throws Exception {
     final String author = "Hoffmann, Clara";
 
@@ -285,7 +273,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by collaborator")
   void shouldReturnItemWhenSearchingByCollaborator() throws Exception {
     final String collaborator = "Mustermann, Max";
 
@@ -299,7 +286,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by multiple document types")
   void shouldReturnItemsWhenSearchingByMultipleDocumentTypes() throws Exception {
     final String types = "Auf,Buch";
 
@@ -316,7 +302,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by multiple authors")
   void shouldReturnItemsWhenSearchingByMultipleAuthors() throws Exception {
     final String authors = "Hoffmann, Clara,Schmidt, Hans";
 
@@ -333,7 +318,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by document type and year of publication")
   void shouldReturnItemWhenSearchingByTypeAndYear() throws Exception {
     mockMvc
         .perform(
@@ -345,7 +329,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by author and collaborator")
   void shouldReturnItemWhenSearchingByAuthorAndCollaborator() throws Exception {
     mockMvc
         .perform(
@@ -358,7 +341,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Search by multiple parameters with multiple values")
   void shouldReturnItemsWhenSearchingByMultipleParamsAndValues() throws Exception {
     mockMvc
         .perform(
@@ -373,7 +355,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return literature items sorted by default")
   void shouldReturnedDefaultSort() throws Exception {
     mockMvc
         .perform(get(ApiConfig.Paths.LITERATURE).contentType(MediaType.APPLICATION_JSON))
@@ -385,7 +366,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return literature items sorted by date asc")
   void shouldReturnElementsSortedByDateAsc() throws Exception {
     final String sortParam = "date";
     mockMvc
@@ -400,7 +380,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return literature items sorted by date desc")
   void shouldReturnElementsSortedByDateDesc() throws Exception {
     final String sortParam = "-date";
     mockMvc
@@ -442,7 +421,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return all files belonging to a document in a zip archive")
   void shouldReturnZip() throws Exception {
     addDocumentToBucket();
 
@@ -480,7 +458,6 @@ class LiteratureControllerApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should reject zip request with invalid documentNumber")
   void shouldRejectInvalidDocumentNumberInZipRequest() throws Exception {
     mockMvc
         .perform(

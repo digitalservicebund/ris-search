@@ -11,7 +11,6 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -30,7 +29,6 @@ class IndexNormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("One expression has full time relevance window")
   void oneExpressionHasFullTimeRelevanceWindow() {
     // This test is for the prototype which won't have inkraft properly defined until 2028
     String workEli = "eli/bund/bgbl-1/1991/s101";
@@ -49,7 +47,6 @@ class IndexNormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Three expressions cover full time relevance window")
   void threeExpressionsCoverFullTimeRelevanceWindow() {
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
     List<Norm> expressions =
@@ -73,7 +70,6 @@ class IndexNormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Full citation indexes properly")
   void fullCitationIndexesProperly() {
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
     Norm expression =
@@ -82,7 +78,6 @@ class IndexNormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Full citation from work-level metadaten.xml is denormalized onto every expression")
   void fullCitationIsDenormalizedOntoEveryExpression() {
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
     List<Norm> expressions =
@@ -96,9 +91,6 @@ class IndexNormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "Standangabe and standDerDokumentarischenBearbeitung from work-level metadaten.xml are"
-          + " denormalized onto every expression")
   void standangabeAndStandDerDokumentarischenBearbeitungAreDenormalizedOntoEveryExpression() {
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
     List<Norm> expressions =
@@ -116,7 +108,6 @@ class IndexNormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Official Toc indexes properly")
   void officialTocIndexesProperly() {
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
     Norm expression =
@@ -125,7 +116,6 @@ class IndexNormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Official foot notes index properly")
   void officialFootNotesIndexProperly() {
     indexNormsService.reindexAll(SharedTestConstants.TIMESTAMP_2024_01_01_AS_STRING);
     Norm expression =

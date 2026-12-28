@@ -5,13 +5,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.bund.digitalservice.ris.search.models.ldml.RisGericht;
 import de.bund.digitalservice.ris.search.models.ldml.Spruchkoerper;
 import de.bund.digitalservice.ris.search.models.opensearch.common.Gericht;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class GerichtMapperTest {
 
   @Test
-  @DisplayName("Maps a Gericht with all its fields")
   void mapsGerichtWithAllFields() {
     RisGericht risGericht =
         RisGericht.builder()
@@ -36,7 +34,6 @@ class GerichtMapperTest {
   }
 
   @Test
-  @DisplayName("Maps a Gericht without Spruchkoerper")
   void mapsGerichtWithoutSpruchkoerper() {
     Gericht gericht = GerichtMapper.map(RisGericht.builder().gerichtstyp("BGH").build());
 
@@ -44,7 +41,6 @@ class GerichtMapperTest {
   }
 
   @Test
-  @DisplayName("Returns null when there is no Gericht")
   void returnsNullWithoutGericht() {
     assertThat(GerichtMapper.map(null)).isNull();
   }

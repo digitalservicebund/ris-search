@@ -16,7 +16,6 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -50,7 +49,6 @@ class ZipManagerTest {
   }
 
   @Test
-  @DisplayName("Writes all files for a given bucket key as zip into output stream")
   void writesAllFilesZippedIntoOutputStream() throws IOException, NoSuchKeyException {
     String keyPrefix = "bar/baz/";
     String xmlFilename = "FOO.xml";
