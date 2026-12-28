@@ -4992,8 +4992,7 @@
           "mapping" : {
             "Decision" : "#/components/schemas/CaseLawSearchSchema",
             "Literature" : "#/components/schemas/LiteratureSearchSchema",
-            "Legislation" : "#/components/schemas/LegislationExpressionSearchSchema",
-            "AdministrativeDirective" : "#/components/schemas/AdministrativeDirectiveSearchSchema"
+            "Legislation" : "#/components/schemas/LegislationExpressionSearchSchema"
           }
         },
         "properties" : {
@@ -5002,73 +5001,6 @@
           }
         },
         "required" : [ "@type" ]
-      },
-      "AdministrativeDirectiveSearchSchema" : {
-        "allOf" : [ {
-          "$ref" : "#/components/schemas/AbstractDocumentSchema"
-        }, {
-          "type" : "object",
-          "properties" : {
-            "@type" : {
-              "type" : "string",
-              "example" : "AdministrativeDirective"
-            },
-            "@id" : {
-              "type" : "string",
-              "example" : "KALU000000000"
-            },
-            "documentNumber" : {
-              "type" : "string",
-              "description" : "Dokumentnummer",
-              "example" : "KALU000000000"
-            },
-            "headline" : {
-              "type" : "string",
-              "description" : "Haupttitel"
-            },
-            "shortReport" : {
-              "type" : "string",
-              "description" : "Kurzreferat"
-            },
-            "outline" : {
-              "type" : "array",
-              "description" : "Gliederung",
-              "items" : {
-                "type" : "string"
-              }
-            },
-            "documentType" : {
-              "type" : "string",
-              "description" : "Dokumenttyp",
-              "example" : "VV"
-            },
-            "referenceNumbers" : {
-              "type" : "array",
-              "description" : "Aktenzeichen",
-              "example" : "['ZZ', 'YY']",
-              "items" : {
-                "type" : "string"
-              }
-            },
-            "legislationAuthority" : {
-              "type" : "string",
-              "description" : "Normgeber"
-            },
-            "entryIntoForceDate" : {
-              "type" : "string",
-              "format" : "date",
-              "description" : "Gültig ab Datum",
-              "example" : "2003-12-15"
-            },
-            "encoding" : {
-              "type" : "array",
-              "items" : {
-                "$ref" : "#/components/schemas/DocumentEncodingSchema"
-              }
-            }
-          }
-        } ],
-        "required" : [ "@id", "documentNumber", "documentType", "encoding", "referenceNumbers" ]
       },
       "CollectionSchemaSearchMemberSchemaAbstractDocumentSchema" : {
         "type" : "object",
@@ -5110,8 +5042,6 @@
           },
           "item" : {
             "oneOf" : [ {
-              "$ref" : "#/components/schemas/AdministrativeDirectiveSearchSchema"
-            }, {
               "$ref" : "#/components/schemas/CaseLawSearchSchema"
             }, {
               "$ref" : "#/components/schemas/LegislationExpressionSearchSchema"

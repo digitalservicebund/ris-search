@@ -8,8 +8,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 /**
  * Represents a base interface for document search schemas used in various legal or informational
  * contexts. This sealed interface is implemented by multiple document schemas, each tailored to a
- * specific type of document, including case law, legislation works, literature, and administrative
- * directives.
+ * specific type of document, including case law, legislation works, and literature.
  *
  * <p>The annotated structure facilitates polymorphic serialization and deserialization using
  * the @type property in JSON. Derived types can be identified and processed accordingly.
@@ -18,9 +17,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * details such as decision date, court type, and document type. - LegislationWorkSearchSchema:
  * Represents legislative documents including metadata like legislation dates, publication data, and
  * legislative identifiers. - LiteratureSearchSchema: Represents literature documents with details
- * such as publication years, authors, and specific language attributes. -
- * AdministrativeDirectiveSearchSchema: Represents administrative directive documents including
- * details like document type, entry into force date, and reference numbers.
+ * such as publication years, authors, and specific language attributes.
  *
  * <p>This interface is a sealed type and can only be implemented by the explicitly permitted
  * classes.
@@ -35,25 +32,14 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @JsonSubTypes({
   @JsonSubTypes.Type(value = CaseLawSearchSchema.class, name = "Decision"),
   @JsonSubTypes.Type(value = LiteratureSearchSchema.class, name = "Literature"),
-  @JsonSubTypes.Type(value = LegislationExpressionSearchSchema.class, name = "Legislation"),
-  @JsonSubTypes.Type(
-      value = AdministrativeDirectiveSearchSchema.class,
-      name = "AdministrativeDirective")
+  @JsonSubTypes.Type(value = LegislationExpressionSearchSchema.class, name = "Legislation")
 })
 @Schema(
     discriminatorProperty = "@type",
     discriminatorMapping = {
       @DiscriminatorMapping(schema = CaseLawSearchSchema.class, value = "Decision"),
       @DiscriminatorMapping(schema = LiteratureSearchSchema.class, value = "Literature"),
-      @DiscriminatorMapping(
-          schema = LegislationExpressionSearchSchema.class,
-          value = "Legislation"),
-      @DiscriminatorMapping(
-          schema = AdministrativeDirectiveSearchSchema.class,
-          value = "AdministrativeDirective")
+      @DiscriminatorMapping(schema = LegislationExpressionSearchSchema.class, value = "Legislation")
     })
 public sealed interface AbstractDocumentSchema
-    permits AdministrativeDirectiveSearchSchema,
-        CaseLawSearchSchema,
-        LegislationExpressionSearchSchema,
-        LiteratureSearchSchema {}
+    permits CaseLawSearchSchema, LegislationExpressionSearchSchema, LiteratureSearchSchema {}

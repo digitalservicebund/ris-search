@@ -61,8 +61,7 @@ public class AllDocumentsService {
         List.of(
             new NormSimpleSearchType(normsParams),
             new CaseLawSimpleSearchType(null),
-            new LiteratureSimpleSearchType(null),
-            new AdministrativeDirectiveSimpleSearchType(null));
+            new LiteratureSimpleSearchType(null));
 
     NativeSearchQuery query = simpleSearchQueryBuilder.buildQuery(searchTypes, params, pageable);
 

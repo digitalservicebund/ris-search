@@ -88,8 +88,7 @@ public class AdvancedSearchService {
         Stream.of(
                 CaseLawSimpleSearchType.HIGHLIGHTED_FIELDS,
                 LiteratureSimpleSearchType.getHighlightedFieldsStatic(),
-                NormSimpleSearchType.getHighlightedFieldsStatic(),
-                AdministrativeDirectiveSimpleSearchType.getHighlightedFieldsStatic())
+                NormSimpleSearchType.getHighlightedFieldsStatic())
             .flatMap(Collection::stream)
             .collect(Collectors.toSet());
 

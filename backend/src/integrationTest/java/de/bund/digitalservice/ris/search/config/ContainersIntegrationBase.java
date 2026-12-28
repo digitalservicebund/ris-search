@@ -4,12 +4,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import de.bund.digitalservice.ris.TestJsonUtils;
 import de.bund.digitalservice.ris.search.config.obs.CustomS3MockContainer;
-import de.bund.digitalservice.ris.search.controller.api.testData.AdministrativeDirectiveTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.CaseLawTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.LiteratureTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.NormsTestData;
 import de.bund.digitalservice.ris.search.models.api.parameters.UniversalSearchParams;
-import de.bund.digitalservice.ris.search.models.opensearch.AdministrativeDirective;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import de.bund.digitalservice.ris.search.models.opensearch.Norm;
@@ -18,7 +16,6 @@ import de.bund.digitalservice.ris.search.repository.objectstorage.NormsBucket;
 import de.bund.digitalservice.ris.search.repository.objectstorage.ObjectStorage;
 import de.bund.digitalservice.ris.search.repository.objectstorage.ObjectStorageClient;
 import de.bund.digitalservice.ris.search.repository.objectstorage.PublicFilesBucket;
-import de.bund.digitalservice.ris.search.repository.opensearch.AdministrativeDirectiveRepository;
 import de.bund.digitalservice.ris.search.repository.opensearch.ArticlesRepository;
 import de.bund.digitalservice.ris.search.repository.opensearch.CaseLawRepository;
 import de.bund.digitalservice.ris.search.repository.opensearch.DocumentRepository;
@@ -65,7 +62,6 @@ import org.testcontainers.utility.TestcontainersConfiguration;
 public class ContainersIntegrationBase {
 
   // Autowire Persistence layer
-  @Autowired protected AdministrativeDirectiveRepository administrativeDirectiveRepository;
   @MockitoSpyBean protected CaseLawRepository caseLawRepository;
   @Autowired protected LiteratureRepository literatureRepository;
   @Autowired protected NormsRepository normsRepository;
@@ -156,7 +152,6 @@ public class ContainersIntegrationBase {
     literatureRepository.saveAll(LiteratureTestData.allDocuments);
     normsRepository.saveAll(NormsTestData.allNorms);
     articlesRepository.saveAll(NormsTestData.allArticles);
-    administrativeDirectiveRepository.saveAll(AdministrativeDirectiveTestData.allDocuments);
   }
 
   /** Clears all data from the repositories. */
@@ -165,7 +160,6 @@ public class ContainersIntegrationBase {
     literatureRepository.deleteAll();
     normsRepository.deleteAll();
     articlesRepository.deleteAll();
-    administrativeDirectiveRepository.deleteAll();
   }
 
   // Shared helper methods
@@ -203,20 +197,11 @@ public class ContainersIntegrationBase {
     List<Literature> allLiterature =
         IteratorUtils.toList(literatureRepository.findAll().iterator());
     List<Norm> allNorms = IteratorUtils.toList(normsRepository.findAll().iterator());
-    List<AdministrativeDirective> directives =
-        IteratorUtils.toList(administrativeDirectiveRepository.findAll().iterator());
 
     List<String> result = new ArrayList<>();
     result.addAll(allCaseLaw.stream().map(e -> e.decisionDate().toString()).toList());
     result.addAll(allLiterature.stream().map(e -> e.yearsOfPublication().getFirst()).toList());
     result.addAll(allNorms.stream().map(e -> e.getEntryIntoForceDate().toString()).toList());
-    result.addAll(
-        directives.stream()
-            .map(e -> {
-              assert e.entryIntoEffectDate() != null;
-              return e.entryIntoEffectDate().toString();
-            })
-            .toList());
     return result;
   }
 
@@ -263,9 +248,6 @@ public class ContainersIntegrationBase {
   }
 
   protected long allDocCount() {
-    return administrativeDirectiveRepository.count()
-        + caseLawRepository.count()
-        + literatureRepository.count()
-        + normsRepository.count();
+    return caseLawRepository.count() + literatureRepository.count() + normsRepository.count();
   }
 }
