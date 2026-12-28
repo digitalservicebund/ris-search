@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.IntFunction;
 import java.util.stream.IntStream;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.elasticsearch.core.SearchHit;
@@ -29,7 +28,6 @@ import org.springframework.data.elasticsearch.core.TotalHitsRelation;
 class CaseLawSearchSchemaMapperTest {
 
   @Test
-  @DisplayName("correctly maps a single Page")
   void fromDomainPage() {
     var element =
         CaseLawDocumentationUnit.builder()
@@ -65,7 +63,6 @@ class CaseLawSearchSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("has correct links to other pages if the result set has more than one page")
   void fromDomainPageMultiple() {
     int pageSize = 5;
     int lastPageSize = 3;

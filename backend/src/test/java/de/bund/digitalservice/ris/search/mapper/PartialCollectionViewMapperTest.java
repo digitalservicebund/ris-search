@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import de.bund.digitalservice.ris.search.schema.PartialCollectionViewSchema;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -12,7 +11,6 @@ import org.springframework.data.domain.PageRequest;
 class PartialCollectionViewMapperTest {
 
   @Test
-  @DisplayName("has correct links to other pages if the result set has more than one page")
   void fromDomainPageMultiple() {
     int pageSize = 5;
     int lastPageSize = 3;

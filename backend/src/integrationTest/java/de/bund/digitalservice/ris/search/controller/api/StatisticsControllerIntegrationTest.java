@@ -7,7 +7,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -28,7 +27,6 @@ class StatisticsControllerIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return correct count Values")
   void endpointShouldReturnCorrectCount() throws Exception {
     long caseLawCount = caseLawRepository.count();
     long literatureCount = literatureRepository.count();

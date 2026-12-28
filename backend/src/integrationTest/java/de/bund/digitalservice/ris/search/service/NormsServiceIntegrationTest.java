@@ -14,7 +14,6 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -117,7 +116,6 @@ class NormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return highlights matching the norm article using search query")
   void shouldReturnHighlightsMatchingANormArticleUsingSearchQuery() {
     loadDefaultData();
 
@@ -206,7 +204,6 @@ class NormsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("a targeted article is at the top of the results")
   void aTargetedArticleIsAtTheTopOfResults() {
     // GIVEN : 2 norms each with 3 articles where norm2 ranks higher for the search "§ 3 StVO blah"
     // norm2 ranks higher because both norms contain all 4 tokens (passed filtering logic), and have

@@ -21,7 +21,6 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -55,7 +54,6 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Html endpoint should return HTML when requesting a single norm")
   void shouldReturnHtmlWhenRequestingNormAsHtml() throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
     var response =
@@ -94,7 +92,6 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Html endpoint should adapt img src paths")
   void shouldReturnHtmlWithAdaptedImgSrcAttributes() throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
     final MockHttpServletRequestBuilder requestBuilder =
@@ -118,7 +115,6 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Html Endpoint Should return html when requesting a single norm article")
   void shouldReturnHtmlWhenRequestingNormArticleAsHtml() throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
     articlesRepository.save(
@@ -141,7 +137,6 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("The article html endpoint should work with a special character eid")
   void articleHtmlEndpointWorksWithSpecialCharacterEid() throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
     articlesRepository.save(
@@ -165,8 +160,6 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "Html Endpoint Should return error html when requesting a single norm article not existing")
   void shouldReturnErrorMessageWhenRequestedNormArticleNotExisting() throws Exception {
 
     mockMvc
@@ -177,7 +170,6 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Html Endpoint Should return error html when requesting a single norm not in bucket")
   void shouldReturnErrorMessageWhenRequestedNormNotInBucket() throws Exception {
 
     mockMvc
@@ -193,8 +185,6 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
 
   @ParameterizedTest(name = "HTML Endpoint should resolve article with eId={0}")
   @MethodSource("articleEidProvider")
-  @DisplayName(
-      "Html Endpoint should resolve article html with different encodings and UTF-8 variants of eId")
   void shouldResolveArticleWithVariousEidFormats(String articleEid, boolean isEncoded)
       throws Exception {
     addNormXmlFiles(NormsTestData.loadS101ExpressionFiles());
@@ -227,7 +217,6 @@ class NormsControllerHtmlApiIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Html Endpoint Should return 404 for encoded article eId not present in XML")
   void shouldReturn404ForNonexistingEncodedArticleEid() throws Exception {
     String encodedMissing = "art-z%c2%a7%c2%a7%20999%20bis%201234";
     URI uri = URI.create(MANIFESTATION_URL_HTML.replace(".html", "/" + encodedMissing + ".html"));

@@ -17,7 +17,6 @@ import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -110,7 +109,6 @@ class AllDocumentsSearchControllerMultiMatchApiIntegrationTest extends Container
   }
 
   @Test
-  @DisplayName("Should return correct results for one term")
   void shouldReturnCorrectResultForOneTerm() throws Exception {
     String query = "?searchTerm=Mord";
 
@@ -122,7 +120,6 @@ class AllDocumentsSearchControllerMultiMatchApiIntegrationTest extends Container
   }
 
   @Test
-  @DisplayName("Should return correct results for two terms")
   void shouldReturnCorrectResultForTwoTerms() throws Exception {
     String query = "?searchTerm=Mord Totschlag";
 
@@ -134,7 +131,6 @@ class AllDocumentsSearchControllerMultiMatchApiIntegrationTest extends Container
   }
 
   @Test
-  @DisplayName("Should return correct results for one term")
   void shouldReturnCorrectResultForOtherTerm() throws Exception {
     String query = "?searchTerm=Raub";
 
@@ -148,7 +144,6 @@ class AllDocumentsSearchControllerMultiMatchApiIntegrationTest extends Container
 
   @ParameterizedTest
   @ValueSource(strings = {"Mord Totschlag Raub", "Raub Mord Totschlag", "totschlag MORD, raub"})
-  @DisplayName("Should return correct results for 3 terms")
   void shouldReturnCorrectResultForThreeTerms(String searchTerm) throws Exception {
     String query = "?searchTerm=%s".formatted(searchTerm);
 

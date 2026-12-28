@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import java.io.IOException;
 import java.util.Map;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.opensearch.action.index.IndexRequest;
 import org.opensearch.action.index.IndexResponse;
@@ -21,7 +20,6 @@ class IndexAliasServiceIntegrationTest extends ContainersIntegrationBase {
   @Autowired private RestHighLevelClient restHighLevelClient;
 
   @Test
-  @DisplayName("Writes to an alias should go to the correct index")
   void testWritesToAlias() throws IOException {
     // assert that writes still work and go to the correct index
     IndexResponse response =

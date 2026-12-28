@@ -17,7 +17,6 @@ import java.util.function.Function;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -128,7 +127,6 @@ class NormXsltTransformerServiceTest {
   }
 
   @Test
-  @DisplayName("Includes a link to authorialNotes in the heading when in article mode")
   void testArticleHeadingWithAuthorialNote() throws IOException {
     byte[] bytes = Files.readAllBytes(Path.of(resourcesPath, "authorialNote.xml"));
     var actualHtml = service.transformArticle(bytes, "c", RESOURCES_BASE_PATH);
@@ -142,7 +140,6 @@ class NormXsltTransformerServiceTest {
   }
 
   @Test
-  @DisplayName("Outputs the same Eingangsformel footnotes in the norm and the single article view")
   void testPreambleFormulaNotesInBothViews() throws IOException {
     byte[] bytes = Files.readAllBytes(Path.of(resourcesPath, "preambleFormulaNotes.xml"));
 
@@ -164,7 +161,6 @@ class NormXsltTransformerServiceTest {
   }
 
   @Test
-  @DisplayName("In can parse special characters in ids")
   void testSpecialCharacterInArticleEId() throws IOException {
     byte[] bytes =
         Files.readAllBytes(Path.of(resourcesPath, "articleWithSpecialCharactersInId.xml"));

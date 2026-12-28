@@ -7,7 +7,6 @@ import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import de.bund.digitalservice.ris.search.controller.api.testData.CaseLawTestData;
 import de.bund.digitalservice.ris.search.schema.TextMatchSchema;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -29,7 +28,6 @@ class HighlightedSearchIntegrationTest extends ContainersIntegrationBase {
   @Autowired private MockMvc mockMvc;
 
   @Test
-  @DisplayName("Case law highlight test")
   void caseLawHighlightTest() {
     var example = CaseLawTestData.highlightExample;
 

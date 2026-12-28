@@ -9,7 +9,6 @@ import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import de.bund.digitalservice.ris.search.models.opensearch.Norm;
 import de.bund.digitalservice.ris.search.utils.RisHighlightBuilder;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -28,8 +27,6 @@ class SimpleSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "norm simple search returns the full official title when the match is in a title longer than 320 characters")
   void normSimpleSearchReturnsFullOfficialTitleLongerThan320Characters() {
     String token = "__token__";
     String title = longTitleContaining(token);
@@ -47,8 +44,6 @@ class SimpleSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "case law simple search returns the full headline when the match is in a title longer than 320 characters")
   void caseLawSimpleSearchReturnsFullHeadlineLongerThan320Characters() {
     String token = "__token__";
     String title = longTitleContaining(token);
@@ -65,8 +60,6 @@ class SimpleSearchServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName(
-      "literature simple search returns the full main title when the match is in a title longer than 320 characters")
   void literatureSimpleSearchReturnsFullMainTitleLongerThan320Characters() {
     String token = "__token__";
     String title = longTitleContaining(token);

@@ -10,13 +10,11 @@ import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.Zitierung
 import de.bund.digitalservice.ris.search.models.opensearch.zitierungen.ZitierungRechtsprechung;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class ZitierungenMapperTest {
 
   @Test
-  @DisplayName("Returns empty lists for missing references")
   void returnsEmptyListsForNull() {
     assertThat(ZitierungenMapper.mapRechtsprechung(null)).isEmpty();
     assertThat(ZitierungenMapper.mapLiteraturSelbststaendig(null)).isEmpty();
@@ -25,7 +23,6 @@ class ZitierungenMapperTest {
   }
 
   @Test
-  @DisplayName("Maps a Rechtsprechung citation without court, date and Fundstelle")
   void mapsRechtsprechungWithMissingOptionalFields() {
     var referenz = new ReferenzRechtsprechung();
     referenz.setRichtung("passiv");
@@ -43,7 +40,6 @@ class ZitierungenMapperTest {
   }
 
   @Test
-  @DisplayName("Keeps aktiv and passiv citations in one list with their Richtung and skips nulls")
   void mapsAllRichtungenIntoOneList() {
     var aktiv = new ReferenzRechtsprechung();
     aktiv.setRichtung("aktiv");
@@ -68,7 +64,6 @@ class ZitierungenMapperTest {
   }
 
   @Test
-  @DisplayName("Drops citations with a missing or unknown Richtung")
   void dropsCitationsWithInvalidRichtung() {
     var unknown = new ReferenzRechtsprechung();
     unknown.setRichtung("unbekannt");
@@ -91,7 +86,6 @@ class ZitierungenMapperTest {
   }
 
   @Test
-  @DisplayName("Maps a Fundstelle without Periodikum")
   void mapsFundstelleWithoutPeriodikum() {
     var fundstelle = new de.bund.digitalservice.ris.search.models.ldml.Fundstelle();
     fundstelle.setZitatstelle("1999, 641");
@@ -113,7 +107,6 @@ class ZitierungenMapperTest {
   }
 
   @Test
-  @DisplayName("Returns the search texts of the citations with the given Richtung, skipping blanks")
   void returnsSearchTextsOfGivenRichtung() {
     List<ZitierungRechtsprechung> zitierungen =
         List.of(

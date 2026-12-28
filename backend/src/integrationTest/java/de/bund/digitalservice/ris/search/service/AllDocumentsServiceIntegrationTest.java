@@ -15,7 +15,6 @@ import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationU
 import de.bund.digitalservice.ris.search.models.opensearch.Norm;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -33,7 +32,6 @@ class AllDocumentsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Two different court names match each other")
   void courtSynonymTest() {
     caseLawRepository.save(CaseLawTestData.simple("caselaw1", "Bundessozialgericht"));
     caseLawRepository.save(CaseLawTestData.simple("caselaw2", "no match"));
@@ -47,7 +45,6 @@ class AllDocumentsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Synonyms in the golem thesaurus match each other")
   void golemThesaurusSynonymTest() {
     caseLawRepository.save(CaseLawTestData.simple("caselaw1", "Abgasreduzierend"));
     caseLawRepository.save(CaseLawTestData.simple("caselaw2", "no match"));
@@ -61,7 +58,6 @@ class AllDocumentsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Synonyms should match even with different standard suffixes")
   void synonymWithStemmingMatchTest() {
     // expected matches
     caseLawRepository.save(CaseLawTestData.simple("caselaw1", "Abgasreduzierend"));
@@ -75,7 +71,6 @@ class AllDocumentsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Three Different Document kinds are all found")
   void threeDifferentDocumentKindsAreAllFoundTest() {
     caseLawRepository.save(CaseLawTestData.simple("caselaw1", "urlaub"));
     literatureRepository.save(LiteratureTestData.simple("literature1", "urlaub"));
@@ -90,7 +85,6 @@ class AllDocumentsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("titles are not fragmented in textMatches")
   void titlesAreNotFragmentedInTheHighlighter() {
     CaseLawDocumentationUnit unit =
         CaseLawDocumentationUnit.builder()
@@ -116,7 +110,6 @@ class AllDocumentsServiceIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("a targeted article is at the top of the results")
   void aTargetedArticleIsAtTheTopOfResults() {
     // GIVEN : 2 norms each with 3 articles where norm2 ranks higher for the search "§ 3 StVO blah"
     // norm2 ranks higher because both norms contain all 4 tokens (passed filtering logic), and have

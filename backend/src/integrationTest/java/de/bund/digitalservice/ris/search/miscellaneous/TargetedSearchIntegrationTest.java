@@ -8,7 +8,6 @@ import de.bund.digitalservice.ris.search.models.opensearch.AbstractSearchEntity;
 import io.micrometer.common.util.StringUtils;
 import java.util.List;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Pageable;
@@ -25,7 +24,6 @@ class TargetedSearchIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Celex targeted search works as expected")
   void celexTargetSearchWorksAsExpected() {
     var caselaws = getAll(caseLawRepository, e -> StringUtils.isNotEmpty(e.celex()));
     var firstCL = caselaws.getFirst();
@@ -38,7 +36,6 @@ class TargetedSearchIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Doc number targeted search works as expected")
   void docNumberTargetSearchWorksAsExpected() {
     var caselaws = getAll(caseLawRepository, e -> StringUtils.isNotEmpty(e.documentNumber()));
     var firstCL = caselaws.getFirst();
@@ -51,7 +48,6 @@ class TargetedSearchIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("ECLI targeted search works as expected")
   void ecliTargetSearchWorksAsExpected() {
     var caselaws = getAll(caseLawRepository, e -> StringUtils.isNotEmpty(e.ecli()));
     var firstCL = caselaws.getFirst();
@@ -64,7 +60,6 @@ class TargetedSearchIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("File number targeted search works as expected")
   void fileNumberTargetSearchWorksAsExpected() {
     var caselaws = getAll(caseLawRepository, e -> !CollectionUtils.isEmpty(e.fileNumbers()));
     var firstCL = caselaws.getFirst();
@@ -81,7 +76,6 @@ class TargetedSearchIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Abweichende Eclis targeted search works as expected")
   void abweichendeEclisTargetSearchWorksAsExpected() {
     // ECLI:DE:FGHH:1972:0630.III10.72.1 is a primary ecli for BFRE000157357, in the abweichende
     // ecli for BFRE000087655 and in the leitsatz for BFRE000107055
@@ -97,7 +91,6 @@ class TargetedSearchIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Abweichende file numbers targeted search works as expected")
   void abweichendeFileNumbersTargetSearchWorksAsExpected() {
     // file_number_7 is a file number for BFRE000157358, in the abweichende Aktenzeichen for
     // BFRE000157356 and in the headline for BFRE000157357

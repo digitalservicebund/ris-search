@@ -17,7 +17,6 @@ import java.util.Map;
 import java.util.function.IntFunction;
 import java.util.stream.IntStream;
 import org.assertj.core.api.Assertions;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.elasticsearch.core.SearchHit;
@@ -30,7 +29,6 @@ import org.springframework.data.elasticsearch.core.TotalHitsRelation;
 class LiteratureSearchSchemaMapperTest {
 
   @Test
-  @DisplayName("correctly maps a single Page")
   void fromDomainPage() {
     var literature =
         Literature.builder().id("XXLU000000001").documentNumber("XXLU000000001").build();
@@ -63,7 +61,6 @@ class LiteratureSearchSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("has correct links to other pages if the result set has more than one page")
   void fromDomainPageMultiple() {
     int pageSize = 5;
     int lastPageSize = 3;
@@ -171,7 +168,6 @@ class LiteratureSearchSchemaMapperTest {
   }
 
   @Test
-  @DisplayName("Correctly maps attributes")
   void fromDomainSingle() {
     var literature =
         Literature.builder()

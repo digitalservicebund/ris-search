@@ -11,13 +11,11 @@ import de.bund.digitalservice.ris.search.models.opensearch.CaseLawUnindexed;
 import de.bund.digitalservice.ris.search.models.opensearch.NachgehendeEntscheidung;
 import de.bund.digitalservice.ris.search.models.opensearch.VorgehendeEntscheidung;
 import java.util.List;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class CaseLawUnindexedMapperTest {
 
   @Test
-  @DisplayName("Returns empty lists when the document has no analysis")
   void returnsEmptyListsWithoutAnalysis() {
     CaseLawUnindexed unindexed = CaseLawUnindexedMapper.map(Meta.builder().build());
 
@@ -30,7 +28,6 @@ class CaseLawUnindexedMapperTest {
   }
 
   @Test
-  @DisplayName("Returns empty Zitierungen when the references contain no citations")
   void returnsEmptyZitierungenForNonCitationReferences() {
     ImplicitReference normReference = new ImplicitReference();
     normReference.setReferenzNorm(new ReferenzNorm());
@@ -46,7 +43,6 @@ class CaseLawUnindexedMapperTest {
   }
 
   @Test
-  @DisplayName("Maps vorgehende and nachgehende Entscheidungen without Gericht")
   void mapsEntscheidungenWithoutGericht() {
     var vorgehende =
         new de.bund.digitalservice.ris.search.models.ldml.caselaw.VorgehendeEntscheidung();

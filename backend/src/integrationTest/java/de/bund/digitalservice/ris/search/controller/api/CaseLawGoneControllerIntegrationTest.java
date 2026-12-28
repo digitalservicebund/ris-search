@@ -7,7 +7,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import org.hamcrest.Matchers;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -22,7 +21,6 @@ class CaseLawGoneControllerIntegrationTest extends ContainersIntegrationBase {
   @Autowired private MockMvc mockMvc;
 
   @Test
-  @DisplayName("Should return 410 with the new endpoint for the old case-law base path")
   void shouldReturnGoneForBasePath() throws Exception {
     mockMvc
         .perform(get("/v1/case-law"))
@@ -35,7 +33,6 @@ class CaseLawGoneControllerIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 410 with incorrect accept header ")
   void shouldReturn410DisregardingAcceptHeader() throws Exception {
     mockMvc
         .perform(get("/v1/case-law").accept(MediaType.TEXT_HTML))
@@ -48,7 +45,6 @@ class CaseLawGoneControllerIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should preserve query parameters in the new endpoint for the old base path")
   void shouldReturnGoneForBasePathWithQueryParameters() throws Exception {
     mockMvc
         .perform(get("/v1/case-law?searchTerm=test"))
@@ -60,7 +56,6 @@ class CaseLawGoneControllerIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 410 with the new endpoint for old case-law document paths")
   void shouldReturnGoneForDocumentPath() throws Exception {
     mockMvc
         .perform(get("/v1/case-law/BFRE000107055.html"))
@@ -72,7 +67,6 @@ class CaseLawGoneControllerIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 410 with the new endpoint for old nested case-law attachment paths")
   void shouldReturnGoneForNestedAttachmentPath() throws Exception {
     mockMvc
         .perform(get("/v1/case-law/BFRE000107055/Attachment.png"))
@@ -84,7 +78,6 @@ class CaseLawGoneControllerIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Should return 410 with the new endpoint for the old case-law changelog path")
   void shouldReturnGoneForChangelogPath() throws Exception {
     mockMvc
         .perform(get("/v1/case-law/changelog"))

@@ -16,7 +16,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,7 +34,6 @@ class NormIndexSyncJobIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Only unprocessed changelogs are considered")
   void testProcessedChangelogIsIgnored() throws ObjectStoreServiceException {
     // Given 1 norm work with 1 expression and 1 norm work with 2 expressions where in force dates
     // have no overlaps
@@ -90,7 +88,6 @@ class NormIndexSyncJobIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Deleting a manifestation and adding a new one reindexes the whole work")
   void testDeleteAndUpdate() throws ObjectStoreServiceException {
     // GIVEN 2 manifestations on the same expression
     final String expressionEli = "eli/bund/bgbl-1/1992/s101/1992-01-01/1/deu";
@@ -134,7 +131,6 @@ class NormIndexSyncJobIntegrationTest extends ContainersIntegrationBase {
   }
 
   @Test
-  @DisplayName("Delete removes the norm")
   void testDelete() throws ObjectStoreServiceException {
     // GIVEN 2 expressions in the repository
     String now = "2024-01-01T12:00:00Z";
