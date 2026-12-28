@@ -40,7 +40,6 @@ const dataFieldListId = useId();
 const documentKindDativeLabels: Record<DocumentKind, string> = {
   [DocumentKind.Norm]: "Gesetzen & Verordnungen",
   [DocumentKind.CaseLaw]: "Gerichtsentscheidungen",
-  [DocumentKind.AdministrativeDirective]: "Verwaltungsvorschriften",
   [DocumentKind.Literature]: "Literaturnachweisen",
   [DocumentKind.All]: "Datensätzen",
 };

@@ -60,8 +60,6 @@ export async function useSimpleSearch(
       return baseUrl + "/legislation";
     } else if (documentKind === DocumentKind.Literature) {
       return baseUrl + "/literaturnachweise";
-    } else if (documentKind === DocumentKind.AdministrativeDirective) {
-      return baseUrl + "/administrative-directive";
     } else {
       return baseUrl + "/document";
     }

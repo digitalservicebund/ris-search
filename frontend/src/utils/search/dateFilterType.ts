@@ -146,8 +146,8 @@ export function dateFilterToQuery(
     }
   }
 
-  // Case law or Administrative directive
-  else if ([DocumentKind.CaseLaw, DocumentKind.AdministrativeDirective].includes(documentKind)) {
+  // Case law
+  else if (documentKind === DocumentKind.CaseLaw) {
     if (strictFilter.type === "period") {
       filterStr = `DATUM:[${strictFilter.from} TO ${strictFilter.to}]`;
     } else if (strictFilter.type === "specificDate") {

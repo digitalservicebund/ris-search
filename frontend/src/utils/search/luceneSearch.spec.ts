@@ -10,7 +10,6 @@ describe("luceneSearch", () => {
       [DocumentKind.Norm, "/v1/document/lucene-search/legislation"],
       [DocumentKind.CaseLaw, "/v1/document/lucene-search/rechtsprechung"],
       [DocumentKind.Literature, "/v1/document/lucene-search/literature"],
-      [DocumentKind.AdministrativeDirective, "/v1/document/lucene-search/administrative-directive"],
       [DocumentKind.All, "/v1/document/lucene-search"],
     ])("returns the endpoint for %s", (documentKind, expected) => {
       expect(getLuceneSearchPath(documentKind)).toBe(expected);

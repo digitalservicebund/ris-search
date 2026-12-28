@@ -89,20 +89,6 @@ describe("useSimpleSearch", () => {
       expect(url.value).toBe("/v1/literaturnachweise");
     });
 
-    it("calls the endpoint for administrative directive with correct URL", async () => {
-      await useSimpleSearch(
-        "example",
-        { documentKind: DocumentKind.AdministrativeDirective },
-        undefined,
-        undefined,
-        {},
-      );
-
-      expect(useRisBackendMock).toHaveBeenCalled();
-      const url = useRisBackendMock.mock.calls[0]![0];
-      expect(url.value).toBe("/v1/administrative-directive");
-    });
-
     it("defaults to document search for DocumentKind.All", async () => {
       await useSimpleSearch(
         "example",

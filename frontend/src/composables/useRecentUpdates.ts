@@ -12,7 +12,6 @@ import { buildLuceneQuery, getLuceneSearchPath } from "~/utils/search/luceneSear
 export const RECENT_UPDATES_DOCUMENT_KINDS = [
   DocumentKind.Norm,
   DocumentKind.CaseLaw,
-  DocumentKind.AdministrativeDirective,
   DocumentKind.Literature,
 ] as const;
 

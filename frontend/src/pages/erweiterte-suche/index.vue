@@ -71,7 +71,6 @@ const setDocumentKind = async (value: string) => {
 const documentKindItems: RadioTreeItem[] = [
   DocumentKind.Norm,
   DocumentKind.CaseLaw,
-  DocumentKind.AdministrativeDirective,
   DocumentKind.Literature,
 ].map((kind) => ({ value: kind, label: formatDocumentKind(kind) }));
 

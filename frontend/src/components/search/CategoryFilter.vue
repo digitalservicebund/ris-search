@@ -33,10 +33,6 @@ const items: RadioTreeItem[] = [
     ],
   },
   {
-    label: "Verwaltungsvorschriften",
-    value: DocumentKind.AdministrativeDirective,
-  },
-  {
     label: "Literaturnachweise",
     value: DocumentKind.Literature,
   },

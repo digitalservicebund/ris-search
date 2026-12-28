@@ -1,7 +1,6 @@
 import { render } from "@testing-library/vue";
 import { describe, it, expect } from "vitest";
 import type {
-  AdministrativeDirective,
   AnyDocument,
   CaseLawSearchSchema,
   LegislationExpression,
@@ -60,25 +59,6 @@ describe("SearchResult", () => {
     });
 
     expect(container.querySelector("search-literature-search-result-stub")).toBeInTheDocument();
-  });
-
-  it("shows the correct result for administrative directive", () => {
-    const { container } = render(SearchResultComponent, {
-      props: {
-        searchResult: {
-          item: { "@type": "AdministrativeDirective" },
-        } as SearchResult<AdministrativeDirective>,
-      },
-      global: {
-        stubs: {
-          SearchAdministrativeDirectiveSearchResult: true,
-        },
-      },
-    });
-
-    expect(
-      container.querySelector("search-administrative-directive-search-result-stub"),
-    ).toBeInTheDocument();
   });
 
   it("shows nothing for another type", () => {
