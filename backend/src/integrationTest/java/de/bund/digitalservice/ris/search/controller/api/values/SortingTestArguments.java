@@ -2,11 +2,9 @@ package de.bund.digitalservice.ris.search.controller.api.values;
 
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
-import de.bund.digitalservice.ris.search.controller.api.testData.AdministrativeDirectiveTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.CaseLawTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.LiteratureTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.NormsTestData;
-import de.bund.digitalservice.ris.search.models.opensearch.AdministrativeDirective;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import java.util.ArrayList;
@@ -36,25 +34,19 @@ public class SortingTestArguments {
     int caseLawSize = CaseLawTestData.allDocuments.size();
     int literatureSize = LiteratureTestData.allDocuments.size();
     int normsSize = NormsTestData.allNorms.size();
-    int administrativeDirectiveSize = AdministrativeDirectiveTestData.allDocuments.size();
-    int combinedSize = caseLawSize + literatureSize + normsSize + administrativeDirectiveSize;
+    int combinedSize = caseLawSize + literatureSize + normsSize;
 
-    Stream<String> withoutAdministrativeDirectives =
-        Stream.concat(
-            CaseLawTestData.allDocuments.stream().map(CaseLawDocumentationUnit::documentNumber),
-            LiteratureTestData.allDocuments.stream().map(Literature::documentNumber));
     List<String> sortedDocumentNumbers =
         Stream.concat(
-                withoutAdministrativeDirectives,
-                AdministrativeDirectiveTestData.allDocuments.stream()
-                    .map(AdministrativeDirective::documentNumber))
+                CaseLawTestData.allDocuments.stream().map(CaseLawDocumentationUnit::documentNumber),
+                LiteratureTestData.allDocuments.stream().map(Literature::documentNumber))
             .sorted()
             .toList();
 
     stream.add(
         Arguments.of(
             "documentNumber",
-            caseLawSize + literatureSize + administrativeDirectiveSize,
+            caseLawSize + literatureSize,
             jsonPath("$.member[*].item.documentNumber", Matchers.is(sortedDocumentNumbers)),
             null));
 
@@ -63,7 +55,7 @@ public class SortingTestArguments {
     stream.add(
         Arguments.of(
             "-documentNumber",
-            caseLawSize + literatureSize + administrativeDirectiveSize,
+            caseLawSize + literatureSize,
             jsonPath("$.member[*].item.documentNumber", Matchers.is(inverseSortedDocumentNumbers)),
             null));
 
@@ -79,12 +71,6 @@ public class SortingTestArguments {
                 .map(d -> d.yearsOfPublication().getFirst())
                 .sorted()
                 .toList());
-    List<String> administrativeDirectivesDates =
-        new ArrayList<>(
-            AdministrativeDirectiveTestData.allDocuments.stream()
-                .map(d -> d.citationDates().toString())
-                .sorted()
-                .toList());
     List<String> normsDates =
         new ArrayList<>(
             NormsTestData.allNorms.stream()
@@ -97,7 +83,6 @@ public class SortingTestArguments {
             combinedSize,
             jsonPath("$.member[*].item.decisionDate", Matchers.is(caseLawDates)),
             jsonPath("$.member[*].item.yearsOfPublication[0]", Matchers.is(literatureDates)),
-            jsonPath("$.member[*].item.citationDates", Matchers.is(administrativeDirectivesDates)),
             jsonPath("$.member[*].item.legislationDate", Matchers.is(normsDates))));
 
     List<String> invertedCaseLawDates = new ArrayList<>(caseLawDates);
@@ -106,8 +91,6 @@ public class SortingTestArguments {
     Collections.reverse(invertedLiteratureDates);
     List<String> invertedNormsDates = new ArrayList<>(normsDates);
     Collections.reverse(invertedNormsDates);
-    List<String> invertedAdminsitrativeDates = new ArrayList<>(administrativeDirectivesDates);
-    Collections.reverse(invertedAdminsitrativeDates);
     stream.add(
         Arguments.of(
             "-date",
@@ -115,7 +98,6 @@ public class SortingTestArguments {
             jsonPath("$.member[*].item.decisionDate", Matchers.is(invertedCaseLawDates)),
             jsonPath(
                 "$.member[*].item.yearsOfPublication[0]", Matchers.is(invertedLiteratureDates)),
-            jsonPath("$.member[*].item.citationDates", Matchers.is(invertedAdminsitrativeDates)),
             jsonPath("$.member[*].item.legislationDate", Matchers.is(invertedNormsDates))));
 
     List<String> courtNames =

@@ -13,7 +13,6 @@ import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
 import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
-import de.bund.digitalservice.ris.search.controller.api.testData.AdministrativeDirectiveTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.CaseLawTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.LiteratureTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.NormsTestData;
@@ -568,8 +567,7 @@ class AdvancedSearchControllerApiIntegrationTest extends ContainersIntegrationBa
     int caseLawSize = CaseLawTestData.allDocuments.size();
     int literatureSize = LiteratureTestData.allDocuments.size();
     int normsSize = NormsTestData.allNorms.size();
-    int administrativeDirectiveSize = AdministrativeDirectiveTestData.allDocuments.size();
-    int combinedSize = caseLawSize + literatureSize + normsSize + administrativeDirectiveSize;
+    int combinedSize = caseLawSize + literatureSize + normsSize;
     stream.add(Arguments.of("", combinedSize, null, null));
 
     return stream.build();

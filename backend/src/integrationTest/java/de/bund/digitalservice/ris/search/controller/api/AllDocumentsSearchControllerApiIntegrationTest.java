@@ -23,7 +23,6 @@ import de.bund.digitalservice.ris.search.config.ApiConfig;
 import de.bund.digitalservice.ris.search.config.ContainersIntegrationBase;
 import de.bund.digitalservice.ris.search.controller.api.testData.CaseLawTestData;
 import de.bund.digitalservice.ris.search.controller.api.testData.NormsTestData;
-import de.bund.digitalservice.ris.search.models.opensearch.AdministrativeDirective;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import de.bund.digitalservice.ris.search.models.opensearch.Literature;
 import de.bund.digitalservice.ris.search.service.IndexNormsService;
@@ -162,14 +161,11 @@ class AllDocumentsSearchControllerApiIntegrationTest extends ContainersIntegrati
         IteratorUtils.toList(caseLawRepository.findAll().iterator());
     List<Literature> allLiterature =
         IteratorUtils.toList(literatureRepository.findAll().iterator());
-    List<AdministrativeDirective> allDirectives =
-        IteratorUtils.toList(administrativeDirectiveRepository.findAll().iterator());
 
     List<String> expected = new ArrayList<>();
     if (sortParam.endsWith("documentNumber")) {
       expected.addAll(allCaseLaw.stream().map(CaseLawDocumentationUnit::documentNumber).toList());
       expected.addAll(allLiterature.stream().map(Literature::documentNumber).toList());
-      expected.addAll(allDirectives.stream().map(AdministrativeDirective::documentNumber).toList());
     } else if (sortParam.endsWith("courtName")) {
       expected.addAll(allCaseLaw.stream().map(CaseLawDocumentationUnit::courtKeyword).toList());
     }

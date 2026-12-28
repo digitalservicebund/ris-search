@@ -2053,48 +2053,6 @@ export interface components {
         AbstractDocumentSchema: {
             "@type": string;
         };
-        AdministrativeDirectiveSearchSchema: Omit<components["schemas"]["AbstractDocumentSchema"], "@type"> & {
-            /** @example AdministrativeDirective */
-            "@type"?: string;
-            /** @example KALU000000000 */
-            "@id": string;
-            /**
-             * @description Dokumentnummer
-             * @example KALU000000000
-             */
-            documentNumber: string;
-            /** @description Haupttitel */
-            headline?: string;
-            /** @description Kurzreferat */
-            shortReport?: string;
-            /** @description Gliederung */
-            outline?: string[];
-            /**
-             * @description Dokumenttyp
-             * @example VV
-             */
-            documentType: string;
-            /**
-             * @description Aktenzeichen
-             * @example ['ZZ', 'YY']
-             */
-            referenceNumbers: string[];
-            /** @description Normgeber */
-            legislationAuthority?: string;
-            /**
-             * Format: date
-             * @description Gültig ab Datum
-             * @example 2003-12-15
-             */
-            entryIntoForceDate?: string;
-            encoding: components["schemas"]["DocumentEncodingSchema"][];
-        } & {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            "@type": "AdministrativeDirective";
-        };
         CollectionSchemaSearchMemberSchemaAbstractDocumentSchema: {
             /** @example hydra:Collection */
             "@type"?: string;
@@ -2112,7 +2070,7 @@ export interface components {
         SearchMemberSchemaAbstractDocumentSchema: {
             /** @example SearchResult */
             "@type"?: string;
-            item: components["schemas"]["AdministrativeDirectiveSearchSchema"] | components["schemas"]["CaseLawSearchSchema"] | components["schemas"]["LegislationExpressionSearchSchema"] | components["schemas"]["LiteratureSearchSchema"];
+            item: components["schemas"]["CaseLawSearchSchema"] | components["schemas"]["LegislationExpressionSearchSchema"] | components["schemas"]["LiteratureSearchSchema"];
             textMatches: components["schemas"]["TextMatchSchema"][];
         };
         /** @description Represents a <a href="https://schema.org/DataCatalog">schema.org/DataCatalog</a>. */
