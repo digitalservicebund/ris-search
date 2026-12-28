@@ -15,7 +15,7 @@ import lombok.Builder;
  *
  * @param <T> The type of the document schema, extending the AbstractDocumentSchema. This parameter
  *     defines the structure of the primary search item, which could include types such as case law,
- *     legislative works, literature, or administrative directives.
+ *     legislative works, or literature.
  *     <p>Fields: - item: Represents the primary search result item, which adheres to the structure
  *     of the specified document schema type. - textMatches: A list of TextMatchSchema objects
  *     containing details about text matches within the search result, including matched fields and

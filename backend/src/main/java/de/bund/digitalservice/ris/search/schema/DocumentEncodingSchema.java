@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 
 /**
- * A DTO for administrative directives in a specific encoding, following schema.org naming
+ * A DTO for a case law or literature document in a specific encoding, following schema.org naming
  * guidelines.
  */
 @Builder

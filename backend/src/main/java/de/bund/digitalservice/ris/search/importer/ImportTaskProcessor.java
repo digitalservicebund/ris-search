@@ -135,8 +135,8 @@ public class ImportTaskProcessor {
 
   /**
    * Executes a specific task based on the provided target identifier. The target corresponds to
-   * predefined job types such as importing norms, case law, literature, administrative directives,
-   * or updating sitemaps.
+   * predefined job types such as importing norms, case law and literature, updating sitemaps, or
+   * generating bulk export snapshots.
    *
    * @param target the identifier of the task to execute.
    * @return the return code of the executed job. Typically, indicates the success or failure of a

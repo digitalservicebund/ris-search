@@ -8,9 +8,8 @@ import org.springframework.http.MediaType;
 
 /**
  * Factory class for creating various encoding schema objects, such as for legislation, case law,
- * literature, and administrative directives in different formats (HTML, XML, ZIP). This class
- * provides static methods to generate lists of schemas based on provided base URLs and predefined
- * formats.
+ * and literature in different formats (HTML, XML, ZIP). This class provides static methods to
+ * generate lists of schemas based on provided base URLs and predefined formats.
  *
  * <p>The class is designed to operate as a utility and cannot be instantiated.
  */
