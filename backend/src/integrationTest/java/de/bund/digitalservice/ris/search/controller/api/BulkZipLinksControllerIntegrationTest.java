@@ -30,7 +30,7 @@ class BulkZipLinksControllerIntegrationTest extends ContainersIntegrationBase {
   private static final String CASE_LAW = DocumentKind.CASE_LAW.getBulkZipPath();
   private static final String LEGISLATION = DocumentKind.LEGISLATION.getBulkZipPath();
   private static final String LITERATURE = DocumentKind.LITERATURE.getBulkZipPath();
-  private static final String ADMIN = DocumentKind.ADMINISTRATIVE_DIRECTIVE.getBulkZipPath();
+  private static final String ADMIN = BulkExportService.ADMINISTRATIVE_DIRECTIVE_BULK_ZIP_PATH;
 
   @Test
   @DisplayName("Should return latest snapshot when 2 exist")

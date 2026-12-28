@@ -48,7 +48,7 @@ public class BulkZipLinksController {
             .toList();
 
     return new ZipDataCatalogSchema(
-        getLatestWithPrefix(files, DocumentKind.ADMINISTRATIVE_DIRECTIVE.getBulkZipPath()),
+        getLatestWithPrefix(files, BulkExportService.ADMINISTRATIVE_DIRECTIVE_BULK_ZIP_PATH),
         getLatestWithPrefix(files, DocumentKind.CASE_LAW.getBulkZipPath()),
         getLatestWithPrefix(files, DocumentKind.LEGISLATION.getBulkZipPath()),
         getLatestWithPrefix(files, DocumentKind.LITERATURE.getBulkZipPath()));

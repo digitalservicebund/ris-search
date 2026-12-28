@@ -3,6 +3,7 @@ package de.bund.digitalservice.ris.search.schema;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import de.bund.digitalservice.ris.search.models.DocumentKind;
+import de.bund.digitalservice.ris.search.service.BulkExportService;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
@@ -36,7 +37,7 @@ public record ZipDataSetSchema(
   /** Constructor for admin */
   public static ZipDataSetSchema admin(String url) {
     return new ZipDataSetSchema(
-        DocumentKind.ADMINISTRATIVE_DIRECTIVE.getBulkZipPath(),
+        BulkExportService.ADMINISTRATIVE_DIRECTIVE_BULK_ZIP_PATH,
         "Snapshot of all available administrative directive documents.",
         new ZipDataDownloadSchema(url));
   }

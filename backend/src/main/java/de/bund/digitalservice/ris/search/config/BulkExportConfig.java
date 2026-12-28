@@ -72,7 +72,7 @@ public class BulkExportConfig {
   public BulkExportService adminBulkExportService(
       AdministrativeDirectiveBucket source, PublicFilesBucket target) {
     return new BulkExportService(
-        source, target, DocumentKind.ADMINISTRATIVE_DIRECTIVE.getBulkZipPath());
+        source, target, BulkExportService.ADMINISTRATIVE_DIRECTIVE_BULK_ZIP_PATH);
   }
 
   /**
@@ -140,7 +140,7 @@ public class BulkExportConfig {
     return new BulkExportJob(
         adminBulkExportService,
         portalBucket,
-        DocumentKind.ADMINISTRATIVE_DIRECTIVE.getBulkZipPath(),
+        BulkExportService.ADMINISTRATIVE_DIRECTIVE_BULK_ZIP_PATH,
         changelogService);
   }
 

@@ -30,6 +30,13 @@ public class BulkExportService {
   private final ObjectStorage sourceBucket;
   private final ObjectStorage destinationBucket;
   public static final String BULK_ZIP_PREFIX = "snapshots/";
+
+  /**
+   * Path of the administrative directive snapshots. They are only available as bulk zip, so they
+   * have no {@code DocumentKind}.
+   */
+  public static final String ADMINISTRATIVE_DIRECTIVE_BULK_ZIP_PATH = "administrative-directives";
+
   public static final String JOB_STATE_STORAGE_PREFIX = "snapshot-job-state/";
 
   private final String archivePrefix;
