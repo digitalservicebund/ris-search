@@ -1,7 +1,6 @@
 package de.bund.digitalservice.ris.search.service;
 
 import de.bund.digitalservice.ris.search.models.DocumentKind;
-import de.bund.digitalservice.ris.search.repository.objectstorage.AdministrativeDirectiveBucket;
 import de.bund.digitalservice.ris.search.repository.objectstorage.CaseLawBucket;
 import de.bund.digitalservice.ris.search.repository.objectstorage.LiteratureBucket;
 import de.bund.digitalservice.ris.search.repository.objectstorage.NormsBucket;
@@ -34,7 +33,6 @@ public class SitemapsUpdateJob implements Job {
   @Value("${sitemaps.urls-per-page:40000}")
   private Integer urlsPerPage;
 
-  private final AdministrativeDirectiveBucket administrativeDirectiveBucket;
   private final CaseLawBucket caseLawBucket;
   private final LiteratureBucket literatureBucket;
   private final NormsBucket normsBucket;
@@ -47,8 +45,6 @@ public class SitemapsUpdateJob implements Job {
    */
   public Job.ReturnCode runJob() {
     Instant jobStarted = Instant.now();
-    logger.info("Starting sitemaps update job for administrative directives");
-    createSitemaps(administrativeDirectiveBucket, DocumentKind.ADMINISTRATIVE_DIRECTIVE);
     logger.info("Starting sitemaps update job for case law");
     createSitemaps(caseLawBucket, DocumentKind.CASE_LAW);
     logger.info("Starting sitemaps update job for literature");
