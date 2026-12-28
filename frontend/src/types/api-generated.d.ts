@@ -847,7 +847,6 @@ export interface components {
             legislation: components["schemas"]["StatisticsCountSchema"];
             rechtsprechung: components["schemas"]["StatisticsCountSchema"];
             literature: components["schemas"]["StatisticsCountSchema"];
-            "administrative-directive": components["schemas"]["StatisticsCountSchema"];
         };
         StatisticsCountSchema: {
             /** Format: int64 */

@@ -33,15 +33,12 @@ class StatisticsControllerIntegrationTest extends ContainersIntegrationBase {
     long caseLawCount = caseLawRepository.count();
     long literatureCount = literatureRepository.count();
     long normsCount = normsRepository.count();
-    long administrativeDirectiveCount = administrativeDirectiveRepository.count();
 
     mockMvc
         .perform(get(ApiConfig.Paths.STATISTICS).contentType(MediaType.APPLICATION_JSON))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.legislation.count").value(normsCount))
         .andExpect(jsonPath("$.rechtsprechung.count").value(caseLawCount))
-        .andExpect(jsonPath("$.literature.count").value(literatureCount))
-        .andExpect(
-            jsonPath("$.administrative-directive.count").value(administrativeDirectiveCount));
+        .andExpect(jsonPath("$.literature.count").value(literatureCount));
   }
 }
