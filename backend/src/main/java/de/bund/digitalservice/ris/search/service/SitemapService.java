@@ -43,7 +43,7 @@ public class SitemapService {
   private String getControllerPath(DocumentKind type) {
     return switch (type) {
       case LEGISLATION -> ApiConfig.Paths.LEGISLATION_SITEMAPS;
-      case ADMINISTRATIVE_DIRECTIVE -> ApiConfig.Paths.ADMINISTRATIVE_DIRECTIVE_SITEMAPS;
+      case ADMINISTRATIVE_DIRECTIVE -> throw noSitemapAvailable(type);
       case LITERATURE -> ApiConfig.Paths.LITERATURE_SITEMAPS;
       case CASE_LAW -> ApiConfig.Paths.CASELAW_SITEMAPS;
     };
@@ -52,7 +52,7 @@ public class SitemapService {
   private String getFrontendPath(DocumentKind type) {
     return switch (type) {
       case LEGISLATION -> "gesetze";
-      case ADMINISTRATIVE_DIRECTIVE -> "verwaltungsregelungen";
+      case ADMINISTRATIVE_DIRECTIVE -> throw noSitemapAvailable(type);
       case LITERATURE -> "literaturnachweise";
       case CASE_LAW -> "gerichtsentscheidungen";
     };
@@ -61,10 +61,14 @@ public class SitemapService {
   private String getS3Path(DocumentKind type) {
     return switch (type) {
       case LEGISLATION -> "norms";
-      case ADMINISTRATIVE_DIRECTIVE -> "administrative-directive";
+      case ADMINISTRATIVE_DIRECTIVE -> throw noSitemapAvailable(type);
       case LITERATURE -> "literature";
       case CASE_LAW -> "rechtsprechung";
     };
+  }
+
+  private static IllegalArgumentException noSitemapAvailable(DocumentKind type) {
+    return new IllegalArgumentException("No sitemap available for " + type);
   }
 
   /**

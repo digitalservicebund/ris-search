@@ -51,8 +51,6 @@ public class ApiConfig {
     public static final String SITEMAP = BASE + "/sitemaps";
     public static final String LEGISLATION_SITEMAPS = SITEMAP + "/norms";
     public static final String CASELAW_SITEMAPS = SITEMAP + "/rechtsprechung";
-    public static final String ADMINISTRATIVE_DIRECTIVE_SITEMAPS =
-        SITEMAP + "/administrative-directives";
     public static final String LITERATURE_SITEMAPS = SITEMAP + "/literature";
     public static final String ECLICRAWLER = BASE + "/eclicrawler";
     public static final String STATISTICS = BASE + "/statistics";
