@@ -11,7 +11,6 @@ public enum DocumentKind {
   CASE_LAW("rechtsprechung", "rechtsprechung"),
   LEGISLATION("norms", "legislation"),
   LITERATURE("literature", "literature"),
-  ADMINISTRATIVE_DIRECTIVE("administrative-directives", "administrative-directives"),
   ;
 
   private final String siteMapPath;
@@ -31,8 +30,6 @@ public enum DocumentKind {
    */
   public static Optional<String> extractIdFromFileName(String fileName, DocumentKind docKind) {
     return switch (docKind) {
-      case DocumentKind.ADMINISTRATIVE_DIRECTIVE ->
-          throw new IllegalArgumentException("No id extraction available for " + docKind);
       case DocumentKind.CASE_LAW, DocumentKind.LITERATURE ->
           Optional.ofNullable(fileName)
               .filter(e -> e.endsWith(".xml"))
