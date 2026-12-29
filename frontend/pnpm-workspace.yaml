@@ -17,4 +17,7 @@ publicHoistPattern:
 savePrefix: ""
 
 overrides:
-  tar: "^8.0.2" # CVE-2026-140118 to CVE-2026-140252 (21 CVEs, fixed only in tar 8)
+  "glob@13": "14.0.8" # CVE-2026-137196
+  "minimatch@10": "11.0.10" # CVE-2026-118764, CVE-2026-140006, CVE-2026-141514
+  "semver@7": "7.8.6" # CVE-2026-137201
+  tar: "8.1.4" # CVE-2026-140118 to CVE-2026-140252 (21 CVEs, fixed only in tar 8)
