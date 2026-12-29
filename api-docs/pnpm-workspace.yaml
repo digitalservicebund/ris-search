@@ -6,3 +6,9 @@ allowBuilds:
 minimumReleaseAge: 4320
 
 savePrefix: ""
+
+overrides:
+  glob: "14.0.6" # CVE-2026-137196
+  minimatch: "11.0.10" # CVE-2026-118764, CVE-2026-140006, CVE-2026-141514
+  semver: "7.8.6" # CVE-2026-137201
+  tar: "8.2.1" # CVE-2026-140118 to CVE-2026-140252 (21 CVEs, fixed only in tar 8)
