@@ -53,15 +53,6 @@ springBoot {
 
 jacoco { toolVersion = libs.versions.jacoco.get() }
 
-// Override Spring Boot's managed Jackson versions so the whole Jackson family (annotations,
-// datatype and dataformat modules) stays aligned on versions fixing CVE-2026-68497 and
-// CVE-2026-89407.
-// Using extra[] to override Spring Boot managed bom
-extra["jackson-bom.version"] = libs.versions.jackson3.get()
-extra["jackson-2-bom.version"] = libs.versions.jackson2.get()
-// CVE-2026-118028
-extra["tomcat.version"] = libs.versions.tomcat.get()
-
 testlogger {
     theme = ThemeType.MOCHA
 }
