@@ -17,7 +17,7 @@ RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN,required=false \
   SENTRY_UPLOAD_SOURCEMAPS=${SENTRY_UPLOAD_SOURCEMAPS} \
   pnpm run prepare && NODE_OPTIONS="--max-old-space-size=4096" pnpm build
 
-FROM cgr.dev/chainguard/node@sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52
+FROM cgr.dev/chainguard/node@sha256:1337e46155b1f8bed9868e4a2802c2cb64008eaff61d385364eb3f58a2e0b6a0
 ARG SENTRY_RELEASE
 USER node
 WORKDIR /app
