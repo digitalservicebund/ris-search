@@ -9,6 +9,8 @@ allowBuilds:
   vue-demi: false
 
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - "node-forge@1.5.0" # security fix, see overrides
 
 publicHoistPattern:
   - "vue"
@@ -18,6 +20,7 @@ savePrefix: ""
 
 overrides:
   "glob@13": "14.0.8" # CVE-2026-137196
-  "minimatch@10": "11.0.10" # CVE-2026-118764, CVE-2026-140006, CVE-2026-141514
+  "minimatch@10": "11.0.25" # CVE-2026-118764, CVE-2026-140006, CVE-2026-141514, GHSA-p9q2-3w37-w9wr
   "semver@7": "7.8.6" # CVE-2026-137201
-  tar: "8.1.4" # CVE-2026-140118 to CVE-2026-140252 (21 CVEs, fixed only in tar 8)
+  tar: "8.2.2" # CVE-2026-140118 to CVE-2026-140252
+  "node-forge": "1.5.0" # GHSA-9qhm-wq3j-j774, GHSA-6jp5-wpxx-g65c, GHSA-j9p8-jr9h-jf4f, GHSA-4f24-j528-49r3, GHSA-8vcw-c7rf-mfwq, GHSA-2c5r-wgj8-9fr5
