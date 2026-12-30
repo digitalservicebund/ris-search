@@ -5,6 +5,7 @@ import static de.bund.digitalservice.ris.search.utils.MappingUtils.validateNotNu
 
 import de.bund.digitalservice.ris.search.exception.OpenSearchMapperException;
 import de.bund.digitalservice.ris.search.models.DatumsTyp;
+import de.bund.digitalservice.ris.search.models.ldml.ReferenzNorm;
 import de.bund.digitalservice.ris.search.models.ldml.RisGericht;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.AknKeyword;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.Analysis;
@@ -18,7 +19,6 @@ import de.bund.digitalservice.ris.search.models.ldml.caselaw.Judgment;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.JudgmentBody;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.Meta;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.OtherAnalysis;
-import de.bund.digitalservice.ris.search.models.ldml.caselaw.OtherReferences;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.RisMeta;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawDocumentationUnit;
 import de.bund.digitalservice.ris.search.models.opensearch.CaseLawUnindexed;
@@ -37,6 +37,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 import javax.xml.transform.stream.StreamSource;
 import org.apache.commons.lang3.StringUtils;
 import org.eclipse.persistence.exceptions.DescriptorException;
@@ -166,8 +167,8 @@ public class CaseLawLdmlToOpenSearchMapper {
                 unindexed.zitierungenVerwaltungsvorschriften(), Richtung.PASSIV))
         .amtlicheFundstellen(extractAmtlicheFundstellen(meta))
         .nichtamtlicheFundstellen(extractNichtamtlicheFundstellen(meta))
-        .gesetzeskraft(extractGesetzeskraft(meta))
-        .normenkette(extractNormenkette(meta))
+        .gesetzeskraft(extractGesetzeskraft(risMeta))
+        .normenkette(extractNormenkette(risMeta))
         .unindexed(unindexed)
         // Internal (portal team) fields
         .indexedAt(Instant.now().toString())
@@ -321,30 +322,22 @@ public class CaseLawLdmlToOpenSearchMapper {
         .orElse(List.of());
   }
 
-  private static List<String> extractGesetzeskraft(Meta meta) {
-    return Optional.ofNullable(meta.getAnalysis())
-        .map(Analysis::getOtherReferences)
-        .map(OtherReferences::getImplicitReferences)
-        .stream()
-        .flatMap(Collection::stream)
-        .filter(Objects::nonNull)
-        .flatMap(ref -> ref.getGesetzeskraftFormattedList().stream())
+  private static List<String> extractGesetzeskraft(RisMeta risMeta) {
+    return referenzenNorm(risMeta)
+        .flatMap(referenzNorm -> referenzNorm.getGesetzeskraftFormattedList().stream())
         .toList();
   }
 
-  private static List<String> extractNormenkette(Meta meta) {
-    return Optional.ofNullable(meta.getAnalysis())
-        .map(Analysis::getOtherReferences)
-        .map(OtherReferences::getImplicitReferences)
-        .stream()
-        .flatMap(Collection::stream)
-        .filter(Objects::nonNull)
-        .map(ImplicitReference::getReferenzNorm)
-        .filter(Objects::nonNull)
+  private static List<String> extractNormenkette(RisMeta risMeta) {
+    return referenzenNorm(risMeta)
         .map(ReferenzNormMapper::map)
         .flatMap(referenzNorm -> referenzNorm.toSearchTexts().stream())
         .filter(StringUtils::isNotBlank)
         .toList();
+  }
+
+  private static Stream<ReferenzNorm> referenzenNorm(RisMeta risMeta) {
+    return Stream.ofNullable(risMeta.getRisReferenzenNorm()).flatMap(Collection::stream);
   }
 
   private List<String> extractKeywords(Meta meta) {

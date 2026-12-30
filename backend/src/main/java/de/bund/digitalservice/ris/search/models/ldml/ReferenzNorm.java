@@ -2,6 +2,7 @@ package de.bund.digitalservice.ris.search.models.ldml;
 
 import jakarta.xml.bind.annotation.XmlElement;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.Getter;
@@ -39,5 +40,23 @@ public class ReferenzNorm {
     return Stream.of(abkuerzung, first.getBezeichnung(), first.getFassungsdatum())
         .filter(StringUtils::isNotBlank)
         .collect(Collectors.joining(", "));
+  }
+
+  /**
+   * Returns the formatted Gesetzeskraft (binding legal force) ruling of every Einzelnorm cited
+   * within this norm reference.
+   *
+   * @return the formatted rulings, or an empty list if none are present
+   */
+  public List<String> getGesetzeskraftFormattedList() {
+    if (einzelnorm == null) {
+      return List.of();
+    }
+    return einzelnorm.stream()
+        .map(Einzelnorm::getGesetzeskraft)
+        .filter(Objects::nonNull)
+        .map(Gesetzeskraft::getFormatted)
+        .filter(Objects::nonNull)
+        .toList();
   }
 }

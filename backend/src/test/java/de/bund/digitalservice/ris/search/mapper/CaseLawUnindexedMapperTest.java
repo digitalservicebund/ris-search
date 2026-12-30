@@ -2,7 +2,7 @@ package de.bund.digitalservice.ris.search.mapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import de.bund.digitalservice.ris.search.models.ldml.ReferenzNorm;
+import de.bund.digitalservice.ris.search.models.ldml.Fundstelle;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.Analysis;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.ImplicitReference;
 import de.bund.digitalservice.ris.search.models.ldml.caselaw.Meta;
@@ -29,10 +29,10 @@ class CaseLawUnindexedMapperTest {
 
   @Test
   void returnsEmptyZitierungenForNonCitationReferences() {
-    ImplicitReference normReference = new ImplicitReference();
-    normReference.setReferenzNorm(new ReferenzNorm());
+    ImplicitReference fundstelleReference = new ImplicitReference();
+    fundstelleReference.setFundstelle(new Fundstelle());
     OtherReferences otherReferences = new OtherReferences();
-    otherReferences.setImplicitReferences(List.of(normReference));
+    otherReferences.setImplicitReferences(List.of(fundstelleReference));
     Analysis analysis = new Analysis();
     analysis.setOtherReferences(otherReferences);
 

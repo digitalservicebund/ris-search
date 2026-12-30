@@ -50,4 +50,26 @@ class ReferenzNormTest {
 
     assertThat(referenzNorm.getFormatted()).isNull();
   }
+
+  @Test
+  void getGesetzeskraftFormattedListFormatsEveryEinzelnormAndSkipsThoseWithoutARuling() {
+    Gesetzeskraft gesetzeskraft = new Gesetzeskraft();
+    gesetzeskraft.setGesetzeskraftTyp("vereinbar mit höherrangigem Recht");
+    gesetzeskraft.setGeltungsbereich("Bremen");
+    Einzelnorm withRuling = new Einzelnorm();
+    withRuling.setBezeichnung("§ 2");
+    withRuling.setGesetzeskraft(gesetzeskraft);
+    Einzelnorm withoutRuling = new Einzelnorm();
+    withoutRuling.setBezeichnung("§ 1");
+    ReferenzNorm referenzNorm = new ReferenzNorm();
+    referenzNorm.setEinzelnorm(List.of(withRuling, withoutRuling));
+
+    assertThat(referenzNorm.getGesetzeskraftFormattedList())
+        .containsExactly("vereinbar mit höherrangigem Recht, Bremen");
+  }
+
+  @Test
+  void getGesetzeskraftFormattedListIsEmptyWhenThereIsNoEinzelnorm() {
+    assertThat(new ReferenzNorm().getGesetzeskraftFormattedList()).isEmpty();
+  }
 }

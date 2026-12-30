@@ -188,6 +188,18 @@ class CaseLawLdmlToOpenSearchMapperTest {
   }
 
   @Test
+  void normenketteAndGesetzeskraftAreEmptyWhenNoNormsAreReferenced() {
+    String withoutNorms =
+        testCaseLawLdml.replaceAll("(?s)<ris:referenzenNorm.*</ris:referenzenNorm>", "");
+    assertThat(withoutNorms).isNotEqualTo(testCaseLawLdml);
+
+    CaseLawDocumentationUnit caseLaw = mapper.fromString(withoutNorms);
+
+    assertThat(caseLaw.normenkette()).isEmpty();
+    assertThat(caseLaw.gesetzeskraft()).isEmpty();
+  }
+
+  @Test
   void shouldMapZitierungenLiteraturSelbststaendig() {
     CaseLawUnindexed unindexed = mapper.fromString(testCaseLawLdml).unindexed();
 
