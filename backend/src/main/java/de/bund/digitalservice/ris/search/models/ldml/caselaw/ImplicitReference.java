@@ -1,23 +1,18 @@
 package de.bund.digitalservice.ris.search.models.ldml.caselaw;
 
-import de.bund.digitalservice.ris.search.models.ldml.Einzelnorm;
 import de.bund.digitalservice.ris.search.models.ldml.Fundstelle;
-import de.bund.digitalservice.ris.search.models.ldml.Gesetzeskraft;
-import de.bund.digitalservice.ris.search.models.ldml.ReferenzNorm;
 import de.bund.digitalservice.ris.search.models.ldml.ReferenzRechtsprechung;
 import de.bund.digitalservice.ris.search.models.ldml.ReferenzSelbststaendigeLiteratur;
 import de.bund.digitalservice.ris.search.models.ldml.ReferenzUnselbststaendigeLiteratur;
 import de.bund.digitalservice.ris.search.models.ldml.ReferenzVerwaltungsvorschrift;
 import jakarta.xml.bind.annotation.XmlAttribute;
 import jakarta.xml.bind.annotation.XmlElement;
-import java.util.List;
-import java.util.Objects;
 import lombok.Getter;
 import lombok.Setter;
 
 /**
  * Represents an implicit reference within the context of a case law, providing details of how the
- * reference is displayed and linked to norm and caselaw data.
+ * reference is displayed and linked to caselaw, literature and administrative directive data.
  */
 @Getter
 @Setter
@@ -49,9 +44,6 @@ public class ImplicitReference {
   @XmlElement(name = "fundstelle", namespace = CaseLawLdmlNamespaces.RIS_NS)
   private Fundstelle fundstelle;
 
-  @XmlElement(name = "referenzNorm", namespace = CaseLawLdmlNamespaces.RIS_NS)
-  private ReferenzNorm referenzNorm;
-
   /**
    * Returns the formatted amtliche Fundstelle (official citation) of this document, but only if it
    * is flagged as official ("amtlich").
@@ -77,23 +69,5 @@ public class ImplicitReference {
       return null;
     }
     return fundstelle.getFormatted();
-  }
-
-  /**
-   * Returns the formatted Gesetzeskraft (binding legal force) ruling of every Einzelnorm cited
-   * within this norm reference.
-   *
-   * @return the formatted rulings, or an empty list if none are present
-   */
-  public List<String> getGesetzeskraftFormattedList() {
-    if (referenzNorm == null || referenzNorm.getEinzelnorm() == null) {
-      return List.of();
-    }
-    return referenzNorm.getEinzelnorm().stream()
-        .map(Einzelnorm::getGesetzeskraft)
-        .filter(Objects::nonNull)
-        .map(Gesetzeskraft::getFormatted)
-        .filter(Objects::nonNull)
-        .toList();
   }
 }

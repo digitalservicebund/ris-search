@@ -1,5 +1,6 @@
 package de.bund.digitalservice.ris.search.models.ldml.caselaw;
 
+import de.bund.digitalservice.ris.search.models.ldml.ReferenzNorm;
 import de.bund.digitalservice.ris.search.models.ldml.RisGericht;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlElementWrapper;
@@ -117,6 +118,10 @@ public class RisMeta {
   @XmlElementWrapper(name = "mitwirkendeRichter", namespace = CaseLawLdmlNamespaces.RIS_NS)
   @XmlElement(name = "mitwirkenderRichter", namespace = CaseLawLdmlNamespaces.RIS_NS)
   private List<String> risMitwirkendeRichter;
+
+  @XmlElementWrapper(name = "referenzenNorm", namespace = CaseLawLdmlNamespaces.RIS_NS)
+  @XmlElement(name = "referenzNorm", namespace = CaseLawLdmlNamespaces.RIS_NS)
+  private List<ReferenzNorm> risReferenzenNorm;
 
   public String getCourtKeyword() {
     return risGericht.getShowAs();
